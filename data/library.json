@@ -27,10 +27,13 @@
           "code": "prologo",
           "part": "Prólogo",
           "title": "Sobre a plumagem dos pássaros",
-          "status": "skipped",
+          "status": "ready",
           "textUrl": "./chapters/cisne-negro/text/prologo.json",
           "wordCount": 4665,
-          "readingMinutes": 21
+          "readingMinutes": 21,
+          "duration": 1247,
+          "audioUrl": "./audio/cisne-negro/prologo.m4a",
+          "audioArtifactId": "75771b23-bd30-48d1-9bf7-6b2c915a8acd"
         },
         {
           "number": 1,
@@ -171,20 +174,26 @@
           "code": "cap-06",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "A falácia narrativa",
-          "status": "pending",
+          "status": "ready",
           "textUrl": "./chapters/cisne-negro/text/cap-06.json",
           "wordCount": 9165,
-          "readingMinutes": 42
+          "readingMinutes": 42,
+          "duration": 1644,
+          "audioUrl": "./audio/cisne-negro/cap-06.m4a",
+          "audioArtifactId": "216ed218-760c-4e16-9bc4-b0859fb9b945"
         },
         {
           "number": 7,
           "code": "cap-07",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "Vivendo na antecâmara da esperança",
-          "status": "pending",
+          "status": "ready",
           "textUrl": "./chapters/cisne-negro/text/cap-07.json",
           "wordCount": 5929,
-          "readingMinutes": 27
+          "readingMinutes": 27,
+          "duration": 1285,
+          "audioUrl": "./audio/cisne-negro/cap-07.m4a",
+          "audioArtifactId": "89c61f03-e30f-4e63-b602-6b7618968cce"
         },
         {
           "number": 8,

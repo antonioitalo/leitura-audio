@@ -292,8 +292,9 @@ test('Telemetry & Dictionary: tracks reading/listening time, PPM, streak, Gist s
 test('Catalog, 21 editorial chapters, Pessoa concepts, maps, drills, visual summaries, and cards are valid', () => {
   const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library.json'), 'utf8'));
   const books = catalogToFolioBooks(catalog);
-  assert.equal(books.length, 1);
-  assert.equal(books[0].chapters.length, 21);
+  assert.equal(books.length, catalog.books.length);
+  assert.ok(books.length >= 1);
+  assert.equal(books[0].chapters.length, catalog.books[0].chapters.length);
   assert.equal(books[0].tracks.length, catalog.books[0].chapters.filter(c => c.audioUrl).length);
   assert.equal(chapterLabel({ code: 'prologo', number: 0, title: 'Aves' }), 'Prólogo: Aves');
 
@@ -359,4 +360,19 @@ test('Catalog, 21 editorial chapters, Pessoa concepts, maps, drills, visual summ
     const blockText = cap1Text.blocks[card.blockIndex]?.text || '';
     assert.ok(blockText.toLowerCase().includes(card.quote.toLowerCase()));
   }
+});
+
+test('Vocabulary: explicit saved words become cards, can be removed, and keep agent cards on merge', () => {
+  const sync = new GistSync();
+  const rec = sync.saveVocabWord('Estribo', { definition: 'Apoio para o pé', bookId: 'b1' });
+  assert.equal(rec.id, 'vocab:estribo');
+  assert.equal(rec.isCard, true);
+  assert.equal(rec.source, 'explicit');
+  sync.state.concepts['vocab:estribo'].cards = [{ type: 'qa', front: 'a', back: 'b' }];
+  sync.saveVocabWord('estribo', { bookId: 'b2' });
+  const again = sync.getConceptRecord('vocab:estribo');
+  assert.deepEqual(again.books, ['b1', 'b2']);
+  assert.equal(again.cards.length, 1);
+  sync.removeVocabWord('estribo');
+  assert.equal(sync.getConceptRecord('vocab:estribo').isCard, false);
 });

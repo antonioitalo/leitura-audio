@@ -755,6 +755,57 @@ export class GistSync extends EventTarget {
     return this.state.concepts[conceptId];
   }
 
+  // Vocabulary words saved explicitly by the user. Stored in the concepts map with id "vocab:<word>".
+  // A server agent may append richer cards to `cards` ([{type:'qa', front, back, detail}]).
+  static vocabId(word) {
+    return `vocab:${String(word || '').trim().toLowerCase()}`;
+  }
+
+  saveVocabWord(word, { definition = '', bookId = '', chapterCode = '' } = {}) {
+    const clean = String(word || '').trim();
+    if (!clean) return null;
+    const id = GistSync.vocabId(clean);
+    const now = new Date().toISOString();
+    this.state.concepts ||= {};
+    const existing = this.state.concepts[id];
+    const books = new Set(existing?.books || []);
+    if (bookId) books.add(bookId);
+    this.state.concepts[id] = {
+      ...(existing || {}),
+      id,
+      kind: 'vocab',
+      word: clean,
+      definition: definition || existing?.definition || '',
+      chapterCode: chapterCode || existing?.chapterCode || '',
+      status: 'learning',
+      isCard: true,
+      source: 'explicit',
+      books: [...books],
+      cards: existing?.cards || [],
+      createdAt: existing?.createdAt || now,
+      updatedAt: now,
+    };
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this._broadcast({ type: 'state-mutated', state: this.state, keys: ['concepts'] });
+    this.scheduleSync(800);
+    return this.state.concepts[id];
+  }
+
+  removeVocabWord(word) {
+    const id = GistSync.vocabId(word);
+    const rec = this.state.concepts?.[id];
+    if (!rec) return;
+    const now = new Date().toISOString();
+    this.state.concepts[id] = { ...rec, isCard: false, updatedAt: now };
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this._broadcast({ type: 'state-mutated', state: this.state, keys: ['concepts'] });
+    this.scheduleSync(800);
+  }
+
   markConceptsPassed(conceptIds = [], bookId = '') {
     if (!conceptIds.length) return 0;
     const now = new Date().toISOString();

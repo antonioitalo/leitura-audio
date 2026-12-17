@@ -1,4 +1,4 @@
-import { ServerClient } from './servers.js';
+﻿import { ServerClient } from './servers.js';
 import { db } from './db.js';
 import { DownloadManager } from './downloads.js';
 import { Player } from './player.js';
@@ -409,6 +409,21 @@ function assembleReviewCards() {
   for (const rec of gistSync.listConceptRecords()) {
     if (!rec.isCard) continue;
     if (reviewState.filterBookId && !(rec.books || []).includes(reviewState.filterBookId)) continue;
+    if (rec.kind === 'vocab') {
+      const list = rec.cards?.length ? rec.cards : [{ type: 'qa', front: rec.word, back: rec.definition || rec.word }];
+      list.forEach((c, i) => conceptCards.push({
+        ...c,
+        type: c.type || 'qa',
+        id: `${rec.id}:${i}`,
+        bookId: (rec.books || [])[0] || '',
+        bookTitle: 'Vocabulário',
+        chapterCode: rec.chapterCode || '',
+        chapterNumber: 0,
+        section: 'Palavra',
+        blockIndex: null,
+      }));
+      continue;
+    }
     pushConcept(rec.id, 'Conceitos', (rec.books || [])[0] || '');
   }
 
@@ -720,9 +735,16 @@ async function showDictionarySheet(rawWord) {
       <p class="dict-def">${e(s.def)}</p>
     </div>
   `).join('');
+  const saved = Boolean(gistSync.getConceptRecord(GistSync.vocabId(word))?.isCard);
+  const firstDef = res.senses[0]?.def || '';
   showModal(title, `
     ${sensesHtml}
     <p class="dict-source">Fonte: ${e(res.source)}</p>
+    <div class="modal-actions">
+      ${saved
+        ? `<button class="button outline" data-act="remove-vocab" data-word="${e(word)}">Remover palavra</button>`
+        : `<button class="button" data-act="save-vocab" data-word="${e(word)}" data-def="${e(firstDef)}">${I('review')} Salvar palavra</button>`}
+    </div>
   `, '', { pushHistory: false });
 }
 
@@ -2183,6 +2205,26 @@ document.addEventListener('click', async event => {
       case 'open-hl-sheet': haptics.select(); soundscape.conceptOpen(); showHighlightSheet(id); break;
       case 'open-concept-sheet': haptics.select(); soundscape.conceptOpen(); showConceptDetailSheet(id); break;
       case 'concept-filter': haptics.tap(); soundscape.tap(); conceptFilter = value; renderConcepts(); break;
+      case 'save-vocab': {
+        haptics.success();
+        soundscape.correct();
+        gistSync.saveVocabWord(target.dataset.word, {
+          definition: target.dataset.def || '',
+          bookId: reader.book?.id || '',
+          chapterCode: reader.chapter?.code || '',
+        });
+        closeModalClean();
+        if (view === 'review') render();
+        toast('Palavra salva.');
+        break;
+      }
+      case 'remove-vocab': {
+        gistSync.removeVocabWord(target.dataset.word);
+        closeModalClean();
+        if (view === 'review') render();
+        toast('Palavra removida.');
+        break;
+      }
       case 'save-concept-card': {
         haptics.success();
         soundscape.correct();
