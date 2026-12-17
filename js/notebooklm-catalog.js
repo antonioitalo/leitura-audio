@@ -1,4 +1,5 @@
 const ROOT = new URL('../', import.meta.url);
+const DATA_CACHE = 'leitura-data-v2';
 
 export const CATALOG_SERVER = {
   id: 'notebooklm-catalog',
@@ -8,9 +9,17 @@ export const CATALOG_SERVER = {
 };
 
 export function chapterLabel(ch) {
-  if (ch.code === 'prologo') return `Prólogo: ${ch.title}`;
-  if (ch.code === 'epilogo') return `Epílogo: ${ch.title}`;
+  if (!ch) return '';
+  if (ch.code === 'prologo' || ch.chapterCode === 'prologo') return `Prólogo: ${ch.title}`;
+  if (ch.code === 'epilogo' || ch.chapterCode === 'epilogo') return `Epílogo: ${ch.title}`;
   return `Cap ${String(ch.number).padStart(2, '0')}: ${ch.title}`;
+}
+
+export function chapterShortLabel(ch) {
+  if (!ch) return '';
+  if (ch.code === 'prologo' || ch.chapterCode === 'prologo') return 'Prólogo';
+  if (ch.code === 'epilogo' || ch.chapterCode === 'epilogo') return 'Epílogo';
+  return `Capítulo ${String(ch.number).padStart(2, '0')}`;
 }
 
 export class CatalogProvider {
@@ -27,18 +36,71 @@ export class CatalogProvider {
   async markPlayed() {}
 }
 
-export async function fetchLibraryCatalog() {
-  const url = new URL('./data/library.json', ROOT);
+async function fetchJsonCached(relPath) {
+  const url = new URL(relPath, ROOT).href;
+  let cache = null;
+  if ('caches' in globalThis) {
+    try { cache = await caches.open(DATA_CACHE); } catch {}
+  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 7000);
   try {
-    const res = await fetch(url, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`Falha ao carregar catálogo (${res.status})`);
-    const data = await res.json();
-    localStorage.setItem('leitura.catalog.cache', JSON.stringify(data));
-    return data;
+    const res = await fetch(url, { cache: 'no-cache', signal: controller.signal });
+    clearTimeout(timeout);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (cache) {
+      try { await cache.put(url, res.clone()); } catch {}
+    }
+    return await res.json();
   } catch (err) {
-    const cached = localStorage.getItem('leitura.catalog.cache');
-    if (cached) return JSON.parse(cached);
+    clearTimeout(timeout);
+    if (cache) {
+      const cached = await cache.match(url);
+      if (cached) return await cached.json();
+    }
     throw err;
+  }
+}
+
+export async function fetchLibraryCatalog() {
+  return fetchJsonCached('./data/library.json');
+}
+
+export async function fetchChapterStudy(studyUrl) {
+  if (!studyUrl) return null;
+  return fetchJsonCached(studyUrl);
+}
+
+export async function fetchChapterText(textUrl) {
+  if (!textUrl) return null;
+  return fetchJsonCached(textUrl);
+}
+
+export async function cacheBookExtras(book, { signal } = {}) {
+  if (!('caches' in globalThis) || !book) return;
+  const cache = await caches.open(DATA_CACHE);
+  const urls = new Set();
+  for (const ch of book.chapters || []) {
+    if (ch.studyUrl) urls.add(new URL(ch.studyUrl, ROOT).href);
+    if (ch.textUrl) urls.add(new URL(ch.textUrl, ROOT).href);
+  }
+  for (const url of urls) {
+    if (signal?.aborted) throw new DOMException('Download pausado.', 'AbortError');
+    try {
+      const res = await fetch(url, { cache: 'no-cache', signal });
+      if (res.ok) await cache.put(url, res);
+    } catch (err) {
+      if (err.name === 'AbortError') throw err;
+    }
+  }
+}
+
+export async function removeBookExtras(book) {
+  if (!('caches' in globalThis) || !book) return;
+  const cache = await caches.open(DATA_CACHE);
+  for (const ch of book.chapters || []) {
+    if (ch.studyUrl) await cache.delete(new URL(ch.studyUrl, ROOT).href).catch(() => {});
+    if (ch.textUrl) await cache.delete(new URL(ch.textUrl, ROOT).href).catch(() => {});
   }
 }
 
@@ -58,6 +120,7 @@ export function catalogToFolioBooks(catalog) {
       duration: ch.duration || 0,
       url: ch.audioUrl,
       studyUrl: ch.studyUrl || null,
+      textUrl: ch.textUrl || null,
       coreConcepts: ch.coreConcepts || [],
     }));
     const totalDuration = tracks.reduce((sum, t) => sum + (t.duration || 0), 0);
@@ -79,7 +142,7 @@ export function catalogToFolioBooks(catalog) {
       summary: b.summary || '',
       cover: b.cover || './assets/icon.svg',
       thumb: b.cover || './assets/icon.svg',
-      accent: b.accent || '#183f32',
+      accent: b.accent || '#184233',
       duration: totalDuration,
       leafCount: tracks.length,
       tracks,
@@ -87,21 +150,4 @@ export function catalogToFolioBooks(catalog) {
       updatedAt: Date.parse(catalog.updatedAt || '') || Date.now(),
     };
   });
-}
-
-export async function fetchChapterStudy(studyUrl) {
-  if (!studyUrl) return null;
-  const cacheKey = `leitura.study.${studyUrl}`;
-  const url = new URL(studyUrl, ROOT);
-  try {
-    const res = await fetch(url, { cache: 'no-cache' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
-    localStorage.setItem(cacheKey, JSON.stringify(data));
-    return data;
-  } catch (err) {
-    const cached = localStorage.getItem(cacheKey);
-    if (cached) return JSON.parse(cached);
-    throw err;
-  }
 }

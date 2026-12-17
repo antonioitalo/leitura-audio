@@ -1,4 +1,5 @@
 import { escapeHTML as e } from './utils.js';
+import { chapterLabel } from './notebooklm-catalog.js';
 
 function normalizeAnswer(str = '') {
   return String(str)
@@ -13,34 +14,40 @@ function normalizeAnswer(str = '') {
 export function formatRemNoteText(book, study) {
   const lines = [];
   lines.push(`${book.title}`);
-  lines.push(`  Cap ${String(study.number).padStart(2, '0')}: ${study.title}`);
+  lines.push(`  ${chapterLabel(study)}`);
   for (const card of study.flashcards || []) {
     lines.push(`    ${card.front} >> ${card.back}`);
   }
   return lines.join('\n');
 }
 
-export function renderStudyView({ book, study, activeTab = 'guia', completed = false, quizState, icon }) {
+export function renderStudyView({ book, study, activeTab = 'guia', completed = false, savedScore = null, quizState, icon, hasText = false }) {
   if (!study) {
-    return `<div class="study-empty"><p>Material de estudo indisponível para este capítulo.</p></div>`;
+    return `<div class="empty-state"><p>Material de estudo indisponível.</p></div>`;
   }
   const questions = study.quiz?.questions || [];
   const cards = study.flashcards || [];
 
   const header = `
     <div class="study-head">
-      <div class="study-head-text">
-        <h3>Cap ${String(study.number).padStart(2, '0')}: ${e(study.title)}</h3>
-        ${study.part ? `<p class="study-part">${e(study.part)}</p>` : ''}
+      <div class="study-head-top">
+        <div class="study-head-text">
+          <h2>${e(chapterLabel(study))}</h2>
+          ${study.part ? `<p class="study-part">${e(study.part)}</p>` : ''}
+        </div>
       </div>
-      <button class="button ${completed ? 'secondary' : ''}" data-act="toggle-chapter-done" data-book-id="${e(book.id)}" data-chapter="${e(study.chapterCode)}">
-        ${icon('check')} ${completed ? 'Concluído' : 'Concluir capítulo'}
-      </button>
+      <div class="study-head-actions">
+        <button class="button ${completed ? 'secondary' : ''}" data-act="toggle-chapter-done" data-book-id="${e(book.id)}" data-chapter="${e(study.chapterCode)}">
+          ${icon('check')} ${completed ? 'Concluído' : 'Concluir'}
+        </button>
+        ${hasText ? `<button class="button outline" data-act="open-reader" data-book-id="${e(book.id)}" data-chapter="${e(study.chapterCode)}">${icon('book-open')} Ler</button>` : ''}
+        ${savedScore ? `<span class="score-badge">Quiz ${savedScore.score}/${savedScore.total}</span>` : ''}
+      </div>
     </div>
     <div class="study-tabs" role="tablist">
       <button role="tab" aria-selected="${activeTab === 'guia'}" class="${activeTab === 'guia' ? 'active' : ''}" data-act="study-tab" data-value="guia">Guia</button>
-      <button role="tab" aria-selected="${activeTab === 'quiz'}" class="${activeTab === 'quiz' ? 'active' : ''}" data-act="study-tab" data-value="quiz">Quiz (${questions.length})</button>
-      <button role="tab" aria-selected="${activeTab === 'cartoes'}" class="${activeTab === 'cartoes' ? 'active' : ''}" data-act="study-tab" data-value="cartoes">Cartões (${cards.length})</button>
+      <button role="tab" aria-selected="${activeTab === 'quiz'}" class="${activeTab === 'quiz' ? 'active' : ''}" data-act="study-tab" data-value="quiz">Quiz ${questions.length}</button>
+      <button role="tab" aria-selected="${activeTab === 'cartoes'}" class="${activeTab === 'cartoes' ? 'active' : ''}" data-act="study-tab" data-value="cartoes">Cartões ${cards.length}</button>
     </div>
   `;
 
@@ -49,30 +56,31 @@ export function renderStudyView({ book, study, activeTab = 'guia', completed = f
       <div class="study-body">
         ${study.preQuestions?.length ? `
           <section class="study-section">
-            <h4>Pré-ativação</h4>
+            <h3>Antes de ler</h3>
             <ol class="study-questions">
               ${study.preQuestions.map(q => `<li>${e(q)}</li>`).join('')}
             </ol>
           </section>` : ''}
         ${study.takeaways?.length ? `
           <section class="study-section">
-            <h4>Pontos essenciais</h4>
+            <h3>Essenciais</h3>
             <ul class="study-list">
               ${study.takeaways.map(t => `<li>${e(t)}</li>`).join('')}
             </ul>
           </section>` : ''}
         ${study.counterpoint ? `
           <section class="study-section study-counterpoint">
-            <h4>Contraponto</h4>
+            <h3>Contraponto</h3>
             <p>${e(study.counterpoint)}</p>
           </section>` : ''}
         ${study.coreConcepts?.length ? `
           <section class="study-section">
-            <h4>Conceitos</h4>
+            <h3>Conceitos</h3>
             <div class="study-chips">
               ${study.coreConcepts.map(c => `<span class="chip">${e(c)}</span>`).join('')}
             </div>
           </section>` : ''}
+        ${questions.length ? `<div class="quiz-actions"><button class="button" data-act="study-tab" data-value="quiz">Iniciar quiz</button></div>` : ''}
       </div>
     `;
   }
@@ -83,7 +91,7 @@ export function renderStudyView({ book, study, activeTab = 'guia', completed = f
         <div class="cards-toolbar">
           <span class="cards-meta">${cards.length} cartões</span>
           <button class="button outline" data-act="copy-remnote" data-book-id="${e(book.id)}" data-chapter="${e(study.chapterCode)}">
-            ${icon('copy')} Copiar RemNote
+            ${icon('copy')} RemNote
           </button>
         </div>
         <div class="flashcard-list">
@@ -92,6 +100,7 @@ export function renderStudyView({ book, study, activeTab = 'guia', completed = f
               <summary>
                 <span class="fc-num">${String(i + 1).padStart(2, '0')}</span>
                 <span class="fc-front">${e(card.front)}</span>
+                <span class="fc-chevron">${icon('chevron-right')}</span>
               </summary>
               <div class="fc-back">${e(card.back)}</div>
             </details>
@@ -101,11 +110,10 @@ export function renderStudyView({ book, study, activeTab = 'guia', completed = f
     `;
   }
 
-  // Quiz tab
-  return header + renderQuizBody(questions, quizState, book.id, study.chapterCode);
+  return header + renderQuizBody(questions, quizState, book.id, study.chapterCode, completed, icon);
 }
 
-function renderQuizBody(questions, state, bookId, chapterCode) {
+function renderQuizBody(questions, state, bookId, chapterCode, completed, icon) {
   if (!questions.length) return `<div class="study-body"><p>Nenhuma questão disponível.</p></div>`;
 
   const idx = state.index || 0;
@@ -114,11 +122,13 @@ function renderQuizBody(questions, state, bookId, chapterCode) {
     const pct = Math.round((score / questions.length) * 100);
     return `
       <div class="study-body quiz-summary">
-        <h4>Resultado</h4>
-        <p class="quiz-score-big">${score} de ${questions.length} <span>(${pct}%)</span></p>
+        <h3>Resultado</h3>
+        <p class="quiz-score-big">${score} / ${questions.length} <span>(${pct}%)</span></p>
         <div class="quiz-actions">
-          <button class="button outline" data-act="quiz-restart">Refazer quiz</button>
-          <button class="button" data-act="toggle-chapter-done" data-book-id="${e(bookId)}" data-chapter="${e(chapterCode)}" data-force-done="1">Concluir capítulo</button>
+          <button class="button outline" data-act="quiz-restart">Refazer</button>
+          <button class="button ${completed ? 'secondary' : ''}" data-act="toggle-chapter-done" data-book-id="${e(bookId)}" data-chapter="${e(chapterCode)}" data-force-done="1">
+            ${icon('check')} ${completed ? 'Concluído' : 'Concluir'}
+          </button>
         </div>
       </div>
     `;
@@ -131,10 +141,12 @@ function renderQuizBody(questions, state, bookId, chapterCode) {
     multiple_choice: 'Escolha única',
     multiple_select: 'Múltipla seleção',
     fill_in_the_blank: 'Complete',
-    short_answer: 'Resposta aberta',
+    short_answer: 'Aberta',
   }[q.type] || 'Questão';
 
   let interaction = '';
+  let knownType = true;
+
   if (q.type === 'multiple_choice') {
     interaction = `<div class="quiz-options">
       ${(q.answerOptions || []).map((opt, i) => {
@@ -160,7 +172,7 @@ function renderQuizBody(questions, state, bookId, chapterCode) {
           else if (isPicked) cls += ' is-wrong';
         }
         return `<button class="${cls}" data-act="quiz-toggle-multi" data-index="${i}" ${answered ? 'disabled' : ''}>
-          <span class="opt-check">${isPicked ? '✓' : ''}</span>
+          <span class="opt-check">${isPicked ? icon('check') : ''}</span>
           <span class="opt-text">${e(opt.text)}${answered && opt.rationale ? `<small class="opt-rationale">${e(opt.rationale)}</small>` : ''}</span>
         </button>`;
       }).join('')}
@@ -171,8 +183,8 @@ function renderQuizBody(questions, state, bookId, chapterCode) {
     const isCorrect = answered && checkBlankAnswer(q, val);
     interaction = `
       <form id="quiz-blank-form" class="quiz-text-form">
-        <input type="text" name="answer" value="${e(val)}" placeholder="Digite o termo" autocomplete="off" ${answered ? 'disabled' : ''}>
-        ${!answered ? `<button type="submit" class="button">Verificar</button>` : ''}
+        <input id="quiz-blank-input" type="text" name="answer" value="${e(val)}" required placeholder="Digite o termo" autocomplete="off" ${answered ? 'disabled' : ''}>
+        ${!answered ? `<div class="quiz-actions"><button type="submit" class="button">Verificar</button></div>` : ''}
       </form>
       ${answered ? `<div class="quiz-feedback ${isCorrect ? 'ok' : 'fail'}">
         <strong>${isCorrect ? 'Correto' : `Resposta: ${e(q.bestAnswer)}`}</strong>
@@ -184,35 +196,37 @@ function renderQuizBody(questions, state, bookId, chapterCode) {
     const grading = q.grading || {};
     interaction = `
       <div class="quiz-short-wrap">
-        <textarea id="quiz-short-input" rows="4" placeholder="Escreva sua resposta com suas palavras" ${answered ? 'disabled' : ''}>${e(val)}</textarea>
-        ${!answered ? `<div class="quiz-actions"><button class="button" data-act="quiz-reveal-short">Revelar modelo</button></div>` : `
+        <textarea id="quiz-short-input" rows="4" placeholder="Escreva sua resposta" ${answered ? 'disabled' : ''}>${e(val)}</textarea>
+        ${!answered ? `<div class="quiz-actions"><button class="button" data-act="quiz-reveal-short">Ver modelo</button></div>` : `
           <div class="quiz-feedback ok">
-            <strong>Resposta-modelo</strong>
+            <strong>Modelo</strong>
             <p>${e(grading.modelAnswer || '')}</p>
             ${grading.requiredAttributes?.length ? `<ul class="study-list">${grading.requiredAttributes.map(a => `<li>${e(a)}</li>`).join('')}</ul>` : ''}
           </div>
           ${state.selfGraded == null ? `<div class="quiz-actions">
             <button class="button secondary" data-act="quiz-self-grade" data-value="1">Acertei</button>
-            <button class="button outline" data-act="quiz-self-grade" data-value="0">Preciso revisar</button>
+            <button class="button outline" data-act="quiz-self-grade" data-value="0">Revisar</button>
           </div>` : ''}
         `}
       </div>
     `;
+  } else {
+    knownType = false;
   }
 
-  const canAdvance = answered && (q.type !== 'short_answer' || state.selfGraded != null);
+  const canAdvance = !knownType || (answered && (q.type !== 'short_answer' || state.selfGraded != null));
 
   return `
-    <div class="study-body quiz-card">
+    <div class="study-body">
       <div class="quiz-progress">
-        <span>Questão ${idx + 1} de ${questions.length}</span>
+        <span>${idx + 1} / ${questions.length}</span>
         <span>${e(typeLabel)}</span>
       </div>
       <div class="progress-line"><span style="width:${Math.round(((idx + (canAdvance ? 1 : 0)) / questions.length) * 100)}%"></span></div>
       <p class="quiz-question">${e(q.question)}</p>
       ${q.hint && !answered ? `<details class="quiz-hint"><summary>Dica</summary><p>${e(q.hint)}</p></details>` : ''}
       ${interaction}
-      ${canAdvance ? `<div class="quiz-actions"><button class="button" data-act="quiz-next">${idx + 1 < questions.length ? 'Próxima' : 'Ver resultado'}</button></div>` : ''}
+      ${canAdvance ? `<div class="quiz-actions"><button class="button" data-act="quiz-next">${idx + 1 < questions.length ? 'Próxima' : 'Resultado'}</button></div>` : ''}
     </div>
   `;
 }

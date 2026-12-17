@@ -1,5 +1,5 @@
 // Only the handle owns the gesture; the book and chapter list keep native scrolling.
-export function bindBookSheet(modal, {isMobile = () => matchMedia('(max-width: 899px)').matches} = {}) {
+export function bindBookSheet(modal, {isMobile = () => matchMedia('(max-width: 899px)').matches, onClose = () => modal.close()} = {}) {
   let drag, suppressClick = false;
   function reset() {
     const current = drag;
@@ -33,7 +33,7 @@ export function bindBookSheet(modal, {isMobile = () => matchMedia('(max-width: 8
     const dismiss = drag.distance >= 72;
     suppressClick = drag.moved;
     reset();
-    if (dismiss) modal.close();
+    if (dismiss) onClose();
   });
   for (const type of ['pointercancel', 'lostpointercapture']) modal.addEventListener(type, event => {
     if (drag?.id === event.pointerId) { suppressClick = drag.moved; reset(); }

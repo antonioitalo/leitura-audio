@@ -22,7 +22,7 @@ function openDatabase() {
       request.onerror = () => { connection = null; reject(request.error); };
       request.onblocked = () => {
         connection = null;
-        reject(new Error('Close other Folio tabs to finish updating its local library.'));
+        reject(new Error('Feche outras abas do app para concluir a atualização local.'));
       };
     });
   }
@@ -36,7 +36,7 @@ async function transact(store, mode, operation) {
     const request = operation(transaction.objectStore(store));
     transaction.oncomplete = () => resolve(request.result);
     transaction.onerror = () => reject(transaction.error || request.error);
-    transaction.onabort = () => reject(transaction.error || new Error('Local storage transaction was interrupted.'));
+    transaction.onabort = () => reject(transaction.error || new Error('Armazenamento local interrompido.'));
   });
 }
 
@@ -54,7 +54,7 @@ export const db = {
       };
       transaction.oncomplete = () => resolve(value);
       transaction.onerror = () => reject(transaction.error);
-      transaction.onabort = () => reject(transaction.error || new Error('Local storage was interrupted.'));
+      transaction.onabort = () => reject(transaction.error || new Error('Armazenamento local interrompido.'));
     });
   },
   get: (store, id) => transact(store, 'readonly', objectStore => objectStore.get(id)),

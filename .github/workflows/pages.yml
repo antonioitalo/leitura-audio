@@ -1,8 +1,8 @@
-name: Deploy GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main, master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -11,29 +11,29 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: pages
   cancel-in-progress: true
 
 jobs:
   deploy:
-    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@v6
-      - name: Configure Pages
-        uses: actions/configure-pages@v6
-      - name: Prepare public files
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stage static site
         run: |
-          mkdir _site
-          cp index.html app.html manifest.webmanifest sw.js .nojekyll _site/
-          cp -R css js assets _site/
-      - name: Upload site
-        uses: actions/upload-pages-artifact@v5
+          mkdir -p _site
+          for f in index.html app.html manifest.webmanifest sw.js .nojekyll; do
+            [ -f "$f" ] && cp "$f" _site/
+          done
+          for d in css js assets data chapters audio; do
+            [ -d "$d" ] && cp -R "$d" _site/
+          done
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
-      - name: Deploy site
-        id: deployment
-        uses: actions/deploy-pages@v5
+      - id: deployment
+        uses: actions/deploy-pages@v4

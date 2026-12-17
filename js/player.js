@@ -24,7 +24,7 @@ export class Player extends EventTarget {
     this.internalPauses = 0;
     this.saves = Promise.resolve();
     const metadata = () => {
-      if (!this.book || this.switching || (this.audio.currentSrc && this.audio.currentSrc !== this.activeSource)) return;
+      if (!this.book || this.switching || (this.audio.src && this.audio.src !== this.activeSource)) return;
       const t = this.track;
       if (Number.isFinite(this.audio.duration) && this.audio.duration > 0) {
         t.duration = this.audio.duration;
@@ -78,7 +78,7 @@ export class Player extends EventTarget {
     this.audio.addEventListener('error', () => {
       if (this.audio.error) {
         this.requireUserResume();
-        this.error(new Error(navigator.onLine ? 'This audio could not be played. Check the server connection and that your browser supports its format (MP3, AAC, or M4B/AAC).' : 'This track is not available offline. Download the complete book before disconnecting.'));
+        this.error(new Error(navigator.onLine ? 'Não foi possível reproduzir este áudio. Tente novamente.' : 'Áudio não disponível offline. Baixe o livro antes de desconectar.'));
       }
     });
     this.audio.addEventListener('waiting', () => { this.accountListening(); this.listening = false; this.emit(); });
@@ -207,15 +207,20 @@ export class Player extends EventTarget {
     finally { if (this.opening === generation) this.opening = null; }
   }
   async openSource(book, {index, position, autoplay = true, respectSleep = false}, generation) {
-    if (!book.tracks?.length) throw new Error('This book has no playable audio tracks.');
+    if (!book.tracks?.length) throw new Error('Nenhum áudio disponível neste livro.');
     await this.persist();
     const saved = await db.get('progress', book.id);
     if (generation !== this.generation) return;
     const sameBook = this.book?.id === book.id;
     const previousBookId = this.book?.id;
     if (index == null) {
-      index = saved?.completed ? 0 : (saved?.trackIndex || 0);
-      position = saved?.completed ? 0 : (saved?.position || 0);
+      if (saved?.completed && (saved.trackIndex || 0) < book.tracks.length - 1) {
+        index = (saved.trackIndex || 0) + 1;
+        position = 0;
+      } else {
+        index = saved?.completed ? 0 : (saved?.trackIndex || 0);
+        position = saved?.completed ? 0 : (saved?.position || 0);
+      }
     }
     index = Math.max(0, Math.min(index, book.tracks.length - 1));
     const track = book.tracks[index];
@@ -261,7 +266,7 @@ export class Player extends EventTarget {
   }
   async prebuffer(next) {
     const limit = 64 * 1024 * 1024;
-    if (!this.playing || next.buffering || !window.fetch || !URL.createObjectURL || Number(this.book?.tracks[next.index]?.size) > limit) return;
+    if (!this.playing || next.local || next.buffering || navigator.connection?.saveData || !window.fetch || !URL.createObjectURL || Number(this.book?.tracks[next.index]?.size) > limit) return;
     const duration = this.track?.duration || this.audio.duration;
     const buffered = this.audio.buffered;
     const loaded = buffered?.length && buffered.end(buffered.length - 1) >= duration - 0.1;
@@ -370,8 +375,8 @@ export class Player extends EventTarget {
   }
   async play({system = false} = {}) {
     if (!this.book) return;
-    if (this.resumeRequired && (system || document.hidden)) { this.requireUserResume(); return; }
-    if (!system && !document.hidden) this.resumeRequired = false;
+    if (this.nativeAudioOnly && this.resumeRequired && (system || document.hidden)) { this.requireUserResume(); return; }
+    this.resumeRequired = false;
     try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch {}
     this.sleepStopped = false;
     if (this.pendingSeek == null && (this.completed || this.audio.ended)) {
@@ -468,9 +473,13 @@ export class Player extends EventTarget {
     this.progressChanged = true;
     this.checkSleep();
     if (this.sleepStopped) return;
+    const finishedTrack = this.track;
+    const finishedIndex = this.index;
+    this.dispatchEvent(new CustomEvent('chaptercomplete', {detail: {book: this.book, track: finishedTrack, index: finishedIndex}}));
     if (this.index < this.book.tracks.length - 1) await this.continuePlayback();
     else {
-      this.completed = true;
+      const hasPending = (this.book.chapters || []).some(c => c.status === 'pending');
+      this.completed = !hasPending;
       await this.persist();
       this.dispatchEvent(new CustomEvent('complete', {detail: this.book}));
       this.emit();
@@ -511,7 +520,7 @@ export class Player extends EventTarget {
     this.sound = {voiceBoost: !!options.voiceBoost, bass: Number(options.bass || 0), treble: Number(options.treble || 0)};
     if (!this.context && activate) {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContext) throw new Error('Audio equalization is unavailable in this browser.');
+      if (!AudioContext) throw new Error('Equalização indisponível neste navegador.');
       this.context = new AudioContext();
       this.context.addEventListener?.('statechange', () => this.tracePlayback('context-state'));
       const source = this.context.createMediaElementSource(this.audio);
@@ -535,13 +544,20 @@ export class Player extends EventTarget {
     if (!this.book || !this.track || !navigator.mediaSession || !window.MediaMetadata) return;
     const chapter = this.track.chapters?.findLast(chapter => (chapter.start || 0) <= this.position);
     const album = chapter?.title || this.track.title || this.book.title;
-    const src = new URL(this.artworkURL(this.book) || './assets/icon-512.png', location.href).href;
+    const rawCover = this.artworkURL(this.book) || './assets/icon-512.png';
+    const mediaCover = /\.svg(\?|$)/i.test(rawCover) ? './assets/icon-512.png' : rawCover;
+    const src = new URL(mediaCover, location.href).href;
     const key = JSON.stringify([this.book.id, this.book.title, this.book.author, album, src]);
     if (key === this.mediaMetadataKey) return;
     try {
-      navigator.mediaSession.metadata = new MediaMetadata({title: this.book.title, artist: this.book.author, album, artwork: [{src}]});
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: this.book.title,
+        artist: this.book.author,
+        album,
+        artwork: [{src, sizes: '512x512', type: 'image/png'}],
+      });
       this.mediaMetadataKey = key;
-    } catch {} // Unsupported system metadata must not interrupt audiobook playback.
+    } catch {}
   }
   setupMediaSession() {
     if (!navigator.mediaSession) return;

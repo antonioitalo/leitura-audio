@@ -27,7 +27,10 @@
           "code": "prologo",
           "part": "Prólogo",
           "title": "Sobre a plumagem dos pássaros",
-          "status": "skipped"
+          "status": "skipped",
+          "textUrl": "./chapters/cisne-negro/text/prologo.json",
+          "wordCount": 4962,
+          "readingMinutes": 23
         },
         {
           "number": 1,
@@ -46,140 +49,200 @@
             "História em saltos",
             "Platonificação e maldição do aprendizado",
             "Ceticismo empírico"
-          ]
+          ],
+          "textUrl": "./chapters/cisne-negro/text/cap-01.json",
+          "wordCount": 8226,
+          "readingMinutes": 37
         },
         {
           "number": 2,
           "code": "cap-02",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "O Cisne Negro de Yevgenia",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-02.json",
+          "wordCount": 897,
+          "readingMinutes": 4
         },
         {
           "number": 3,
           "code": "cap-03",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "O especulador e a prostituta",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-03.json",
+          "wordCount": 4702,
+          "readingMinutes": 21
         },
         {
           "number": 4,
           "code": "cap-04",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "Mil e um dias, ou como não ser um trouxa",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-04.json",
+          "wordCount": 4894,
+          "readingMinutes": 22
         },
         {
           "number": 5,
           "code": "cap-05",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "Confirmação coisa nenhuma!",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-05.json",
+          "wordCount": 4632,
+          "readingMinutes": 21
         },
         {
           "number": 6,
           "code": "cap-06",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "A falácia narrativa",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-06.json",
+          "wordCount": 9302,
+          "readingMinutes": 42
         },
         {
           "number": 7,
           "code": "cap-07",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "Vivendo na antecâmara da esperança",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-07.json",
+          "wordCount": 5963,
+          "readingMinutes": 27
         },
         {
           "number": 8,
           "code": "cap-08",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "A sorte infalível de Giacomo Casanova: O problema da evidência silenciosa",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-08.json",
+          "wordCount": 8588,
+          "readingMinutes": 39
         },
         {
           "number": 9,
           "code": "cap-09",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "A falácia lúdica ou a incerteza do nerd",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-09.json",
+          "wordCount": 5082,
+          "readingMinutes": 23
         },
         {
           "number": 10,
           "code": "cap-10",
           "part": "Parte II: Nós Simplesmente Não Podemos Prever",
           "title": "O escândalo da predição",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-10.json",
+          "wordCount": 11854,
+          "readingMinutes": 54
         },
         {
           "number": 11,
           "code": "cap-11",
           "part": "Parte II: Nós Simplesmente Não Podemos Prever",
           "title": "Como procurar titica de passarinho",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-11.json",
+          "wordCount": 9748,
+          "readingMinutes": 44
         },
         {
           "number": 12,
           "code": "cap-12",
           "part": "Parte II: Nós Simplesmente Não Podemos Prever",
           "title": "Epistemocracia, um sonho",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-12.json",
+          "wordCount": 4045,
+          "readingMinutes": 18
         },
         {
           "number": 13,
           "code": "cap-13",
           "part": "Parte II: Nós Simplesmente Não Podemos Prever",
           "title": "Apelles, o pintor, ou o que você faz se não souber prever?",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-13.json",
+          "wordCount": 4345,
+          "readingMinutes": 20
         },
         {
           "number": 14,
           "code": "cap-14",
           "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
           "title": "Do Mediocristão ao Extremistão, e de volta ao Mediocristão",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-14.json",
+          "wordCount": 5540,
+          "readingMinutes": 25
         },
         {
           "number": 15,
           "code": "cap-15",
           "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
           "title": "A curva na forma de sino, a grande fraude intelectual",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-15.json",
+          "wordCount": 9230,
+          "readingMinutes": 42
         },
         {
           "number": 16,
           "code": "cap-16",
           "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
           "title": "A estética da aleatoriedade",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-16.json",
+          "wordCount": 7560,
+          "readingMinutes": 34
         },
         {
           "number": 17,
           "code": "cap-17",
           "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
           "title": "Os loucos de Locke, ou curvas na forma de sino nos lugares errados",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-17.json",
+          "wordCount": 4520,
+          "readingMinutes": 21
         },
         {
           "number": 18,
           "code": "cap-18",
           "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
           "title": "A incerteza do impostor",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-18.json",
+          "wordCount": 2367,
+          "readingMinutes": 11
         },
         {
           "number": 19,
           "code": "cap-19",
           "part": "Parte IV: Fim",
           "title": "Meio a meio, ou como ficar quite com o Cisne Negro",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/cap-19.json",
+          "wordCount": 1179,
+          "readingMinutes": 5
         },
         {
           "number": 20,
           "code": "epilogo",
           "part": "Parte IV: Fim",
           "title": "Os Cisnes Brancos de Yevgenia",
-          "status": "pending"
+          "status": "pending",
+          "textUrl": "./chapters/cisne-negro/text/epilogo.json",
+          "wordCount": 409,
+          "readingMinutes": 2
         }
       ]
     }

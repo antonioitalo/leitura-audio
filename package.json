@@ -1,11 +1,11 @@
 {
-  "name": "folio-audiobooks",
-  "version": "1.0.0",
+  "name": "leitura-audio",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "An offline-first audiobook PWA for Plex, Audiobookshelf, Jellyfin, and Emby",
+  "description": "Biblioteca pessoal PWA de audiobooks comentados, leitor de texto e estudo ativo para Galaxy S20 FE.",
   "scripts": {
-    "dev": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "dev": "python -m http.server 4173 --bind 127.0.0.1",
     "test": "node --test tests/*.test.js"
   }
 }

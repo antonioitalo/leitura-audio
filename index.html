@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#183f32">
-  <meta name="description" content="Biblioteca pessoal de audiobooks comentados com estudo ativo e escuta offline.">
+  <meta name="theme-color" content="#F7F6F2">
+  <meta name="description" content="Biblioteca pessoal de audiobooks comentados, leitor de texto e estudo ativo.">
   <meta name="referrer" content="no-referrer">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,65 +16,52 @@
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/dark.css">
   <link rel="stylesheet" href="./css/study.css">
+  <link rel="stylesheet" href="./css/reader.css">
   <script type="module" src="./js/app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Ir para biblioteca</a>
-  <div class="sidebar-shade" data-act="menu"></div>
-  <aside class="sidebar" aria-label="Navegação principal">
-    <a class="brand" href="#library"><img class="folio-mark" src="./assets/icon.svg?v=audio-1" alt="" aria-hidden="true" width="36" height="36">leitura<span class="brand-dot">.</span></a>
-    <nav>
-      <button class="nav-item active" data-view="library"><span data-icon="library"></span>Biblioteca</button>
-      <button class="nav-item" data-view="study"><span data-icon="study"></span>Estudo</button>
-      <button class="nav-item" data-view="downloads"><span data-icon="download"></span>Downloads<span class="count" id="download-count">0</span></button>
-      <button class="nav-item" data-view="bookmarks"><span data-icon="bookmark"></span>Marcadores</button>
-      <button class="nav-item" data-view="history"><span data-icon="history"></span>Histórico</button>
-    </nav>
-    <div class="sidebar-bottom">
-      <button class="nav-item" data-view="settings"><span data-icon="settings"></span>Ajustes</button>
-    </div>
-  </aside>
   <div class="workspace">
     <header class="topbar">
-      <div class="app-topline">
-        <button class="app-wordmark" data-view="library" aria-label="Leitura"><img class="folio-mark" src="./assets/icon.svg?v=audio-1" alt="" aria-hidden="true" width="36" height="36">leitura<span>.</span></button>
-        <span id="network-label" class="network-label"><span class="status-dot"></span>Online</span>
+      <div class="topbar-main" id="topbar-main">
+        <button class="app-wordmark" data-view="library" aria-label="Leitura">leitura<span>.</span></button>
+        <span id="network-label" class="network-pill" hidden><span class="status-dot"></span>Offline</span>
+        <button class="icon-button" id="search-open" data-act="open-search" aria-label="Buscar"><span data-icon="search"></span></button>
       </div>
-      <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Livros, autores, capítulos" aria-label="Buscar"></label>
-      <span id="view-label" class="desktop-view-label">Biblioteca</span>
+      <div class="search-bar" id="search-wrap" hidden>
+        <span data-icon="search"></span>
+        <input id="search" type="search" placeholder="Livros, autores, capítulos" aria-label="Buscar">
+        <button class="icon-button" data-act="close-search" aria-label="Fechar busca"><span data-icon="close"></span></button>
+      </div>
     </header>
-    <main id="content" tabindex="-1"><p class="loading">Carregando biblioteca...</p></main>
+    <main id="content" tabindex="-1"><p class="loading">Carregando...</p></main>
   </div>
-  <section class="mini-player" id="mini-player" aria-label="Player de áudio" hidden>
-    <button class="mini-book" data-act="now-playing"><img id="mini-cover" alt=""><span><strong id="mini-title"></strong><small id="mini-author"></small></span></button>
-    <div class="mini-center">
-      <div class="transport">
-        <button class="icon-button" data-act="back" aria-label="Voltar 15 segundos"><span data-icon="back"></span></button>
-        <button class="play-button" data-act="toggle" aria-label="Reproduzir" id="mini-play"><span data-icon="play"></span></button>
-        <button class="icon-button" data-act="forward" aria-label="Avançar 30 segundos"><span data-icon="forward"></span></button>
-      </div>
-      <div class="scrubber">
-        <span id="mini-time">0:00</span>
-        <input id="mini-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posição do capítulo">
-        <span id="mini-duration">0:00</span>
-      </div>
+
+  <section class="mini-player" id="mini-player" aria-label="Player" hidden>
+    <button class="mini-book" data-act="now-playing">
+      <img id="mini-cover" alt="">
+      <span>
+        <strong id="mini-title"></strong>
+        <small id="mini-author"></small>
+      </span>
+    </button>
+    <div class="mini-controls">
+      <button class="icon-button" data-act="back" aria-label="Voltar 15 segundos"><span data-icon="back"></span></button>
+      <button class="play-button" data-act="toggle" aria-label="Reproduzir" id="mini-play"><span data-icon="play"></span></button>
     </div>
-    <div class="mini-extras">
-      <button class="text-button" data-act="speed" id="mini-speed">1×</button>
-      <button class="icon-button" data-act="open-current-study" aria-label="Estudo do capítulo"><span data-icon="study"></span></button>
-      <button class="icon-button" data-act="add-bookmark" aria-label="Salvar marcador"><span data-icon="bookmark"></span></button>
-      <button class="icon-button" data-act="now-playing" aria-label="Expandir player"><span data-icon="expand"></span></button>
-    </div>
+    <div class="mini-progress" aria-hidden="true"><span id="mini-progress-bar"></span></div>
   </section>
+
   <nav class="bottom-tabs" aria-label="Navegação">
-    <button class="active" data-view="library"><span data-icon="library"></span><span>Biblioteca</span></button>
-    <button data-view="study"><span data-icon="study"></span><span>Estudo</span></button>
-    <button data-view="downloads"><span data-icon="download"></span><span>Downloads</span></button>
-    <button data-view="settings"><span data-icon="settings"></span><span>Ajustes</span></button>
+    <button class="active" data-view="library"><span class="tab-pill" data-icon="library"></span><span>Biblioteca</span></button>
+    <button data-view="study"><span class="tab-pill" data-icon="study"></span><span>Estudo</span></button>
+    <button data-view="downloads"><span class="tab-pill" data-icon="download"></span><span>Downloads</span></button>
+    <button data-view="settings"><span class="tab-pill" data-icon="settings"></span><span>Ajustes</span></button>
   </nav>
+
+  <section id="reader" class="reader-view" hidden aria-label="Leitor de texto"></section>
   <dialog id="modal" class="modal"><div id="modal-content"></div></dialog>
-  <dialog id="portrait-guard" class="portrait-guard" aria-labelledby="portrait-title"><img src="./assets/icon.svg?v=audio-1" alt="" width="56" height="56"><h2 id="portrait-title">Gire o celular na vertical</h2></dialog>
-  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
-  <noscript><p>Ative o JavaScript para reproduzir seus audiobooks.</p></noscript>
+  <div id="toasts" class="toasts" popover="manual" role="status" aria-live="polite"></div>
+  <noscript><p>Ative o JavaScript para abrir sua biblioteca.</p></noscript>
 </body>
 </html>

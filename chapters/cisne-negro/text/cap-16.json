@@ -1,0 +1,523 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-16",
+  "number": 16,
+  "title": "A estética da aleatoriedade",
+  "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
+  "wordCount": 7560,
+  "readingMinutes": 34,
+  "blocks": [
+    {
+      "type": "quote",
+      "text": "A biblioteca de Mandelbrot — Galileu era cego? — Pérolas aos porcos — Autoafinidade — Como o mundo pode ser complicado de maneira simples ou, talvez, simples de uma maneira muito complicada"
+    },
+    {
+      "type": "heading",
+      "text": "O poeta da aleatoriedade"
+    },
+    {
+      "type": "paragraph",
+      "text": "Era uma tarde melancólica quando senti o cheiro dos livros antigos na biblioteca de Benoît Mandelbrot. Isso foi em um dia quente em agosto de 2005, e o calor exacerbava o odor bolorento da cola de livros franceses antigos, despertando uma nostalgia olfativa poderosa. Normalmente, consigo reprimir tais excursões nostálgicas, mas não quando se aproximam sorrateiramente de mim em forma de música ou cheiro. O odor dos livros de Mandelbrot era o de literatura francesa, da biblioteca de meus pais, das horas passadas em livrarias e bibliotecas durante a adolescência, quando muitos livros ao meu redor eram (infelizmente) em francês, quando eu pensava que literatura estava acima de tudo. (Não tive contato com muitos livros franceses depois da adolescência.) Independentemente do quanto eu quisesse que fosse abstrata, a literatura possuía uma corporificação física, tinha um cheiro, e era aquele cheiro."
+    },
+    {
+      "type": "paragraph",
+      "text": "A tarde também era sombria porque Mandelbrot estava de mudança, justo quando eu havia conquistado o direito de telefonar para ele em horários malucos simplesmente para fazer uma pergunta, tal como por que as pessoas não percebiam que a 80/20 poderia ser 50/01. Mandelbrot decidira se mudar para a área de Boston, não para se aposentar, mas sim para trabalhar para um centro de pesquisa patrocinado por um laboratório nacional. Como estava se mudando para um apartamento em Cambridge e deixando a casa enorme em que vivia no subúrbio de Westchester, em Nova York, ele me convidara para escolher quais de seus livros eu gostaria de ter."
+    },
+    {
+      "type": "paragraph",
+      "text": "Até os títulos dos livros tinham um toque nostálgico. Enchi uma caixa de títulos franceses, como uma cópia de 1949 de Matière et mémoire, de Henri Bergson, que parecia ter sido comprado por Mandelbrot nos tempos de estudante (o cheiro!)."
+    },
+    {
+      "type": "paragraph",
+      "text": "Depois de ter mencionado seu nome a torto e a direito ao longo do livro, por fim apresentarei Mandelbrot, principalmente como a primeira pessoa com um título acadêmico com quem jamais conversei sobre aleatoriedade sem me sentir trapaceado. Outros matemáticos da probabilidade arremessavam contra mim teoremas com nomes russos, como “Sobolev”, “Kolmorogov”, medida de Wiener, sem os quais estariam perdidos; eles tinham dificuldade em chegar ao âmago do assunto ou em sair de seus padrões limitados por tempo suficiente para que pudessem considerar as próprias falhas empíricas. Com Mandelbrot era diferente: era como se nós dois viéssemos do mesmo país, tivéssemos nos encontrado depois de anos de exílio frustrado e fôssemos finalmente capazes de conversar na língua natal sem esforço. Ele é o único professor de carne e osso que jamais tive — meus professores costumam ser os livros em minha biblioteca. Eu tinha muito pouco respeito por matemáticos que lidavam com incerteza e estatística para considerar qualquer um deles meu professor — em minha mente, matemáticos, treinados para certezas, não tinham que lidar com a aleatoriedade. Mandelbrot provou-me que eu estava errado."
+    },
+    {
+      "type": "paragraph",
+      "text": "Ele fala um francês incomumente preciso e formal, muito parecido com o falado pelos levantinos da geração de meus pais ou pelos aristocratas do Velho Mundo, o que tornava estranho ouvir, ocasionalmente, seu inglês americano coloquial com sotaque, mas muito comum. Ele é alto e está acima do peso, o que faz com que tenha cara de bebê (apesar de nunca tê-lo visto comer uma refeição exagerada), e tem uma presença física marcante."
+    },
+    {
+      "type": "paragraph",
+      "text": "Do exterior, ninguém pensaria que o que eu e Mandelbrot temos em comum é a incerteza descontrolada, Cisnes Negros e noções estatísticas chatas (e, às vezes, menos chatas). Mas, apesar de sermos colaboradores, não é em torno disso que giram nossas principais conversas. Elas são em maior parte sobre assuntos literários e estéticos ou sobre fofocas históricas a respeito de pessoas de refinamento intelectual extraordinário. Digo refinamento, não conquistas. Mandelbrot podia contar histórias sobre a gama fenomenal de figurões com quem trabalhou ao longo do último século, mas de algum modo estou programado para considerar as personas de cientistas muito menos interessantes do que as de eruditos exuberantes. Como eu, Mandelbrot tem interesse por indivíduos urbanos que combinam traços que se imaginaria não coexistirem. Uma pessoa que cita com frequência é o barão Pierre Jean de Menasce, a quem conheceu na década de 1950 em Princeton, onde de Menasce era colega de quarto do físico Oppenheimer. De Menasce era exatamente o tipo de pessoa por quem me interesso, a personificação de um Cisne Negro. Ele veio de uma família opulenta de mercadores judeus de Alexandria, falantes de francês e de italiano, como todos os levantinos sofisticados. Seus antepassados adotaram uma grafia veneziana para o nome árabe, acrescentaram um título de nobreza húngaro no processo e socializaram com a realeza. De Menasce não apenas se converteu ao cristianismo, mas também se tornou padre dominicano e um grande acadêmico das línguas semitas e persas. Mandelbrot questionava-me continuamente sobre Alexandria, pois estava sempre em busca desse tipo de personagem."
+    },
+    {
+      "type": "paragraph",
+      "text": "É verdade que personagens intelectualmente sofisticados eram exatamente o que eu procurava na vida. Meu pai erudito e polimático — que se ainda estivesse vivo seria apenas duas semanas mais velho do que Benoît M. — apreciava a companhia de padres jesuítas extremamente cultos. Eu lembro desses visitantes jesuítas ocupando minha cadeira à mesa de jantar. Lembro-me que um deles era formado em medicina e tinha doutorado (Ph.D.) em física, mas ensinava aramaico para moradores locais no Instituto de Línguas Orientais de Beirute. Sua missão anterior poderia ter sido ensinar física em alguma escola de ensino médio e, antes disso, talvez tenha sido na escola de medicina. Esse tipo de erudição impressionava meu pai muito mais do que trabalho científico de linha de montagem. Posso ter algo em meus genes que me afasta de bildungsphilisters."
+    },
+    {
+      "type": "paragraph",
+      "text": "Apesar de Mandelbrot ter expressado com frequência assombro diante do temperamento de eruditos muito bem-sucedidos e de cientistas notáveis mas não tão famosos, como o velho amigo Carleton Gajdusek, que o impressionava com a habilidade que tinha para descobrir as causas de doenças tropicais, ele não parecia ansioso por alardear a própria associação com aqueles que consideramos grandes cientistas. Levei algum tempo até descobrir que Mandelbrot trabalhara com uma lista notável de cientistas em aparentemente todas as áreas, algo que alguém que gosta de citar nomes teria enumerado de forma contínua. Apesar de já fazer alguns anos que trabalho com ele, foi somente outro dia, enquanto conversava com sua esposa, que descobri que ele passara dois anos como colaborador matemático do psicólogo Jean Piaget. Tive outro choque quando soube que também trabalhara com o grande historiador Fernand Braudel — mas Mandelbrot não parecia interessado em Braudel. Ele não se importava em discutir John von Neuman, com quem trabalhara como companheiro de pós-doutorado. Sua escala estava invertida. Perguntei-lhe sobre Charles Tresser, um físico desconhecido que conheci em uma festa, que escrevia artigos sobre teoria do caos e complementava a renda de pesquisador fazendo doces para uma loja que tinha perto da cidade de Nova York. Ele foi enfático: “Un homme extraordinaire”, disse sobre Tresser, e não conseguia parar de elogiá-lo. Mas quando perguntei sobre um figurão famoso, respondeu: “Ele é o protótipo do bon élève, um estudante com boas notas, sem profundidade nem visão.” O figurão tinha sido laureado com o Prêmio Nobel."
+    },
+    {
+      "type": "heading",
+      "text": "O platonismo dos triângulos"
+    },
+    {
+      "type": "paragraph",
+      "text": "Agora, por que estou chamando esse negócio de aleatoriedade mandelbrotiana ou fractal? Todas as peças do quebra-cabeça já foram mencionadas anteriormente por outras pessoas, como Pareto, Yule e Zipf, mas foi Mandelbrot quem a) ligou os pontos, b) estabeleceu uma ligação entre aleatoriedade e geometria (e, além do mais, com um tipo especial de geometria) e c) conduziu o assunto à conclusão natural. É verdade que muitos matemáticos são famosos hoje, parcialmente, porque ele desenterrou seus trabalhos para sustentar as próprias alegações — estratégia que estou seguindo aqui, neste livro. “Tive que inventar meus predecessores para que as pessoas me levassem a sério”, disse-me certa vez, tendo utilizado a credibilidade de figurões como instrumento retórico. É quase sempre possível desencavar predecessores para qualquer pensamento. Sempre é possível encontrar alguém que trabalhou parte de seu argumento e usar a contribuição dele como reforço. A associação científica com uma grande ideia, a “grife”, vai para quem liga os pontos, e não para quem faz uma observação casual — até mesmo Charles Darwin, que cientistas incultos dizem ter “inventado” a sobrevivência do mais apto, não foi o primeiro a mencioná-la. Darwin escreveu na introdução da Origem das espécies que os fatos apresentados por ele não eram necessariamente originais; eram suas consequências que considerava “interessantes” (como mencionou, com uma modéstia vitoriana característica). No final das contas, quem sai ganhando são os que derivam consequências e captam a importância das ideias, vendo seu valor real. São eles que podem falar sobre o assunto."
+    },
+    {
+      "type": "paragraph",
+      "text": "Portanto, descreverei a geometria mandelbrotiana."
+    },
+    {
+      "type": "heading",
+      "text": "A geometria da natureza"
+    },
+    {
+      "type": "paragraph",
+      "text": "Triângulos, quadrados, círculos e outros conceitos geométricos que fizeram muitos de nós bocejar na sala de aula podem ser ideias belas e puras, mas parecem mais presentes nas mentes de arquitetos, designers, construções de arte moderna e professores escolares do que na natureza propriamente dita. Tudo bem, só que a maioria de nós não tem consciência disso. Montanhas não são triângulos nem pirâmides; árvores não são círculos; linhas retas não são quase nunca vistas em lugar algum. A Mãe Natureza não teve aulas de geometria no ensino médio nem leu os livros de Euclides de Alexandria. A geometria dela é irregular, mas com uma lógica própria que é fácil de ser compreendida."
+    },
+    {
+      "type": "paragraph",
+      "text": "Eu já disse que parecemos naturalmente inclinados a platonificar e a pensar exclusivamente em termos do material estudado: ninguém, seja um pedreiro ou um filósofo natural, pode escapar facilmente da escravidão de tal condicionamento. Considere que o grande Galileu, que por outro lado era um desmistificador de falsidades, escreveu o seguinte:"
+    },
+    {
+      "type": "quote",
+      "text": "O grande livro da Natureza jaz aberto diante de nossos olhos e a filosofia verdadeira está escrita nele... Mas não podemos lê-lo a menos que tenhamos aprendido antes a língua e os caracteres no qual foi escrito... Ele foi escrito na linguagem matemática e os caracteres são triângulos, círculos e outras figuras geométricas."
+    },
+    {
+      "type": "paragraph",
+      "text": "Será que Galileu era legalmente cego? Até o grande Galileu, com toda a sua suposta independência mental, não era capaz de olhar imparcialmente para a Mãe Natureza. Estou confiante de que ele tinha janelas na sua casa e que se aventurava ao exterior de tempos em tempos: ele deveria ter sabido que triângulos não são encontrados facilmente na natureza. Sofremos lavagem cerebral com muita facilidade."
+    },
+    {
+      "type": "paragraph",
+      "text": "Somos cegos, iletrados ou as duas coisas. Era tão óbvio que a geometria da natureza não era a de Euclides, e ninguém, quase ninguém, viu isso."
+    },
+    {
+      "type": "paragraph",
+      "text": "Essa cegueira (física) é idêntica à falácia lúdica que faz com que pensemos que os cassinos representam a aleatoriedade."
+    },
+    {
+      "type": "heading",
+      "text": "Fractalidade"
+    },
+    {
+      "type": "paragraph",
+      "text": "Mas, primeiro, uma descrição dos fractais. Depois mostraremos como eles estão ligados ao que chamamos de leis de potência ou leis escaláveis."
+    },
+    {
+      "type": "paragraph",
+      "text": "Fractal é uma palavra cunhada por Mandelbrot para descrever a geometria do irregular e do fraturado — do latim fractus, origem de fraturado. Fractalidade é a repetição de padrões geométricos em escalas diferentes, revelando versões cada vez menores de si mesmas. Partes pequenas lembram, até certo grau, o todo. Tentarei mostrar neste capítulo como o fractal aplica-se ao tipo de incerteza que deveria ostentar o nome de Mandelbrot: aleatoriedade mandelbrotiana."
+    },
+    {
+      "type": "paragraph",
+      "text": "Os veios em folhas de plantas parecem com galhos; galhos parecem com árvores; rochas parecem com pequenas montanhas. Não existe mudança qualitativa quando um objeto muda de tamanho. Se você olhar de um avião para a costa da Inglaterra, ela parecerá com o que se vê quando se olha para ela através de uma lente de aumento. O caráter de autoafinidade sugere que uma regra de iteração enganosamente curta e simples possa ser usada por um computador ou, mais aleatoriamente, pela Mãe Natureza para construir formas de complexidade aparentemente grande. Isso pode ser útil para a computação gráfica, mas o mais importante é que é assim que a natureza trabalha. Mandelbrot projetou o objeto matemático conhecido hoje como conjunto de Mandelbrot, o objeto mais famoso da história da matemática. Ele tornou-se popular entre seguidores da teoria do caos porque gera desenhos de complexidade sempre crescente utilizando uma regra recursiva enganosamente minúscula; recursiva significa que algo pode ser reaplicado indefinidamente a si próprio. Pode-se olhar para o conjunto em resoluções cada vez menores sem nunca atingir o limite; você continuará a ver formas reconhecíveis. As formas não são nunca as mesmas, mas apresentam uma afinidade entre si, uma forte semelhança familiar."
+    },
+    {
+      "type": "paragraph",
+      "text": "Esses objetos desempenham um papel na estética. Considere as seguintes aplicações:"
+    },
+    {
+      "type": "paragraph",
+      "text": "Artes visuais: A maioria dos objetos gerados por computador são hoje baseados em alguma versão do fractal mandelbrotiano. Também podemos ver fractais na arquitetura, em pinturas e em muitas obras de arte visual — obviamente, sem que tenham sido incorporados conscientemente pelo criador da obra."
+    },
+    {
+      "type": "paragraph",
+      "text": "Música: Cante lentamente com os lábios fechados as quatro notas de abertura da quinta sinfonia de Beethoven: ta-ta-ta-ta. Em seguida, substitua cada nota individual pela mesma abertura de quatro notas, de forma que se tenha um compasso de 16 notas. Você verá (ou melhor, ouvirá) que cada onda menor lembra a original maior. Bach e Mahler, por exemplo, escreviam submovimentos que lembram os movimentos maiores dos quais são parte."
+    },
+    {
+      "type": "paragraph",
+      "text": "Poesia: A poesia de Emily Dickinson, por exemplo, é fractal: o grande parece com o pequeno. Ela possui, segundo um comentarista, “uma reunião feita conscientemente de dicções, métricas, retóricas, gestos e tons”."
+    },
+    {
+      "type": "paragraph",
+      "text": "Inicialmente, os fractais transformaram Benoît M. em um pária na sociedade matemática. Matemáticos franceses ficaram horrorizados. O quê? Imagens? Mon dieu! Era como exibir um filme pornográfico para um grupo de avós devotas da Igreja Oriental Ortodoxa em minha aldeia ancestral de Amioun. Assim, Mandelbrot passou algum tempo como refugiado intelectual no centro de pesquisas da IBM no norte do estado de Nova York. Era uma situação de dinheiro de f***-se, pois a IBM deixava-o fazer o que bem entendesse."
+    },
+    {
+      "type": "paragraph",
+      "text": "Mas o público em geral (principalmente aficionados por computadores) entendeu o ponto. O livro de Mandelbrot, A geometria fractal da natureza, atraiu muita atenção quando foi publicado, há um quarto de século, espalhando-se em círculos artísticos e levando a estudos sobre estética, a design de arquitetura e até a grandes aplicações industriais. Chegaram até a oferecer a Benoît M. um cargo de professor de medicina! Supostamente, os pulmões são autosimilares. Suas palestras eram invadidas por todo tipo de artistas, o que lhe valeu o apelido de Rock Star da matemática. A era da computação ajudou-o a tornar-se um dos matemáticos mais influentes da história, em termos de aplicações de seu trabalho, muito antes de ser aceito pela torre de marfim.¹ Veremos que, além da universalidade, o trabalho de Mandelbrot apresenta um atributo incomum: é incrivelmente fácil de ser compreendido."
+    },
+    {
+      "type": "paragraph",
+      "text": "Algumas palavras sobre sua biografia. Mandelbrot partiu de Varsóvia para a França em 1936, aos 12 anos. Devido às vicissitudes de uma vida clandestina durante a ocupação nazista da França, foi poupado de uma educação gaulesa tradicional, com seus testes algébricos nada inspiradores, tornando-se amplamente autodidata. Mais tarde, foi profundamente influenciado pelo tio, Szolem, membro proeminente do establishment matemático francês e detentor de uma cadeira no Collège de France. Posteriormente, Benoît M. se instalou nos Estados Unidos, trabalhando a maior parte da vida como cientista industrial, com alguns cargos acadêmicos transitórios e variados."
+    },
+    {
+      "type": "paragraph",
+      "text": "Os computadores desempenharam dois papéis na nova ciência que Mandelbrot ajudou a conceber. Primeiro, objetos fractais, como vimos, podem ser gerados com uma regra simples aplicada a si própria, o que os torna ideais para a atividade automática de um computador (ou da Mãe Natureza). Segundo, a geração de intuições visuais contém uma dialética entre o matemático e os objetos gerados."
+    },
+    {
+      "type": "paragraph",
+      "text": "Agora vejamos como isso nos leva à aleatoriedade. Na verdade, foi com probabilidade que Mandelbrot iniciou sua carreira."
+    },
+    {
+      "type": "heading",
+      "text": "Uma abordagem visual do Extremistão/Mediocristão"
+    },
+    {
+      "type": "paragraph",
+      "text": "Estou olhando para um tapete em meu estúdio. Se examiná-lo com um microscópio, verei um terreno muito rugoso. Se olhar para ele com uma lente de aumento, o terreno será mais liso, mas ainda muito desigual. Mas quando olho para o tapete estando de pé, ele parece ser uniforme — quase tão liso quanto uma folha de papel. Quando é olhado por alguém que está de pé, o tapete corresponde ao Mediocristão e à lei dos grandes números: estou vendo a soma das ondulações, e elas são suavizadas. Isso é como a aleatoriedade gaussiana: o motivo pelo qual minha xícara de café não salta é porque a soma de todas as partículas em movimento é suavizada. Da mesma forma, obtêm-se certezas através da soma de pequenas incertezas gaussianas: essa é a lei dos grandes números."
+    },
+    {
+      "type": "paragraph",
+      "text": "A curva gaussiana não é autosimilar, e é por isso que a xícara de café não salta na minha mesa."
+    },
+    {
+      "type": "paragraph",
+      "text": "Agora considere um passeio montanha acima. Não importa o quanto se suba na superfície da Terra, ela permanecerá irregular — o que permanece sendo verdade mesmo a 10 mil metros de altitude. Quando voa sobre os Alpes, você ainda vê montanhas irregulares em vez de pedras pequenas. Portanto, algumas superfícies não são do Mediocristão, e uma mudança de resolução não as torna muito mais lisas. (Observe que o efeito só desaparece quando se sobe até altitudes mais extremas. Nosso planeta parece liso para um observador no espaço, mas isso acontece porque ele é pequeno demais. Se fosse um planeta maior, teria montanhas que seriam gigantescas em comparação com o Himalaia, o que exigiria observação de uma distância maior para que parecesse liso. Da mesma forma, se o planeta tivesse uma população maior, mesmo mantendo a mesma média de riqueza, é provável que encontrássemos alguém cujo patrimônio líquido superaria amplamente o de Bill Gates.)"
+    },
+    {
+      "type": "paragraph",
+      "text": "As Figuras 11 e 12 ilustram o ponto aqui citado: um observador, olhando para a primeira fotografia, poderia pensar que uma tampa de lente de câmera caiu no chão."
+    },
+    {
+      "type": "paragraph",
+      "text": "Lembre-se da breve discussão sobre a costa da Inglaterra. Se olhar para ela de um avião, seus contornos não são tão diferentes dos que se veem na costa. A mudança de escala não altera as formas nem o grau de lisura."
+    },
+    {
+      "type": "heading",
+      "text": "Pérolas aos porcos"
+    },
+    {
+      "type": "paragraph",
+      "text": "O que a geometria fractal tem a ver com a distribuição de renda, o tamanho das cidades, retornos nos mercados financeiros, o número de mortes na guerra ou o tamanho de planetas? Liguemos os pontos."
+    },
+    {
+      "type": "paragraph",
+      "text": "A chave aqui é que o fractal possui medidas numéricas ou estatísticas que são (parcialmente) preservadas em escalas diferentes — a proporção é a mesma, diferentemente da gaussiana. Outra visão de tal autossimilaridade é apresentada na Figura 13. Como vimos no Capítulo 15, os super-ricos são parecidos com os ricos, só que mais ricos — a riqueza é independente em relação à escala, ou, mais precisamente, de dependência escalar desconhecida."
+    },
+    {
+      "type": "paragraph",
+      "text": "Na década de 1960, Mandelbrot apresentou suas ideias sobre os preços de commodities e de ativos financeiros ao establishment econômico, e os economistas financeiros ficaram todos excitados. Em 1963, o então reitor da Faculdade de Administração e Economia da Universidade de Chicago, George Shultz, ofereceu-lhe a cadeira de professor. Esse é o mesmo George Shultz que, mais tarde, tornou-se secretário de Estado de Ronald Reagan."
+    },
+    {
+      "type": "quote",
+      "text": "FIGURA 11: Aparentemente, uma tampa de lente de câmera caiu no chão. Agora vire a página."
+    },
+    {
+      "type": "paragraph",
+      "text": "Schultz telefonou-lhe certa noite rescindindo a oferta."
+    },
+    {
+      "type": "paragraph",
+      "text": "No momento em que escrevo estas palavras, 44 anos depois, nada aconteceu na economia nem na estatística de ciências sociais — exceto por ajustes superficiais que tratam o mundo como se estivesse sujeito apenas à aleatoriedade moderada — mas, ainda assim, Prêmios Nobel foram distribuídos. Alguns artigos oferecendo “provas” de que Mandelbrot estava errado foram escritos por pessoas que não entendem o argumento central do livro — é sempre possível produzir dados que “confirmem” que o processo essencial é gaussiano através da localização de períodos que não possuam eventos raros, assim como é possível encontrar uma tarde em que ninguém matou ninguém e utilizá-la como “prova” de comportamento honesto. Repetirei que, por causa da assimetria na indução, assim como é mais fácil rejeitar a inocência do que aceitá-la, é mais fácil rejeitar uma curva na forma de sino do que aceitá-la; inversamente, é mais difícil rejeitar um fractal do que o aceitar. Por quê? Porque um único evento pode destruir o argumento de que estamos diante de uma curva na forma de sino gaussiana."
+    },
+    {
+      "type": "paragraph",
+      "text": "Resumindo, há quatro décadas, Mandelbrot deu pérolas aos economistas e aos filisteus construtores de currículos, que as rejeitaram porque as ideias eram boas demais para eles. Foram, como se costuma dizer, margaritas ante porcos, pérolas aos porcos."
+    },
+    {
+      "type": "quote",
+      "text": "FIGURA 12: Na verdade, o objeto não é uma tampa de lente. As duas fotos ilustram a invariância escalar: o terreno é fractal. Compare-o a objetos feitos pelo homem, como um carro ou uma casa. Fonte: Professor Stephen W. Wheatcraft, Universidade de Nevada, Reno."
+    },
+    {
+      "type": "paragraph",
+      "text": "No restante do capítulo explicarei como posso endossar os fractais mandelbrotianos como representação de boa parte da aleatoriedade sem necessariamente aceitar seu uso preciso. Os fractais deveriam ser o padrão, a aproximação, a estrutura. Eles não resolvem o problema do Cisne Negro nem transformam todos os Cisnes Negros em eventos previsíveis, mas reduzem significativamente o problema do Cisne Negro fazendo com que tais eventos grandes sejam concebíveis. (Eles os tornam cinzentos. Por que cinzentos? Porque apenas o gaussiano oferece certezas. Mais sobre isso, em breve.)"
+    },
+    {
+      "type": "heading",
+      "text": "A lógica da aleatoriedade fractal (com um aviso)"
+    },
+    {
+      "type": "paragraph",
+      "text": "No Capítulo 15 mostrei nas listagens de riqueza a lógica da distribuição fractal: se a riqueza dobra de 1 milhão para 2 milhões, a incidência de pessoas com pelo menos essa quantidade de dinheiro é dividida por quatro, que é um expoente de dois. Se o expoente fosse um, então a incidência de riqueza igual ou maior seria dividida por dois. O expoente é chamado de “potência” (motivo pelo qual algumas pessoas usam o termo lei de potência). Chamemos o número de ocorrências mais elevadas de um certo nível de “excedência” — uma excedência de 2 milhões é o número de pessoas com riqueza acima de 2 milhões. Uma propriedade principal dos fractais (ou outra forma de expressar sua propriedade principal, a escalabilidade) é que a proporção de duas excedências** será a proporção de dois números elevados à potência negativa do expoente da potência."
+    },
+    {
+      "type": "paragraph",
+      "text": "Ilustremos isso. Digamos que você “imagine” que apenas 96 livros por ano venderão mais de 250 mil cópias (o que aconteceu ano passado) e que você “imagine” que o expoente seja em torno de 1,5. Você pode extrapolar para estimar que cerca de 34 livros venderão mais do que 500 mil cópias — simplesmente 96 vezes (500.000/250.000)-1.5. Podemos continuar e perceber que cerca de oito livros devem vender mais do que 1 milhão de cópias, o que aqui corresponde a 96 vezes (1.000.000/250.000)-1,5."
+    },
+    {
+      "type": "paragraph",
+      "text": "Mostrarei os diferentes expoentes medidos para uma variedade de fenômenos."
+    },
+    {
+      "type": "paragraph",
+      "text": "Digo diretamente que esses expoentes significam muito pouco em termos de precisão numérica. Veremos o porquê disso em um minuto, mas, por enquanto, repare apenas que não observamos esses parâmetros; simplesmente os adivinhamos, ou os inferimos por informações estatísticas, o que, às vezes, faz com que seja difícil saber os parâmetros reais — se é que eles realmente existem. Examinemos primeiro as consequências práticas de um expoente."
+    },
+    {
+      "type": "heading",
+      "text": "Figura 13: A montanha estatística puramente fractal"
+    },
+    {
+      "type": "quote",
+      "text": "O grau de desigualdade será o mesmo em todas as 16 subseções do gráfico. No mundo gaussiano, disparidades de riqueza (ou em qualquer outra quantidade) diminuem quando se olha para o topo do gráfico — assim, bilionários deveriam ser mais iguais entre si do que os milionários, e os milionários mais iguais entre si do que a classe média. Resumindo, a ausência de igualdade em todos os níveis de riqueza é autossimilaridade estatística."
+    },
+    {
+      "type": "paragraph",
+      "text": "A Tabela 2 ilustra o impacto do altamente improvável. Ela mostra as contribuições do 1 por cento superior e de 20 por cento do total. Quanto menor for o expoente, maiores serão as contribuições. Mas veja o quanto o processo é sensível: entre 1,1 e 1,3, passamos de 66 por cento do total para 34 por cento. Uma diferença de apenas 0,2 no expoente muda dramaticamente o resultado — e tal diferença pode ser fruto de um simples erro de medição. Essa diferença não é trivial: simplesmente considere que não temos uma ideia precisa do valor do expoente porque não podemos medi-lo diretamente. Tudo que fazemos é estimá-lo a partir de dados passados ou contar com teorias que permitam a construção de algum modelo que possa nos dar alguma ideia — mas os modelos podem ter fraquezas ocultas que nos impedem de aplicá-las cegamente à realidade."
+    },
+    {
+      "type": "heading",
+      "text": "Tabela 2: Expoentes presumidos para diversos fenômenos*"
+    },
+    {
+      "type": "quote",
+      "text": "Fenômeno | Expoente presumido (aproximação vaga)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Frequência de uso de palavras | 1,2"
+    },
+    {
+      "type": "paragraph",
+      "text": "Número de visitas a websites | 1,4"
+    },
+    {
+      "type": "paragraph",
+      "text": "Número de livros vendidos nos EUA | 1,5"
+    },
+    {
+      "type": "paragraph",
+      "text": "Chamadas telefônicas recebidas | 1,22"
+    },
+    {
+      "type": "paragraph",
+      "text": "Magnitude de terremotos | 2,8"
+    },
+    {
+      "type": "paragraph",
+      "text": "Diâmetro de crateras lunares | 2,14"
+    },
+    {
+      "type": "paragraph",
+      "text": "Intensidade de explosões solares | 0,8"
+    },
+    {
+      "type": "paragraph",
+      "text": "Intensidade de guerras | 0,8"
+    },
+    {
+      "type": "paragraph",
+      "text": "Patrimônio líquido dos americanos | 1,1"
+    },
+    {
+      "type": "paragraph",
+      "text": "Número de pessoas por sobrenome | 1"
+    },
+    {
+      "type": "paragraph",
+      "text": "População de cidades dos EUA | 1,3"
+    },
+    {
+      "type": "paragraph",
+      "text": "Movimentações de mercado | 3 (ou menor)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tamanho de empresas | 1,5"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pessoas mortas em ataques terroristas | 2 (contudo, é possível que seja um expoente muito menor)"
+    },
+    {
+      "type": "quote",
+      "text": "* Fonte: M. E. J. Newman (2005) e cálculos do próprio autor."
+    },
+    {
+      "type": "paragraph",
+      "text": "Portanto, tenha em mente que o expoente 1,5 é uma aproximação, que é difícil de ser calculado, que não nos é dado pelos deuses, ao menos não facilmente, e que você terá um erro de amostragem monstruoso. Você observará que o número de livros que venderão mais de 1 milhão de cópias não será sempre oito — ele pode ser tão alto quanto vinte ou tão baixo quanto dois."
+    },
+    {
+      "type": "heading",
+      "text": "Tabela 3: O significado do expoente"
+    },
+    {
+      "type": "quote",
+      "text": "Expoente | Parcela do 1% Superior | Parcela dos 20% Superiores"
+    },
+    {
+      "type": "paragraph",
+      "text": "1 | 99,99%* | 99,99%"
+    },
+    {
+      "type": "paragraph",
+      "text": "1,1 | 66% | 86%"
+    },
+    {
+      "type": "paragraph",
+      "text": "1,2 | 47% | 76%"
+    },
+    {
+      "type": "paragraph",
+      "text": "1,3 | 34% | 69%"
+    },
+    {
+      "type": "paragraph",
+      "text": "1,4 | 27% | 63%"
+    },
+    {
+      "type": "paragraph",
+      "text": "1,5 | 22% | 58%"
+    },
+    {
+      "type": "paragraph",
+      "text": "2 | 10% | 45%"
+    },
+    {
+      "type": "paragraph",
+      "text": "2,5 | 6% | 38%"
+    },
+    {
+      "type": "paragraph",
+      "text": "3 | 4,6% | 34%"
+    },
+    {
+      "type": "quote",
+      "text": "* Claramente, não se observam 100 por cento em uma amostragem finita."
+    },
+    {
+      "type": "paragraph",
+      "text": "O mais importante é que o expoente começa a ser aplicável a partir de algum número chamado de “crossover” e diz respeito a números maiores do que esse crossover. Ele pode começar em 200 mil livros, ou talvez apenas em 400 mil livros. Da mesma forma, a riqueza possui propriedades diferentes antes de, digamos, 600 milhões de dólares, quando a diferença aumenta, do que abaixo desse número. Como se sabe qual é o ponto de crossover? Isso é um problema. Meus colegas e eu trabalhamos com cerca de 20 milhões de peças de informação financeira. Todos tínhamos o mesmo conjunto de dados, mas nunca concordávamos sobre qual deveria ser o expoente exato em nossos conjuntos. Sabíamos que os dados revelavam uma lei fractal de potência, mas aprendemos que não se pode gerar um número preciso. Mas o que sabíamos — que a distribuição é escalável e fractal — era suficiente para que pudéssemos operar e tomar decisões."
+    },
+    {
+      "type": "heading",
+      "text": "O problema do limite superior"
+    },
+    {
+      "type": "paragraph",
+      "text": "Algumas pessoas pesquisaram e aceitaram o fractal “até certo ponto”. Elas argumentam que riqueza, vendas de livros e retornos de mercados financeiros possuem um nível a partir do qual as coisas deixam de ser fractais. O que eles propõem é um “truncamento”. Concordo que existe um nível em que a fractalidade possa parar, mas qual é ele? Dizer que existe um limite superior, mas que não sei quão alto ele é, e dizer que não há limite têm as mesmas consequências na prática. Propor um limite superior é altamente inseguro. Você pode dizer: “Vamos estabelecer um limite para a riqueza de 150 bilhões de dólares em nossas análises.” Então, alguém pode dizer: “Por que não 151 bilhões? Ou por que não 152 bilhões?” Dá no mesmo considerar que a variável é ilimitada."
+    },
+    {
+      "type": "heading",
+      "text": "Cuidado com a precisão"
+    },
+    {
+      "type": "paragraph",
+      "text": "Aprendi alguns truques pela experiência: qualquer expoente que eu tente medir será provavelmente superestimado (lembre que um expoente mais alto implica em um papel menor para os desvios grandes) — o que você vê tende a ser menos parecido com um Cisne Negro do que o que você não vê. Chamo isso de problema de mascaramento."
+    },
+    {
+      "type": "paragraph",
+      "text": "Digamos que eu gere um processo que possui um expoente de 1,7. Você não vê o que está dentro do mecanismo, somente os dados resultantes. Se eu perguntar a você qual o valor do expoente, é provável que compute algo em torno de 2,4. Você ainda faria isso mesmo que tivesse 1 milhão de pontos de dados. O motivo disso é que leva muito tempo para que alguns processos fractais revelem suas propriedades, e você subestima a severidade do choque."
+    },
+    {
+      "type": "paragraph",
+      "text": "Às vezes, um fractal pode fazer você acreditar que ele seja gaussiano, especialmente quando o ponto de corte começa em um número alto. Em distribuições fractais, desvios extremos desse tipo são suficientemente raros para gerar enganos: você não reconhece a distribuição como sendo fractal."
+    },
+    {
+      "type": "heading",
+      "text": "Revisitando a poça d’água"
+    },
+    {
+      "type": "paragraph",
+      "text": "Como já foi visto, temos dificuldades em saber os parâmetros de qualquer modelo que presumivelmente dirija o mundo. Portanto, no Extremistão, o problema da indução surge outra vez, mas agora ainda mais significativamente do que em qualquer ponto anterior do livro. Simplesmente, se um mecanismo é fractal, pode apresentar valores altos; portanto, a incidência de desvios grandes é possível, mas é difícil saber com qualquer precisão o quanto são possíveis e com que frequência devem ocorrer. Isso é parecido com o problema da poça d’água: muitos cubos de gelo poderiam tê-la gerado. Como alguém que parte da realidade para possíveis modelos explanatórios, encaro uma gama completamente diferente de problemas em relação àqueles que fazem o contrário."
+    },
+    {
+      "type": "paragraph",
+      "text": "Acabo de ler três livros de “ciência popular” que resumem a pesquisa em sistemas complexos: Ubiquity, de Mark Buchanan, Massa crítica, de Philip Ball, e Why Most Things Fail, de Paul Ormerod. Os três autores apresentam o mundo da ciência social como sendo repleto de leis de potência, visão com a qual certamente concordo. Eles também alegam que existe universalidade em muitos desses fenômenos, que existe uma similaridade maravilhosa entre vários processos na natureza e o comportamento de grupos sociais, com o que concordo. Reforçam seus estudos com as diversas teorias sobre redes e mostram a correspondência maravilhosa entre os ditos fenômenos críticos nas ciências naturais e a auto-organização de grupos sociais. Reúnem processos que geram avalanches, contágios sociais e o que chamam de cascatas de informação, com o que concordo."
+    },
+    {
+      "type": "paragraph",
+      "text": "A universalidade é uma das razões pelas quais os físicos consideram as leis de potência associadas a pontos críticos particularmente interessantes. Existem muitas situações, tanto na teoria de sistemas dinâmicos quanto na mecânica estatística, em que muitas das propriedades da dinâmica em torno de pontos críticos são independentes dos detalhes do sistema dinâmico por trás delas. O expoente no ponto crítico pode ser igual para muitos sistemas no mesmo grupo, mesmo que muitos outros aspectos do sistema sejam diferentes. Quase concordo com essa noção de universalidade. Finalmente, os três autores nos encorajam a aplicar técnicas de física estatística, evitando a todo custo a econometria e distribuições não escaláveis de estilo gaussiano como se fossem pragas, e eu concordo plenamente com isso."
+    },
+    {
+      "type": "paragraph",
+      "text": "Mas os três autores, por meio da produção — ou da promoção — da precisão, caem na armadilha de não diferenciarem entre os processos para a frente e reversos (entre o problema e o problema inverso) — para mim, o maior de todos os pecados científicos e epistemológicos. Eles não estão sozinhos; quase todos que trabalham com dados, mas não tomam decisões baseadas neles, tendem a ser culpados do mesmo pecado, uma variação da falácia narrativa. Na ausência de um processo de resposta, observam-se os modelos e imagina-se que eles confirmam a realidade. Acredito nas ideias desses três livros, mas não da forma que estão sendo usadas — e certamente não com a precisão que os autores atribuem a elas. Na verdade, a teoria da complexidade deveria nos fazer suspeitar mais de alegações científicas de modelos precisos da realidade. Ela não transforma todos os cisnes em brancos; isso é previsível: ela os torna cinzentos, e apenas cinzentos."
+    },
+    {
+      "type": "paragraph",
+      "text": "Como disse, o mundo, epistemologicamente, é literalmente um lugar diferente para um empirista prático. Não temos o luxo de sentarmo-nos para ler a equação que governa o universo; apenas observamos dados e fazemos deduções acerca do que poderia ser o processo real, e “calibramos” ajustando a equação de acordo com informações adicionais. À medida que os eventos se apresentam a nós, comparamos o que vemos com o que esperávamos ver. Descobrir que a história anda para a frente, não para trás, costuma ser um processo humilhante, especialmente para alguém que esteja ciente da falácia narrativa. Por mais que se pense que homens de negócios tenham egos grandes, essas pessoas são frequentemente humilhadas por lembretes das diferenças entre decisão e resultados, entre modelos precisos e a realidade."
+    },
+    {
+      "type": "paragraph",
+      "text": "Estou falando aqui sobre opacidade, incompletude de informação, a invisibilidade do gerador do mundo. A história não nos revela sua mente — precisamos adivinhar o que há dentro dela."
+    },
+    {
+      "type": "heading",
+      "text": "Da representação à realidade"
+    },
+    {
+      "type": "paragraph",
+      "text": "A ideia aqui apresentada liga todas as partes deste livro. Enquanto muitos estudam psicologia, matemática ou teoria evolucionária, e procuram por maneiras de lucrar aplicando suas ideias a negócios, sugiro exatamente o contrário: estude a incerteza intensa, não demarcada e humilhante dos mercados como meio de obter percepções acerca da natureza da aleatoriedade que é aplicável à psicologia, à probabilidade, à matemática, à teoria de decisões e até à física estatística. Você verá as manifestações furtivas da falácia narrativa, da falácia lúdica e os grandes erros do platonismo, de se ir da representação para a realidade."
+    },
+    {
+      "type": "paragraph",
+      "text": "Quando conheci Mandelbrot, perguntei-lhe por que um cientista estabelecido como ele, que deveria ter coisas mais valiosas a fazer com a vida, manifestaria interesse por um tópico tão vulgar quanto as finanças. Eu achava que finanças e economia eram apenas um lugar onde se aprendia a partir de diversos fenômenos empíricos e enchia-se a conta bancária de dinheiro de f***-se antes de se seguir para coisas maiores e melhores. A resposta de Mandelbrot foi: “Dados, uma mina de ouro de dados.” Realmente, todos esquecem que ele começou na economia, antes de mudar para a física e a geometria da natureza. Trabalhar com dados tão abundantes desperta humildade em nós, pois oferece a intuição do seguinte erro: trilhar o caminho entre representação e realidade na direção errada."
+    },
+    {
+      "type": "paragraph",
+      "text": "O problema da circularidade da estatística (que podemos chamar também de argumento do regresso estatístico) é o seguinte: digamos que você precise de dados passados para descobrir se uma distribuição de probabilidade é gaussiana, fractal ou alguma outra coisa. Você precisará estabelecer se possui dados suficientes para sustentar sua alegação. Como sabemos se temos dados suficientes? A partir da distribuição de probabilidade — uma distribuição realmente diz se você possui dados suficientes para “criar confiança” sobre o que está inferindo. Se for uma curva na forma de sino gaussiana, então alguns pontos serão suficientes (mais uma vez a lei de grandes números). E como saber se a distribuição é gaussiana? Bem, a partir dos dados. Portanto, precisamos que os dados nos digam qual é a distribuição de probabilidade, e de uma distribuição de probabilidade para dizer-nos que volume de dados é necessário. Isso causa um grave argumento de regresso."
+    },
+    {
+      "type": "paragraph",
+      "text": "Esse regresso não ocorre se você supuser de antemão que a distribuição seja gaussiana. Acontece que, por algum motivo, o gaussiano revela suas propriedades muito facilmente. Distribuições do Extremistão não fazem o mesmo. Portanto, selecionar o gaussiano enquanto se invoca alguma lei geral parece ser conveniente. O gaussiano é usado como distribuição-padrão justamente por essa razão. Como fico repetindo, presumir sua aplicação de antemão pode funcionar com um número pequeno de campos, como estatísticas criminais e taxas de mortalidade, questões do Mediocristão. Mas não com dados históricos de atributos desconhecidos e tampouco com questões do Extremistão."
+    },
+    {
+      "type": "paragraph",
+      "text": "Agora, por que os estatísticos que trabalham com dados históricos não têm consciência desse problema? Primeiro, porque não gostam de ouvir que todo o seu negócio foi cancelado pelo problema da indução. Segundo, não são confrontados com os resultados de suas predições de maneira rigorosa. Como vimos com a competição Makridakis, eles baseiam-se na falácia narrativa, e não querem ouvir a respeito disso."
+    },
+    {
+      "type": "heading",
+      "text": "Mais uma vez, cuidado com os previsores"
+    },
+    {
+      "type": "paragraph",
+      "text": "Elevarei o problema um degrau acima. Como mencionei, muitos modelos populares tentam explicar a gênese do Extremistão. Na verdade, eles são agrupados em duas classes amplas, mas, ocasionalmente, existem mais abordagens. A primeira classe inclui o modelo simples do tipo ricos ficam mais ricos (ou grandes ficam maiores) que é usado para explicar a aglomeração de pessoas em torno das cidades, o domínio do mercado pela Microsoft e pelo VHS (em vez da Apple e do Betamax), a dinâmica de reputações acadêmicas etc. A segunda classe diz respeito ao que é chamado genericamente de “modelos de filtragem”, que tratam não do comportamento do indivíduo e sim do terreno onde ele opera. Quando se derrama água sobre uma superfície porosa, a estrutura da superfície é mais importante do que o líquido. Quando um grão de areia atinge uma pilha de outros grãos de areia, a organização do terreno é o que determina se haverá uma avalanche."
+    },
+    {
+      "type": "paragraph",
+      "text": "Obviamente, a maioria dos modelos tenta ser precisamente preditiva, e não apenas descritiva; isso me deixa furioso. Eles são boas ferramentas para ilustrar a gênese do Extremistão, mas insisto que o “gerador” de realidade não parece obedecer-lhes tanto a ponto de torná-los úteis para predições precisas. Ao menos pelo que se pode julgar através do que pode ser encontrado na literatura atual sobre o tema do Extremistão. Mais uma vez encaramos problemas graves de calibragem, então seria uma ótima ideia evitar os erros comuns feitos na calibragem de um processo não linear. Lembre que processos não lineares possuem graus maiores de liberdade do que os lineares (como vimos no Capítulo 11), com a implicação de que você corre grande risco de usar o modelo errado. Ainda assim, de vez em quando você se depara com um livro ou com artigos que defendem a aplicação de modelos de física estatística à realidade. Belos livros, como o de Philip Ball, ilustram e informam, mas não deveriam levar a modelos quantitativos precisos. Não os aceite pelo que aparentam ser."
+    },
+    {
+      "type": "paragraph",
+      "text": "Mas vejamos o que podemos aprender com esses modelos."
+    },
+    {
+      "type": "heading",
+      "text": "Mais uma vez, uma solução feliz"
+    },
+    {
+      "type": "paragraph",
+      "text": "Primeiro, ao presumir escalabilidade, aceito que um número arbitrariamente alto é possível. Em outras palavras, as diferenças não deveriam parar acima de um limite máximo conhecido."
+    },
+    {
+      "type": "paragraph",
+      "text": "Digamos que o livro O código da Vinci tenha vendido cerca de 60 milhões de cópias. (A Bíblia vendeu cerca de 1 bilhão de cópias, mas vamos ignorá-la e limitaremos nossa análise a livros laicos escritos por autores individuais.) Apesar de jamais termos visto um livro que tenha vendido 200 milhões de cópias, podemos considerar que tal possibilidade não seja zero. Ela é pequena, mas não é zero. Para cada três best sellers como O código da Vinci, pode haver um superbest seller, e apesar de nenhum ter aparecido até agora, não podemos excluir tal possibilidade. E para cada 15 Códigos da Vinci haverá um superbest seller que venderá, digamos, 500 milhões de cópias."
+    },
+    {
+      "type": "paragraph",
+      "text": "Aplique a mesma lógica à riqueza. Digamos que a pessoa mais rica do mundo tenha um patrimônio de 50 bilhões de dólares. Existe uma probabilidade não negligenciável de que no próximo ano surja do nada alguém com 100 bilhões ou mais. Para cada três pessoas no mundo com mais de 50 bilhões, poderia haver uma com 100 bilhões ou mais. Há uma probabilidade muito menor de haver alguém com mais de 200 bilhões de dólares — um terço da probabilidade anterior, mas ainda assim diferente de zero. Existe até uma probabilidade diminuta, mas maior que zero, de haver alguém com mais de 500 bilhões."
+    },
+    {
+      "type": "paragraph",
+      "text": "Isso diz o seguinte para mim: posso fazer inferências sobre coisas que não vejo em meus dados, mas essas coisas ainda devem pertencer ao universo de possibilidades. Existe um best seller invisível em algum lugar, ausente de dados passados, mas que precisa ser levado em consideração. Lembre-se de meu ponto no Capítulo 13: ele torna investimentos em um livro ou em um medicamento melhor do que estatísticas baseadas em dados passados podem sugerir. Mas ele torna as perdas no mercado de ações piores do que o passado mostra."
+    },
+    {
+      "type": "paragraph",
+      "text": "Guerras são fractais por natureza. Uma guerra que mate mais pessoas do que a devastadora Segunda Guerra Mundial é possível — não provável, mas também não uma probabilidade zero, apesar de tal guerra nunca ter acontecido no passado."
+    },
+    {
+      "type": "paragraph",
+      "text": "Segundo, apresentarei uma ilustração da natureza que me ajudará a defender o ponto sobre precisão. Uma montanha é, de certo modo, parecida com uma pedra: ela possui uma afinidade com uma pedra, uma semelhança familiar, mas não é idêntica. A palavra para descrever tais semelhanças é autoafinidade, e não a precisa autossimilaridade, mas Mandelbrot teve dificuldades em comunicar a ideia de afinidade, e o termo autossimilar espalhou-se com a conotação de semelhança precisa em vez de semelhança familiar. Assim como com a montanha e a pedra, a distribuição de riqueza acima de 1 bilhão de dólares não é exatamente a mesma que a distribuição abaixo de 1 bilhão, mas as duas distribuições têm uma “afinidade”."
+    },
+    {
+      "type": "paragraph",
+      "text": "Terceiro, eu disse que devem existir muitos artigos no mundo da econofísica (a aplicação de física estatística a fenômenos sociais e econômicos) visando a tal calibragem e a extração de números do mundo dos fenômenos. Muitos tentam ser preditivos. Infelizmente, não somos capazes de prever “transições” para crises ou contágios. Meu amigo Didier Sornette tenta construir modelos preditivos, os quais amo, exceto que não posso usá-los para fazer previsões — mas, por favor, não diga isso para ele; ele pode parar de construí-los. Que eu não possa utilizá-los como ele pretende não invalida seu trabalho, apenas faz com que as interpretações requeiram um pensamento aberto, diferente de modelos da economia convencional que são fundamentalmente falhos. Podemos ser capazes de sair-nos bem com alguns dos fenômenos de Sornette, mas não com todos."
+    },
+    {
+      "type": "heading",
+      "text": "Onde está o Cisne Negro?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Escrevi este livro inteiro sobre o Cisne Negro. Isso não se deu porque estou apaixonado pelo Cisne Negro — como humanista, eu o odeio. Odeio a maior parte da injustiça e dos danos que ele causa. Portanto, eu gostaria de eliminar muitos Cisnes Negros, ou ao menos mitigar seus efeitos e estar protegido deles. A aleatoriedade fractal é uma forma de reduzir tais surpresas, de fazer com que alguns cisnes pareçam possíveis, por assim dizer, de fazer com que tenhamos consciência de suas consequências, de torná-los cinzentos. Mas a aleatoriedade fractal não oferece respostas precisas. Os benefícios aqui são os seguintes: se você souber que o mercado de ações pode quebrar, como aconteceu em 1987, então tal evento não é um Cisne Negro. A quebra da Bolsa de 1987 não é um outlier, se você utiliza um fractal com um expoente de três. Se você souber que companhias de biotecnologia podem desenvolver um medicamento que será um megassucesso de vendas, maior do que todos os que tivemos até hoje, então isso não será um Cisne Negro, e você não ficará surpreso se tal droga aparecer."
+    },
+    {
+      "type": "paragraph",
+      "text": "Assim, os fractais de Mandelbrot permitem-nos considerar alguns Cisnes Negros, mas não todos. Como eu já disse, alguns Cisnes Negros surgem porque ignoramos fontes de aleatoriedade. Outros surgem quando superestimamos o expoente fractal. Um cisne cinzento diz respeito a eventos extremos modeláveis, um cisne negro diz respeito a desconhecidos desconhecidos."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sentei-me e discuti isso com o grande homem e, como de costume, a discussão tornou-se um jogo linguístico. No Capítulo 9, apresentei a distinção que os economistas fazem entre a incerteza knightiana (incomputável) e o risco knightiano (computável); tal distinção não pode ser uma ideia tão original a ponto de estar ausente de nosso vocabulário, e por isso procuramos por ela em francês. Mandelbrot mencionou um de seus amigos e heróis prototípicos, o matemático aristocrata Marcel-Paul Schützenberger, um erudito fino que (como esse autor) ficava entediado facilmente e não conseguia trabalhar em problemas além de seus pontos de retornos cada vez menores. Schützenberger insistia na distinção clara na língua francesa entre hasard e fortuit. Hasard, do árabe az-zhar, sugere, como alea, dados — aleatoriedade tratável; fortuit é meu Cisne Negro — o puramente acidental e imprevisto. Fomos ao dicionário Petit Robert; a distinção existe efetivamente nele. Fortuit parece corresponder à minha opacidade epistêmica, l’imprévu et non quantifiable; hasard ao tipo mais lúdico de incerteza que foi proposto pelo Chevalier de Méré na literatura inicial sobre jogos de azar. Notavelmente, os árabes podem ter introduzido outra palavra ao ramo da incerteza: rizk, que significa propriedade."
+    },
+    {
+      "type": "paragraph",
+      "text": "Repito: Mandelbrot lida com cisnes cinzentos; eu lido com o Cisne Negro. Portanto, Mandelbrot domesticou muitos dos meus Cisnes Negros, mas não todos, nem completamente. Mas ele nos mostra um brilho de esperança com seu método, uma forma de se começar a pensar sobre os problemas da incerteza. Com efeito, você estará muito mais seguro se souber onde os animais selvagens estão."
+    },
+    {
+      "type": "heading",
+      "text": "Notas do capítulo"
+    },
+    {
+      "type": "paragraph",
+      "text": "* O leitor não técnico pode pular daqui até o final do capítulo."
+    },
+    {
+      "type": "paragraph",
+      "text": "** Por meio da simetria poderíamos também examinar as incidências abaixo do número."
+    },
+    {
+      "type": "paragraph",
+      "text": "¹ “Torre de Marfim”: expressão que designa um mundo ou atmosfera onde os intelectuais se envolvem em questionamentos e discussões desvinculados das práticas cotidianas. Usada pejorativamente, indica uma desvinculação deliberada do mundo cotidiano. (N. do T.)"
+    }
+  ]
+}

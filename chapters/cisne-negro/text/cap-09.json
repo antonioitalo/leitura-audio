@@ -1,0 +1,275 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-09",
+  "number": 9,
+  "title": "A falácia lúdica ou a incerteza do nerd",
+  "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+  "wordCount": 5082,
+  "readingMinutes": 23,
+  "blocks": [
+    {
+      "type": "quote",
+      "text": "Almoço no lago Como (oeste) — Os militares como filósofos — A aleatoriedade de Platão"
+    },
+    {
+      "type": "heading",
+      "text": "Tony Gorducho"
+    },
+    {
+      "type": "paragraph",
+      "text": "“Tony Gorducho” é um dos amigos de Nero que irrita Yevgenia Krasnova além da conta. Talvez, por consideração, devêssemos chamá-lo mais estilosamente de “Tony horizontalmente debilitado”, já que ele não está tão objetivamente acima do peso quanto o apelido sugere; é só que a forma de seu corpo faz com que qualquer coisa que vista lhe caia mal. Tony só usa paletós de alfaiate, muitos deles cosidos em Roma, mas parece que foram comprados de um catálogo na Web. Ele tem mãos grossas, dedos peludos, usa uma corrente de ouro no pulso e cheira a doce de alcaçuz, que devora em quantidades industriais como substituto para o antigo hábito de fumar. Em geral, não se incomoda que o chamem de Tony Gorducho, mas prefere ser chamado simplesmente de Tony. Nero chama-o, mais educadamente, de “Brooklyn Tony”, por causa do sotaque e da maneira de pensar típica do Brooklyn, apesar de Tony ser uma daquelas pessoas prósperas do Brooklyn que se mudaram para Nova Jersey há vinte anos."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tony é um não nerd bem-sucedido com um temperamento alegre. Ele vive uma existência gregária. Seu único problema visível parece ser o peso e a censura correspondente por parte da família, de primos distantes e de amigos, que constantemente chamam sua atenção para aquele ataque cardíaco prematuro. Nada parece funcionar; Tony costuma ir para um spa no Arizona para não comer, perder alguns quilos e depois recuperar quase tudo que perdeu no assento de primeira classe no voo de volta para casa. É impressionante como seu autocontrole e sua disciplina pessoal, normalmente admiráveis, não se aplicam à sua cintura."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tony começou como funcionário no escritório administrativo de um banco de Nova York no começo da década de 1980, no departamento de cartas de crédito. Ele cuidava da papelada e fazia alguns trabalhos maçantes. Mais tarde, passou a conceder empréstimos a pequenos negócios e decifrou como funcionava o esquema de obtenção de empréstimo dos grandes bancos, como a burocracia deles funcionava e o que gostavam de ver no papel. Sempre como empregado, começou a adquirir propriedades em procedimentos de falência de instituições financeiras. Seu grande insight foi perceber que empregados de bancos que lhe vendem uma casa que não é deles simplesmente não se importam tanto quanto os proprietários; Tony aprendeu muito rápido como falar com eles e a manipulá-los. Mais tarde, aprendeu também a comprar e a vender postos de gasolina com dinheiro emprestado de pequenos banqueiros da vizinhança."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tony tem o hábito notável de tentar ganhar dinheiro sem esforço, só por diversão, sem desgaste, sem burocracia, sem reuniões, simplesmente fundindo os acordos com sua vida pessoal. O lema de Tony é “descobrir quem é o trouxa”. Obviamente, em geral são os bancos: “Os funcionários não estão nem aí.” Encontrar os trouxas faz parte de sua natureza. Se desse uma volta pelo quarteirão com Tony, você iria se sentir muito mais informado sobre o mundo apenas por conversar com ele."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tony é notavelmente talentoso na obtenção de telefones não listados, assentos na primeira classe de voos por pouco ou nenhum dinheiro a mais ou em colocar o carro em uma garagem que está oficialmente lotada, seja por meio de conexões ou de seu poderoso charme."
+    },
+    {
+      "type": "heading",
+      "text": "John de fora do Brooklyn"
+    },
+    {
+      "type": "paragraph",
+      "text": "Descobri a perfeita pessoa de fora do Brooklyn em alguém que chamarei de Dr. John. Ele é um ex-engenheiro que trabalha como atuário para uma companhia de seguros. Ele é magro, rijo e usa óculos e um paletó escuro. Vive em Nova Jersey, não muito distante de Tony, mas os dois certamente se esbarram muito pouco. Tony nunca pega o trem e, na verdade, nunca viaja para ir ao trabalho (ele dirige um Cadillac, às vezes o conversível italiano da mulher, e brinca que é mais chamativo do que o resto do carro). Dr. John é um mestre da agenda — tão previsível quanto um relógio. Ele lê o jornal com calma e eficiência no trem para Manhattan, então o dobra com cuidado para continuar com a leitura no horário de almoço. Enquanto Tony enriquece donos de restaurantes (eles ficam radiantes quando o veem entrar e trocam abraços calorosos com ele), John embrulha meticulosamente seu sanduíche todas as manhãs e leva uma salada de frutas em um pote de plástico. Quanto ao guarda-roupa, ele também usa um paletó que parece ter saído de um catálogo na Web, só que é muito provável que ele de fato o tenha comprado dessa forma."
+    },
+    {
+      "type": "paragraph",
+      "text": "Dr. John é um homem dedicado, ponderado e gentil. Leva o trabalho a sério, tão a sério que, diferentemente de Tony, pode-se perceber uma linha na areia separando seu horário de trabalho das atividades de lazer. Ele tem doutorado em engenharia elétrica pela Universidade do Texas em Austin. Como conhece computadores e estatística, foi contratado por uma companhia de seguros para fazer simulações em computadores — ele gosta do trabalho. Boa parte do que faz consiste em executar programas de computador para “gerenciamento de risco”."
+    },
+    {
+      "type": "paragraph",
+      "text": "Sei que é raro que Tony Gorducho e Dr. John respirem o mesmo ar, e muito menos que se encontrem no mesmo bar, então considere que isso seja puramente um exercício mental. Farei uma pergunta a cada um e compararei as respostas."
+    },
+    {
+      "type": "paragraph",
+      "text": "NNT (ou seja, eu): Presuma que uma moeda é honesta, ou seja, possui chances iguais de dar cara ou coroa quando jogada. Jogo a moeda 99 vezes e em todas o resultado é cara. Quais são as chances de tirar coroa na próxima jogada?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Dr. John: Esta é uma pergunta trivial. Meio a meio, é claro, já que você está pressupondo que há 50 por cento de chance para cada opção e independência entre as jogadas."
+    },
+    {
+      "type": "paragraph",
+      "text": "NNT: O que você diz, Tony?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tony Gorducho: Eu diria que não mais do que 1 por cento, é claro."
+    },
+    {
+      "type": "paragraph",
+      "text": "NNT: Por quê? Passei-lhe a premissa inicial de uma moeda honesta, o que significa que há 50 por cento de chance para cada resultado."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tony Gorducho: Ou você está falando besteira ou é um grande trouxa por acreditar nessa história de “50 por cento”. A moeda deve estar viciada. Não é possível que seja um jogo honesto. (Tradução: É muito mais provável que suas premissas sobre a honestidade da moeda estejam erradas do que a moeda dar 99 caras em 99 jogadas.)"
+    },
+    {
+      "type": "paragraph",
+      "text": "NNT: Mas Dr. John disse 50 por cento."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tony Gorducho (sussurrando no meu ouvido): Conheço esses caras que são como exemplos de nerd da época em que trabalhei no banco. Eles pensam devagar demais. E são comoditizados demais. Podemos enganá-los facilmente."
+    },
+    {
+      "type": "paragraph",
+      "text": "Agora, qual dos dois você preferiria ver no cargo de prefeito da cidade de Nova York (ou de Ulan Bator, na Mongólia)? Dr. John pensa inteiramente dentro dos padrões que lhe foram passados; já Tony Gorducho pensa quase completamente fora dos padrões."
+    },
+    {
+      "type": "paragraph",
+      "text": "Para esclarecer a terminologia, o que chamo de “nerd” aqui não precisa ser alguém que pareça desleixado, inestético e amarelado e use óculos e um computador portátil preso ao cinto como se fosse um armamento ostensivo. Um nerd é simplesmente alguém que pensa excessivamente dentro dos padrões."
+    },
+    {
+      "type": "paragraph",
+      "text": "Você já se perguntou por que tantos estudantes que só tiram 10 acabam sem chegar a lugar algum na vida, enquanto alguém que tenha ficado mais para trás está agora faturando, comprando diamantes e tendo seus telefonemas respondidos? Ou até recebendo o Prêmio Nobel em uma disciplina real (como a medicina)? Parte disso pode estar relacionada com sorte nos resultados, mas existe uma qualidade estéril e obscurantista que costuma estar associada ao conhecimento de sala de aula que pode atrapalhar a compreensão do que se passa na vida real. Em um teste de QI, assim como em qualquer ambiente acadêmico (incluindo esportes), Dr. John teria um desempenho muitíssimo melhor do que Tony Gorducho. Mas Tony Gorducho teria um desempenho melhor do que Dr. John em qualquer outra possível situação ecológica, de vida real. Na verdade, Tony, apesar da falta de cultura, tem uma curiosidade enorme sobre a textura da realidade, e sua própria erudição — para mim, ele é mais científico do que o Dr. John no sentido literal, apesar de não o ser no sentido social."
+    },
+    {
+      "type": "paragraph",
+      "text": "Iremos nos aprofundar muito, mas muito mesmo, na diferença entre as respostas de Tony Gorducho e do Dr. John; provavelmente, esse é o problema mais preocupante que conheço em relação às conexões entre duas variedades de conhecimento, as que chamamos de platônica e aplatônica. Simplesmente, pessoas como Dr. John podem gerar Cisnes Negros fora do Mediocristão — suas mentes são fechadas. Apesar de o problema ser muito geral, uma de suas ilusões nefastas é o que chamo de falácia lúdica — os atributos da incerteza que encaramos na vida real têm pouca ligação com as incertezas esterilizadas que encontramos em exames e jogos."
+    },
+    {
+      "type": "paragraph",
+      "text": "Assim, fecho a Parte Um com a história a seguir."
+    },
+    {
+      "type": "heading",
+      "text": "Almoço no lago Como"
+    },
+    {
+      "type": "paragraph",
+      "text": "Em um dia de primavera, há alguns anos, fiquei surpreso ao receber um convite de um instituto de pesquisas interdisciplinares patrocinado pelo Departamento de Defesa dos Estados Unidos para um brainstorm sobre risco que aconteceria no outono seguinte em Las Vegas. A pessoa que me convidou anunciou ao telefone: “Teremos um almoço em uma varanda com vista para o lago Como”, o que me colocou em um estado grave de aflição. Las Vegas (assim como seu irmão, o emirado de Dubai) talvez seja um lugar que nunca teria vontade de visitar antes de morrer. Almoço em “falso Como”¹ seria uma tortura. Mas fico feliz de ter ido."
+    },
+    {
+      "type": "paragraph",
+      "text": "O instituto de pesquisas reunira um grupo apolítico de pessoas que chamavam de realizadores e acadêmicos (e praticantes como eu que não aceitam tal distinção) envolvidos com incerteza em diversas disciplinas. E escolheram simbolicamente um grande cassino para realizar o encontro."
+    },
+    {
+      "type": "paragraph",
+      "text": "O simpósio aconteceu a portas fechadas, em uma reunião ao estilo sinodal de pessoas que nunca se misturariam em outra situação. Minha primeira surpresa foi descobrir que os militares presentes pensavam, comportavam-se e agiam como filósofos — muito mais do que os filósofos que veremos esmiuçando detalhes em seu colóquio semanal na Parte Três. Eles pensavam fora dos padrões, como negociantes de ações, só que muito melhor e sem medo de introspecção. Um secretário-assistente de Defesa estava entre nós, mas se eu não soubesse qual era sua profissão teria pensado que era um praticante de empirismo cético. Até um investigador de engenharia que examinara a causa de uma explosão de ônibus espacial era pensativo e de cabeça aberta. Deixei o encontro percebendo que somente os militares lidam com a aleatoriedade com honestidade genuína e intelectualmente introspectiva — diferentemente de acadêmicos e executivos corporativos que usam o dinheiro de outras pessoas. Isso não é mostrado em filmes de guerra, onde são comumente retratados como autocratas famintos por guerras. As pessoas à minha frente não eram aquelas que iniciam guerras. Na verdade, para muitos, uma política de defesa bem-sucedida é aquela que consegue eliminar perigos em potencial sem guerra, como a estratégia de levar os russos à falência por meio do aumento constante das despesas com defesa. Quando expressei meu maravilhamento a Laurence, outra pessoa da área de finanças, que estava sentado ao meu lado, ele me disse que os militares reuniam mais intelectos e pensadores sobre risco genuínos do que a maioria das profissões, se não todas. As pessoas da área de defesa queriam compreender a epistemologia do risco."
+    },
+    {
+      "type": "paragraph",
+      "text": "Havia no simpósio um cavalheiro que liderava um grupo de jogadores profissionais e fora banido da maioria dos cassinos. Ele viera compartilhar seu conhecimento conosco. Sentou-se não muito distante de um professor antiquado de ciência política, seco como um osso e, como é característico de “grandes nomes”, cuidadoso com sua reputação, que não dizia nada fora dos padrões e que não sorriu uma única vez. Durante as sessões, tentei imaginar o figurão com um rato descendo pelas costas, colocando-o em um estado de pânico contorcido. Ele talvez fosse bom em escrever modelos platônicos de algo chamado de teoria dos jogos, mas quando Laurence e eu o atacamos por fazer uso impróprio de metáforas financeiras, perdeu toda a arrogância."
+    },
+    {
+      "type": "paragraph",
+      "text": "Agora, quando se pensa sobre os maiores riscos enfrentados por um cassino o que vem à mente são situações de jogo. É de se imaginar que em um cassino os riscos incluam jogadores sortudos que quebrem a banca com uma série de vitórias grandes e trapaceiros que obtenham dinheiro por meio de métodos desonestos. Não é apenas o público em geral que acharia isso, mas a administração do cassino também. Consequentemente, o cassino tinha um sistema de vigilância de alta tecnologia que rastreava trapaceiros, contadores de cartas e outras pessoas que tentam obter alguma vantagem em relação a ele."
+    },
+    {
+      "type": "paragraph",
+      "text": "Cada participante fez sua apresentação e ouviu as dos outros. Eu fui até lá para discutir Cisnes Negros, e pretendia lhes dizer que a única coisa que sei é que sabemos pouquíssimo sobre eles, mas que tinham a característica de nos surpreender e que tentativas de platonificá-los levavam a mais enganos. Os militares conseguem entender esse tipo de coisa e, recentemente, a ideia se tornou prevalente em círculos militares com a expressão desconhecido desconhecido (em contraste com o desconhecido conhecido). Mas eu preparara minha palestra (em cinco guardanapos de restaurante, alguns manchados) e estava pronto para discutir uma nova expressão que cunhara para a ocasião: a falácia lúdica. Pretendia dizer a eles que eu não deveria estar falando em um cassino, porque ele não tinha nada a ver com incerteza."
+    },
+    {
+      "type": "heading",
+      "text": "A incerteza do nerd"
+    },
+    {
+      "type": "paragraph",
+      "text": "O que é a falácia lúdica? Lúdico vem do latim ludus, jogo."
+    },
+    {
+      "type": "paragraph",
+      "text": "Eu estava esperando que os representantes do cassino fossem falar antes de mim para que pudesse atacá-los mostrando (educadamente) que um cassino era justamente o lugar que não se deveria escolher para tal discussão, pois os tipos de riscos enfrentados pelos cassinos são muito insignificantes fora do prédio e o estudo deles não é prontamente transferível. Minha ideia é que o jogo foi esterilizado e domesticou a incerteza. No cassino, você conhece as regras e pode calcular as probabilidades, e como veremos mais tarde, o tipo de incerteza que encontramos aqui é moderado, pertencente ao Mediocristão. A declaração que preparara era a seguinte: “O cassino é o único empreendimento humano que conheço onde as probabilidades são conhecidas, gaussianas (ou seja, em curvas na forma de sino), e quase computáveis.” Não se pode esperar que o cassino pague 1 milhão de vezes o valor da aposta ou que mude abruptamente as regras no meio do jogo — nunca há dias em que o “36 preto” está programado para ser sorteado 95 por cento das vezes.*"
+    },
+    {
+      "type": "paragraph",
+      "text": "Na vida real, não se conhecem as probabilidades; é necessário descobri-las, e as fontes de incerteza não são definidas. Os economistas, que não dão importância ao que foi descoberto por não economistas, estabelecem uma distinção artificial entre riscos knightianos (que podem ser computados) e incerteza knightiana (que não pode ser computada), assim chamados por causa de um certo Frank Knight, que redescobriu a noção de incerteza desconhecida e pensou muito sobre o assunto, mas talvez nunca tenha assumido riscos ou talvez tenha vivido próximo a um cassino. Caso tivesse assumido riscos econômicos ou financeiros, ele teria percebido que os riscos “computáveis” são, em grande parte, inexistentes na vida real! São criações de laboratório!"
+    },
+    {
+      "type": "paragraph",
+      "text": "Contudo, nós ainda associamos automática e espontaneamente o acaso com esses jogos platonificados. Fico furioso ao ouvir pessoas que, quando são informadas que me especializo em problemas que envolvem probabilidade, me cobrem imediatamente de referências a dados. Dois ilustradores de uma edição na forma de brochura de um dos meus livros acrescentaram independente e espontaneamente um dado à capa e sob cada capítulo, deixando-me irado. O editor, familiarizado com meu modo de pensar, chamou-lhes a atenção para que “evitassem a falácia lúdica”, como se fosse uma infração intelectual bastante conhecida. Curiosamente, os dois reagiram com um “Ah, sentimos muito, não sabíamos disso”."
+    },
+    {
+      "type": "paragraph",
+      "text": "Aqueles que passam tempo demais com o nariz colado em mapas tenderão a confundir o mapa com o território. Compre uma história recente da probabilidade e do pensamento probabilístico; você será soterrado por nomes de supostos “pensadores de probabilidades” que baseiam ideias nesses constructos esterilizados. Vi recentemente o que ensinam aos universitários sobre probabilidade e fiquei horrorizado. Eles sofrem lavagem cerebral com a falácia lúdica e a bizarra curva na forma de sino. O mesmo é verdade em relação a pessoas que fazem doutorado no campo da teoria da probabilidade. Lembro-me de um livro recente escrito por um pensador matemático, Amir Aczel, chamado Quais são suas chances? Excelente livro, talvez, mas, como todos os outros livros modernos, é baseado na falácia lúdica. Além do mais, presumindo que o acaso tenha alguma relação com a matemática, a pouca matematização que podemos fazer no mundo real não pressupõe a aleatoriedade moderada representada pela curva na forma de sino e sim a aleatoriedade intensa de caráter escalável. O que pode ser matematizado em geral não é gaussiano e sim mandelbrotiano."
+    },
+    {
+      "type": "paragraph",
+      "text": "Agora leia qualquer um dos pensadores clássicos que tiveram algo prático a dizer sobre o acaso, como Cícero, e descobrirá algo diferente: uma noção de probabilidade que permanece sempre nebulosa, como deve ser, já que tal nebulosidade é a própria natureza da incerteza. A probabilidade é uma arte liberal; ela é filha do ceticismo e não uma ferramenta para pessoas com calculadoras presas aos cintos satisfazerem desejos de produzir cálculos e certezas extravagantes. Antes de o pensamento ocidental afogar-se na mentalidade “científica”, o que é chamado com arrogância de Iluminismo, as pessoas colocavam os próprios cérebros para pensar — e não para computar. Em um belo tratado que desapareceu de nossa consciência, Dissertação sobre a busca da verdade, publicado em 1673, o polemista Simon Foucher expôs nossa predileção mental por certezas. Ele ensina a arte de duvidar, como posicionar-se entre duvidar e acreditar. Ele escreve: “É preciso abandonar a dúvida para que se produza ciência — mas poucas pessoas prestam atenção à importância de não abandoná-la prematuramente... É fato que se costuma abandonar a dúvida sem que se perceba.” E chama nossa atenção novamente: “Somos propensos a dogmas desde o útero materno.”"
+    },
+    {
+      "type": "paragraph",
+      "text": "Pelo erro da confirmação discutido no Capítulo 5 usamos o exemplo dos jogos, que a teoria da probabilidade foi bem-sucedida em decifrar, e alegamos que esse é o caso geral. Além do mais, assim como tendemos a subestimar o papel da sorte na vida de forma geral, tendemos a superestimar seu papel nos jogos de azar."
+    },
+    {
+      "type": "paragraph",
+      "text": "“Esse prédio está dentro da dobra platônica; a vida fica fora dela”, eu queria gritar."
+    },
+    {
+      "type": "heading",
+      "text": "Apostando com os dados errados"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tive uma grande surpresa quando descobri que o prédio também estava fora da dobra platônica."
+    },
+    {
+      "type": "paragraph",
+      "text": "O gerenciamento de risco do cassino, além de estabelecer a política de apostas, era voltado para a redução de perdas geradas por trapaceiros. Não é necessário ter muito treinamento em teorias de probabilidade para compreender que o cassino era suficientemente diversificado entre diferentes mesas para não ter que se preocupar com a possibilidade de ter uma perda grande demais por causa de um jogador extremamente sortudo (o argumento da diversificação que leva à curva na forma de sino, como veremos no Capítulo 15). Tudo que precisavam fazer era controlar as “baleias”, os grandes jogadores trazidos de avião de Manila ou Hong-Kong à custa do cassino; baleias podem movimentar milhões de dólares em uma onda de apostas. Excluindo as trapaças, o desempenho da maioria dos jogadores individuais seria o equivalente a uma gota em um balde, tornando o agregado bastante estável."
+    },
+    {
+      "type": "paragraph",
+      "text": "Prometi não discutir nenhum detalhe do sofisticado sistema de vigilância do cassino; tudo que me permitiram dizer é que me senti transportado para um filme de James Bond — perguntei-me se o cassino seria uma imitação dos filmes ou se seria o contrário. Ainda assim, apesar de tanta sofisticação, os riscos enfrentados não tinham nada a ver com o que se pode esperar sabendo que o negócio é um cassino. Pois, no final das contas, as quatro maiores perdas sofridas ou evitadas por pouco pelo cassino estavam completamente fora de seus modelos sofisticados."
+    },
+    {
+      "type": "paragraph",
+      "text": "Primeiro: o cassino perdeu cerca de 100 milhões de dólares quando um artista insubstituível em seu principal show foi mutilado por um tigre (o show, Siegfried and Roy, era uma das principais atrações de Las Vegas). O tigre fora criado pelo artista e até dormia em seu quarto; até então, ninguém suspeitara que o poderoso animal pudesse voltar-se contra o mestre. Em análises de situações possíveis, o cassino até concebera o animal pulando na plateia, mas ninguém chegou perto da ideia de fazer um seguro contra o que ocorreu."
+    },
+    {
+      "type": "paragraph",
+      "text": "Segundo: um empreiteiro frustrado foi ferido durante a construção de um anexo do hotel. Ele ficou tão ofendido pela indenização que lhe ofereceram que tentou dinamitar o cassino. O plano era colocar explosivos em torno dos pilares no porão do cassino. Obviamente, a tentativa foi frustrada (do contrário, para usar os argumentos do Capítulo 8, não estaríamos aqui), mas tremi ao pensar na possibilidade de estar sentado sobre uma pilha de dinamite."
+    },
+    {
+      "type": "paragraph",
+      "text": "Terceiro: os cassinos precisam entregar um formulário especial para a receita federal documentando os lucros de um jogador caso excedam certo valor. O empregado encarregado de colocar os formulários no correio, em vez de fazê-lo, escondeu-os em caixas sob sua mesa, por motivos completamente inexplicáveis. Isso aconteceu por anos sem que ninguém se desse conta de que houvesse algo errado. Era realmente impossível prever que o empregado deixaria de enviar os formulários. Como infrações tributárias (e negligência) são violações graves, o cassino enfrentou a possibilidade de perder a licença de jogo ou os custos onerosos de uma suspensão. Claramente, o cassino acabou pagando uma multa monstruosa (cujo valor não foi revelado), que foi a saída mais afortunada desse problema."
+    },
+    {
+      "type": "paragraph",
+      "text": "Quarto: houve uma série de outras situações perigosas, como o sequestro da filha do dono do cassino, que fez com que ele, para obter o dinheiro do resgate, violasse as leis de jogos tirando dinheiro do cofre do cassino."
+    },
+    {
+      "type": "paragraph",
+      "text": "Conclusão: um cálculo aproximado mostra que o valor em dólar dos Cisnes Negros, os golpes fora dos modelos previstos e golpes potenciais que acabo de descrever afundam os riscos previstos pelos modelos por um fator próximo de mil para um. O cassino gastou centenas de milhares de dólares em teoria de jogos e em vigilância de alta tecnologia enquanto a maior parte dos riscos vinha de fora de seus modelos."
+    },
+    {
+      "type": "paragraph",
+      "text": "Tudo isso e ainda assim o resto do mundo continua aprendendo sobre incerteza e probabilidade tendo jogos de azar como exemplo."
+    },
+    {
+      "type": "heading",
+      "text": "Encerrando a Parte Um"
+    },
+    {
+      "type": "heading",
+      "text": "O superficial vem à tona"
+    },
+    {
+      "type": "paragraph",
+      "text": "Todos os tópicos da Parte Um são, na verdade, um só. Você pode pensar sobre um assunto durante muito tempo, a ponto de ser possuído por ele. De alguma forma, você tem várias ideias, mas elas não parecem ser explicitamente conectadas; a lógica que as conecta permanece oculta. Mas você sabe bem no fundo que todas elas são a mesma ideia. Enquanto isso, o que Nietzsche chama de bildungsphilisters,** ou filisteus educados, trabalhadores braçais do ramo do pensamento dizem-lhe que você está abrangendo campos diferentes; você responde que essas disciplinas são artificiais e arbitrárias, sem nenhum proveito. Então você diz a eles que é um motorista de limusine e eles o deixam em paz — você se sente melhor porque não se identifica com eles e, portanto, não precisa ser amputado para encaixar-se na cama de Procrustes das disciplinas. Finalmente, um pequeno esforço faz com que veja que tudo era um único problema."
+    },
+    {
+      "type": "paragraph",
+      "text": "Certa noite, eu estava em um coquetel em Munique no apartamento de um ex-historiador da arte que tinha mais livros de arte em sua biblioteca do que eu imaginava que existissem. Eu bebia um Riesling excelente no canto de anglófonos formado espontaneamente no apartamento, na esperança de atingir um estado em que fosse capaz de começar a falar meu alemão fajuto. Um dos pensadores mais perceptivos que conheço, o empresário de computadores Yossi Vardi, pediu-me que resumisse “minha ideia” enquanto ficava em um pé só. Não era muito conveniente ficar em um pé só depois de algumas taças de Riesling perfumado, então falhei no improviso. No dia seguinte, experimentei um episódio de l’esprit de l’escalier.² Pulei da cama com a seguinte ideia: o superficial e o platônico vêm à tona naturalmente. Essa é uma extensão simples do problema do conhecimento. Ela significa simplesmente que um lado da biblioteca de Eco, o que nunca vemos, tem a propriedade de ser ignorado. Esse é também um problema da evidência silenciosa. É por isso que não vemos os Cisnes Negros: preocupamo-nos com os que aconteceram e não com os que podem acontecer mas não acontecem. É por isso que platonificamos, apreciando esquemas conhecidos e o conhecimento bem-organizado — a ponto de ficarmos cegos à realidade. É por isso que caímos no problema da indução, que confirmamos. É por isso que aqueles que “estudam” e saem-se bem na escola têm a tendência de não resistir à falácia lúdica."
+    },
+    {
+      "type": "paragraph",
+      "text": "E é por isso que temos Cisnes Negros e nunca aprendemos com suas ocorrências, porque os que não aconteceram são abstratos demais. Graças a Vardi, eu agora pertencia ao grupo das pessoas que tiveram apenas uma única ideia."
+    },
+    {
+      "type": "paragraph",
+      "text": "Nós amamos o tangível, a confirmação, o palpável, o real, o visível, o concreto, o conhecido, o vívido, o visual, o social, o incrustado, o que é carregado emocionalmente, o saliente, o estereotípico, o emocionante, o teatral, o romantizado, o superficial, o oficial, a verborragia que soa acadêmica (baboseira), o economista gaussiano pomposo, a porcaria matematizada, a pompa, a Académie Française, a Harvard Business School, o Prêmio Nobel, paletós executivos escuros com camisas brancas e gravatas Ferragamo, o discurso emocionante e o lúrido. Acima de tudo, favorecemos o narrado."
+    },
+    {
+      "type": "paragraph",
+      "text": "Infelizmente, não somos fabricados, na edição atual da raça humana, para compreender questões abstratas — precisamos de contexto. Aleatoriedade e incerteza são abstrações. Respeitamos o que aconteceu, ignorando o que poderia ter acontecido. Em outras palavras, somos naturalmente rasos e superficiais — e não sabemos disso. Esse não é um problema psicológico; ele vem da propriedade principal da informação. O lado escuro da lua é mais difícil de ser visto; iluminá-lo despende energia. Da mesma forma, iluminar o não visto despende esforço computacional e mental."
+    },
+    {
+      "type": "heading",
+      "text": "Distância dos primatas"
+    },
+    {
+      "type": "paragraph",
+      "text": "Na história, houve muitas distinções entre formas superiores e inferiores de humanos. Para os gregos, havia os gregos e os bárbaros, aquelas pessoas do Norte que pronunciavam frases amorfas parecidas, ao ouvido ático, com gritos de animais. Para os ingleses, uma forma superior de vida era a do gentleman — contrária à definição de hoje, a vida de um gentleman era praticada por meio do ócio e de um código de comportamento que incluía, além de um conjunto de modos, evitar o trabalho além das necessidades de uma subsistência confortável. Para os nova-iorquinos, existem aqueles que possuem um código postal de Manhattan e aqueles que têm algo como um endereço do Brooklyn, ou, pior ainda, do Queens. Para Nietzsche, em sua fase inicial, havia o apolônico comparado ao dionísico; para o Nietzsche mais conhecido, havia o Übermensch, algo que os leitores interpretam da maneira que lhes convier. Para um estoico moderno, um indivíduo superior adota um sistema dignificado de virtude que determina a elegância no comportamento do indivíduo e a capacidade de separar os resultados dos esforços. Todas essas distinções buscam aumentar a distância entre nós e nossos parentes entre os outros primatas. (Continuo insistindo que, no que diz respeito à tomada de decisões, a distância entre nós e nossos primos peludos é muito menor do que imaginamos.)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Proponho que, caso deseje dar um passo simples em direção a uma forma elevada de vida, tão distante quanto puder dos animais, então pode ser necessário desnarrar, ou seja, desligar a televisão, minimizar o tempo gasto na leitura de jornais e ignorar os blogs. Treine sua capacidade de raciocínio para controlar suas decisões; afaste o Sistema 1 (o sistema heurístico, ou experimental) das decisões importantes. Treine-se para detectar a diferença entre o sensacional e o empírico. Essa insulação da toxicidade do mundo trará um benefício adicional: ela aumentará seu bem-estar. Além disso, tenham em mente o quão superficiais somos com a probabilidade, a maior de todas as noções abstratas. Você não precisa fazer muito mais do que isso para obter uma compreensão mais profunda das coisas ao seu redor. Acima de tudo, aprenda a evitar “entrar em túneis”."
+    },
+    {
+      "type": "paragraph",
+      "text": "Agora, uma ponte para o que está por vir. A cegueira platônica que ilustrei com a história do cassino tem outra manifestação: foco. Ser capaz de focalizar é uma grande virtude se você é relojoeiro, neurocirurgião ou jogador de xadrez. Mas a última coisa que você precisa fazer ao lidar com a incerteza é “focalizar” (você deveria mandar a incerteza focalizar, não nós). O “foco” faz de você um trouxa; ele resulta em problemas de previsão, como veremos na próxima seção. Previsão, não narração, é o verdadeiro teste de nossa compreensão do mundo."
+    },
+    {
+      "type": "heading",
+      "text": "Notas do capítulo"
+    },
+    {
+      "type": "paragraph",
+      "text": "* Meu colega Mark Spitznagel encontrou uma versão marcial da falácia lúdica: a luta competitiva organizada treina o atleta a concentrar-se no jogo e, para não dissipar a concentração, a ignorar a possibilidade do que não é especificamente permitido pelas regras, como chutes na virilha, uma faca surpresa etc. Assim, aqueles que conquistam a medalha de ouro podem ser precisamente os que estarão mais vulneráveis na vida real. Da mesma forma, você vê pessoas com músculos enormes (em camisetas pretas) que podem impressioná-lo no ambiente artificial da academia, mas são incapazes de levantar uma pedra."
+    },
+    {
+      "type": "paragraph",
+      "text": "** A que Nietzsche refere-se por essa expressão são os leitores de jornal com propensão a dogmas e amantes de ópera que possuem uma exposição cosmética à cultura e são superficiais. Aqui estendo o termo ao filisteu que se esconde no mundo acadêmico, que carece de erudição por falta de curiosidade e é extremamente centrado nas próprias ideias."
+    },
+    {
+      "type": "paragraph",
+      "text": "¹ Trocadilho entre “lake Como” e “fake Como”, ou seja, entre “lago Como” e “falso Como”. O lago Como fica na Itália. O lago citado pelo autor é artificial e fica próximo a Las Vegas. (N. do T.)"
+    },
+    {
+      "type": "paragraph",
+      "text": "² A expressão usada pelo autor é staircase wit, equivalente à expressão original francesa l’esprit de l’escalier — literalmente, “espírito da escada”. A expressão original, cunhada por Diderot no livro Paradoxe sur le comédien, aplica-se a situações em que alguém está envolvido em uma discussão e não encontra uma resposta apropriada para algum comentário ou argumento do interlocutor. Ao ir embora (ou seja, descendo a escada), a resposta perfeita, que decidiria a discussão, finalmente vem à sua mente — mas já é tarde demais. (N. do T.)"
+    }
+  ]
+}

@@ -1,40 +1,69 @@
 const STORAGE_KEY = 'leitura.sync.config.v1';
 const STATE_KEY = 'leitura.study.state.v1';
+const DIRTY_KEY = 'leitura.sync.dirty.v1';
 
 const defaultState = () => ({
-  version: 1,
+  version: 2,
   updatedAt: '',
   books: {},
   positions: {},
+  readerPositions: {},
   quizScores: {},
 });
+
+function safeSetItem(key, value) {
+  try { localStorage.setItem(key, value); } catch {}
+}
+
+function safeGetItem(key) {
+  try { return localStorage.getItem(key); } catch { return null; }
+}
+
+function httpErrorMessage(status) {
+  if (status === 401) return 'Token GitHub inválido ou expirado.';
+  if (status === 403) return 'Sem permissão para acessar este Gist. Verifique o escopo Gists.';
+  if (status === 404) return 'Gist não encontrado. Verifique o ID configurado.';
+  return `Erro de sincronização (HTTP ${status}).`;
+}
 
 export class GistSync {
   constructor() {
     this.config = this._loadConfig();
     this.state = this._loadState();
+    this.dirty = safeGetItem(DIRTY_KEY) === '1';
     this.pushTimer = null;
+    this.activeSync = null;
     this.lastSyncAt = 0;
     this.lastError = '';
   }
 
   _loadConfig() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
+    try { return JSON.parse(safeGetItem(STORAGE_KEY) || '{}'); } catch { return {}; }
   }
 
   _saveConfig() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.config));
+    safeSetItem(STORAGE_KEY, JSON.stringify(this.config));
   }
 
   _loadState() {
     try {
-      const parsed = JSON.parse(localStorage.getItem(STATE_KEY) || 'null');
+      const parsed = JSON.parse(safeGetItem(STATE_KEY) || 'null');
       return parsed && typeof parsed === 'object' ? { ...defaultState(), ...parsed } : defaultState();
     } catch { return defaultState(); }
   }
 
   _saveState() {
-    localStorage.setItem(STATE_KEY, JSON.stringify(this.state));
+    safeSetItem(STATE_KEY, JSON.stringify(this.state));
+  }
+
+  _markDirty() {
+    this.dirty = true;
+    safeSetItem(DIRTY_KEY, '1');
+  }
+
+  _clearDirty() {
+    this.dirty = false;
+    safeSetItem(DIRTY_KEY, '0');
   }
 
   applyDefaults({ gistId, gistFile }) {
@@ -44,15 +73,17 @@ export class GistSync {
     if (changed) this._saveConfig();
   }
 
-  checkPairingHash() {
-    const hash = location.hash || '';
-    const match = hash.match(/pair=([A-Za-z0-9_.\-]+)/);
+  checkPairingHash(hashInput = globalThis.location?.hash || '') {
+    const match = String(hashInput).match(/pair=([^&#]+)/);
     if (!match) return false;
-    const token = decodeURIComponent(match[1]).trim();
+    let token = '';
+    try { token = decodeURIComponent(match[1]).trim(); } catch { token = match[1].trim(); }
     if (!token) return false;
     this.config.token = token;
     this._saveConfig();
-    history.replaceState(null, '', location.pathname + location.search + '#library');
+    if (globalThis.history?.replaceState && globalThis.location) {
+      history.replaceState(null, '', location.pathname + location.search + '#library');
+    }
     return true;
   }
 
@@ -72,8 +103,34 @@ export class GistSync {
     this._saveConfig();
   }
 
+  _ensureBookRecord(bookId) {
+    this.state.books ||= {};
+    const rec = this.state.books[bookId] || { completedChapters: [], chapterStates: {}, updatedAt: '' };
+    if (!rec.chapterStates) {
+      rec.chapterStates = {};
+      const fallbackTs = rec.updatedAt || '1970-01-01T00:00:00Z';
+      for (const code of rec.completedChapters || []) {
+        rec.chapterStates[code] = { completed: true, updatedAt: fallbackTs };
+      }
+    }
+    this.state.books[bookId] = rec;
+    return rec;
+  }
+
+  _deriveCompleted(rec) {
+    rec.completedChapters = Object.entries(rec.chapterStates || {})
+      .filter(([, v]) => v?.completed === true)
+      .map(([code]) => code)
+      .sort();
+  }
+
   completedChapters(bookId) {
-    return new Set(this.state.books?.[bookId]?.completedChapters || []);
+    const rec = this.state.books?.[bookId];
+    if (!rec) return new Set();
+    if (rec.chapterStates) {
+      return new Set(Object.entries(rec.chapterStates).filter(([, v]) => v?.completed === true).map(([k]) => k));
+    }
+    return new Set(rec.completedChapters || []);
   }
 
   isChapterCompleted(bookId, chapterCode) {
@@ -81,30 +138,50 @@ export class GistSync {
   }
 
   setChapterCompleted(bookId, chapterCode, completed = true) {
-    this.state.books ||= {};
-    this.state.books[bookId] ||= { completedChapters: [], updatedAt: '' };
-    const set = new Set(this.state.books[bookId].completedChapters || []);
-    if (completed) set.add(chapterCode);
-    else set.delete(chapterCode);
-    this.state.books[bookId].completedChapters = [...set];
-    this.state.books[bookId].updatedAt = new Date().toISOString();
-    this.state.updatedAt = new Date().toISOString();
+    const now = new Date().toISOString();
+    const rec = this._ensureBookRecord(bookId);
+    rec.chapterStates[chapterCode] = { completed: Boolean(completed), updatedAt: now };
+    this._deriveCompleted(rec);
+    rec.updatedAt = now;
+    this.state.updatedAt = now;
     this._saveState();
-    this.schedulePush();
+    this._markDirty();
+    this.scheduleSync(500);
   }
 
   savePosition(bookId, { trackIndex, chapterCode, position, duration }) {
+    const now = new Date().toISOString();
     this.state.positions ||= {};
     this.state.positions[bookId] = {
       trackIndex: Number(trackIndex) || 0,
       chapterCode: chapterCode || '',
       position: Math.round((Number(position) || 0) * 10) / 10,
       duration: Math.round((Number(duration) || 0) * 10) / 10,
-      updatedAt: new Date().toISOString(),
+      updatedAt: now,
     };
-    this.state.updatedAt = new Date().toISOString();
+    this.state.updatedAt = now;
     this._saveState();
-    this.schedulePush(2500);
+    this._markDirty();
+    this.scheduleSync(3000);
+  }
+
+  getReaderPosition(bookId, chapterCode) {
+    return this.state.readerPositions?.[bookId]?.[chapterCode] || null;
+  }
+
+  saveReaderPosition(bookId, chapterCode, { ratio, blockIndex }) {
+    const now = new Date().toISOString();
+    this.state.readerPositions ||= {};
+    this.state.readerPositions[bookId] ||= {};
+    this.state.readerPositions[bookId][chapterCode] = {
+      ratio: Math.max(0, Math.min(1, Math.round((Number(ratio) || 0) * 1000) / 1000)),
+      blockIndex: Math.max(0, Math.floor(Number(blockIndex) || 0)),
+      updatedAt: now,
+    };
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this.scheduleSync(4000);
   }
 
   getQuizScore(bookId, chapterCode) {
@@ -112,44 +189,73 @@ export class GistSync {
   }
 
   saveQuizScore(bookId, chapterCode, { score, total }) {
+    const now = new Date().toISOString();
     this.state.quizScores ||= {};
     this.state.quizScores[bookId] ||= {};
-    this.state.quizScores[bookId][chapterCode] = {
-      score,
-      total,
-      completedAt: new Date().toISOString(),
-    };
-    this.state.updatedAt = new Date().toISOString();
+    this.state.quizScores[bookId][chapterCode] = { score, total, completedAt: now };
+    this.state.updatedAt = now;
     this._saveState();
-    this.schedulePush(800);
+    this._markDirty();
+    this.scheduleSync(800);
   }
 
   _mergeRemote(remote) {
     if (!remote || typeof remote !== 'object') return;
     const merged = {
-      version: 1,
-      updatedAt: remote.updatedAt || this.state.updatedAt || new Date().toISOString(),
-      books: { ...(this.state.books || {}) },
+      version: 2,
+      updatedAt: this.state.updatedAt || remote.updatedAt || new Date().toISOString(),
+      books: {},
       positions: { ...(this.state.positions || {}) },
-      quizScores: { ...(this.state.quizScores || {}) },
+      readerPositions: JSON.parse(JSON.stringify(this.state.readerPositions || {})),
+      quizScores: JSON.parse(JSON.stringify(this.state.quizScores || {})),
     };
-    for (const [bookId, rBook] of Object.entries(remote.books || {})) {
-      const lBook = merged.books[bookId] || { completedChapters: [], updatedAt: '' };
-      const rTime = Date.parse(rBook.updatedAt || '') || 0;
-      const lTime = Date.parse(lBook.updatedAt || '') || 0;
-      if (rTime > lTime) {
-        merged.books[bookId] = { ...rBook, completedChapters: [...new Set(rBook.completedChapters || [])] };
-      } else {
-        const union = [...new Set([...(lBook.completedChapters || []), ...(rBook.completedChapters || [])])];
-        merged.books[bookId] = { ...lBook, completedChapters: union };
+
+    const allBookIds = new Set([...Object.keys(this.state.books || {}), ...Object.keys(remote.books || {})]);
+    for (const bookId of allBookIds) {
+      const localRec = this.state.books?.[bookId];
+      const remoteRec = remote.books?.[bookId];
+      const localStates = this._normalizeChapterStates(localRec);
+      const remoteStates = this._normalizeChapterStates(remoteRec);
+      const combined = {};
+      const codes = new Set([...Object.keys(localStates), ...Object.keys(remoteStates)]);
+      for (const code of codes) {
+        const l = localStates[code];
+        const r = remoteStates[code];
+        if (!l) combined[code] = r;
+        else if (!r) combined[code] = l;
+        else {
+          const lt = Date.parse(l.updatedAt || '') || 0;
+          const rt = Date.parse(r.updatedAt || '') || 0;
+          combined[code] = rt > lt ? r : l;
+        }
       }
+      const maxTs = Math.max(Date.parse(localRec?.updatedAt || '') || 0, Date.parse(remoteRec?.updatedAt || '') || 0);
+      const bookEntry = {
+        chapterStates: combined,
+        completedChapters: [],
+        updatedAt: maxTs ? new Date(maxTs).toISOString() : '',
+      };
+      this._deriveCompleted(bookEntry);
+      merged.books[bookId] = bookEntry;
     }
+
     for (const [bookId, rPos] of Object.entries(remote.positions || {})) {
       const lPos = merged.positions[bookId];
       if (!lPos || (Date.parse(rPos.updatedAt || '') || 0) > (Date.parse(lPos.updatedAt || '') || 0)) {
         merged.positions[bookId] = rPos;
       }
     }
+
+    for (const [bookId, rChapters] of Object.entries(remote.readerPositions || {})) {
+      merged.readerPositions[bookId] ||= {};
+      for (const [code, rPos] of Object.entries(rChapters || {})) {
+        const lPos = merged.readerPositions[bookId][code];
+        if (!lPos || (Date.parse(rPos.updatedAt || '') || 0) > (Date.parse(lPos.updatedAt || '') || 0)) {
+          merged.readerPositions[bookId][code] = rPos;
+        }
+      }
+    }
+
     for (const [bookId, rScores] of Object.entries(remote.quizScores || {})) {
       merged.quizScores[bookId] ||= {};
       for (const [code, rScore] of Object.entries(rScores || {})) {
@@ -159,12 +265,30 @@ export class GistSync {
         }
       }
     }
+
     this.state = merged;
     this._saveState();
   }
 
+  _normalizeChapterStates(rec) {
+    if (!rec) return {};
+    if (rec.chapterStates && typeof rec.chapterStates === 'object') return { ...rec.chapterStates };
+    const fallbackTs = rec.updatedAt || '1970-01-01T00:00:00Z';
+    const out = {};
+    for (const code of rec.completedChapters || []) {
+      out[code] = { completed: true, updatedAt: fallbackTs };
+    }
+    return out;
+  }
+
+  scheduleSync(delayMs = 800) {
+    if (!this.isConfigured()) return;
+    clearTimeout(this.pushTimer);
+    this.pushTimer = setTimeout(() => { void this.sync(); }, delayMs);
+  }
+
   async pull() {
-    if (!this.isConfigured() || !navigator.onLine) return false;
+    if (!this.isConfigured() || (globalThis.navigator && !navigator.onLine)) return false;
     try {
       const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(this.config.gistId)}`, {
         headers: {
@@ -173,30 +297,25 @@ export class GistSync {
         },
         cache: 'no-store',
       });
-      if (!res.ok) throw new Error(`GitHub Gist HTTP ${res.status}`);
+      if (!res.ok) throw new Error(httpErrorMessage(res.status));
       const gist = await res.json();
       const fileName = this.config.gistFile || 'leitura-progress.json';
       const file = gist.files?.[fileName] || Object.values(gist.files || {})[0];
-      if (file?.content) {
-        this._mergeRemote(JSON.parse(file.content));
-      }
+      if (file?.content) this._mergeRemote(JSON.parse(file.content));
       this.lastSyncAt = Date.now();
       this.lastError = '';
       return true;
     } catch (err) {
-      this.lastError = err.message || 'Erro ao ler progresso do Gist.';
+      this.lastError = err.message || 'Erro ao ler progresso.';
       return false;
     }
   }
 
-  schedulePush(delayMs = 500) {
-    if (!this.isConfigured()) return;
-    clearTimeout(this.pushTimer);
-    this.pushTimer = setTimeout(() => { void this.push(); }, delayMs);
-  }
-
   async push() {
-    if (!this.isConfigured() || !navigator.onLine) return false;
+    if (!this.isConfigured() || (globalThis.navigator && !navigator.onLine)) {
+      this._markDirty();
+      return false;
+    }
     try {
       const fileName = this.config.gistFile || 'leitura-progress.json';
       const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(this.config.gistId)}`, {
@@ -207,20 +326,30 @@ export class GistSync {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          files: {
-            [fileName]: {
-              content: JSON.stringify(this.state, null, 2),
-            },
-          },
+          files: { [fileName]: { content: JSON.stringify(this.state, null, 2) } },
         }),
       });
-      if (!res.ok) throw new Error(`GitHub Gist HTTP ${res.status}`);
+      if (!res.ok) throw new Error(httpErrorMessage(res.status));
+      this._clearDirty();
       this.lastSyncAt = Date.now();
       this.lastError = '';
       return true;
     } catch (err) {
-      this.lastError = err.message || 'Erro ao salvar progresso no Gist.';
+      this._markDirty();
+      this.lastError = err.message || 'Erro ao salvar progresso.';
       return false;
     }
+  }
+
+  async sync({ forcePush = false } = {}) {
+    if (!this.isConfigured() || (globalThis.navigator && !navigator.onLine)) return false;
+    if (this.activeSync) return this.activeSync;
+    this.activeSync = (async () => {
+      const pulled = await this.pull();
+      if (!pulled) return false;
+      if (this.dirty || forcePush) return await this.push();
+      return true;
+    })().finally(() => { this.activeSync = null; });
+    return this.activeSync;
   }
 }

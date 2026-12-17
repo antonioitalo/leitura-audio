@@ -1,28 +1,42 @@
 importScripts('js/background-downloads-sw.js');
-const SHELL_CACHE = 'leitura-shell-v1';
+const SHELL_CACHE = 'leitura-shell-v5';
 const MEDIA_CACHE = 'folio-media-v1';
-const DATA_CACHE = 'leitura-data-v1';
+const DATA_CACHE = 'leitura-data-v2';
 const ROOT = new URL(self.registration.scope);
 const SHELL = [
-  './', 'index.html', 'css/app.css', 'css/dark.css', 'css/study.css', 'js/theme.js',
-  'js/app.js', 'js/notebooklm-catalog.js', 'js/gist-sync.js', 'js/study.js',
-  'js/portrait.js', 'js/book-sheet.js', 'js/player.js', 'js/db.js', 'js/downloads.js',
-  'js/utils.js', 'js/servers.js', 'js/background-downloads-sw.js', 'manifest.webmanifest',
+  './', 'index.html', 'manifest.webmanifest',
+  'css/app.css', 'css/dark.css', 'css/study.css', 'css/reader.css',
+  'js/theme.js', 'js/app.js', 'js/notebooklm-catalog.js', 'js/gist-sync.js',
+  'js/study.js', 'js/reader.js', 'js/portrait.js', 'js/book-sheet.js',
+  'js/player.js', 'js/db.js', 'js/downloads.js', 'js/utils.js',
+  'js/servers.js', 'js/background-downloads-sw.js',
   'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable.png',
+  'assets/fonts/inter-latin.woff2', 'assets/fonts/literata-latin.woff2',
 ];
 const SHELL_URLS = new Set(SHELL.map(path => new URL(path, ROOT).href));
+
+// Short-lived in-memory blob cache for smooth Range seeking without re-reading 37 MB from disk on every seek.
+let activeBlobUrl = '';
+let activeBlob = null;
+let activeBlobTimer = null;
+
+function rememberBlob(url, blob) {
+  activeBlobUrl = url;
+  activeBlob = blob;
+  clearTimeout(activeBlobTimer);
+  activeBlobTimer = setTimeout(() => { activeBlobUrl = ''; activeBlob = null; }, 90000);
+}
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    await Promise.allSettled(SHELL.map(async path => {
+    await Promise.all(SHELL.map(async path => {
       const url = new URL(path, ROOT);
       const response = await fetch(new Request(url, { cache: 'reload' }));
-      if (response.ok) await cache.put(url, response);
+      if (!response.ok) throw new Error(`Falha ao cachear ${path} (${response.status})`);
+      await cache.put(url, response);
     }));
-    for (const client of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) {
-      client.postMessage({ type: 'UPDATE_AVAILABLE' });
-    }
+    await self.skipWaiting();
   })());
 });
 
@@ -32,26 +46,31 @@ self.addEventListener('activate', event => {
       if ((name.startsWith('folio-shell-') || name.startsWith('leitura-shell-')) && name !== SHELL_CACHE) {
         await caches.delete(name);
       }
+      if (name === 'leitura-data-v1') await caches.delete(name);
     }
     await self.clients.claim();
-    for (const client of await self.clients.matchAll({ type: 'window' })) client.postMessage({ type: 'OFFLINE_READY' });
   })());
 });
 
 self.addEventListener('message', event => {
   if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
-  if (event.data?.type === 'BACKGROUND_FETCH_CAPABILITY') event.ports[0]?.postMessage({ backgroundDownloads: true });
+  if (event.data?.type === 'BACKGROUND_FETCH_CAPABILITY') event.ports[0]?.postMessage({ backgroundDownloads: false });
 });
 
 async function offlineMedia(request) {
   const cache = await caches.open(MEDIA_CACHE);
   const response = await cache.match(request.url);
-  if (!response) return new Response('Arquivo não baixado. Baixe o livro antes de ouvir offline.', { status: 404 });
+  if (!response) return new Response('Arquivo não baixado.', { status: 404 });
   const headers = new Headers(response.headers);
   headers.set('Accept-Ranges', 'bytes');
   const range = request.headers.get('Range');
   if (!range) return request.method === 'HEAD' ? new Response(null, { status: 200, headers }) : response;
-  const blob = await response.blob();
+
+  let blob = activeBlobUrl === request.url && activeBlob ? activeBlob : null;
+  if (!blob) {
+    blob = await response.blob();
+    rememberBlob(request.url, blob);
+  }
   const size = blob.size;
   const match = /^bytes=(\d*)-(\d*)$/i.exec(range.trim());
   let start, end;
@@ -74,6 +93,27 @@ async function offlineMedia(request) {
   return new Response(request.method === 'HEAD' ? null : blob.slice(start, end + 1), { status: 206, headers });
 }
 
+async function networkFirstWithTimeout(request, cacheName, timeoutMs = 6000) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(request, { signal: controller.signal });
+    clearTimeout(timer);
+    if (res.ok) {
+      await cache.put(request, res.clone());
+      return res;
+    }
+    if (cached) return cached;
+    return res;
+  } catch {
+    clearTimeout(timer);
+    if (cached) return cached;
+    return new Response('Offline', { status: 503 });
+  }
+}
+
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
@@ -87,26 +127,20 @@ self.addEventListener('fetch', event => {
   }
   if (request.method !== 'GET') return;
 
-  // Network-first for dynamic catalog and chapter study JSON
   if (path.startsWith('data/') || path.startsWith('chapters/') || path.startsWith('assets/covers/')) {
-    event.respondWith((async () => {
-      const cache = await caches.open(DATA_CACHE);
-      try {
-        const res = await fetch(request);
-        if (res.ok) await cache.put(request, res.clone());
-        return res;
-      } catch {
-        return (await cache.match(request)) || new Response('Offline', { status: 503 });
-      }
-    })());
+    event.respondWith(networkFirstWithTimeout(request, DATA_CACHE, 6000));
     return;
   }
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request);
-        if (response.ok) return response;
+        const res = await fetch(request);
+        if (res.ok) {
+          const cache = await caches.open(SHELL_CACHE);
+          await cache.put(new URL('index.html', ROOT), res.clone());
+          return res;
+        }
       } catch {}
       return (await caches.match(new URL('index.html', ROOT))) || new Response('Abra online uma vez para preparar o modo offline.', { status: 503 });
     })());
@@ -120,12 +154,12 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => {
       const cached = await caches.match(cleanURL);
       if (cached) return cached;
-      const response = await fetch(request);
-      if (response.ok) {
+      const res = await fetch(request);
+      if (res.ok) {
         const cache = await caches.open(SHELL_CACHE);
-        await cache.put(cleanURL, response.clone());
+        await cache.put(cleanURL, res.clone());
       }
-      return response;
+      return res;
     })());
   }
 });
