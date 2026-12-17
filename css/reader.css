@@ -497,7 +497,7 @@
 .ann-visual img {
   width: 100%;
   height: auto;
-  max-height: 220px;
+  max-height: 175px;
   object-fit: cover;
   border-radius: 12px;
   background: var(--surface-subtle);
@@ -511,8 +511,14 @@
 .ann-visual.is-portrait img {
   width: auto;
   max-width: 100%;
-  max-height: 220px;
+  max-height: 185px;
   object-fit: contain;
+}
+@media (min-width: 900px) {
+  .ann-visual img,
+  .ann-visual.is-portrait img {
+    max-height: 230px;
+  }
 }
 .ann-visual.is-chart img {
   object-fit: contain;

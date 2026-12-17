@@ -3,20 +3,20 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 10px;
 }
 .review-switch {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4px;
   background: var(--surface-subtle);
-  padding: 4px;
+  padding: 3px;
   border-radius: 12px;
   flex: 1;
 }
 .review-switch button {
-  min-height: 44px;
+  min-height: 38px;
   border-radius: 9px;
   font-size: 13px;
   font-weight: 500;
@@ -34,7 +34,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 .review-counter-row .review-counter { margin-bottom: 0; }
 .review-nav {
@@ -43,28 +43,34 @@
   gap: 2px;
 }
 .review-nav .icon-button {
-  min-width: 44px;
-  min-height: 44px;
+  min-width: 38px;
+  min-height: 38px;
 }
 .review-counter {
   font-size: 12px;
   font-weight: 600;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   text-align: right;
+}
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .review-card {
   background: var(--surface);
-  border-radius: 20px;
-  padding: 20px;
+  border-radius: 18px;
+  padding: 15px 16px;
   box-shadow: var(--shadow-sm);
-  min-height: 280px;
+  min-height: 220px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 10px;
+  animation: cardEnter 180ms var(--ease-out);
 }
 .rc-meta {
   display: flex;
@@ -100,8 +106,8 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 14px;
-  padding: 8px 0;
+  gap: 10px;
+  padding: 4px 0;
 }
 .rc-type {
   font-size: 12px;
@@ -159,20 +165,25 @@
 }
 
 .review-actions {
+  position: sticky;
+  bottom: calc(var(--bottom-h) + 8px);
+  z-index: 15;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
-  margin-top: 16px;
+  margin-top: 12px;
+  padding: 8px 0 4px;
+  background: linear-gradient(to top, var(--bg) 78%, transparent);
 }
 .review-btn-reveal {
   grid-column: 1 / -1;
-  min-height: 54px;
+  min-height: 50px;
   border-radius: 14px;
   font-size: 15px;
 }
 .review-btn-again,
 .review-btn-good {
-  min-height: 58px;
+  min-height: 52px;
   border-radius: 14px;
   flex-direction: column;
   gap: 2px;
@@ -254,17 +265,18 @@
   margin: 0;
 }
 .rc-explain {
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 13px;
+  line-height: 1.48;
   color: var(--ink);
   background: var(--accent-tint);
-  padding: 12px 14px;
-  border-radius: 12px;
-  margin: 4px 0 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  padding: 9px 12px;
+  border-radius: 11px;
+  margin: 0;
 }
 .rc-explain.is-miss {
-  background: var(--surface-subtle);
-  border-left: 3px solid #D96B52;
+  background: color-mix(in srgb, #D96B52 12%, var(--surface));
+  border-color: color-mix(in srgb, #D96B52 30%, transparent);
 }
 
 /* Real physical map container with exact uncropped Web Mercator interactive pins */
@@ -284,9 +296,14 @@
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 360px;
+  max-height: 220px;
   object-fit: contain;
   border-radius: 14px;
+}
+@media (min-width: 900px) {
+  .review-card { padding: 20px; gap: 16px; }
+  .review-actions { position: static; background: none; padding: 0; margin-top: 16px; }
+  .drill-map img { max-height: 360px; }
 }
 html[data-theme="dark"] .drill-map img {
   filter: brightness(0.84) contrast(1.06) saturate(0.92);
@@ -411,19 +428,19 @@ html[data-theme="dark"] .drill-map img {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 240px;
+  max-height: 175px;
   object-fit: contain;
 }
 .drill-media.is-portrait {
   display: flex;
   justify-content: center;
   background: var(--surface-subtle);
-  padding: 8px;
+  padding: 6px;
 }
 .drill-media.is-portrait img {
   width: auto;
   max-width: 100%;
-  max-height: 225px;
+  max-height: 175px;
   border-radius: 10px;
   object-fit: contain;
 }
@@ -434,7 +451,7 @@ html[data-theme="dark"] .drill-map img {
 .drill-media.is-chart img {
   width: 100%;
   object-fit: contain;
-  max-height: 260px;
+  max-height: 190px;
 }
 @media (min-width: 900px) {
   .drill-media img { max-height: 300px; }
@@ -446,12 +463,12 @@ html[data-theme="dark"] .drill-map img {
 .drill-options {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 8px;
+  gap: 7px;
 }
 .drill-opt {
   width: 100%;
-  min-height: 48px;
-  padding: 10px 14px;
+  min-height: 44px;
+  padding: 8px 13px;
   border-radius: 12px;
   text-align: left;
   font-size: 14px;

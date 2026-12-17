@@ -678,11 +678,17 @@ h1 {
   margin: 0;
 }
 .modal-actions {
-  margin-top: 20px;
+  position: sticky;
+  bottom: 0;
+  margin: 14px 0 -8px;
+  padding: 12px 0 8px;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
   display: flex;
   justify-content: flex-end;
   gap: 10px;
   flex-wrap: wrap;
+  z-index: 4;
 }
 
 /* ================= BOOK DETAIL SHEET ================= */
@@ -1270,11 +1276,11 @@ select {
 .toasts,
 .toasts:popover-open {
   position: fixed;
-  inset: auto 0 calc(var(--bottom-h) + 84px);
+  inset: calc(12px + env(safe-area-inset-top, 0px)) 16px auto;
   margin: 0 auto;
-  padding: 0 16px;
-  width: 100%;
-  max-width: 540px;
+  padding: 0;
+  width: calc(100% - 32px);
+  max-width: 440px;
   border: 0;
   outline: 0;
   background: transparent;
@@ -1312,6 +1318,46 @@ select {
   min-height: 44px;
   padding: 0 10px;
   flex-shrink: 0;
+}
+
+/* ================= TACTILE POLISH & THEMED BROWSER SURFACES ================= */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+::selection {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  color: inherit;
+}
+input, textarea {
+  caret-color: var(--accent);
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+.button,
+.play-button,
+.drill-opt,
+.review-btn-again,
+.review-btn-good,
+.summary-part-pill,
+.filter-chips button,
+.bottom-tabs > button {
+  transition: transform 130ms cubic-bezier(0.22, 1, 0.36, 1), background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.button:active:not(:disabled),
+.play-button:active:not(:disabled),
+.drill-opt:active:not(:disabled),
+.review-btn-again:active:not(:disabled),
+.review-btn-good:active:not(:disabled),
+.summary-part-pill:active {
+  transform: scale(0.975);
+}
+@keyframes sheetUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.modal[open] {
+  animation: sheetUp 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

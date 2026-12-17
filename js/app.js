@@ -11,6 +11,7 @@ import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './revi
 import { BookReader, renderRichText } from './reader.js';
 import { lookupWord } from './dictionary.js';
 import { ReadingTelemetry, formatStudyTime, computeStreak, last7DaysActivity, todayKey } from './telemetry.js';
+import { haptics } from './haptics.js';
 import Panzoom from './vendor/panzoom.mjs';
 import { tinykeys } from './vendor/tinykeys.mjs';
 
@@ -721,9 +722,34 @@ function bindSummaryPanzoom() {
     pz.zoomWithWheel(ev);
   }, { passive: false });
   el.addEventListener('dblclick', () => {
+    haptics.tap();
     if (pz.getScale() > 1.15) pz.reset({ animate: true });
     else pz.zoom(2.1, { animate: true });
   });
+  // Native 1-thumb horizontal swipe between Mind Map parts when not zoomed in
+  let swipeX = null;
+  let swipeY = null;
+  stage.addEventListener('touchstart', ev => {
+    if (ev.touches.length !== 1 || pz.getScale() > 1.05) { swipeX = null; return; }
+    swipeX = ev.touches[0].clientX;
+    swipeY = ev.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', ev => {
+    if (swipeX == null || !summaryModalState || summaryModalState.slides.length < 2) return;
+    const t = ev.changedTouches?.[0];
+    if (!t) return;
+    const dx = t.clientX - swipeX;
+    const dy = t.clientY - swipeY;
+    swipeX = null;
+    if (Math.abs(dx) < 54 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+    const targetIdx = summaryModalState.idx + (dx < 0 ? 1 : -1);
+    if (targetIdx < 0 || targetIdx >= summaryModalState.slides.length) {
+      haptics.boundary();
+    } else {
+      haptics.tap();
+      updateSummaryModalInPlace(targetIdx);
+    }
+  }, { passive: true });
 }
 
 function updateSummaryModalInPlace(newIdx) {
@@ -1075,6 +1101,9 @@ function renderSettings() {
       <label class="setting-line">Modo escuro
         <input type="checkbox" role="switch" data-setting="darkMode" ${settings.darkMode ? 'checked' : ''}>
       </label>
+      <label class="setting-line">Vibração tátil
+        <input type="checkbox" role="switch" data-setting="haptics" ${settings.haptics !== false ? 'checked' : ''}>
+      </label>
       <div class="app-settings-actions">
         <button class="button secondary" data-act="refresh-catalog">${I('refresh')} Atualizar</button>
         <button class="button outline" data-act="check-update">Versão</button>
@@ -1144,6 +1173,7 @@ function render() {
 }
 
 function navigate(target) {
+  haptics.tap();
   const hadOverlay = reader.isOpen || modal.open || ['modal', 'reader'].includes(history.state?.layer);
   if (reader.isOpen) { telemetry.onReaderClose(); reader.close(); }
   if (modal.open) { modalReturn = null; modal.close(); }
@@ -1482,6 +1512,7 @@ async function saveSettings() {
   settings.id = 'preferences';
   await db.put('settings', settings);
   Object.assign(player.settings, settings);
+  haptics.setEnabled(settings.haptics !== false);
   window.FolioTheme?.apply(settings.darkMode === true);
 }
 
@@ -1709,24 +1740,26 @@ $('#reader').addEventListener('click', async event => {
     } else if (act === 'done') {
       const done = !gistSync.isChapterCompleted(reader.book.id, reader.chapter.code);
       gistSync.setChapterCompleted(reader.book.id, reader.chapter.code, done);
-      if (done) reader.markAllChapterConceptsPassed();
+      if (done) { reader.markAllChapterConceptsPassed(); haptics.success(); } else { haptics.tap(); }
       reader.refreshDoneButton();
       toast(done ? 'Capítulo concluído.' : 'Marcado como pendente.');
     } else if (act === 'next') {
+      haptics.tap();
       reader.flushBeforeSwitch();
       telemetry.onReaderClose();
       await openReaderView(reader.book.id, btn.dataset.chapter, { pushHistory: false });
     } else if (act === 'hl-define') {
+      haptics.tap();
       const word = reader.pendingSelection?.quote;
       try { window.getSelection?.()?.removeAllRanges(); } catch {}
       reader._hideSelectionBar();
       if (word) void showDictionarySheet(word);
     } else if (act === 'hl-save') {
       const saved = reader.savePendingHighlight({ isCard: false });
-      if (saved) toast('Grifo salvo.');
+      if (saved) { haptics.select(); toast('Grifo salvo.'); }
     } else if (act === 'hl-card') {
       const saved = reader.savePendingHighlight({ isCard: true });
-      if (saved) toast('Card criado na revisão.');
+      if (saved) { haptics.success(); toast('Card criado na revisão.'); }
     }
   } catch (err) {
     toast(err.message || 'Erro no leitor.', true);
@@ -1758,13 +1791,13 @@ document.addEventListener('click', async event => {
         if (b && ch) await openReaderView(b.id, ch);
         break;
       }
-      case 'reader-font': settings.readerFontSize = Number(value); await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
-      case 'reader-theme': settings.readerTheme = value; await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
-      case 'reader-spacing': settings.readerLineHeight = Number(value); await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
-      case 'reader-guides': settings.readerGuides = value === '1'; await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
-      case 'toggle': await player.toggle(); break;
-      case 'back': await player.skip(-15); break;
-      case 'forward': await player.skip(30); break;
+      case 'reader-font': haptics.tap(); settings.readerFontSize = Number(value); await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
+      case 'reader-theme': haptics.tap(); settings.readerTheme = value; await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
+      case 'reader-spacing': haptics.tap(); settings.readerLineHeight = Number(value); await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
+      case 'reader-guides': haptics.tap(); settings.readerGuides = value === '1'; await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
+      case 'toggle': haptics.tap(); await player.toggle(); break;
+      case 'back': haptics.tap(); await player.skip(-15); break;
+      case 'forward': haptics.tap(); await player.skip(30); break;
       case 'prev-chapter': await player.chapter(-1); break;
       case 'next-chapter': await player.chapter(1); break;
       case 'now-playing': showNowPlaying(); break;
@@ -1790,11 +1823,13 @@ document.addEventListener('click', async event => {
       }
       case 'summary-step': {
         if (!summaryModalState) break;
+        haptics.tap();
         updateSummaryModalInPlace(summaryModalState.idx + (Number(value) || 0));
         break;
       }
       case 'summary-goto': {
         if (!summaryModalState) break;
+        haptics.tap();
         updateSummaryModalInPlace(Number(index) || 0);
         break;
       }
@@ -1878,6 +1913,7 @@ document.addEventListener('click', async event => {
         drawReviewView();
         break;
       case 'review-reveal':
+        haptics.tap();
         reviewState.revealed = true;
         drawReviewView();
         break;
@@ -1886,9 +1922,13 @@ document.addEventListener('click', async event => {
         reviewState.picked = value;
         reviewState.revealed = true;
         drawReviewView();
+        if (content.querySelector('.rc-explain.is-miss')) haptics.softWarn();
+        else haptics.success();
         break;
       case 'review-grade': {
         const remembered = value === '1';
+        if (remembered) haptics.success();
+        else haptics.softWarn();
         const saved = gistSync.getFsrsMap()[cardId] || null;
         const next = gradeCard(saved, remembered);
         gistSync.saveFsrsCard(cardId, next);
@@ -1920,6 +1960,7 @@ document.addEventListener('click', async event => {
       case 'open-concept-sheet': showConceptDetailSheet(id); break;
       case 'concept-filter': conceptFilter = value; renderConcepts(); break;
       case 'save-concept-card': {
+        haptics.success();
         gistSync.saveConceptState(id, {
           status: 'learning',
           isCard: true,
@@ -1933,6 +1974,7 @@ document.addEventListener('click', async event => {
         break;
       }
       case 'mark-concept-known': {
+        haptics.tap();
         gistSync.saveConceptState(id, {
           status: 'known',
           isCard: false,
@@ -2315,8 +2357,9 @@ async function reloadState() {
   progress = new Map(savedProgress.map(p => [p.id, p]));
   bookmarks = savedBookmarks;
   historyList = savedHistory;
-  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, readerFontSize: 18.5, readerLineHeight: 1.72, readerGuides: true, ...savedSettings };
+  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, haptics: true, readerFontSize: 18.5, readerLineHeight: 1.72, readerGuides: true, ...savedSettings };
   Object.assign(player.settings, settings);
+  haptics.setEnabled(settings.haptics !== false);
   window.FolioTheme?.apply(settings.darkMode === true);
   downloadRecords = new Map(savedDownloads.map(d => [d.id, d]));
 }

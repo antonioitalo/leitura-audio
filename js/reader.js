@@ -1,6 +1,7 @@
 import { escapeHTML as e } from './utils.js';
 import { fetchChapterText, fetchChapterAnnotations, chapterShortLabel } from './notebooklm-catalog.js';
 import { computePosition, flip, shift, offset } from './vendor/floating-ui-dom.mjs';
+import { haptics } from './haptics.js';
 
 const THEME_BAR = {
   paper: '#F7F6F2',
@@ -761,6 +762,7 @@ export class BookReader {
       if (fnBtn?.dataset.fnId) {
         ev.stopPropagation();
         clearTimeout(this.tapTimer);
+        haptics.select();
         this.onFootnoteTap?.(fnBtn.dataset.fnId);
         return;
       }
@@ -782,12 +784,14 @@ export class BookReader {
       const mark = ev.target.closest('mark.reader-hl');
       if (mark?.dataset.hlId) {
         clearTimeout(this.tapTimer);
+        haptics.select();
         this.onHighlightTap?.(mark.dataset.hlId);
         return;
       }
       const term = ev.target.closest('span.reader-term');
       if (term?.dataset.termId && this.prefs.guides) {
         clearTimeout(this.tapTimer);
+        haptics.select();
         this.onAnnotationTap?.(term.dataset.termId);
         return;
       }
@@ -959,14 +963,15 @@ export class BookReader {
     if (!this.scrollEl || !this.loaded) return;
     const st = this.scrollEl.scrollTop;
     const delta = st - this.lastScrollTop;
+    const ratio = this._updateProgressUI();
     if (!this._isDesktopPointer()) {
-      if (st < 40) this.root.classList.remove('chrome-hidden');
+      // Always reveal topbar & bottombar at top OR end of chapter so Back/Chapters/Aa are 1 tap away
+      if (st < 40 || ratio >= 0.94) this.root.classList.remove('chrome-hidden');
       else if (delta > 18) this.root.classList.add('chrome-hidden');
       else if (delta < -14) this.root.classList.remove('chrome-hidden');
     }
     this.lastScrollTop = st;
 
-    this._updateProgressUI();
     clearTimeout(this.saveTimer);
     this.saveTimer = setTimeout(() => this._persistNow(), 450);
   }
