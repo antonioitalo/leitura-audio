@@ -1,7 +1,7 @@
 importScripts('js/background-downloads-sw.js');
-const SHELL_CACHE = 'leitura-shell-v12';
+const SHELL_CACHE = 'leitura-shell-v14';
 const MEDIA_CACHE = 'folio-media-v1';
-const DATA_CACHE = 'leitura-data-v2';
+const DATA_CACHE = 'leitura-data-v3';
 const ROOT = new URL(self.registration.scope);
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
@@ -47,7 +47,7 @@ self.addEventListener('activate', event => {
       if ((name.startsWith('folio-shell-') || name.startsWith('leitura-shell-')) && name !== SHELL_CACHE) {
         await caches.delete(name);
       }
-      if (name === 'leitura-data-v1') await caches.delete(name);
+      if (name.startsWith('leitura-data-') && name !== DATA_CACHE) await caches.delete(name);
     }
     await self.clients.claim();
   })());
@@ -153,13 +153,11 @@ self.addEventListener('fetch', event => {
   cleanURL.hash = '';
   if (SHELL_URLS.has(cleanURL.href)) {
     event.respondWith((async () => {
-      const cached = await caches.match(cleanURL);
+      const cache = await caches.open(SHELL_CACHE);
+      const cached = await cache.match(cleanURL);
       if (cached) return cached;
       const res = await fetch(request);
-      if (res.ok) {
-        const cache = await caches.open(SHELL_CACHE);
-        await cache.put(cleanURL, res.clone());
-      }
+      if (res.ok) await cache.put(cleanURL, res.clone());
       return res;
     })());
   }

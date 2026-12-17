@@ -1406,7 +1406,15 @@ async function updateWakeLock() {
 async function prepareWorker() {
   if (!('serviceWorker' in navigator)) return;
   try {
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloading) return;
+      reloading = true;
+      player.persist().finally(() => location.reload());
+    });
     workerRegistration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+    workerRegistration.update().catch(() => {});
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller) {
       await new Promise(resolve => {
