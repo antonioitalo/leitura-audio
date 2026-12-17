@@ -1890,10 +1890,13 @@ function networkState({ sync = true } = {}) {
   }
 }
 
-async function syncFromCatalog({ quiet = false } = {}) {
+async function syncFromCatalog({ quiet = false, fresh = false } = {}) {
   const [conceptsData, catalog] = await Promise.all([
     fetchConceptsCatalog().catch(() => null),
-    fetchLibraryCatalog(),
+    fetchLibraryCatalog({
+      forceNetwork: fresh,
+      onFresh: () => { if (!fresh) void syncFromCatalog({ quiet: true, fresh: true }).catch(() => {}); },
+    }),
   ]);
   if (conceptsData?.concepts) {
     conceptMap = new Map(conceptsData.concepts.map(c => [c.id, c]));
