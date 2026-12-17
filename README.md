@@ -1,16 +1,17 @@
 # Leitura
 
-Biblioteca pessoal PWA de audiobooks comentados com estudo ativo, gerada via NotebookLM e sincronizada via GitHub Gist privado.
+Biblioteca pessoal PWA de audiobooks comentados, leitor de texto e revisão espaçada (FSRS), otimizada para Android (Galaxy S20 FE) e sincronizada via GitHub Gist privado.
 
-Interface PWA baseada no [Folio](https://github.com/PeterEFrancis/audiobook-player), adaptada para catálogo multi-livros estático, estudo por capítulo (pré-ativação, quiz interativo e cartões RemNote) e automação diária.
+Interface baseada no [Folio](https://github.com/PeterEFrancis/audiobook-player) com repetição espaçada movida pelo [ts-fsrs](https://github.com/open-spaced-repetition/ts-fsrs).
 
 ## Recursos
 
 * Estante multi-livros com sumário por capítulo (`data/library.json`).
 * Player PWA com velocidade, timer de sono, marcadores, Media Session e download offline com suporte a byte-range no Service Worker.
-* Estudo por capítulo: perguntas de pré-ativação, pontos essenciais, contraponto crítico, quiz interativo (escolha única, múltipla seleção, complete e resposta aberta) e cartões no formato RemNote.
-* Sincronização de progresso entre celular e PC via GitHub Gist privado (`leitura-progress.json`).
-* Pipeline automatizado em Python (`scripts/gerar_capitulo.py` e `scripts/adicionar_livro.py`) integrado ao `nlm` CLI (`notebooklm-mcp-cli`).
+* Leitor de texto integrado (`Literata`, temas Papel, Sépia e AMOLED `#000000`) com grifos inline e criação de cartões em 1 toque.
+* Revisão espaçada (FSRS v5) com cartões estilo RemNote e trechos literais do livro ligados ao parágrafo exato no leitor.
+* Sincronização de progresso, posição de leitura, grifos e revisão FSRS entre celular e PC via GitHub Gist privado (`leitura-progress.json`).
+* Pipeline automatizado em Python (`scripts/gerar_capitulo.py` e `scripts/extrair_texto_livro.py`) integrado ao `nlm` CLI (`notebooklm-mcp-cli`).
 
 ## Automação local
 

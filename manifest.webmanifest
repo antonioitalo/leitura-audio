@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Leitura",
   "short_name": "Leitura",
-  "description": "Biblioteca pessoal de audiobooks comentados com estudo ativo e escuta offline.",
+  "description": "Biblioteca pessoal de audiobooks, leitor de texto e revisão espaçada.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
@@ -19,7 +19,7 @@
   ],
   "shortcuts": [
     { "name": "Biblioteca", "url": "./#library" },
-    { "name": "Estudo", "url": "./#study" },
+    { "name": "Revisão", "url": "./#review" },
     { "name": "Downloads", "url": "./#downloads" }
   ]
 }

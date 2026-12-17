@@ -1,4 +1,4 @@
-"""Pipeline automatizado de geração diária de audiobooks comentados + estudo ativo.
+"""Pipeline automatizado de geração diária de audiobooks comentados e cartões de revisão.
 
 Uso:
   python scripts/gerar_capitulo.py                       # Modo automação (buffer inteligente de 1 capítulo)
@@ -41,6 +41,10 @@ def log(msg: str) -> None:
         fh.write(line + "\n")
 
 
+def clean_dashes(text: str) -> str:
+    return re.sub(r"\s*[—–]\s*", ", ", str(text or "")).strip()
+
+
 def run_cmd(args: list[str], cwd: pathlib.Path | None = None, timeout: int = 300) -> subprocess.CompletedProcess[str]:
     env = os.environ.copy()
     env["PYTHONIOENCODING"] = "utf-8"
@@ -67,28 +71,29 @@ def save_library(data: dict) -> None:
 
 
 def fetch_gist_progress(gist_id: str, gist_file: str) -> dict:
+    empty = {"books": {}, "positions": {}, "fsrs": {}, "highlights": {}}
     if not gist_id:
-        return {"books": {}, "positions": {}, "quizScores": {}}
+        return empty
     proc = run_cmd(["gh", "api", f"gists/{gist_id}"], timeout=30)
     if proc.returncode != 0:
-        log(f"Aviso: nao foi possivel ler Gist {gist_id}: {proc.stderr.strip()}")
-        return {"books": {}, "positions": {}, "quizScores": {}}
+        log(f"Aviso: não foi possível ler Gist {gist_id}: {proc.stderr.strip()}")
+        return empty
     gist = json.loads(proc.stdout)
     files = gist.get("files") or {}
     file_obj = files.get(gist_file) or next(iter(files.values()), None)
     if not file_obj or not file_obj.get("content"):
-        return {"books": {}, "positions": {}, "quizScores": {}}
+        return empty
     try:
         return json.loads(file_obj["content"])
     except json.JSONDecodeError:
-        return {"books": {}, "positions": {}, "quizScores": {}}
+        return empty
 
 
 def verify_nlm_auth() -> bool:
     proc = run_cmd([str(NLM_BIN), "login", "--check"], timeout=30)
     if proc.returncode == 0:
         return True
-    log("ERRO: autenticacao do NotebookLM expirada. Execute 'nlm login' no terminal.")
+    log("ERRO: autenticação do NotebookLM expirada. Execute 'nlm login' no terminal.")
     return False
 
 
@@ -129,14 +134,6 @@ def build_audio_prompt(book: dict, chapter: dict, prev_concepts: list[str]) -> s
     )
 
 
-def build_quiz_prompt(book: dict, chapter: dict) -> str:
-    return (
-        f'Apenas Capítulo {chapter["number"]} ({chapter["title"]}) do livro "{book["title"]}" ({book["author"]}). '
-        "Crie questões difíceis focadas em aplicação prática, cenários reais contemporâneos e pegadinhas conceituais "
-        "sobre os argumentos e conceitos deste capítulo. Evite perguntas de memorização rasa ou definições triviais."
-    )
-
-
 def extract_json_object(raw: str) -> dict:
     text = raw.strip()
     fence = re.search(r"```(?:json)?\s*(\{.*\})\s*```", text, re.DOTALL)
@@ -150,22 +147,89 @@ def extract_json_object(raw: str) -> dict:
     return json.loads(text)
 
 
-def generate_study_metadata(notebook_id: str, book: dict, chapter: dict) -> dict:
+def load_chapter_text(book: dict, chapter: dict) -> dict | None:
+    rel = chapter.get("textUrl", "")
+    if not rel:
+        return None
+    path = ROOT / rel.lstrip("./")
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def find_block_for_quote(text_data: dict | None, quote: str) -> tuple[int | None, str]:
+    if not text_data or not quote:
+        return None, ""
+    blocks = text_data.get("blocks") or []
+    q_norm = re.sub(r"\s+", " ", quote).strip().lower()
+    if len(q_norm) < 12:
+        return None, ""
+    probe = q_norm[:48]
+    current_section = ""
+    for idx, b in enumerate(blocks):
+        if b.get("type") == "heading":
+            current_section = b.get("text", "")
+            continue
+        b_norm = re.sub(r"\s+", " ", b.get("text", "")).strip().lower()
+        if q_norm in b_norm or probe in b_norm:
+            return idx, current_section
+    return None, ""
+
+
+def generate_chapter_cards(notebook_id: str, book: dict, chapter: dict, text_data: dict | None) -> dict:
     prompt = (
-        f'Com base exclusivamente no Capítulo {chapter["number"]} ("{chapter["title"]}") do livro "{book["title"]}" nas fontes deste caderno, '
-        "devolva APENAS um objeto JSON válido (sem markdown e sem travessão) com as chaves:\n"
-        '- "preQuestions": lista com 2 perguntas provocadoras de pré-ativação para pensar antes de ouvir o capítulo.\n'
-        '- "coreConcepts": lista com 5 conceitos-chave curtos do capítulo (para interleaving nos próximos capítulos).\n'
-        '- "takeaways": lista com 3 sínteses objetivas essenciais do capítulo.\n'
-        '- "counterpoint": parágrafo curto (3 a 4 frases) com contraponto crítico honesto às teses do capítulo.\n'
-        '- "flashcards": lista com 6 cartões de alto nível focados em aplicação e cenários reais (não decoreba), cada um com {"front": "...", "back": "..."}.'
+        f'Com base exclusivamente no Capítulo {chapter["number"]} ("{chapter["title"]}") do livro "{book["title"]}" ({book["author"]}), '
+        "devolva APENAS um objeto JSON válido (sem markdown, sem travessão e sem parênteses nas perguntas/respostas) com as chaves:\n"
+        '- "coreConcepts": lista com 5 conceitos-chave curtos do capítulo.\n'
+        '- "cards": lista com 12 cartões misturando dois tipos:\n'
+        '  1) 7 cartões {"type": "remnote", "section": "...", "front": "...", "back": "...", "detail": "..."} '
+        "seguindo o método RemNote: 1 único conceito por cartão, pergunta clara em 1 segundo, resposta curta e direta, sem parênteses nem travessão.\n"
+        '  2) 5 cartões {"type": "passage", "section": "...", "quote": "...", "context": "..."} '
+        "com trechos literais marcantes do capítulo (1 a 3 frases curtas exatas do texto) e um contexto breve de 1 frase."
     )
     proc = run_cmd([str(NLM_BIN), "notebook", "query", notebook_id, prompt], timeout=240)
     if proc.returncode != 0:
-        raise RuntimeError(f"Falha ao gerar metadados de estudo: {proc.stderr.strip()}")
+        raise RuntimeError(f"Falha ao gerar cartões: {proc.stderr.strip()}")
     outer = extract_json_object(proc.stdout)
     answer_text = outer.get("answer", proc.stdout)
-    return extract_json_object(answer_text)
+    parsed = extract_json_object(answer_text)
+
+    cards_out = []
+    for i, raw_card in enumerate(parsed.get("cards", []), start=1):
+        ctype = raw_card.get("type", "remnote")
+        cid = f"{book['id']}:{chapter['code']}:{i:02d}"
+        section = clean_dashes(raw_card.get("section", ""))
+        if ctype == "passage" and raw_card.get("quote"):
+            quote = clean_dashes(raw_card["quote"])
+            b_idx, found_section = find_block_for_quote(text_data, quote)
+            cards_out.append({
+                "id": cid,
+                "type": "passage",
+                "section": section or found_section,
+                "blockIndex": b_idx,
+                "quote": quote,
+                "context": clean_dashes(raw_card.get("context", "")),
+            })
+        elif raw_card.get("front") and raw_card.get("back"):
+            cards_out.append({
+                "id": cid,
+                "type": "remnote",
+                "section": section,
+                "blockIndex": None,
+                "front": clean_dashes(raw_card["front"]),
+                "back": clean_dashes(raw_card["back"]),
+                "detail": clean_dashes(raw_card.get("detail", "")),
+            })
+
+    return {
+        "bookId": book["id"],
+        "chapterCode": chapter["code"],
+        "number": chapter["number"],
+        "title": chapter["title"],
+        "generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "coreConcepts": [clean_dashes(c) for c in parsed.get("coreConcepts", [])],
+        "cards": cards_out,
+    }
 
 
 def poll_artifact(notebook_id: str, artifact_id: str, timeout_sec: int = 1800, interval_sec: int = 30) -> dict:
@@ -193,19 +257,22 @@ def poll_artifact(notebook_id: str, artifact_id: str, timeout_sec: int = 1800, i
     raise TimeoutError(f"Timeout aguardando artefato {artifact_id}")
 
 
-def save_remnote_export(book: dict, chapter: dict, study: dict) -> pathlib.Path:
+def save_remnote_export(book: dict, chapter: dict, cards_payload: dict) -> pathlib.Path:
     out_dir = ROOT / "remnote" / book["id"]
     out_dir.mkdir(parents=True, exist_ok=True)
     out_file = out_dir / f"{chapter['code']}.md"
     lines = [
-        f"# {book['title']}",
-        f"  Cap {chapter['number']:02d}: {chapter['title']}",
+        f"- {book['title']} :: Cap {chapter['number']:02d} {chapter['title']}",
     ]
-    for card in study.get("flashcards", []):
-        lines.append(f"    {card['front']} >> {card['back']}")
+    for card in cards_payload.get("cards", []):
+        if card.get("type") == "remnote":
+            lines.append(f"  - {card['front']} >> {card['back']}")
+            if card.get("detail"):
+                lines.append(f"    - {card['detail']} #[[Extra Card Detail]]")
+        elif card.get("type") == "passage":
+            lines.append(f"  - Trecho literal de {book['title']}: {card['quote']} >> {card.get('context') or card.get('section') or 'Passagem do capítulo'}")
     out_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Tentativa opcional de ping no RemNote MCP local (sem falhar se o app estiver fechado)
     try:
         req = urllib.request.Request(
             REMNOTE_MCP_URL,
@@ -235,7 +302,6 @@ def select_target(library: dict, gist_state: dict, book_id: str | None, chapter_
                 raise ValueError(f"Capítulo '{chapter_code}' não encontrado em {book['id']}.")
             return book, ch
 
-        # Regra do buffer inteligente: se existir algum capítulo 'ready' ainda não concluído, aguarda
         ready_uncompleted = [c for c in chapters if c.get("status") == "ready" and c["code"] not in completed]
         if ready_uncompleted and not force:
             codes = ", ".join(c["code"] for c in ready_uncompleted)
@@ -260,10 +326,11 @@ def git_publish(book: dict, chapter: dict) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Gerador diário de capítulos em audiobook comentado.")
+    parser = argparse.ArgumentParser(description="Gerador diário de capítulos em audiobook comentado e cartões FSRS.")
     parser.add_argument("--book", help="Slug do livro em data/library.json")
     parser.add_argument("--chapter", help="Código específico do capítulo (ex: cap-02)")
     parser.add_argument("--force", action="store_true", help="Ignora a trava de buffer de 1 capítulo")
+    parser.add_argument("--regen-cards", action="store_true", help="Sobrescreve arquivo de cartões existente")
     parser.add_argument("--dry-run", action="store_true", help="Simula a seleção sem gerar artefatos")
     parser.add_argument("--no-push", action="store_true", help="Não faz commit/push automático")
     args = parser.parse_args()
@@ -307,45 +374,31 @@ def main() -> int:
     audio_id = extract_json_object(audio_proc.stdout)["artifact_id"]
     log(f"Áudio enfileirado: {audio_id}")
 
-    # 2. Dispara Quiz difícil
-    quiz_prompt = build_quiz_prompt(book, chapter)
-    log("Disparando geração de Quiz difícil no NotebookLM...")
-    quiz_proc = run_cmd(
-        [
-            str(NLM_BIN), "quiz", "create", notebook_id,
-            "--count", "8",
-            "--difficulty", "5",
-            "--focus", quiz_prompt,
-            "--confirm", "--json",
-        ],
-        timeout=120,
-    )
-    if quiz_proc.returncode != 0:
-        raise RuntimeError(f"Falha ao iniciar quiz: {quiz_proc.stderr.strip() or quiz_proc.stdout.strip()}")
-    quiz_id = extract_json_object(quiz_proc.stdout)["artifact_id"]
-    log(f"Quiz enfileirado: {quiz_id}")
+    # 2. Gera ou preserva cartões de revisão (RemNote + trechos literais)
+    cards_dir = ROOT / "chapters" / book["id"] / "cards"
+    cards_dir.mkdir(parents=True, exist_ok=True)
+    cards_file = cards_dir / f"{chapter['code']}.json"
+    if cards_file.exists() and not args.regen_cards:
+        log(f"Cartões existentes preservados: {cards_file.name}")
+        cards_payload = json.loads(cards_file.read_text(encoding="utf-8"))
+    else:
+        log("Gerando cartões estilo RemNote e trechos literais...")
+        text_data = load_chapter_text(book, chapter)
+        cards_payload = generate_chapter_cards(notebook_id, book, chapter, text_data)
+        cards_file.write_text(json.dumps(cards_payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        save_remnote_export(book, chapter, cards_payload)
 
-    # 3. Gera metadados científicos + flashcards RemNote enquanto o Estúdio renderiza
-    log("Extraindo perguntas de pré-ativação, contraponto e cartões RemNote...")
-    study_meta = generate_study_metadata(notebook_id, book, chapter)
-
-    # 4. Aguarda conclusão do Quiz e do Áudio
-    quiz_meta = poll_artifact(notebook_id, quiz_id, timeout_sec=600, interval_sec=15)
-    log("Quiz concluído.")
+    # 3. Aguarda conclusão do Áudio
     audio_meta = poll_artifact(notebook_id, audio_id, timeout_sec=1800, interval_sec=30)
     log(f"Áudio concluído ({audio_meta.get('duration_seconds')} s).")
 
-    # 5. Renomeia no Estúdio do NotebookLM
+    # 4. Renomeia no Estúdio do NotebookLM
     ch_tag = f"Cap {chapter['number']:02d}" if chapter["code"].startswith("cap-") else chapter["code"].capitalize()
     run_cmd([str(NLM_BIN), "studio", "rename", audio_id, f"{ch_tag} - {chapter['title']}"], timeout=30)
-    run_cmd([str(NLM_BIN), "studio", "rename", quiz_id, f"Quiz {ch_tag} - {chapter['title']}"], timeout=30)
 
-    # 6. Baixa áudio .m4a e Quiz JSON
+    # 5. Baixa áudio .m4a
     audio_dir = ROOT / "audio" / book["id"]
-    chapters_dir = ROOT / "chapters" / book["id"]
     audio_dir.mkdir(parents=True, exist_ok=True)
-    chapters_dir.mkdir(parents=True, exist_ok=True)
-
     audio_file = audio_dir / f"{chapter['code']}.m4a"
     dl_audio = run_cmd(
         [str(NLM_BIN), "download", "audio", notebook_id, "--id", audio_id, "--output", str(audio_file), "--no-progress"],
@@ -354,49 +407,20 @@ def main() -> int:
     if dl_audio.returncode != 0:
         raise RuntimeError(f"Falha no download do áudio: {dl_audio.stderr.strip()}")
 
-    quiz_tmp = chapters_dir / f"{chapter['code']}-quiz.tmp.json"
-    dl_quiz = run_cmd(
-        [str(NLM_BIN), "download", "quiz", notebook_id, "--id", quiz_id, "--format", "json", "--output", str(quiz_tmp)],
-        timeout=120,
-    )
-    if dl_quiz.returncode != 0:
-        raise RuntimeError(f"Falha no download do quiz: {dl_quiz.stderr.strip()}")
-    quiz_data = json.loads(quiz_tmp.read_text(encoding="utf-8"))
-    quiz_tmp.unlink(missing_ok=True)
-
-    # 7. Salva estudo consolidado e exportação RemNote
+    # 6. Atualiza catálogo library.json
     duration_sec = int(audio_meta.get("duration_seconds") or 2400)
-    study_payload = {
-        "bookId": book["id"],
-        "chapterCode": chapter["code"],
-        "number": chapter["number"],
-        "title": chapter["title"],
-        "part": chapter.get("part", ""),
-        "duration": duration_sec,
-        "generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "preQuestions": study_meta.get("preQuestions", []),
-        "coreConcepts": study_meta.get("coreConcepts", []),
-        "takeaways": study_meta.get("takeaways", []),
-        "counterpoint": study_meta.get("counterpoint", ""),
-        "flashcards": study_meta.get("flashcards", []),
-        "quiz": quiz_data,
-    }
-    study_file = chapters_dir / f"{chapter['code']}.json"
-    study_file.write_text(json.dumps(study_payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    save_remnote_export(book, chapter, study_payload)
-
-    # 8. Atualiza catálogo library.json
     chapter.update(
         {
             "status": "ready",
             "duration": duration_sec,
             "audioUrl": f"./audio/{book['id']}/{chapter['code']}.m4a",
-            "studyUrl": f"./chapters/{book['id']}/{chapter['code']}.json",
+            "cardsUrl": f"./chapters/{book['id']}/cards/{chapter['code']}.json",
             "audioArtifactId": audio_id,
-            "quizArtifactId": quiz_id,
-            "coreConcepts": study_meta.get("coreConcepts", []),
+            "coreConcepts": cards_payload.get("coreConcepts", []),
         }
     )
+    chapter.pop("studyUrl", None)
+    chapter.pop("quizArtifactId", None)
     save_library(library)
     log(f"Catálogo atualizado com {chapter['code']}.")
 

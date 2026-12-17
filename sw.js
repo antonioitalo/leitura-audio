@@ -1,13 +1,13 @@
 importScripts('js/background-downloads-sw.js');
-const SHELL_CACHE = 'leitura-shell-v5';
+const SHELL_CACHE = 'leitura-shell-v6';
 const MEDIA_CACHE = 'folio-media-v1';
 const DATA_CACHE = 'leitura-data-v2';
 const ROOT = new URL(self.registration.scope);
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
-  'css/app.css', 'css/dark.css', 'css/study.css', 'css/reader.css',
+  'css/app.css', 'css/dark.css', 'css/review.css', 'css/reader.css',
   'js/theme.js', 'js/app.js', 'js/notebooklm-catalog.js', 'js/gist-sync.js',
-  'js/study.js', 'js/reader.js', 'js/portrait.js', 'js/book-sheet.js',
+  'js/review.js', 'js/vendor/ts-fsrs.mjs', 'js/reader.js', 'js/portrait.js', 'js/book-sheet.js',
   'js/player.js', 'js/db.js', 'js/downloads.js', 'js/utils.js',
   'js/servers.js', 'js/background-downloads-sw.js',
   'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable.png',

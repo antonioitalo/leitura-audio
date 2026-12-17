@@ -18,6 +18,8 @@
   --reader-on-accent: #F7F9F7;
   --reader-line: #E2E5DC;
   --reader-quote-bg: #EFEFE8;
+  --reader-hl-bg: rgba(24, 66, 51, 0.14);
+  --reader-hl-card-bg: rgba(24, 66, 51, 0.22);
 }
 .reader-view[data-reader-theme="sepia"] {
   --reader-bg: #F4ECD8;
@@ -29,6 +31,8 @@
   --reader-on-accent: #FAF4E6;
   --reader-line: #E2D6BC;
   --reader-quote-bg: #EBE1C8;
+  --reader-hl-bg: rgba(24, 66, 51, 0.14);
+  --reader-hl-card-bg: rgba(24, 66, 51, 0.24);
 }
 .reader-view[data-reader-theme="amoled"] {
   --reader-bg: #000000;
@@ -40,6 +44,8 @@
   --reader-on-accent: #07130C;
   --reader-line: #1E2421;
   --reader-quote-bg: #0E1210;
+  --reader-hl-bg: rgba(143, 196, 158, 0.18);
+  --reader-hl-card-bg: rgba(143, 196, 158, 0.28);
 }
 
 .reader-progress-track {
@@ -318,3 +324,59 @@
 .aa-swatch.sepia { background: #F4ECD8; color: #2C241B; }
 .aa-swatch.amoled { background: #000000; color: #D8DDD9; }
 .aa-swatch.active { border-color: var(--accent); }
+
+/* Reader Highlights & Selection Action Bar */
+.reader-hl {
+  background: var(--reader-hl-bg);
+  color: inherit;
+  border-radius: 4px;
+  padding: 1px 2px;
+  cursor: pointer;
+}
+.reader-hl.is-card {
+  background: var(--reader-hl-card-bg);
+  border-bottom: 1.5px solid var(--reader-accent);
+}
+.reader-block-flash {
+  background: var(--reader-accent-tint);
+  border-radius: 10px;
+  padding: 6px 8px;
+  margin-left: -8px;
+  margin-right: -8px;
+  transition: background 1.2s ease;
+}
+.reader-hl-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  z-index: 76;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 16px;
+  background: var(--reader-surface);
+  border: 1px solid var(--reader-line);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+.reader-hl-bar[hidden] { display: none; }
+.reader-hl-bar button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--reader-ink);
+  background: var(--reader-accent-tint);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.reader-hl-bar button.is-primary {
+  background: var(--reader-accent);
+  color: var(--reader-on-accent);
+}
+.reader-hl-bar .icon { width: 16px; height: 16px; }

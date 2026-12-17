@@ -3,12 +3,13 @@ const STATE_KEY = 'leitura.study.state.v1';
 const DIRTY_KEY = 'leitura.sync.dirty.v1';
 
 const defaultState = () => ({
-  version: 2,
+  version: 3,
   updatedAt: '',
   books: {},
   positions: {},
   readerPositions: {},
-  quizScores: {},
+  fsrs: {},
+  highlights: {},
 });
 
 function safeSetItem(key, value) {
@@ -184,15 +185,74 @@ export class GistSync {
     this.scheduleSync(4000);
   }
 
-  getQuizScore(bookId, chapterCode) {
-    return this.state.quizScores?.[bookId]?.[chapterCode] || null;
+  // FSRS spaced repetition state per cardId
+  getFsrsMap() {
+    return this.state.fsrs || {};
   }
 
-  saveQuizScore(bookId, chapterCode, { score, total }) {
+  saveFsrsCard(cardId, fsrsRecord) {
     const now = new Date().toISOString();
-    this.state.quizScores ||= {};
-    this.state.quizScores[bookId] ||= {};
-    this.state.quizScores[bookId][chapterCode] = { score, total, completedAt: now };
+    this.state.fsrs ||= {};
+    this.state.fsrs[cardId] = { ...fsrsRecord, updatedAt: now };
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this.scheduleSync(1200);
+  }
+
+  // Reader highlights & user-created passage cards
+  listHighlights(bookId = null, chapterCode = null) {
+    const all = Object.values(this.state.highlights || {}).filter(h => h && !h.deleted);
+    return all
+      .filter(h => (!bookId || h.bookId === bookId) && (!chapterCode || h.chapterCode === chapterCode))
+      .sort((a, b) => (Date.parse(b.createdAt || '') || 0) - (Date.parse(a.createdAt || '') || 0));
+  }
+
+  saveHighlight({ id, bookId, bookTitle, chapterCode, chapterNumber, section, blockIndex, quote, isCard = false }) {
+    const now = new Date().toISOString();
+    const hlId = id || `hl:${bookId}:${chapterCode}:${Date.now().toString(36)}`;
+    this.state.highlights ||= {};
+    const existing = this.state.highlights[hlId];
+    this.state.highlights[hlId] = {
+      id: hlId,
+      bookId,
+      bookTitle: bookTitle || existing?.bookTitle || '',
+      chapterCode,
+      chapterNumber: chapterNumber ?? existing?.chapterNumber ?? 0,
+      section: section || existing?.section || '',
+      blockIndex: Number(blockIndex) || 0,
+      quote: String(quote || '').trim(),
+      isCard: Boolean(isCard),
+      deleted: false,
+      createdAt: existing?.createdAt || now,
+      updatedAt: now,
+    };
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this.scheduleSync(800);
+    return this.state.highlights[hlId];
+  }
+
+  setHighlightCard(hlId, isCard) {
+    const h = this.state.highlights?.[hlId];
+    if (!h || h.deleted) return;
+    const now = new Date().toISOString();
+    h.isCard = Boolean(isCard);
+    h.updatedAt = now;
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this.scheduleSync(800);
+  }
+
+  deleteHighlight(hlId) {
+    const h = this.state.highlights?.[hlId];
+    if (!h) return;
+    const now = new Date().toISOString();
+    h.deleted = true;
+    h.isCard = false;
+    h.updatedAt = now;
     this.state.updatedAt = now;
     this._saveState();
     this._markDirty();
@@ -202,12 +262,13 @@ export class GistSync {
   _mergeRemote(remote) {
     if (!remote || typeof remote !== 'object') return;
     const merged = {
-      version: 2,
+      version: 3,
       updatedAt: this.state.updatedAt || remote.updatedAt || new Date().toISOString(),
       books: {},
       positions: { ...(this.state.positions || {}) },
       readerPositions: JSON.parse(JSON.stringify(this.state.readerPositions || {})),
-      quizScores: JSON.parse(JSON.stringify(this.state.quizScores || {})),
+      fsrs: { ...(this.state.fsrs || {}) },
+      highlights: { ...(this.state.highlights || {}) },
     };
 
     const allBookIds = new Set([...Object.keys(this.state.books || {}), ...Object.keys(remote.books || {})]);
@@ -217,24 +278,15 @@ export class GistSync {
       const localStates = this._normalizeChapterStates(localRec);
       const remoteStates = this._normalizeChapterStates(remoteRec);
       const combined = {};
-      const codes = new Set([...Object.keys(localStates), ...Object.keys(remoteStates)]);
-      for (const code of codes) {
+      for (const code of new Set([...Object.keys(localStates), ...Object.keys(remoteStates)])) {
         const l = localStates[code];
         const r = remoteStates[code];
         if (!l) combined[code] = r;
         else if (!r) combined[code] = l;
-        else {
-          const lt = Date.parse(l.updatedAt || '') || 0;
-          const rt = Date.parse(r.updatedAt || '') || 0;
-          combined[code] = rt > lt ? r : l;
-        }
+        else combined[code] = (Date.parse(r.updatedAt || '') || 0) > (Date.parse(l.updatedAt || '') || 0) ? r : l;
       }
       const maxTs = Math.max(Date.parse(localRec?.updatedAt || '') || 0, Date.parse(remoteRec?.updatedAt || '') || 0);
-      const bookEntry = {
-        chapterStates: combined,
-        completedChapters: [],
-        updatedAt: maxTs ? new Date(maxTs).toISOString() : '',
-      };
+      const bookEntry = { chapterStates: combined, completedChapters: [], updatedAt: maxTs ? new Date(maxTs).toISOString() : '' };
       this._deriveCompleted(bookEntry);
       merged.books[bookId] = bookEntry;
     }
@@ -256,14 +308,18 @@ export class GistSync {
       }
     }
 
-    for (const [bookId, rScores] of Object.entries(remote.quizScores || {})) {
-      merged.quizScores[bookId] ||= {};
-      for (const [code, rScore] of Object.entries(rScores || {})) {
-        const lScore = merged.quizScores[bookId][code];
-        if (!lScore || (Date.parse(rScore.completedAt || '') || 0) > (Date.parse(lScore.completedAt || '') || 0)) {
-          merged.quizScores[bookId][code] = rScore;
-        }
-      }
+    for (const [cardId, rFsrs] of Object.entries(remote.fsrs || {})) {
+      const lFsrs = merged.fsrs[cardId];
+      const rt = Date.parse(rFsrs?.updatedAt || rFsrs?.last_review || '') || 0;
+      const lt = Date.parse(lFsrs?.updatedAt || lFsrs?.last_review || '') || 0;
+      if (!lFsrs || rt > lt) merged.fsrs[cardId] = rFsrs;
+    }
+
+    for (const [hlId, rHl] of Object.entries(remote.highlights || {})) {
+      const lHl = merged.highlights[hlId];
+      const rt = Date.parse(rHl?.updatedAt || rHl?.createdAt || '') || 0;
+      const lt = Date.parse(lHl?.updatedAt || lHl?.createdAt || '') || 0;
+      if (!lHl || rt > lt) merged.highlights[hlId] = rHl;
     }
 
     this.state = merged;
@@ -275,9 +331,7 @@ export class GistSync {
     if (rec.chapterStates && typeof rec.chapterStates === 'object') return { ...rec.chapterStates };
     const fallbackTs = rec.updatedAt || '1970-01-01T00:00:00Z';
     const out = {};
-    for (const code of rec.completedChapters || []) {
-      out[code] = { completed: true, updatedAt: fallbackTs };
-    }
+    for (const code of rec.completedChapters || []) out[code] = { completed: true, updatedAt: fallbackTs };
     return out;
   }
 
@@ -291,10 +345,7 @@ export class GistSync {
     if (!this.isConfigured() || (globalThis.navigator && !navigator.onLine)) return false;
     try {
       const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(this.config.gistId)}`, {
-        headers: {
-          Accept: 'application/vnd.github+json',
-          Authorization: `Bearer ${this.config.token}`,
-        },
+        headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${this.config.token}` },
         cache: 'no-store',
       });
       if (!res.ok) throw new Error(httpErrorMessage(res.status));
@@ -325,9 +376,7 @@ export class GistSync {
           Authorization: `Bearer ${this.config.token}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          files: { [fileName]: { content: JSON.stringify(this.state, null, 2) } },
-        }),
+        body: JSON.stringify({ files: { [fileName]: { content: JSON.stringify(this.state, null, 2) } } }),
       });
       if (!res.ok) throw new Error(httpErrorMessage(res.status));
       this._clearDirty();

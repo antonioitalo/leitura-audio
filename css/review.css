@@ -1,0 +1,246 @@
+/* ================= REVISÃO MINIMALISTA (FSRS) ================= */
+.review-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.review-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--surface-subtle);
+  padding: 4px;
+  border-radius: 12px;
+  flex: 1;
+}
+.review-switch button {
+  min-height: 44px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.review-switch button.active {
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+.review-counter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.review-counter-row .review-counter { margin-bottom: 0; }
+.review-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.review-nav .icon-button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.review-counter {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 10px;
+  text-align: right;
+}
+
+.review-card {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+.rc-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.rc-meta > span {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rc-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  min-height: 36px;
+  padding: 0 8px;
+  border-radius: 8px;
+  background: var(--accent-tint);
+  flex-shrink: 0;
+}
+.rc-jump .icon { width: 15px; height: 15px; }
+
+.rc-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+.rc-type {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0;
+}
+.rc-front {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 500;
+  color: var(--ink);
+  margin: 0;
+}
+.rc-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 2px 0;
+}
+.rc-back {
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0;
+}
+.rc-extra {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+
+.rc-passage {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.rc-detail summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+}
+.rc-detail p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.review-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+}
+.review-btn-reveal {
+  grid-column: 1 / -1;
+  min-height: 54px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+.review-btn-again,
+.review-btn-good {
+  min-height: 58px;
+  border-radius: 14px;
+  flex-direction: column;
+  gap: 2px;
+}
+.review-btn-again small,
+.review-btn-good small {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-done {
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 36px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.review-done-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--accent-tint);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.review-done h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  margin: 0;
+}
+.review-done p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+/* Highlights list in Ajustes > Grifos */
+.hl-card {
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 12px;
+}
+.hl-quote {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.hl-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.hl-footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}

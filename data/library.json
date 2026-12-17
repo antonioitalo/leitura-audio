@@ -17,7 +17,7 @@
         "Risco",
         "Filosofia"
       ],
-      "summary": "Imersão capítulo a capítulo na obra de Nassim Nicholas Taleb, com audiobooks comentados de 40 minutos, pré-ativação, quiz de aplicação e cartões de revisão espaçada.",
+      "summary": "Imersão capítulo a capítulo na obra de Nassim Nicholas Taleb, com áudio comentado, leitura integrada e revisão espaçada.",
       "cover": "./assets/covers/cisne-negro.svg",
       "accent": "#183f32",
       "remnotePath": "Livros / A Lógica do Cisne Negro",
@@ -40,9 +40,7 @@
           "status": "ready",
           "duration": 2295,
           "audioUrl": "./audio/cisne-negro/cap-01.m4a",
-          "studyUrl": "./chapters/cisne-negro/cap-01.json",
           "audioArtifactId": "7ad950ac-b451-4616-ad41-a092030d42b5",
-          "quizArtifactId": "d894f535-e1c5-4ff0-a36d-ebce0ed4330e",
           "coreConcepts": [
             "Terceto da opacidade",
             "Plausibilidade retrospectiva",
@@ -52,7 +50,8 @@
           ],
           "textUrl": "./chapters/cisne-negro/text/cap-01.json",
           "wordCount": 8226,
-          "readingMinutes": 37
+          "readingMinutes": 37,
+          "cardsUrl": "./chapters/cisne-negro/cards/cap-01.json"
         },
         {
           "number": 2,

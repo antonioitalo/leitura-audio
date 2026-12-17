@@ -5,15 +5,16 @@ import { Player } from './player.js';
 import { bindBookSheet } from './book-sheet.js';
 import { bindPortraitMode } from './portrait.js';
 import { escapeHTML as e, clock, duration, bytes, sumDuration, playbackChapter } from './utils.js';
-import { CATALOG_SERVER, fetchLibraryCatalog, catalogToFolioBooks, fetchChapterStudy, cacheBookExtras, removeBookExtras } from './notebooklm-catalog.js';
+import { CATALOG_SERVER, fetchLibraryCatalog, catalogToFolioBooks, fetchChapterCards, cacheBookExtras, removeBookExtras, chapterShortLabel } from './notebooklm-catalog.js';
 import { GistSync } from './gist-sync.js';
-import { renderStudyView, formatRemNoteText, checkBlankAnswer } from './study.js';
+import { renderReviewDeck, gradeCard, isCardDue, formatCardsForRemNote } from './review.js';
 import { BookReader } from './reader.js';
 
 // Uniform Lucide outline SVG paths (stroke-width 1.75, fill none)
 const paths = {
   library: 'M16 6l4 14M12 6v14M8 8v12M4 4v16',
-  study: 'M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2m-6 7h6m-6 4h4',
+  review: 'M12 2L2 7l10 5l10-5zM2 17l10 5l10-5M2 12l10 5l10-5',
+  highlighter: 'M9 11l-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4',
   'book-open': 'M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z',
   download: 'M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5l5-5',
   bookmark: 'M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z',
@@ -45,13 +46,14 @@ function I(name, extraClass = '') {
     return `<svg class="icon skip-icon" aria-hidden="true" viewBox="0 0 32 32"><g ${name === 'forward' ? 'transform="translate(32 0) scale(-1 1)"' : ''}><path d="M7.5 7.5A12 12 0 1 1 5.6 22M7.5 1.5v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><text x="16" y="20" text-anchor="middle" fill="currentColor" stroke="none" font-family="Inter, sans-serif" font-size="10" font-weight="700">${name === 'back' ? '15' : '30'}</text></svg>`;
   }
   const fillCls = name === 'play' || name === 'pause' ? ' fill-icon' : '';
-  return `<svg class="icon${fillCls}${extraClass ? ` ${extraClass}` : ''}" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name] || paths.study}"/></svg>`;
+  return `<svg class="icon${fillCls}${extraClass ? ` ${extraClass}` : ''}" aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[name] || paths.review}"/></svg>`;
 }
 
 const labels = {
   library: 'Biblioteca',
-  study: 'Estudo',
+  review: 'Revisão',
   downloads: 'Downloads',
+  highlights: 'Grifos',
   bookmarks: 'Marcadores',
   history: 'Histórico',
   settings: 'Ajustes',
@@ -85,7 +87,6 @@ const mediaAPI = {
   artworkURL: (server, book) => serverAPI.artworkURL(server, book),
 };
 
-// Fixes P0-2 & P1-1: DownloadManager calls .download(book, {signal}) and .remove(book)
 const offlineExtras = {
   download: (book, opts) => cacheBookExtras(book, opts),
   remove: book => removeBookExtras(book),
@@ -105,11 +106,10 @@ let filter = 'all';
 let detailBook = null;
 let workerRegistration;
 
-// Study & Quiz state
-const studyCache = new Map();
-let studyContext = { bookId: null, chapterCode: null, tab: 'guia' };
-let studyRenderVersion = 0;
-let quizState = { index: 0, score: 0, answered: false, selected: [], textAnswer: '', selfGraded: null };
+// Minimalist FSRS review state
+const cardsCache = new Map();
+let reviewState = { mode: 'due', index: 0, revealed: false, reviewedToday: 0, filterBookId: null, filterChapterCode: null };
+let reviewLoadVersion = 0;
 
 const workerReady = prepareWorker();
 const player = new Player({ plex: mediaAPI, downloads, getServer, artworkURL: cover, settings });
@@ -120,6 +120,7 @@ const reader = new BookReader({
   gistSync,
   getSettings: () => settings,
   saveSettings: () => saveSettings(),
+  onHighlightTap: hlId => showHighlightSheet(hlId),
 });
 
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = I(el.dataset.icon); });
@@ -172,7 +173,7 @@ function heading(title, count = '', action = '') {
   return `<div class="page-heading"><div class="page-heading-left"><h1>${title}</h1>${count ? `<span class="heading-count">${e(count)}</span>` : ''}</div>${action}</div>`;
 }
 
-function empty(title, text, icon = 'study', action = '') {
+function empty(title, text, icon = 'review', action = '') {
   return `<div class="empty-state">${I(icon)}<h2>${title}</h2><p>${text}</p>${action}</div>`;
 }
 
@@ -302,86 +303,162 @@ function renderShelf() {
       : empty('Nenhum livro', 'Ajuste a busca ou o filtro.', 'library'));
 }
 
-async function ensureChapterStudy(book, chapterCode) {
-  const track = book?.tracks?.find(t => t.chapterCode === chapterCode);
-  if (!track?.studyUrl) return null;
-  const key = `${book.id}:${chapterCode}`;
-  if (studyCache.has(key)) return studyCache.get(key);
-  const data = await fetchChapterStudy(track.studyUrl);
-  studyCache.set(key, data);
-  return data;
+// ================= REVISÃO (FSRS + REMNOTE + TRECHOS LITERAIS) =================
+async function loadAllChapterCards() {
+  const jobs = [];
+  for (const book of books) {
+    for (const ch of (book.chapters || [])) {
+      if (!ch.cardsUrl) continue;
+      const key = `${book.id}:${ch.code}`;
+      if (cardsCache.has(key)) continue;
+      jobs.push(
+        fetchChapterCards(ch.cardsUrl)
+          .then(data => { cardsCache.set(key, data); })
+          .catch(() => {})
+      );
+    }
+  }
+  if (jobs.length) await Promise.all(jobs);
 }
 
-function resetQuiz() {
-  quizState = { index: 0, score: 0, answered: false, selected: [], textAnswer: '', selfGraded: null };
+function assembleReviewCards() {
+  const list = [];
+  for (const book of books) {
+    for (const ch of (book.chapters || [])) {
+      if (reviewState.filterBookId && book.id !== reviewState.filterBookId) continue;
+      if (reviewState.filterChapterCode && ch.code !== reviewState.filterChapterCode) continue;
+      const data = cardsCache.get(`${book.id}:${ch.code}`);
+      for (const c of (data?.cards || [])) {
+        list.push({
+          ...c,
+          bookId: book.id,
+          bookTitle: book.title,
+          chapterCode: ch.code,
+          chapterNumber: ch.number,
+        });
+      }
+    }
+  }
+
+  for (const h of gistSync.listHighlights()) {
+    if (!h.isCard) continue;
+    if (reviewState.filterBookId && h.bookId !== reviewState.filterBookId) continue;
+    if (reviewState.filterChapterCode && h.chapterCode !== reviewState.filterChapterCode) continue;
+    list.push({
+      id: h.id,
+      type: 'passage',
+      bookId: h.bookId,
+      bookTitle: h.bookTitle || books.find(b => b.id === h.bookId)?.title || '',
+      chapterCode: h.chapterCode,
+      chapterNumber: h.chapterNumber || 0,
+      section: h.section || '',
+      blockIndex: h.blockIndex,
+      quote: h.quote,
+      context: '',
+    });
+  }
+  return list;
 }
 
-function renderStudyContent(book, chapterCode, study) {
-  const chMeta = (book.chapters || []).find(c => c.code === chapterCode);
-  const selector = `
-    <div class="study-selector">
-      ${books.length > 1 ? `<select id="study-book-select" aria-label="Livro">
-        ${books.map(b => `<option value="${e(b.id)}" ${b.id === book.id ? 'selected' : ''}>${e(b.title)}</option>`).join('')}
-      </select>` : ''}
-      <select id="study-chapter-select" aria-label="Capítulo">
-        ${book.tracks.map(t => `<option value="${e(t.chapterCode)}" ${t.chapterCode === chapterCode ? 'selected' : ''}>${e(t.title)}</option>`).join('')}
-      </select>
-    </div>
-  `;
+function drawReviewView() {
+  const cards = assembleReviewCards();
+  const fsrsMap = gistSync.getFsrsMap();
+  const now = new Date();
+  const dueCards = cards.filter(c => isCardDue(fsrsMap[c.id], now));
+  const pool = reviewState.mode === 'due' ? dueCards : cards;
+  if (reviewState.index < 0) reviewState.index = 0;
+
+  let filterAction = '';
+  if (reviewState.filterChapterCode) {
+    const b = books.find(x => x.id === reviewState.filterBookId);
+    const ch = b?.chapters?.find(x => x.code === reviewState.filterChapterCode);
+    const lbl = ch ? chapterShortLabel(ch) : reviewState.filterChapterCode;
+    filterAction = `<button class="rc-jump" data-act="review-clear-filter">${e(lbl)} ${I('close')}</button>`;
+  }
 
   content.innerHTML =
-    heading('Estudo', `${book.tracks.length} cap`) +
-    selector +
-    renderStudyView({
-      book,
-      study,
-      activeTab: studyContext.tab,
-      completed: gistSync.isChapterCompleted(book.id, chapterCode),
-      savedScore: gistSync.getQuizScore(book.id, chapterCode),
-      quizState,
+    heading('Revisão', dueCards.length ? `${dueCards.length}` : '', filterAction) +
+    renderReviewDeck({
+      cards,
+      dueCards,
+      mode: reviewState.mode,
+      index: reviewState.index,
+      revealed: reviewState.revealed,
+      fsrsMap,
+      reviewedToday: reviewState.reviewedToday,
       icon: I,
-      hasText: Boolean(chMeta?.textUrl),
     });
 }
 
-async function renderStudyPage() {
-  if (!books.length) {
-    content.innerHTML = heading('Estudo') + empty('Sem livros', 'Adicione um livro ao catálogo.', 'study');
+async function renderReviewPage() {
+  const hasUncached = books.some(b => (b.chapters || []).some(c => c.cardsUrl && !cardsCache.has(`${b.id}:${c.code}`)));
+  if (!hasUncached) {
+    drawReviewView();
     return;
   }
-  const book = books.find(b => b.id === studyContext.bookId) || player.book || latestBook();
-  const defaultTrack = activeChapterForBook(book);
-  const chapterCode = book.tracks.some(t => t.chapterCode === studyContext.chapterCode)
-    ? studyContext.chapterCode
-    : defaultTrack?.chapterCode;
-
-  studyContext.bookId = book.id;
-  studyContext.chapterCode = chapterCode;
-
-  if (!chapterCode) {
-    content.innerHTML = heading('Estudo') + empty('Sem capítulos prontos', 'Gere o primeiro capítulo para liberar o estudo.', 'study');
-    return;
-  }
-
-  // Synchronous cache hit eliminates white flash and scroll jump on every Quiz tap (P1-4)
-  const key = `${book.id}:${chapterCode}`;
-  if (studyCache.has(key)) {
-    renderStudyContent(book, chapterCode, studyCache.get(key));
-    return;
-  }
-
-  const version = ++studyRenderVersion;
-  content.innerHTML = heading('Estudo') + '<p class="loading">Carregando...</p>';
-  try {
-    const study = await ensureChapterStudy(book, chapterCode);
-    if (version !== studyRenderVersion || view !== 'study') return;
-    renderStudyContent(book, chapterCode, study);
-  } catch (err) {
-    if (version !== studyRenderVersion || view !== 'study') return;
-    content.innerHTML = heading('Estudo') + `<p class="error">${e(err.message)}</p>`;
-  }
+  const version = ++reviewLoadVersion;
+  content.innerHTML = heading('Revisão') + '<p class="loading">Carregando...</p>';
+  await loadAllChapterCards();
+  if (version !== reviewLoadVersion || view !== 'review') return;
+  drawReviewView();
 }
 
+function openReviewFor(bookId = null, chapterCode = null) {
+  const hadOverlay = reader.isOpen || modal.open || ['modal', 'reader'].includes(history.state?.layer);
+  if (reader.isOpen) reader.close();
+  if (modal.open) { modalReturn = null; modal.close(); }
+  reviewState.filterBookId = bookId;
+  reviewState.filterChapterCode = chapterCode;
+  reviewState.mode = 'due';
+  reviewState.index = 0;
+  reviewState.revealed = false;
+  view = 'review';
+  if (hadOverlay) history.replaceState(null, '', '#review');
+  else if (location.hash !== '#review') location.hash = 'review';
+  render();
+  window.scrollTo(0, 0);
+}
+
+// ================= GRIFOS =================
+function showHighlightSheet(hlId) {
+  const h = gistSync.state.highlights?.[hlId];
+  if (!h || h.deleted) return;
+  showModal('Grifo', `
+    <blockquote class="rc-passage" style="margin-bottom:18px;font-size:16px">${e(h.quote)}</blockquote>
+    <div class="modal-actions" style="flex-direction:column;align-items:stretch">
+      <button class="button" data-act="toggle-hl-card" data-id="${e(h.id)}">${I('review')} ${h.isCard ? 'Remover da revisão' : 'Criar card de revisão'}</button>
+      <button class="button outline danger" data-act="delete-hl" data-id="${e(h.id)}">${I('trash')} Remover grifo</button>
+    </div>
+  `, '', { pushHistory: true });
+}
+
+function renderHighlights() {
+  const rows = gistSync.listHighlights().filter(h =>
+    `${h.quote} ${h.bookTitle} ${h.section}`.toLowerCase().includes(query.toLowerCase())
+  );
+  content.innerHTML = heading('Grifos', `${rows.length}`) +
+    (rows.length
+      ? rows.map(h => {
+        const chTag = chapterShortLabel({ code: h.chapterCode, number: h.chapterNumber });
+        const meta = [h.bookTitle, chTag].filter(Boolean).join(' · ');
+        return `
+          <article class="hl-card">
+            <p class="hl-quote">${e(h.quote)}</p>
+            <div class="hl-footer">
+              <span>${e(meta)}${h.isCard ? ' · Card' : ''}</span>
+              <div class="hl-footer-actions">
+                <button class="icon-button" data-act="open-reader-block" data-book-id="${e(h.bookId)}" data-chapter="${e(h.chapterCode)}" data-block="${h.blockIndex}" aria-label="Abrir no texto">${I('book-open')}</button>
+                <button class="icon-button ${h.isCard ? 'is-accent' : ''}" data-act="toggle-hl-card" data-id="${e(h.id)}" aria-label="${h.isCard ? 'Remover da revisão' : 'Adicionar à revisão'}">${I('review')}</button>
+                <button class="icon-button" data-act="delete-hl" data-id="${e(h.id)}" aria-label="Excluir grifo">${I('trash')}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('')
+      : empty('Sem grifos', 'Selecione qualquer trecho no leitor para grifar ou criar um card.', 'highlighter'));
+}
+
+// ================= DOWNLOADS, MARCADORES, HISTÓRICO, AJUSTES =================
 const downloadRows = new Map();
 let downloadStorageAt = 0;
 
@@ -407,7 +484,7 @@ async function renderDownloads() {
       row = document.createElement('article');
       row.className = 'download-row';
       row.dataset.downloadId = d.id;
-      row.innerHTML = `${book ? image(book, 'row-cover') : I('study')}<div class="row-body"><h3></h3><p data-download-status></p><div class="progress-line"><span></span></div><p data-download-size></p></div><div class="row-actions"><button data-download-action data-id="${e(d.id)}"></button><button class="icon-button" data-act="remove-download" data-id="${e(d.id)}" aria-label="Remover download">${I('trash')}</button></div>`;
+      row.innerHTML = `${book ? image(book, 'row-cover') : I('library')}<div class="row-body"><h3></h3><p data-download-status></p><div class="progress-line"><span></span></div><p data-download-size></p></div><div class="row-actions"><button data-download-action data-id="${e(d.id)}"></button><button class="icon-button" data-act="remove-download" data-id="${e(d.id)}" aria-label="Remover download">${I('trash')}</button></div>`;
       row.parts = { title: $('h3', row), status: $('[data-download-status]', row), bar: $('.progress-line span', row), size: $('[data-download-size]', row), action: $('[data-download-action]', row) };
       downloadRows.set(d.id, row);
       list.prepend(row);
@@ -490,9 +567,11 @@ async function renderHistory() {
 function renderSettings() {
   const connected = gistSync.isConfigured();
   const lastSync = gistSync.lastSyncAt ? new Date(gistSync.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+  const hlCount = gistSync.listHighlights().length;
 
   content.innerHTML = heading('Ajustes') + `
     <div class="more-menu">
+      <button class="more-item" data-view="highlights"><span class="more-item-icon">${I('highlighter')}</span><strong>Grifos${hlCount ? ` (${hlCount})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
       <button class="more-item" data-view="bookmarks"><span class="more-item-icon">${I('bookmark')}</span><strong>Marcadores</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
       <button class="more-item" data-view="history"><span class="more-item-icon">${I('history')}</span><strong>Histórico</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
     </div>
@@ -549,7 +628,7 @@ function renderSettings() {
 }
 
 function syncSearchBar() {
-  const searchable = ['library', 'downloads', 'bookmarks'].includes(view);
+  const searchable = ['library', 'downloads', 'highlights', 'bookmarks'].includes(view);
   if (!searchable) searchOpen = false;
   $('#topbar-main').hidden = searchOpen;
   $('#search-wrap').hidden = !searchOpen;
@@ -562,15 +641,16 @@ function render() {
   syncSearchBar();
 
   document.querySelectorAll('.bottom-tabs [data-view]').forEach(el => {
-    const tab = ['bookmarks', 'history'].includes(view) ? 'settings' : view;
+    const tab = ['highlights', 'bookmarks', 'history'].includes(view) ? 'settings' : view;
     const active = el.dataset.view === tab;
     el.classList.toggle('active', active);
     el.setAttribute('aria-current', active ? 'page' : 'false');
   });
 
   if (view === 'library') renderShelf();
-  else if (view === 'study') void renderStudyPage();
+  else if (view === 'review') void renderReviewPage();
   else if (view === 'downloads') renderDownloads().catch(err => toast(err.message, true));
+  else if (view === 'highlights') renderHighlights();
   else if (view === 'bookmarks') renderBookmarks();
   else if (view === 'history') renderHistory().catch(err => toast(err.message, true));
   else if (view === 'settings') renderSettings();
@@ -581,6 +661,11 @@ function navigate(target) {
   if (reader.isOpen) reader.close();
   if (modal.open) { modalReturn = null; modal.close(); }
   view = labels[target] ? target : 'library';
+  if (view === 'review') {
+    reviewState.filterBookId = null;
+    reviewState.filterChapterCode = null;
+    reviewState.revealed = false;
+  }
   filter = 'all';
   query = '';
   searchOpen = false;
@@ -627,12 +712,12 @@ function closeModalClean({ fromPopState = false } = {}) {
   }
 }
 
-async function openReaderView(bookId, chapterCode, { pushHistory = true } = {}) {
+async function openReaderView(bookId, chapterCode, { pushHistory = true, blockIndex = null } = {}) {
   const book = books.find(b => b.id === bookId);
   if (!book) throw new Error('Livro não encontrado.');
   const replacingOverlay = modal.open || ['modal', 'reader'].includes(history.state?.layer);
   if (modal.open) { modalReturn = null; modal.close(); }
-  await reader.open(book, chapterCode);
+  await reader.open(book, chapterCode, { blockIndex });
   reader.refreshAudioIndicator(player.playing && player.book?.id === book.id);
   if (pushHistory) {
     if (replacingOverlay) history.replaceState({ layer: 'reader', bookId, chapterCode }, '');
@@ -706,7 +791,7 @@ async function showDetail(id, tab = 'chapters') {
             </button>
             <div class="chapter-actions">
               ${ch.textUrl ? `<button class="icon-button" data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Ler ${e(ch.title)}">${I('book-open')}</button>` : ''}
-              ${ch.studyUrl ? `<button class="icon-button" data-act="open-study-page" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Estudar ${e(ch.title)}">${I('study')}</button>` : ''}
+              ${ch.cardsUrl ? `<button class="icon-button" data-act="open-chapter-review" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Revisar ${e(ch.title)}">${I('review')}</button>` : ''}
             </div>
           </div>
         `);
@@ -784,7 +869,7 @@ function showNowPlaying({ pushHistory = true } = {}) {
         <button data-act="speed">${I('volume')}<span id="now-speed">${player.speed}×</span></button>
         <button data-act="sleep">${I('moon')}<span id="now-sleep">Timer</span></button>
         <button data-act="open-current-reader" ${hasText ? '' : 'disabled'}>${I('book-open')}<span>Ler</span></button>
-        <button data-act="open-current-study">${I('study')}<span>Estudo</span></button>
+        <button data-act="open-current-review">${I('review')}<span>Revisão</span></button>
         <button data-act="add-bookmark">${I('bookmark')}<span>Marcar</span></button>
       </div>
     </div>
@@ -916,7 +1001,7 @@ async function downloadBook(id) {
     if (err?.name === 'AbortError') return;
     throw err;
   }
-  toast(`Baixando ${book.title} (áudio, texto e estudo).`);
+  toast(`Baixando ${book.title} (áudio, texto e cartões).`);
   if (modal.open) closeModalClean();
 }
 
@@ -931,7 +1016,7 @@ async function exportBackup() {
   await player.persist();
   const data = {
     format: 'leitura-backup',
-    version: 2,
+    version: 3,
     exportedAt: new Date().toISOString(),
     progress: await db.all('progress'),
     bookmarks: await db.all('bookmarks'),
@@ -1044,8 +1129,7 @@ function networkState({ sync = true } = {}) {
     void gistSync.sync().then(async ok => {
       if (!ok) return;
       await applyRemotePositions();
-      // Never wipe active text inputs or mid-quiz answers on flaky mobile reconnect (P1-4)
-      if (!isUserTyping() && !(view === 'study' && studyContext.tab === 'quiz')) render();
+      if (!isUserTyping()) render();
     });
   }
 }
@@ -1068,21 +1152,7 @@ async function syncFromCatalog({ quiet = false } = {}) {
   render();
 }
 
-async function openStudyFor(bookId, chapterCode, tab = 'guia') {
-  const hadOverlay = reader.isOpen || modal.open || ['modal', 'reader'].includes(history.state?.layer);
-  if (reader.isOpen) reader.close();
-  if (modal.open) { modalReturn = null; modal.close(); }
-  const changed = studyContext.bookId !== bookId || studyContext.chapterCode !== chapterCode;
-  studyContext = { bookId, chapterCode, tab };
-  if (changed) resetQuiz();
-  view = 'study';
-  if (hadOverlay) history.replaceState(null, '', '#study');
-  else if (location.hash !== '#study') location.hash = 'study';
-  render();
-  window.scrollTo(0, 0);
-}
-
-// Reader actions (delegated cleanly)
+// Reader actions
 $('#reader').addEventListener('click', async event => {
   const btn = event.target.closest('[data-reader-act]');
   if (!btn) return;
@@ -1106,10 +1176,8 @@ $('#reader').addEventListener('click', async event => {
         else await playBook(b.id, { index: idx, position: 0 });
         reader.refreshAudioIndicator(player.playing);
       }
-    } else if (act === 'study') {
-      await openStudyFor(reader.book.id, reader.chapter.code, 'guia');
-    } else if (act === 'quiz') {
-      await openStudyFor(reader.book.id, reader.chapter.code, 'quiz');
+    } else if (act === 'review') {
+      openReviewFor(reader.book.id, reader.chapter.code);
     } else if (act === 'chapters') {
       const bId = reader.book.id;
       reader.close();
@@ -1122,6 +1190,12 @@ $('#reader').addEventListener('click', async event => {
       toast(done ? 'Capítulo concluído.' : 'Marcado como pendente.');
     } else if (act === 'next') {
       await openReaderView(reader.book.id, btn.dataset.chapter, { pushHistory: false });
+    } else if (act === 'hl-save') {
+      const saved = reader.savePendingHighlight({ isCard: false });
+      if (saved) toast('Grifo salvo.');
+    } else if (act === 'hl-card') {
+      const saved = reader.savePendingHighlight({ isCard: true });
+      if (saved) toast('Card criado na revisão.');
     }
   } catch (err) {
     toast(err.message || 'Erro no leitor.', true);
@@ -1133,7 +1207,7 @@ document.addEventListener('click', async event => {
   const target = event.target.closest('[data-act],[data-view]');
   if (!target) return;
   if (target.dataset.view) { navigate(target.dataset.view); return; }
-  const { act, id, value, index, position, bookId, chapter, forceDone } = target.dataset;
+  const { act, id, value, index, position, bookId, chapter, block, cardId } = target.dataset;
 
   try {
     switch (act) {
@@ -1146,6 +1220,7 @@ document.addEventListener('click', async event => {
       case 'detail': await showDetail(id); break;
       case 'detail-tab': await showDetail(detailBook, value); break;
       case 'open-reader': await openReaderView(bookId, chapter); break;
+      case 'open-reader-block': await openReaderView(bookId, chapter, { blockIndex: Number(block) }); break;
       case 'open-current-reader': {
         const b = player.book || latestBook();
         const ch = player.track?.chapterCode || defaultReadChapterForBook(b)?.code;
@@ -1197,28 +1272,60 @@ document.addEventListener('click', async event => {
       case 'clear-history': showModal('Limpar histórico', '<p>Remover todas as sessões de escuta deste aparelho?</p><div class="modal-actions"><button class="button outline" data-act="close">Cancelar</button><button class="button" data-act="confirm-clear-history">Limpar</button></div>'); break;
       case 'confirm-clear-history': await db.clear('history'); historyList = []; player.session = null; closeModalClean(); render(); toast('Histórico limpo.'); break;
 
-      // Study & Quiz
-      case 'open-study-page': await openStudyFor(bookId, chapter, 'guia'); break;
-      case 'open-current-study': {
-        if (!player.book) { navigate('study'); break; }
+      // Review & Highlights
+      case 'open-chapter-review': openReviewFor(bookId, chapter); break;
+      case 'open-current-review': {
+        if (!player.book) { navigate('review'); break; }
         const code = player.track?.chapterCode || activeChapterForBook(player.book)?.chapterCode;
-        await openStudyFor(player.book.id, code, 'guia');
+        openReviewFor(player.book.id, code || null);
         break;
       }
-      case 'study-tab': studyContext.tab = value; render(); break;
-      case 'toggle-chapter-done': {
-        const currentlyDone = gistSync.isChapterCompleted(bookId, chapter);
-        const nextState = forceDone ? true : !currentlyDone;
-        gistSync.setChapterCompleted(bookId, chapter, nextState);
-        render();
-        toast(nextState ? 'Capítulo concluído.' : 'Marcado como pendente.');
+      case 'review-clear-filter':
+        reviewState.filterBookId = null;
+        reviewState.filterChapterCode = null;
+        reviewState.index = 0;
+        reviewState.revealed = false;
+        drawReviewView();
+        break;
+      case 'review-mode':
+        reviewState.mode = value === 'all' ? 'all' : 'due';
+        reviewState.index = 0;
+        reviewState.revealed = false;
+        drawReviewView();
+        break;
+      case 'review-reveal':
+        reviewState.revealed = true;
+        drawReviewView();
+        break;
+      case 'review-grade': {
+        const remembered = value === '1';
+        const saved = gistSync.getFsrsMap()[cardId] || null;
+        const next = gradeCard(saved, remembered);
+        gistSync.saveFsrsCard(cardId, next);
+        reviewState.reviewedToday++;
+        reviewState.revealed = false;
+        if (reviewState.mode === 'all') reviewState.index++;
+        else reviewState.index = 0;
+        drawReviewView();
+        break;
+      }
+      case 'review-restart':
+        reviewState.index = 0;
+        reviewState.revealed = false;
+        drawReviewView();
+        break;
+      case 'review-step': {
+        const cards = assembleReviewCards();
+        const delta = Number(value) || 0;
+        reviewState.index = Math.max(0, Math.min(cards.length - 1, reviewState.index + delta));
+        reviewState.revealed = false;
+        drawReviewView();
         break;
       }
       case 'copy-remnote': {
-        const book = books.find(b => b.id === bookId);
-        const study = await ensureChapterStudy(book, chapter);
-        if (!study) break;
-        const text = formatRemNoteText(book, study);
+        const cards = assembleReviewCards();
+        if (!cards.length) break;
+        const text = formatCardsForRemNote(cards);
         try {
           await navigator.clipboard.writeText(text);
           toast('Cartões copiados para o RemNote.');
@@ -1227,72 +1334,28 @@ document.addEventListener('click', async event => {
         }
         break;
       }
-      case 'quiz-pick': {
-        const book = books.find(b => b.id === studyContext.bookId);
-        const study = studyCache.get(`${book?.id}:${studyContext.chapterCode}`) || await ensureChapterStudy(book, studyContext.chapterCode);
-        const q = study?.quiz?.questions?.[quizState.index];
-        if (!q || quizState.answered) break;
-        const pickIdx = Number(index);
-        quizState.selected = [pickIdx];
-        quizState.answered = true;
-        if (q.answerOptions?.[pickIdx]?.isCorrect) quizState.score++;
-        render();
+      case 'toggle-hl-card': {
+        const h = gistSync.state.highlights?.[id];
+        if (!h || h.deleted) break;
+        const nextIsCard = !h.isCard;
+        gistSync.setHighlightCard(id, nextIsCard);
+        if (reader.isOpen) reader.refreshBlock(h.blockIndex);
+        if (modal.open) closeModalClean();
+        if (view === 'highlights' || view === 'review') render();
+        toast(nextIsCard ? 'Adicionado à revisão.' : 'Removido da revisão.');
         break;
       }
-      case 'quiz-toggle-multi': {
-        if (quizState.answered) break;
-        const pickIdx = Number(index);
-        if (quizState.selected.includes(pickIdx)) quizState.selected = quizState.selected.filter(i => i !== pickIdx);
-        else quizState.selected = [...quizState.selected, pickIdx];
-        render();
+      case 'delete-hl': {
+        const h = gistSync.state.highlights?.[id];
+        if (!h) break;
+        const bIdx = h.blockIndex;
+        gistSync.deleteHighlight(id);
+        if (reader.isOpen) reader.refreshBlock(bIdx);
+        if (modal.open) closeModalClean();
+        if (view === 'highlights' || view === 'review' || view === 'settings') render();
+        toast('Grifo removido.');
         break;
       }
-      case 'quiz-check-multi': {
-        const book = books.find(b => b.id === studyContext.bookId);
-        const study = studyCache.get(`${book?.id}:${studyContext.chapterCode}`) || await ensureChapterStudy(book, studyContext.chapterCode);
-        const q = study?.quiz?.questions?.[quizState.index];
-        if (!q || quizState.answered || !quizState.selected.length) break;
-        quizState.answered = true;
-        const expected = (q.answerOptions || []).map((o, i) => o.isCorrect ? i : -1).filter(i => i >= 0);
-        const exact = expected.length === quizState.selected.length && expected.every(i => quizState.selected.includes(i));
-        if (exact) quizState.score++;
-        render();
-        break;
-      }
-      case 'quiz-reveal-short': {
-        if (quizState.answered) break;
-        const input = $('#quiz-short-input');
-        quizState.textAnswer = input ? input.value : quizState.textAnswer;
-        quizState.answered = true;
-        render();
-        break;
-      }
-      case 'quiz-self-grade': {
-        if (quizState.selfGraded != null) break;
-        quizState.selfGraded = Number(value);
-        if (quizState.selfGraded === 1) quizState.score++;
-        render();
-        break;
-      }
-      case 'quiz-next': {
-        target.disabled = true;
-        const book = books.find(b => b.id === studyContext.bookId);
-        const study = studyCache.get(`${book?.id}:${studyContext.chapterCode}`);
-        const total = study?.quiz?.questions?.length || 0;
-        if (quizState.index >= total) break;
-        quizState.index++;
-        quizState.answered = false;
-        quizState.selected = [];
-        quizState.textAnswer = '';
-        quizState.selfGraded = null;
-        if (quizState.index >= total && total > 0) {
-          gistSync.saveQuizScore(studyContext.bookId, studyContext.chapterCode, { score: quizState.score, total });
-        }
-        render();
-        window.scrollTo(0, 0);
-        break;
-      }
-      case 'quiz-restart': resetQuiz(); render(); break;
     }
   } catch (err) {
     toast(err.message || 'Ocorreu um erro.', true);
@@ -1326,24 +1389,13 @@ document.addEventListener('submit', async event => {
       if (ok) await applyRemotePositions();
       render();
       toast(ok ? 'Sincronização ativada.' : (gistSync.lastError || 'Verifique o ID e o token.'), !ok);
-    } else if (form.id === 'quiz-blank-form') {
-      const book = books.find(b => b.id === studyContext.bookId);
-      const study = studyCache.get(`${book?.id}:${studyContext.chapterCode}`) || await ensureChapterStudy(book, studyContext.chapterCode);
-      const q = study?.quiz?.questions?.[quizState.index];
-      if (!q || quizState.answered) return;
-      const ans = String(data.get('answer') || '').trim();
-      if (!ans) { toast('Digite uma resposta antes de verificar.', true); return; }
-      quizState.textAnswer = ans;
-      quizState.answered = true;
-      if (checkBlankAnswer(q, ans)) quizState.score++;
-      render();
     }
   } catch (err) {
     toast(err.message, true);
   }
 });
 
-// Scrubber & live inputs (P1-4 & P1-5 fixes)
+// Scrubber & live inputs
 document.addEventListener('pointerdown', event => {
   if (isPlaybackSeek(event.target)) activeSeeks.add(event.target);
 });
@@ -1353,8 +1405,6 @@ document.addEventListener('input', event => {
     activeSeeks.add(el);
     pendingSeeks.set(el, Number(el.value));
     updatePlayer();
-  } else if (el.id === 'quiz-short-input' || el.id === 'quiz-blank-input') {
-    quizState.textAnswer = el.value;
   }
 });
 document.addEventListener('pointerup', async () => {
@@ -1383,14 +1433,6 @@ document.addEventListener('change', async event => {
       pendingSeeks.delete(el);
       activeSeeks.delete(el);
       try { await seekChapter(el, target); } finally { updatePlayer(); }
-    }
-    if (el.id === 'study-book-select') {
-      const b = books.find(x => x.id === el.value);
-      const ch = activeChapterForBook(b);
-      await openStudyFor(b.id, ch?.chapterCode || null, studyContext.tab);
-    }
-    if (el.id === 'study-chapter-select') {
-      await openStudyFor(studyContext.bookId, el.value, studyContext.tab);
     }
     if (el.dataset.setting) {
       settings[el.dataset.setting] = el.type === 'checkbox' ? el.checked : Number(el.value);
@@ -1423,7 +1465,7 @@ modal.addEventListener('click', event => {
 document.addEventListener('pointerdown', () => document.documentElement.classList.remove('keyboard-navigation'), true);
 document.addEventListener('keydown', () => document.documentElement.classList.add('keyboard-navigation'), true);
 
-// Android hardware Back button handling (P0-6)
+// Android hardware Back button handling
 window.addEventListener('popstate', () => {
   if (ignoreNextPop) { ignoreNextPop = false; return; }
   if (modal.open) { closeModalClean({ fromPopState: true }); return; }
@@ -1465,11 +1507,11 @@ player.addEventListener('chaptercomplete', event => {
   const { book, track } = event.detail || {};
   if (book && track) {
     toast(`Capítulo finalizado: ${track.shortTitle || book.title}.`, false, {
-      label: 'Abrir Quiz',
-      run: () => { void openStudyFor(book.id, track.chapterCode, 'quiz'); },
+      label: 'Revisar',
+      run: () => { openReviewFor(book.id, track.chapterCode); },
     });
   }
-  if (!isUserTyping() && !(view === 'study' && studyContext.tab === 'quiz')) render();
+  if (!isUserTyping()) render();
 });
 
 let downloadRender;

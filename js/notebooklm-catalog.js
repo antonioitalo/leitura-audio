@@ -19,7 +19,7 @@ export function chapterShortLabel(ch) {
   if (!ch) return '';
   if (ch.code === 'prologo' || ch.chapterCode === 'prologo') return 'Prólogo';
   if (ch.code === 'epilogo' || ch.chapterCode === 'epilogo') return 'Epílogo';
-  return `Capítulo ${String(ch.number).padStart(2, '0')}`;
+  return `Cap ${String(ch.number).padStart(2, '0')}`;
 }
 
 export class CatalogProvider {
@@ -66,9 +66,9 @@ export async function fetchLibraryCatalog() {
   return fetchJsonCached('./data/library.json');
 }
 
-export async function fetchChapterStudy(studyUrl) {
-  if (!studyUrl) return null;
-  return fetchJsonCached(studyUrl);
+export async function fetchChapterCards(cardsUrl) {
+  if (!cardsUrl) return null;
+  return fetchJsonCached(cardsUrl);
 }
 
 export async function fetchChapterText(textUrl) {
@@ -81,7 +81,7 @@ export async function cacheBookExtras(book, { signal } = {}) {
   const cache = await caches.open(DATA_CACHE);
   const urls = new Set();
   for (const ch of book.chapters || []) {
-    if (ch.studyUrl) urls.add(new URL(ch.studyUrl, ROOT).href);
+    if (ch.cardsUrl) urls.add(new URL(ch.cardsUrl, ROOT).href);
     if (ch.textUrl) urls.add(new URL(ch.textUrl, ROOT).href);
   }
   for (const url of urls) {
@@ -99,7 +99,7 @@ export async function removeBookExtras(book) {
   if (!('caches' in globalThis) || !book) return;
   const cache = await caches.open(DATA_CACHE);
   for (const ch of book.chapters || []) {
-    if (ch.studyUrl) await cache.delete(new URL(ch.studyUrl, ROOT).href).catch(() => {});
+    if (ch.cardsUrl) await cache.delete(new URL(ch.cardsUrl, ROOT).href).catch(() => {});
     if (ch.textUrl) await cache.delete(new URL(ch.textUrl, ROOT).href).catch(() => {});
   }
 }
@@ -119,7 +119,7 @@ export function catalogToFolioBooks(catalog) {
       part: ch.part || '',
       duration: ch.duration || 0,
       url: ch.audioUrl,
-      studyUrl: ch.studyUrl || null,
+      cardsUrl: ch.cardsUrl || null,
       textUrl: ch.textUrl || null,
       coreConcepts: ch.coreConcepts || [],
     }));
