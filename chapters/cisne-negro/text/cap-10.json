@@ -4,11 +4,18 @@
   "number": 10,
   "title": "O escândalo da predição",
   "part": "Parte II: Nós Simplesmente Não Podemos Prever",
-  "wordCount": 11854,
-  "readingMinutes": 54,
+  "wordCount": 11588,
+  "readingMinutes": 53,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "Bem-vindo a Sidney",
+        "Quantos amantes ela teve?",
+        "Como ser economista, usar um bom terno e fazer amigos",
+        "Não certo, apenas “quase” certo",
+        "Rios rasos podem ter pontos profundos"
+      ],
       "text": "Bem-vindo a Sidney — Quantos amantes ela teve? — Como ser economista, usar um bom terno e fazer amigos — Não certo, apenas “quase” certo — Rios rasos podem ter pontos profundos"
     },
     {
@@ -21,7 +28,14 @@
     },
     {
       "type": "paragraph",
-      "text": "A caminhada daquela noite na parte muito agradável de Sidney chamada Rocks foi uma peregrinação. Enquanto os australianos tinham a ilusão de que haviam construído um monumento para destacar a silhueta da cidade, o que tinham realmente feito fora construir um monumento à incapacidade de prever, planejar e compreender o desconhecimento do futuro — a subestimação sistemática do que o futuro guarda."
+      "text": "A caminhada daquela noite na parte muito agradável de Sidney chamada Rocks foi uma peregrinação. Enquanto os australianos tinham a ilusão de que haviam construído um monumento para destacar a silhueta da cidade, o que tinham realmente feito fora construir um monumento à incapacidade de prever, planejar e compreender o desconhecimento do futuro — a subestimação sistemática do que o futuro guarda.",
+      "spans": [
+        {
+          "start": 320,
+          "end": 335,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -29,7 +43,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Este capítulo tem dois tópicos. Primeiro, somos visivelmente arrogantes quanto ao que pensamos que sabemos. Com certeza sabemos muita coisa, mas temos uma tendência inerente a pensar que esse conhecimento é um pouquinho maior do que a realidade — mas esse pouquinho é suficiente para que, às vezes, tenhamos sérios problemas. Veremos como se pode verificar essa arrogância, até medi-la, na própria sala de estar."
+      "text": "Este capítulo tem dois tópicos. Primeiro, somos visivelmente arrogantes quanto ao que pensamos que sabemos. Com certeza sabemos muita coisa, mas temos uma tendência inerente a pensar que esse conhecimento é um pouquinho maior do que a realidade — mas esse pouquinho é suficiente para que, às vezes, tenhamos sérios problemas. Veremos como se pode verificar essa arrogância, até medi-la, na própria sala de estar.",
+      "spans": [
+        {
+          "start": 251,
+          "end": 265,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -45,11 +66,35 @@
     },
     {
       "type": "paragraph",
-      "text": "Examinemos o que chamo de arrogância epistêmica — literalmente, nossa insolência quanto aos limites de nosso conhecimento. Epistēmē é uma palavra grega que se refere ao conhecimento; dar um nome grego a um conceito abstrato faz com que ele pareça importante. É verdade que nosso conhecimento aumenta, mas ele é ameaçado por crescimentos maiores em autoconfiança, que fazem com que o aumento de conhecimento seja, ao mesmo tempo, um aumento em confusão, ignorância e presunção."
+      "text": "Examinemos o que chamo de arrogância epistêmica — literalmente, nossa insolência quanto aos limites de nosso conhecimento. Epistēmē é uma palavra grega que se refere ao conhecimento; dar um nome grego a um conceito abstrato faz com que ele pareça importante. É verdade que nosso conhecimento aumenta, mas ele é ameaçado por crescimentos maiores em autoconfiança, que fazem com que o aumento de conhecimento seja, ao mesmo tempo, um aumento em confusão, ignorância e presunção.",
+      "spans": [
+        {
+          "start": 26,
+          "end": 47,
+          "mark": "italic"
+        },
+        {
+          "start": 123,
+          "end": 131,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Imagine uma sala cheia de pessoas. Escolha aleatoriamente um número. O número pode corresponder a qualquer coisa: a proporção de corretores de ações psicopatas no Oeste da Ucrânia, as vendas deste livro nos meses que contêm a letra r no nome, o QI médio de editores (ou escritores) de livros de negócios, o número de amantes de Catarina II da Rússia et cetera. Peça a cada pessoa na sala que estime independentemente uma faixa de valores possíveis para esse número de forma que acreditem que tenham 98 por cento de chance de estarem certos e menos de 2 por cento de chance de estarem errados. Em outras palavras, o que quer que estejam tentando adivinhar tem cerca de 2 por cento de chance de estar fora da faixa definida por eles. Por exemplo:"
+      "text": "Imagine uma sala cheia de pessoas. Escolha aleatoriamente um número. O número pode corresponder a qualquer coisa: a proporção de corretores de ações psicopatas no Oeste da Ucrânia, as vendas deste livro nos meses que contêm a letra r no nome, o QI médio de editores (ou escritores) de livros de negócios, o número de amantes de Catarina II da Rússia et cetera. Peça a cada pessoa na sala que estime independentemente uma faixa de valores possíveis para esse número de forma que acreditem que tenham 98 por cento de chance de estarem certos e menos de 2 por cento de chance de estarem errados. Em outras palavras, o que quer que estejam tentando adivinhar tem cerca de 2 por cento de chance de estar fora da faixa definida por eles. Por exemplo:",
+      "spans": [
+        {
+          "start": 232,
+          "end": 233,
+          "mark": "italic"
+        },
+        {
+          "start": 350,
+          "end": 359,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -61,11 +106,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Você pode fazer inferências sobre a natureza humana contando quantas pessoas em sua amostragem estão erradas; não se espera que seja muito mais do que dois entre cem participantes. Observe que os objetos de estudo (suas vítimas) são livres para definir uma faixa tão ampla quanto desejarem: você não está tentando medir seu conhecimento e sim a estimativa que têm do próprio conhecimento."
+      "text": "Você pode fazer inferências sobre a natureza humana contando quantas pessoas em sua amostragem estão erradas; não se espera que seja muito mais do que dois entre cem participantes. Observe que os objetos de estudo (suas vítimas) são livres para definir uma faixa tão ampla quanto desejarem: você não está tentando medir seu conhecimento e sim a estimativa que têm do próprio conhecimento.",
+      "spans": [
+        {
+          "start": 343,
+          "end": 387,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Agora, os resultados. Como muitas coisas na vida, a descoberta foi não planejada, acidental, surpreendente e precisou de algum tempo para ser digerida. Conta a lenda que Albert e Raiffa, os pesquisadores que a perceberam, estavam na verdade procurando algo bastante diferente, e mais tedioso: como os humanos calculam probabilidades em tomadas de decisões quando a incerteza está envolvida (o que os estudiosos chamam de calibragem). Os pesquisadores ficaram completamente confusos. O índice de erro de 2 por cento revelou estar próximo de 45 por cento na população testada! É muito revelador que a primeira amostra tenha sido de estudantes da Harvard Business School, classe não particularmente reconhecida pela humildade ou orientação introspectiva. Estudantes de mestrado em administração são especialmente desagradáveis nesse aspecto, o que pode explicar seu sucesso nos negócios. Estudos posteriores documentam mais humildade, ou melhor, menor grau de arrogância, em outras populações. Faxineiros e motoristas de táxi são bastante humildes. Políticos e executivos corporativos, infelizmente... vou deixá-los para mais tarde."
+      "text": "Agora, os resultados. Como muitas coisas na vida, a descoberta foi não planejada, acidental, surpreendente e precisou de algum tempo para ser digerida. Conta a lenda que Albert e Raiffa, os pesquisadores que a perceberam, estavam na verdade procurando algo bastante diferente, e mais tedioso: como os humanos calculam probabilidades em tomadas de decisões quando a incerteza está envolvida (o que os estudiosos chamam de calibragem). Os pesquisadores ficaram completamente confusos. O índice de erro de 2 por cento revelou estar próximo de 45 por cento na população testada! É muito revelador que a primeira amostra tenha sido de estudantes da Harvard Business School, classe não particularmente reconhecida pela humildade ou orientação introspectiva. Estudantes de mestrado em administração são especialmente desagradáveis nesse aspecto, o que pode explicar seu sucesso nos negócios. Estudos posteriores documentam mais humildade, ou melhor, menor grau de arrogância, em outras populações. Faxineiros e motoristas de táxi são bastante humildes. Políticos e executivos corporativos, infelizmente... vou deixá-los para mais tarde.",
+      "spans": [
+        {
+          "start": 421,
+          "end": 431,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -101,7 +160,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Lembro ao leitor que não estou testando o quanto as pessoas sabem e sim avaliando a diferença entre o que as pessoas realmente sabem e o quanto pensam que sabem. Isso me faz lembrar de uma medida criada por minha mãe, de brincadeira, quando decidi ser um homem de negócios. Sendo irônica acerca de minha confiança (percebida), mas não necessariamente em dúvida quanto à minha capacidade, ela encontrou um modo para que eu fizesse um grande negócio. Como? Alguém que pudesse descobrir como me comprar pelo preço que realmente valho e me vender pelo preço que acredito que valho conseguiria obter um lucro enorme. Apesar de permanecer tentando convencê-la de minha humildade e insegurança interiores disfarçadas sob um exterior confiante; apesar de dizer a ela que sou introspectivo — ela permanece cética. Introspectivo coisa nenhuma, ela ainda brinca enquanto escrevo isso dizendo que estou me precipitando um pouco."
+      "text": "Lembro ao leitor que não estou testando o quanto as pessoas sabem e sim avaliando a diferença entre o que as pessoas realmente sabem e o quanto pensam que sabem. Isso me faz lembrar de uma medida criada por minha mãe, de brincadeira, quando decidi ser um homem de negócios. Sendo irônica acerca de minha confiança (percebida), mas não necessariamente em dúvida quanto à minha capacidade, ela encontrou um modo para que eu fizesse um grande negócio. Como? Alguém que pudesse descobrir como me comprar pelo preço que realmente valho e me vender pelo preço que acredito que valho conseguiria obter um lucro enorme. Apesar de permanecer tentando convencê-la de minha humildade e insegurança interiores disfarçadas sob um exterior confiante; apesar de dizer a ela que sou introspectivo — ela permanece cética. Introspectivo coisa nenhuma, ela ainda brinca enquanto escrevo isso dizendo que estou me precipitando um pouco.",
+      "spans": [
+        {
+          "start": 82,
+          "end": 160,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -109,11 +175,30 @@
     },
     {
       "type": "paragraph",
-      "text": "O simples teste anterior sugere a presença de uma tendência arraigada dos humanos de subestimar os outliers — ou Cisnes Negros. Por conta própria, tendemos a pensar que o que acontece toda década acontece, na verdade, uma vez por século e, além disso, que sabemos o que está acontecendo."
+      "text": "O simples teste anterior sugere a presença de uma tendência arraigada dos humanos de subestimar os outliers — ou Cisnes Negros. Por conta própria, tendemos a pensar que o que acontece toda década acontece, na verdade, uma vez por século e, além disso, que sabemos o que está acontecendo.",
+      "spans": [
+        {
+          "start": 99,
+          "end": 107,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O problema de erro de cálculo é um pouco mais sutil. Na verdade, os outliers não são tão sensíveis a subestimações, já que têm uma fragilidade em relação a erros de estimativa, que podem ocorrer nas duas direções. Como vimos no Capítulo 6, existem condições sob as quais as pessoas superestimam o incomum ou algum evento incomum (por exemplo, quando imagens sensacionais vêm à mente) — que é, como vimos, como as companhias de seguro prosperam. Então, o ponto geral é que esses eventos têm uma fragilidade grande em relação ao erro de cálculo, com uma subestimação grave geral combinada com uma superestimação grave ocasional."
+      "text": "O problema de erro de cálculo é um pouco mais sutil. Na verdade, os outliers não são tão sensíveis a subestimações, já que têm uma fragilidade em relação a erros de estimativa, que podem ocorrer nas duas direções. Como vimos no Capítulo 6, existem condições sob as quais as pessoas superestimam o incomum ou algum evento incomum (por exemplo, quando imagens sensacionais vêm à mente) — que é, como vimos, como as companhias de seguro prosperam. Então, o ponto geral é que esses eventos têm uma fragilidade grande em relação ao erro de cálculo, com uma subestimação grave geral combinada com uma superestimação grave ocasional.",
+      "spans": [
+        {
+          "start": 68,
+          "end": 76,
+          "mark": "italic"
+        },
+        {
+          "start": 527,
+          "end": 542,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -133,7 +218,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Para apreciar mais a ligação entre adivinhar e prever, presuma que em vez de tentar estimar o número de amantes de Catarina da Rússia você esteja estimando a questão menos interessante, mas para alguns mais importante, do crescimento populacional no próximo século, os retornos provenientes do mercado de ações, o déficit da previdência social, o preço do petróleo, o resultado da venda da propriedade de seu tio-avô ou as condições ambientais no Brasil daqui a duas décadas. Ou, se for o editor do livro de Yevgenia Krasnova, você pode ter que gerar uma estimativa das possíveis vendas futuras. Estamos agora entrando em águas perigosas: considere apenas que a maioria dos profissionais que fazem previsões também é afligida pelo impedimento mental discutido anteriormente. Além do mais, pessoas que fazem previsões profissionalmente são geralmente mais afetadas por tais impedimentos do que as que não fazem."
+      "text": "Para apreciar mais a ligação entre adivinhar e prever, presuma que em vez de tentar estimar o número de amantes de Catarina da Rússia você esteja estimando a questão menos interessante, mas para alguns mais importante, do crescimento populacional no próximo século, os retornos provenientes do mercado de ações, o déficit da previdência social, o preço do petróleo, o resultado da venda da propriedade de seu tio-avô ou as condições ambientais no Brasil daqui a duas décadas. Ou, se for o editor do livro de Yevgenia Krasnova, você pode ter que gerar uma estimativa das possíveis vendas futuras. Estamos agora entrando em águas perigosas: considere apenas que a maioria dos profissionais que fazem previsões também é afligida pelo impedimento mental discutido anteriormente. Além do mais, pessoas que fazem previsões profissionalmente são geralmente mais afetadas por tais impedimentos do que as que não fazem.",
+      "spans": [
+        {
+          "start": 850,
+          "end": 854,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -161,7 +253,24 @@
     },
     {
       "type": "paragraph",
-      "text": "Vamos além do relato curioso. Pode ser que haja aqui um efeito de ser “enganado pela aleatoriedade”, de se criar uma ligação causal entre o sucesso de Onassis e seu modus operandi. Pode ser que eu nunca venha a saber se Onassis era talentoso ou sortudo, se bem que estou convencido de que o charme lhe abria portas, mas posso submeter seu modus a um exame rigoroso observando pesquisas empíricas sobre a ligação entre informação e compreensão. Portanto, a afirmação conhecimento adicional sobre as minúcias dos negócios diários pode ser inútil e na verdade até tóxico é indireta, mas muito eficazmente testável."
+      "text": "Vamos além do relato curioso. Pode ser que haja aqui um efeito de ser “enganado pela aleatoriedade”, de se criar uma ligação causal entre o sucesso de Onassis e seu modus operandi. Pode ser que eu nunca venha a saber se Onassis era talentoso ou sortudo, se bem que estou convencido de que o charme lhe abria portas, mas posso submeter seu modus a um exame rigoroso observando pesquisas empíricas sobre a ligação entre informação e compreensão. Portanto, a afirmação conhecimento adicional sobre as minúcias dos negócios diários pode ser inútil e na verdade até tóxico é indireta, mas muito eficazmente testável.",
+      "spans": [
+        {
+          "start": 165,
+          "end": 179,
+          "mark": "italic"
+        },
+        {
+          "start": 339,
+          "end": 344,
+          "mark": "italic"
+        },
+        {
+          "start": 466,
+          "end": 567,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -189,11 +298,35 @@
     },
     {
       "type": "paragraph",
-      "text": "Até agora não questionamos a autoridade dos profissionais envolvidos e sim a habilidade deles de calcular os limites do próprio conhecimento. A arrogância epistêmica não obstrui habilidades. Um encanador quase sempre saberá mais sobre encanamentos do que um ensaísta teimoso e do que um operador de mercado matemático. Um cirurgião especializado em hérnias raramente saberá menos sobre hérnias do que uma dançarina do ventre. Mas suas probabilidades, por outro lado, estarão erradas — e o ponto perturbador é que se pode saber muito mais nesse quesito do que o especialista. Independentemente do que digam, questionar o índice de erros do procedimento de um especialista é uma boa ideia. Não questione o procedimento, mas somente a confiança. (Como alguém que foi lesado pelo sistema médico, aprendi a ser cauteloso e insisto que todos também o sejam: se você entrar em um consultório médico com algum sintoma, não dê ouvidos ao médico quando ele disser a probabilidade de que não seja câncer.)"
+      "text": "Até agora não questionamos a autoridade dos profissionais envolvidos e sim a habilidade deles de calcular os limites do próprio conhecimento. A arrogância epistêmica não obstrui habilidades. Um encanador quase sempre saberá mais sobre encanamentos do que um ensaísta teimoso e do que um operador de mercado matemático. Um cirurgião especializado em hérnias raramente saberá menos sobre hérnias do que uma dançarina do ventre. Mas suas probabilidades, por outro lado, estarão erradas — e o ponto perturbador é que se pode saber muito mais nesse quesito do que o especialista. Independentemente do que digam, questionar o índice de erros do procedimento de um especialista é uma boa ideia. Não questione o procedimento, mas somente a confiança. (Como alguém que foi lesado pelo sistema médico, aprendi a ser cauteloso e insisto que todos também o sejam: se você entrar em um consultório médico com algum sintoma, não dê ouvidos ao médico quando ele disser a probabilidade de que não seja câncer.)",
+      "spans": [
+        {
+          "start": 618,
+          "end": 635,
+          "mark": "italic"
+        },
+        {
+          "start": 977,
+          "end": 980,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Separarei os dois casos a seguir. O caso moderado: arrogância na presença de (alguma) competência, e o caso grave: arrogância combinada com incompetência (o terno vazio). Existem algumas profissões em que você sabe mais do que os especialistas, que são, infelizmente, pessoas por cujas opiniões você paga — em vez de eles pagarem a você para ouvi-los. Quais são elas?"
+      "text": "Separarei os dois casos a seguir. O caso moderado: arrogância na presença de (alguma) competência, e o caso grave: arrogância combinada com incompetência (o terno vazio). Existem algumas profissões em que você sabe mais do que os especialistas, que são, infelizmente, pessoas por cujas opiniões você paga — em vez de eles pagarem a você para ouvi-los. Quais são elas?",
+      "spans": [
+        {
+          "start": 51,
+          "end": 97,
+          "mark": "italic"
+        },
+        {
+          "start": 115,
+          "end": 169,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -205,23 +338,73 @@
     },
     {
       "type": "paragraph",
-      "text": "Deve existir algum rigor com especialistas de verdade. Façamos as seguintes perguntas: você preferiria ter uma futura cirurgia cerebral realizada por um jornalista da área de ciências ou por um neurocirurgião diplomado? Por outro lado, você preferiria ouvir uma previsão econômica feita por alguém com pós-doutorado em finanças por alguma instituição “proeminente”, como a Wharton School, ou de um jornalista que escreve sobre negócios? Enquanto a resposta para a primeira questão é empiricamente óbvia, a resposta para a segunda não é nem um pouco óbvia. Já podemos ver a diferença entre “saber como” e “saber o quê”. Os gregos faziam uma distinção entre techne e episteme. A escola empírica de medicina de Menodoto de Nicomédia e Heraclites de Tarentum queria que os praticantes permanecessem mais próximos da techne (ou seja, “técnica”) e mais distantes da episteme (ou seja, “conhecimento”, “ciência”)."
+      "text": "Deve existir algum rigor com especialistas de verdade. Façamos as seguintes perguntas: você preferiria ter uma futura cirurgia cerebral realizada por um jornalista da área de ciências ou por um neurocirurgião diplomado? Por outro lado, você preferiria ouvir uma previsão econômica feita por alguém com pós-doutorado em finanças por alguma instituição “proeminente”, como a Wharton School, ou de um jornalista que escreve sobre negócios? Enquanto a resposta para a primeira questão é empiricamente óbvia, a resposta para a segunda não é nem um pouco óbvia. Já podemos ver a diferença entre “saber como” e “saber o quê”. Os gregos faziam uma distinção entre techne e episteme. A escola empírica de medicina de Menodoto de Nicomédia e Heraclites de Tarentum queria que os praticantes permanecessem mais próximos da techne (ou seja, “técnica”) e mais distantes da episteme (ou seja, “conhecimento”, “ciência”).",
+      "spans": [
+        {
+          "start": 656,
+          "end": 662,
+          "mark": "italic"
+        },
+        {
+          "start": 665,
+          "end": 673,
+          "mark": "italic"
+        },
+        {
+          "start": 812,
+          "end": 818,
+          "mark": "italic"
+        },
+        {
+          "start": 860,
+          "end": 868,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O psicólogo James Shanteau desempenhou a tarefa de descobrir quais disciplinas possuem especialistas e quais não possuem nenhum. Observe aqui o problema da confirmação: se deseja provar que não existem especialistas, então você será capaz de encontrar uma profissão na qual especialistas não tenham utilidade. E você pode provar igualmente o oposto. Mas há uma regularidade: existem profissões em que especialistas desempenham um papel e outras em que não há evidências de habilidade. Quais se encaixam em cada categoria?"
+      "text": "O psicólogo James Shanteau desempenhou a tarefa de descobrir quais disciplinas possuem especialistas e quais não possuem nenhum. Observe aqui o problema da confirmação: se deseja provar que não existem especialistas, então você será capaz de encontrar uma profissão na qual especialistas não tenham utilidade. E você pode provar igualmente o oposto. Mas há uma regularidade: existem profissões em que especialistas desempenham um papel e outras em que não há evidências de habilidade. Quais se encaixam em cada categoria?",
+      "spans": [
+        {
+          "start": 252,
+          "end": 255,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Especialistas que tendem a ser especialistas: avaliadores de gado, astrônomos, pilotos de prova, avaliadores de solo, mestres enxadristas, físicos, matemáticos (quando lidam com problemas matemáticos, não empíricos), contadores, inspetores de grãos, intérpretes de fotografias, analistas de seguros (lidando com estatísticas com curvas na forma de sino)."
+      "text": "Especialistas que tendem a ser especialistas: avaliadores de gado, astrônomos, pilotos de prova, avaliadores de solo, mestres enxadristas, físicos, matemáticos (quando lidam com problemas matemáticos, não empíricos), contadores, inspetores de grãos, intérpretes de fotografias, analistas de seguros (lidando com estatísticas com curvas na forma de sino).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 44,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Especialistas que tendem a ser... não especialistas: corretores de ações, psicólogos clínicos, psiquiatras, oficiais de admissões universitárias, juízes de direito, conselheiros, selecionadores de pessoal, analistas de inteligência (o histórico da CIA, apesar dos custos, é lamentável). Eu acrescentaria os seguintes resultados a partir de minha própria análise da literatura: economistas, previsores financeiros, professores de finanças, cientistas políticos, “especialistas em riscos”, a equipe do Bank for International Settlements, ou BIS, membros eminentes da Associação Internacional de Engenheiros Financeiros e conselheiros financeiros pessoais."
+      "text": "Especialistas que tendem a ser... não especialistas: corretores de ações, psicólogos clínicos, psiquiatras, oficiais de admissões universitárias, juízes de direito, conselheiros, selecionadores de pessoal, analistas de inteligência (o histórico da CIA, apesar dos custos, é lamentável). Eu acrescentaria os seguintes resultados a partir de minha própria análise da literatura: economistas, previsores financeiros, professores de finanças, cientistas políticos, “especialistas em riscos”, a equipe do Bank for International Settlements, ou BIS, membros eminentes da Associação Internacional de Engenheiros Financeiros e conselheiros financeiros pessoais.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 51,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Simplesmente, coisas que se movem e, portanto, requerem conhecimento não costumam ter especialistas, enquanto coisas que não se movem parecem ter alguns especialistas. Em outras palavras, profissões que lidam com o futuro e baseiam seus estudos no passado não repetível têm um problema com especialistas (com a exceção da previsão do tempo e de negócios que envolvem processos físicos de curto prazo, e não processos socioeconômicos). Não estou dizendo que ninguém que lide com o futuro não ofereça nenhuma informação valiosa (como destaquei anteriormente, os jornais podem prever muito bem o horário de abertura dos teatros), e sim que aqueles que não oferecem qualquer valor adicional tangível estão, em geral, lidando com o futuro."
+      "text": "Simplesmente, coisas que se movem e, portanto, requerem conhecimento não costumam ter especialistas, enquanto coisas que não se movem parecem ter alguns especialistas. Em outras palavras, profissões que lidam com o futuro e baseiam seus estudos no passado não repetível têm um problema com especialistas (com a exceção da previsão do tempo e de negócios que envolvem processos físicos de curto prazo, e não processos socioeconômicos). Não estou dizendo que ninguém que lide com o futuro não ofereça nenhuma informação valiosa (como destaquei anteriormente, os jornais podem prever muito bem o horário de abertura dos teatros), e sim que aqueles que não oferecem qualquer valor adicional tangível estão, em geral, lidando com o futuro.",
+      "spans": [
+        {
+          "start": 14,
+          "end": 33,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -249,7 +432,26 @@
     },
     {
       "type": "paragraph",
-      "text": "Eu estive em uma posição que me permitia observar muito proximamente nossa capacidade de prever. Quando era operador de mercado em tempo integral, duas vezes por semana, às 8h30, meu monitor apresentava algum número econômico emitido pelo Departamento de Comércio, ou do Tesouro, ou de Operações Financeiras, ou de alguma outra instituição ilustre. Nunca tive ideia do que esses números significavam nem nunca senti qualquer necessidade de investir energia para tentar descobrir. Assim, não dava a mínima para eles, exceto que as pessoas ficavam excitadas e falavam bastante sobre o que aqueles valores significariam, opinando sobre as previsões. Entre esses números estão o Índice de Preços ao Consumidor (CPI, na sigla em inglês), Nonfarm Payrolls¹ (mudanças no número de indivíduos empregados), o Índice dos Principais Indicadores Econômicos, Vendas de Bens Duráveis (apelidado de “doable girls” pelos operadores de mercado),² o Produto Interno Bruto (o mais importante de todos) e muitos outros que geram níveis diferentes de excitação dependendo da presença deles no discurso."
+      "text": "Eu estive em uma posição que me permitia observar muito proximamente nossa capacidade de prever. Quando era operador de mercado em tempo integral, duas vezes por semana, às 8h30, meu monitor apresentava algum número econômico emitido pelo Departamento de Comércio, ou do Tesouro, ou de Operações Financeiras, ou de alguma outra instituição ilustre. Nunca tive ideia do que esses números significavam nem nunca senti qualquer necessidade de investir energia para tentar descobrir. Assim, não dava a mínima para eles, exceto que as pessoas ficavam excitadas e falavam bastante sobre o que aqueles valores significariam, opinando sobre as previsões. Entre esses números estão o Índice de Preços ao Consumidor (CPI, na sigla em inglês), Nonfarm Payrolls (mudanças no número de indivíduos empregados), o Índice dos Principais Indicadores Econômicos, Vendas de Bens Duráveis (apelidado de “doable girls” pelos operadores de mercado), o Produto Interno Bruto (o mais importante de todos) e muitos outros que geram níveis diferentes de excitação dependendo da presença deles no discurso.",
+      "spans": [
+        {
+          "start": 884,
+          "end": 896,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 749,
+          "id": "nota1b",
+          "marker": "1"
+        },
+        {
+          "offset": 927,
+          "id": "nota2b",
+          "marker": "2"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -257,7 +459,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Ainda pior, muitas instituições financeiras produzem libretos no final de cada ano intitulados “Previsão para 200X”, avaliando o ano seguinte. É claro que não conferem o resultado das previsões anteriores depois de terem sido formuladas. O público pode ter sido ainda mais tolo ao aceitar tais argumentos sem exigir os seguintes testes simples — apesar de fáceis, muito poucos deles foram realizados. Um teste empírico elementar é comparar economistas famosos com um motorista de táxi hipotético (equivalente a Mikhail, do Capítulo 1): cria-se um agente sintético, alguém que usa o número mais recente como o melhor previsor para o seguinte, enquanto se presume que não saiba coisa alguma. Então, tudo que você tem de fazer é comparar os índices de erro dos economistas figurões com o do agente sintético. O problema é que, quando se é influenciado por histórias, se esquece da necessidade de se fazer tais testes."
+      "text": "Ainda pior, muitas instituições financeiras produzem libretos no final de cada ano intitulados “Previsão para 200X”, avaliando o ano seguinte. É claro que não conferem o resultado das previsões anteriores depois de terem sido formuladas. O público pode ter sido ainda mais tolo ao aceitar tais argumentos sem exigir os seguintes testes simples — apesar de fáceis, muito poucos deles foram realizados. Um teste empírico elementar é comparar economistas famosos com um motorista de táxi hipotético (equivalente a Mikhail, do Capítulo 1): cria-se um agente sintético, alguém que usa o número mais recente como o melhor previsor para o seguinte, enquanto se presume que não saiba coisa alguma. Então, tudo que você tem de fazer é comparar os índices de erro dos economistas figurões com o do agente sintético. O problema é que, quando se é influenciado por histórias, se esquece da necessidade de se fazer tais testes.",
+      "spans": [
+        {
+          "start": 205,
+          "end": 211,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -269,7 +478,14 @@
     },
     {
       "type": "paragraph",
-      "text": "E tais erros cumulativos dependem largamente das grandes surpresas, das grandes oportunidades. Os previsores econômicos, financeiros e políticos não só as deixam passar, como têm bastante vergonha de dizer qualquer coisa estranha aos clientes — e ainda assim eventos, no final das contas, são quase sempre estranhos. Além do mais, como veremos na próxima seção, previsores econômicos tendem a ficar mais próximos entre si do que do resultado final. Ninguém quer ser esquisito."
+      "text": "E tais erros cumulativos dependem largamente das grandes surpresas, das grandes oportunidades. Os previsores econômicos, financeiros e políticos não só as deixam passar, como têm bastante vergonha de dizer qualquer coisa estranha aos clientes — e ainda assim eventos, no final das contas, são quase sempre estranhos. Além do mais, como veremos na próxima seção, previsores econômicos tendem a ficar mais próximos entre si do que do resultado final. Ninguém quer ser esquisito.",
+      "spans": [
+        {
+          "start": 259,
+          "end": 315,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -289,7 +505,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Bouchaud surpreendeu-me com um artigo de pesquisa que um estagiário de verão concluíra recentemente sob sua supervisão e que acabara de ser aceito para publicação. Ele examinava minuciosamente 2 mil previsões de analistas de títulos, demonstrando que os analistas de corretoras não previam nada — uma previsão ingênua feita por alguém que usa os valores de um período como previsores para o próximo não se sairia notavelmente pior. Ainda assim, os analistas são informados sobre as encomendas das empresas, contratos vindouros e despesas planejadas, então esse conhecimento avançado deveria ajudá-los a obter um resultado consideravelmente melhor do que um previsor ingênuo que observa dados passados sem informações adicionais. Pior ainda, os erros dos previsores eram significativamente maiores do que a diferença média entre previsões individuais, o que indica arrebanhamento. Normalmente, as previsões deveriam estar tão distantes entre si quanto do número previsto. Mas para que compreendamos como conseguem permanecer no negócio e por que não sofrem de colapsos nervosos graves (como perda de peso, comportamento errático ou alcoolismo agudo), devemos analisar o trabalho do psicólogo Philip Tetlock."
+      "text": "Bouchaud surpreendeu-me com um artigo de pesquisa que um estagiário de verão concluíra recentemente sob sua supervisão e que acabara de ser aceito para publicação. Ele examinava minuciosamente 2 mil previsões de analistas de títulos, demonstrando que os analistas de corretoras não previam nada — uma previsão ingênua feita por alguém que usa os valores de um período como previsores para o próximo não se sairia notavelmente pior. Ainda assim, os analistas são informados sobre as encomendas das empresas, contratos vindouros e despesas planejadas, então esse conhecimento avançado deveria ajudá-los a obter um resultado consideravelmente melhor do que um previsor ingênuo que observa dados passados sem informações adicionais. Pior ainda, os erros dos previsores eram significativamente maiores do que a diferença média entre previsões individuais, o que indica arrebanhamento. Normalmente, as previsões deveriam estar tão distantes entre si quanto do número previsto. Mas para que compreendamos como conseguem permanecer no negócio e por que não sofrem de colapsos nervosos graves (como perda de peso, comportamento errático ou alcoolismo agudo), devemos analisar o trabalho do psicólogo Philip Tetlock.",
+      "spans": [
+        {
+          "start": 290,
+          "end": 294,
+          "mark": "italic"
+        },
+        {
+          "start": 583,
+          "end": 590,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -301,7 +529,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Mas o foco de Tetlock não era tanto demonstrar a competência real dos especialistas (apesar de o estudo ter sido bastante convincente nesse respeito) quanto investigar por que os especialistas não percebiam que não eram tão bons assim no próprio trabalho — em outras palavras, como teciam suas histórias. Parecia haver uma lógica por trás dessa incompetência, principalmente na forma de defesa de crença ou de proteção de autoestima. Assim, Tetlock pesquisou ainda mais os mecanismos pelos quais seus objetos de estudo geravam explicações ex post."
+      "text": "Mas o foco de Tetlock não era tanto demonstrar a competência real dos especialistas (apesar de o estudo ter sido bastante convincente nesse respeito) quanto investigar por que os especialistas não percebiam que não eram tão bons assim no próprio trabalho — em outras palavras, como teciam suas histórias. Parecia haver uma lógica por trás dessa incompetência, principalmente na forma de defesa de crença ou de proteção de autoestima. Assim, Tetlock pesquisou ainda mais os mecanismos pelos quais seus objetos de estudo geravam explicações ex post.",
+      "spans": [
+        {
+          "start": 539,
+          "end": 546,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -309,15 +544,36 @@
     },
     {
       "type": "paragraph",
-      "text": "Você diz para si próprio que estava jogando outro jogo. Digamos que você tenha deixado de prever o enfraquecimento e a queda abrupta da União Soviética (o que nenhum cientista social previu). É fácil alegar que você tinha uma compreensão excelente dos mecanismos políticos da União Soviética, mas que aqueles russos, sendo excessivamente russos, ocultaram habilmente elementos econômicos cruciais. Se essa inteligência econômica estivesse em seu poder, você certamente teria sido capaz de prever o fim do regime soviético. Não são suas habilidades que devem ser culpadas. O mesmo poderia ser aplicável a você se tivesse previsto uma vitória esmagadora de Al Gore sobre George W. Bush. Você não tinha consciência de que a economia estava em uma situação tão ruim; na verdade, o fato parece ter sido escondido de todos. Ei, você não é economista, e o jogo acabou sendo sobre economia."
+      "text": "Você diz para si próprio que estava jogando outro jogo. Digamos que você tenha deixado de prever o enfraquecimento e a queda abrupta da União Soviética (o que nenhum cientista social previu). É fácil alegar que você tinha uma compreensão excelente dos mecanismos políticos da União Soviética, mas que aqueles russos, sendo excessivamente russos, ocultaram habilmente elementos econômicos cruciais. Se essa inteligência econômica estivesse em seu poder, você certamente teria sido capaz de prever o fim do regime soviético. Não são suas habilidades que devem ser culpadas. O mesmo poderia ser aplicável a você se tivesse previsto uma vitória esmagadora de Al Gore sobre George W. Bush. Você não tinha consciência de que a economia estava em uma situação tão ruim; na verdade, o fato parece ter sido escondido de todos. Ei, você não é economista, e o jogo acabou sendo sobre economia.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 54,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Você invoca o outlier. Aconteceu algo que estava fora do sistema, fora do escopo de sua ciência. Como o ocorrido era imprevisível, você não tem culpa. Foi um Cisne Negro, e você não deve prever Cisnes Negros. Cisnes Negros, diz NNT, são fundamentalmente imprevisíveis (mas então imagino que NNT perguntaria: “Por que depender de previsões?”). Tais eventos são “exógenos”, pois vêm de fora de sua ciência. Ou talvez tenha sido um evento de probabilidade muito, mas muito baixa, uma inundação que acontece uma vez a cada mil anos, e tivemos o azar de sermos expostos a ele. Mas, na próxima vez, ele não ocorrerá. O foco na estreiteza do jogo e a ligação do desempenho de alguém a um roteiro específico é a maneira pela qual os nerds explicam os fracassos de métodos matemáticos na sociedade. O modelo estava certo, funcionava bem, mas o jogo acabou sendo diferente do que se esperava."
+      "text": "Você invoca o outlier. Aconteceu algo que estava fora do sistema, fora do escopo de sua ciência. Como o ocorrido era imprevisível, você não tem culpa. Foi um Cisne Negro, e você não deve prever Cisnes Negros. Cisnes Negros, diz NNT, são fundamentalmente imprevisíveis (mas então imagino que NNT perguntaria: “Por que depender de previsões?”). Tais eventos são “exógenos”, pois vêm de fora de sua ciência. Ou talvez tenha sido um evento de probabilidade muito, mas muito baixa, uma inundação que acontece uma vez a cada mil anos, e tivemos o azar de sermos expostos a ele. Mas, na próxima vez, ele não ocorrerá. O foco na estreiteza do jogo e a ligação do desempenho de alguém a um roteiro específico é a maneira pela qual os nerds explicam os fracassos de métodos matemáticos na sociedade. O modelo estava certo, funcionava bem, mas o jogo acabou sendo diferente do que se esperava.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 21,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "A defesa do “quase certo”. Retrospectivamente, com o benefício de uma revisão de valores e de uma estrutura informacional, é fácil sentir que se chegou perto. Tetlock escreve: “Observadores da antiga União Soviética que, em 1988, pensavam que o Partido Comunista não poderia ser afastado do poder em 1993 ou 1998, estavam especialmente inclinados a acreditar que membros linha-dura do Kremlin quase derrubaram Gorbachev na tentativa de golpe de 1991, e que teriam obtido sucesso se os conspiradores estivessem mais determinados e menos inebriados, ou se oficiais militares fundamentais tivessem obedecido às ordens de matar civis que desafiassem a lei marcial, ou se Yeltsin não tivesse agido com tanta bravura.”"
+      "text": "A defesa do “quase certo”. Retrospectivamente, com o benefício de uma revisão de valores e de uma estrutura informacional, é fácil sentir que se chegou perto. Tetlock escreve: “Observadores da antiga União Soviética que, em 1988, pensavam que o Partido Comunista não poderia ser afastado do poder em 1993 ou 1998, estavam especialmente inclinados a acreditar que membros linha-dura do Kremlin quase derrubaram Gorbachev na tentativa de golpe de 1991, e que teriam obtido sucesso se os conspiradores estivessem mais determinados e menos inebriados, ou se oficiais militares fundamentais tivessem obedecido às ordens de matar civis que desafiassem a lei marcial, ou se Yeltsin não tivesse agido com tanta bravura.”",
+      "spans": [
+        {
+          "start": 0,
+          "end": 25,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -333,11 +589,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Existe outra lição que se pode aprender a partir do experimento de Tetlock. Ele descobriu o que mencionei anteriormente, que muitas estrelas universitárias, ou “colaboradores das principais publicações”, não são nem um pouco melhores do que o leitor ou do que o jornalista médio do The New York Times na detecção de mudanças no mundo ao redor deles. Os especialistas ocasionalmente especializados demais fracassaram em testes dentro das próprias especialidades."
+      "text": "Existe outra lição que se pode aprender a partir do experimento de Tetlock. Ele descobriu o que mencionei anteriormente, que muitas estrelas universitárias, ou “colaboradores das principais publicações”, não são nem um pouco melhores do que o leitor ou do que o jornalista médio do The New York Times na detecção de mudanças no mundo ao redor deles. Os especialistas ocasionalmente especializados demais fracassaram em testes dentro das próprias especialidades.",
+      "spans": [
+        {
+          "start": 282,
+          "end": 300,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O porco-espinho e a raposa. Tetlock faz uma distinção entre dois tipos de previsores, o porco-espinho e a raposa, segundo uma distinção desenvolvida pelo ensaísta Isaiah Berlin. Como na fábula de Esopo, o porco-espinho sabe uma coisa e a raposa sabe muitas coisas — esses são os tipos adaptáveis de que você precisa na vida cotidiana. Boa parte dos fracassos em previsões vem de porcos-espinhos que estão casados mentalmente com o evento de um único e grande Cisne Negro, uma aposta alta que dificilmente será ganha. O porco-espinho é alguém que se concentra em um único evento improvável e consequencial, sendo vítima da falácia narrativa que faz com que sejamos cegados de tal forma por um único resultado que não consigamos imaginar outros."
+      "text": "O porco-espinho e a raposa. Tetlock faz uma distinção entre dois tipos de previsores, o porco-espinho e a raposa, segundo uma distinção desenvolvida pelo ensaísta Isaiah Berlin. Como na fábula de Esopo, o porco-espinho sabe uma coisa e a raposa sabe muitas coisas — esses são os tipos adaptáveis de que você precisa na vida cotidiana. Boa parte dos fracassos em previsões vem de porcos-espinhos que estão casados mentalmente com o evento de um único e grande Cisne Negro, uma aposta alta que dificilmente será ganha. O porco-espinho é alguém que se concentra em um único evento improvável e consequencial, sendo vítima da falácia narrativa que faz com que sejamos cegados de tal forma por um único resultado que não consigamos imaginar outros.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 26,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -345,7 +615,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Evitei a imprensa por muito tempo porque sempre que jornalistas ouvem minha história do Cisne Negro pedem-me que lhes apresente uma lista de eventos impactantes futuros. Eles querem que eu seja preditivo em relação a tais Cisnes Negros. Estranhamente, meu livro Fooled by Randomness, publicado uma semana antes do 11 de setembro de 2001, continha uma discussão sobre a possibilidade de um avião colidir com o prédio onde ficava meu escritório. Assim, naturalmente, pediram-me que mostrasse “como previ o evento”. Eu não o previ — foi obra do acaso. Não estou fazendo o papel de oráculo! Recentemente, até recebi um e-mail pedindo-me que listasse os dez próximos Cisnes Negros. A maioria não compreende meu ponto sobre o erro da especificidade, a falácia narrativa e a ideia de previsão. Contrário ao que as pessoas possam esperar, não estou recomendando a ninguém que se torne um porco-espinho — em vez disso, seja uma raposa com a mente aberta. Sei que a história será dominada por um evento improvável, só não sei o que será esse evento."
+      "text": "Evitei a imprensa por muito tempo porque sempre que jornalistas ouvem minha história do Cisne Negro pedem-me que lhes apresente uma lista de eventos impactantes futuros. Eles querem que eu seja preditivo em relação a tais Cisnes Negros. Estranhamente, meu livro Fooled by Randomness, publicado uma semana antes do 11 de setembro de 2001, continha uma discussão sobre a possibilidade de um avião colidir com o prédio onde ficava meu escritório. Assim, naturalmente, pediram-me que mostrasse “como previ o evento”. Eu não o previ — foi obra do acaso. Não estou fazendo o papel de oráculo! Recentemente, até recebi um e-mail pedindo-me que listasse os dez próximos Cisnes Negros. A maioria não compreende meu ponto sobre o erro da especificidade, a falácia narrativa e a ideia de previsão. Contrário ao que as pessoas possam esperar, não estou recomendando a ninguém que se torne um porco-espinho — em vez disso, seja uma raposa com a mente aberta. Sei que a história será dominada por um evento improvável, só não sei o que será esse evento.",
+      "spans": [
+        {
+          "start": 194,
+          "end": 203,
+          "mark": "italic"
+        },
+        {
+          "start": 262,
+          "end": 282,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -353,11 +635,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Não encontrei nenhum estudo formal detalhado nos moldes de Tetlock em publicações da área de economia. Mas, de modo suspeito, não encontrei artigo algum alardeando a capacidade dos economistas de produzirem projeções confiáveis. Portanto, revisei todos os artigos e relatórios técnicos sobre economia que pude encontrar. Coletivamente, eles não apresentam qualquer prova convincente de que os economistas, como uma comunidade, possuam a capacidade de prever, e caso tenham alguma capacidade, suas previsões são, na melhor das hipóteses, apenas levemente melhores do que previsões aleatórias — não são suficientemente boas para ajudar em decisões sérias."
+      "text": "Não encontrei nenhum estudo formal detalhado nos moldes de Tetlock em publicações da área de economia. Mas, de modo suspeito, não encontrei artigo algum alardeando a capacidade dos economistas de produzirem projeções confiáveis. Portanto, revisei todos os artigos e relatórios técnicos sobre economia que pude encontrar. Coletivamente, eles não apresentam qualquer prova convincente de que os economistas, como uma comunidade, possuam a capacidade de prever, e caso tenham alguma capacidade, suas previsões são, na melhor das hipóteses, apenas levemente melhores do que previsões aleatórias — não são suficientemente boas para ajudar em decisões sérias.",
+      "spans": [
+        {
+          "start": 544,
+          "end": 553,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O teste mais interessante do desempenho de métodos acadêmicos no mundo real foi feito por Spyros Makridakis, que passou parte de sua carreira organizando competições entre previsores que praticam um “método científico” chamado econometria — abordagem que combina teoria econômica com medições estatísticas. Simplesmente, ele fez com que as pessoas fizessem previsões na vida real e depois julgou a exatidão das previsões. Isso levou à série de “M-Competições” organizadas por ele, com assistência de Michele Hibon, das quais a M3 foi a terceira e mais recente, tendo sido concluída em 1999. Makridakis e Hibon chegaram à triste conclusão de que “métodos estatisticamente sofisticados ou complexos não necessariamente oferecem previsões mais exatas do que métodos mais simples”."
+      "text": "O teste mais interessante do desempenho de métodos acadêmicos no mundo real foi feito por Spyros Makridakis, que passou parte de sua carreira organizando competições entre previsores que praticam um “método científico” chamado econometria — abordagem que combina teoria econômica com medições estatísticas. Simplesmente, ele fez com que as pessoas fizessem previsões na vida real e depois julgou a exatidão das previsões. Isso levou à série de “M-Competições” organizadas por ele, com assistência de Michele Hibon, das quais a M3 foi a terceira e mais recente, tendo sido concluída em 1999. Makridakis e Hibon chegaram à triste conclusão de que “métodos estatisticamente sofisticados ou complexos não necessariamente oferecem previsões mais exatas do que métodos mais simples”.",
+      "spans": [
+        {
+          "start": 367,
+          "end": 379,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -365,7 +661,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Essa inadequação de métodos complicados parece ser aplicável a todos os métodos. Outro estudo testou efetivamente praticantes de algo chamado de teoria dos jogos, dos quais o mais notório é John Nash, o matemático esquizofrênico tornado famoso pelo filme Uma Mente Brilhante. Infelizmente, apesar de todo o apelo intelectual desses métodos e de toda a atenção da mídia, seus praticantes não são melhores previsores do que estudantes universitários."
+      "text": "Essa inadequação de métodos complicados parece ser aplicável a todos os métodos. Outro estudo testou efetivamente praticantes de algo chamado de teoria dos jogos, dos quais o mais notório é John Nash, o matemático esquizofrênico tornado famoso pelo filme Uma Mente Brilhante. Infelizmente, apesar de todo o apelo intelectual desses métodos e de toda a atenção da mídia, seus praticantes não são melhores previsores do que estudantes universitários.",
+      "spans": [
+        {
+          "start": 255,
+          "end": 274,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -393,15 +696,41 @@
     },
     {
       "type": "paragraph",
-      "text": "O cenário típico é o seguinte: Joe, um escritor de não ficção, assina um contrato com data final de entrega para daqui a dois anos. O tópico é relativamente fácil: a biografia autorizada do escritor Salman Rushdie, para a qual Joe compilou muitos dados. Ele até localizou antigas namoradas de Rushdie e está excitado com o prospecto de entrevistas agradáveis. Cerca de três meses antes do prazo ele telefona para explicar ao editor que estará um pouco atrasado. O editor já esperava por isso; está acostumado com o atraso dos escritores. A editora agora está vacilando porque o assunto desapareceu inesperadamente da atenção pública — a firma projetou que o interesse em Rushdie permaneceria alto, mas a atenção dissipou-se, aparentemente porque os iranianos, por algum motivo, perderam interesse em matá-lo."
+      "text": "O cenário típico é o seguinte: Joe, um escritor de não ficção, assina um contrato com data final de entrega para daqui a dois anos. O tópico é relativamente fácil: a biografia autorizada do escritor Salman Rushdie, para a qual Joe compilou muitos dados. Ele até localizou antigas namoradas de Rushdie e está excitado com o prospecto de entrevistas agradáveis. Cerca de três meses antes do prazo ele telefona para explicar ao editor que estará um pouco atrasado. O editor já esperava por isso; está acostumado com o atraso dos escritores. A editora agora está vacilando porque o assunto desapareceu inesperadamente da atenção pública — a firma projetou que o interesse em Rushdie permaneceria alto, mas a atenção dissipou-se, aparentemente porque os iranianos, por algum motivo, perderam interesse em matá-lo.",
+      "spans": [
+        {
+          "start": 443,
+          "end": 451,
+          "mark": "italic"
+        },
+        {
+          "start": 598,
+          "end": 613,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Observemos a fonte da subestimação do escritor do tempo para a conclusão. Ele projetou a própria agenda, mas entrou em um túnel, por não ter previsto que alguns eventos “externos” surgiriam para atrasá-lo. Entre os eventos externos estavam os desastres de 11 de Setembro, que o atrasaram em vários meses, viagens a Minnesota para ajudar a mãe doente (que acabou se recuperando) e muitos outros, como o rompimento de um noivado (apesar de não ter sido com a ex-namorada de Rushdie). “Fora isso”, tudo correu como planejado; o próprio trabalho não se desviou nem um pouco da agenda. Ele não se sente responsável pelo próprio fracasso.*"
+      "text": "Observemos a fonte da subestimação do escritor do tempo para a conclusão. Ele projetou a própria agenda, mas entrou em um túnel, por não ter previsto que alguns eventos “externos” surgiriam para atrasá-lo. Entre os eventos externos estavam os desastres de 11 de Setembro, que o atrasaram em vários meses, viagens a Minnesota para ajudar a mãe doente (que acabou se recuperando) e muitos outros, como o rompimento de um noivado (apesar de não ter sido com a ex-namorada de Rushdie). “Fora isso”, tudo correu como planejado; o próprio trabalho não se desviou nem um pouco da agenda. Ele não se sente responsável pelo próprio fracasso.",
+      "fnRefs": [
+        {
+          "offset": 632,
+          "id": "ast1b",
+          "marker": "3"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O inesperado tem um efeito unilateral sobre projetos. Considere o histórico de construtores, escritores de trabalhos acadêmicos e empreiteiras. O inesperado quase sempre empurra o trabalho em uma única direção: custos mais altos e mais tempo até a conclusão. Em ocasiões muito raras, como com o Empire State Building, acontece o contrário: menos tempo para a conclusão e custos menores — essas ocasiões são realmente excepcionais."
+      "text": "O inesperado tem um efeito unilateral sobre projetos. Considere o histórico de construtores, escritores de trabalhos acadêmicos e empreiteiras. O inesperado quase sempre empurra o trabalho em uma única direção: custos mais altos e mais tempo até a conclusão. Em ocasiões muito raras, como com o Empire State Building, acontece o contrário: menos tempo para a conclusão e custos menores — essas ocasiões são realmente excepcionais.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 53,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -417,11 +746,30 @@
     },
     {
       "type": "paragraph",
-      "text": "Também há o efeito nerd, que brota da eliminação mental de todos os riscos alheios ao modelo, ou de se focalizar no que é conhecido. Você vê o mundo de dentro de um modelo. Considere que a maioria dos atrasos e estouros de orçamento são frutos de elementos inesperados que não entraram no planejamento — ou seja, estão fora do modelo disponível —, como greves, faltas de energia, acidentes, mau tempo ou rumores de invasões marcianas. Os pequenos Cisnes Negros que ameaçam dificultar nossos projetos não parecem ter sido levados em consideração. Eles são abstratos demais — não sabemos que aparência têm e não podemos falar inteligentemente sobre eles."
+      "text": "Também há o efeito nerd, que brota da eliminação mental de todos os riscos alheios ao modelo, ou de se focalizar no que é conhecido. Você vê o mundo de dentro de um modelo. Considere que a maioria dos atrasos e estouros de orçamento são frutos de elementos inesperados que não entraram no planejamento — ou seja, estão fora do modelo disponível —, como greves, faltas de energia, acidentes, mau tempo ou rumores de invasões marcianas. Os pequenos Cisnes Negros que ameaçam dificultar nossos projetos não parecem ter sido levados em consideração. Eles são abstratos demais — não sabemos que aparência têm e não podemos falar inteligentemente sobre eles.",
+      "spans": [
+        {
+          "start": 103,
+          "end": 112,
+          "mark": "italic"
+        },
+        {
+          "start": 152,
+          "end": 158,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Não podemos planejar de verdade porque não compreendemos o futuro — mas isso não é necessariamente uma notícia ruim. Poderíamos planejar tendo em mente essas limitações. Só é preciso ter coragem."
+      "text": "Não podemos planejar de verdade porque não compreendemos o futuro — mas isso não é necessariamente uma notícia ruim. Poderíamos planejar tendo em mente essas limitações. Só é preciso ter coragem.",
+      "spans": [
+        {
+          "start": 137,
+          "end": 168,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -433,7 +781,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Mas as coisas mudaram com a intrusão da planilha. Quando se põe uma planilha do Excel em mãos que sabem usar um computador, obtém-se sem esforço algum uma “projeção de vendas” que se estende ad infinitum! Uma vez em uma página, ou em um monitor de computador, ou, pior ainda, em uma apresentação de PowerPoint, a projeção adquire vida própria, perdendo sua vagueza e abstração e tornando-se o que os filósofos chamam de reificada, investida de concretude; ela adquire vida nova como um objeto tangível."
+      "text": "Mas as coisas mudaram com a intrusão da planilha. Quando se põe uma planilha do Excel em mãos que sabem usar um computador, obtém-se sem esforço algum uma “projeção de vendas” que se estende ad infinitum! Uma vez em uma página, ou em um monitor de computador, ou, pior ainda, em uma apresentação de PowerPoint, a projeção adquire vida própria, perdendo sua vagueza e abstração e tornando-se o que os filósofos chamam de reificada, investida de concretude; ela adquire vida nova como um objeto tangível.",
+      "spans": [
+        {
+          "start": 191,
+          "end": 203,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -441,7 +796,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Um mecanismo mental clássico, chamado de ancoragem, parece estar em funcionamento aqui. Você reduz a ansiedade acerca da incerteza produzindo um número e em seguida “ancora-se” nele, como um objeto em que se pode segurar no meio de um vácuo. O mecanismo de ancoragem foi descoberto pelos pais da psicologia da incerteza, Danny Kahneman e Amos Tversky, no princípio de seu projeto sobre heurística e viés. Ele funciona da seguinte forma: Kahneman e Tversky fizeram com que as pessoas estudadas girassem uma roda da fortuna. As cobaias olhavam primeiro para o número na roda, que sabiam que era aleatório. Depois, pediam-lhes que estimassem o número de países africanos nas Nações Unidas. Os que tiravam um número baixo na roda estimavam um número baixo de nações africanas; os que tiravam um número alto geravam uma estimativa mais alta."
+      "text": "Um mecanismo mental clássico, chamado de ancoragem, parece estar em funcionamento aqui. Você reduz a ansiedade acerca da incerteza produzindo um número e em seguida “ancora-se” nele, como um objeto em que se pode segurar no meio de um vácuo. O mecanismo de ancoragem foi descoberto pelos pais da psicologia da incerteza, Danny Kahneman e Amos Tversky, no princípio de seu projeto sobre heurística e viés. Ele funciona da seguinte forma: Kahneman e Tversky fizeram com que as pessoas estudadas girassem uma roda da fortuna. As cobaias olhavam primeiro para o número na roda, que sabiam que era aleatório. Depois, pediam-lhes que estimassem o número de países africanos nas Nações Unidas. Os que tiravam um número baixo na roda estimavam um número baixo de nações africanas; os que tiravam um número alto geravam uma estimativa mais alta.",
+      "spans": [
+        {
+          "start": 574,
+          "end": 602,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -449,7 +811,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Usamos pontos de referência em nossas mentes, por exemplo, projeções de vendas, e começamos a construir crenças em torno deles porque é necessário menos esforço mental para comparar uma ideia com um ponto de referência do que avaliá-la de modo absoluto (o Sistema 1 em funcionamento!). Não conseguimos trabalhar sem um ponto de referência."
+      "text": "Usamos pontos de referência em nossas mentes, por exemplo, projeções de vendas, e começamos a construir crenças em torno deles porque é necessário menos esforço mental para comparar uma ideia com um ponto de referência do que avaliá-la de modo absoluto (o Sistema 1 em funcionamento!). Não conseguimos trabalhar sem um ponto de referência.",
+      "spans": [
+        {
+          "start": 256,
+          "end": 265,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -465,7 +834,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Com projetos e empreendimentos humanos, a história é diferente. Eles são frequentemente escaláveis, como disse no Capítulo 3. Com variáveis escaláveis, as do Extremistão, testemunha-se o efeito exatamente contrário. Digamos que se espere que um projeto fique pronto em 79 dias, a mesma expectativa que uma mulher recém-nascida tem em anos. No 79º dia, se o projeto não estiver concluído, a expectativa será de que se passem mais 25 dias até a conclusão. Mas no 90º dia, se o projeto ainda não tiver sido concluído, ele ainda deverá ter 58 dias pela frente. No 100º dia, deverão faltar 89 dias até a conclusão. No 119º dia, deverão faltar mais 149 dias. No 600º dia, se o projeto não estiver concluído, a expectativa será de que ele precisará de mais 1.590 dias. Como se pode ver, quanto mais se espera, maior será a expectativa em relação ao tempo que ainda se deverá esperar."
+      "text": "Com projetos e empreendimentos humanos, a história é diferente. Eles são frequentemente escaláveis, como disse no Capítulo 3. Com variáveis escaláveis, as do Extremistão, testemunha-se o efeito exatamente contrário. Digamos que se espere que um projeto fique pronto em 79 dias, a mesma expectativa que uma mulher recém-nascida tem em anos. No 79º dia, se o projeto não estiver concluído, a expectativa será de que se passem mais 25 dias até a conclusão. Mas no 90º dia, se o projeto ainda não tiver sido concluído, ele ainda deverá ter 58 dias pela frente. No 100º dia, deverão faltar 89 dias até a conclusão. No 119º dia, deverão faltar mais 149 dias. No 600º dia, se o projeto não estiver concluído, a expectativa será de que ele precisará de mais 1.590 dias. Como se pode ver, quanto mais se espera, maior será a expectativa em relação ao tempo que ainda se deverá esperar.",
+      "spans": [
+        {
+          "start": 780,
+          "end": 876,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -485,7 +861,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Projeções corporativas e governamentais possuem uma falha adicional que é fácil de ser detectada: elas não agregam um índice de erro possível aos seus cenários. Mesmo na ausência de Cisnes Negros, tal omissão seria um erro."
+      "text": "Projeções corporativas e governamentais possuem uma falha adicional que é fácil de ser detectada: elas não agregam um índice de erro possível aos seus cenários. Mesmo na ausência de Cisnes Negros, tal omissão seria um erro.",
+      "spans": [
+        {
+          "start": 118,
+          "end": 141,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -497,7 +880,21 @@
     },
     {
       "type": "paragraph",
-      "text": "Mas alguns membros da plateia foram simpáticos à mensagem. Uma pessoa anônima (empregado de uma agência governamental) explicou-me privadamente depois da palestra que em janeiro de 2004 seu departamento estava prevendo que o preço do petróleo daqui a 25 anos estaria em 27 dólares por barril, um pouco mais alto do que naquele momento. Seis meses depois, em torno de junho de 2004, depois que o petróleo dobrou de preço, tiveram que revisar a estimativa para 54 dólares (atualmente, enquanto escrevo estas linhas, o preço do petróleo está próximo de 79 dólares por barril). Eles não se deram conta de que era ridículo fazer uma segunda previsão, visto que a previsão que haviam feito mostrou estar errada tão cedo e tão acentuadamente, que o negócio de fazer previsões tinha que ser questionado de alguma forma. E estavam fazendo previsões para 25 anos depois! Eles também não perceberam que havia algo chamado índice de erro que deveria ser levado em consideração.**"
+      "text": "Mas alguns membros da plateia foram simpáticos à mensagem. Uma pessoa anônima (empregado de uma agência governamental) explicou-me privadamente depois da palestra que em janeiro de 2004 seu departamento estava prevendo que o preço do petróleo daqui a 25 anos estaria em 27 dólares por barril, um pouco mais alto do que naquele momento. Seis meses depois, em torno de junho de 2004, depois que o petróleo dobrou de preço, tiveram que revisar a estimativa para 54 dólares (atualmente, enquanto escrevo estas linhas, o preço do petróleo está próximo de 79 dólares por barril). Eles não se deram conta de que era ridículo fazer uma segunda previsão, visto que a previsão que haviam feito mostrou estar errada tão cedo e tão acentuadamente, que o negócio de fazer previsões tinha que ser questionado de alguma forma. E estavam fazendo previsões para 25 anos depois! Eles também não perceberam que havia algo chamado índice de erro que deveria ser levado em consideração.",
+      "spans": [
+        {
+          "start": 845,
+          "end": 852,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 965,
+          "id": "ast2b",
+          "marker": "4"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -505,15 +902,36 @@
     },
     {
       "type": "paragraph",
-      "text": "A primeira falácia: a variabilidade é importante. O primeiro erro reside em levar uma projeção a sério demais, sem que se preste atenção na exatidão. Mas, para propósitos de planejamento, a exatidão na previsão é muito mais importante do que a própria previsão. Explicarei a seguir:"
+      "text": "A primeira falácia: a variabilidade é importante. O primeiro erro reside em levar uma projeção a sério demais, sem que se preste atenção na exatidão. Mas, para propósitos de planejamento, a exatidão na previsão é muito mais importante do que a própria previsão. Explicarei a seguir:",
+      "spans": [
+        {
+          "start": 20,
+          "end": 48,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Não atravesse um rio se ele tiver, em média, um metro e vinte de profundidade. Você levaria uma seleção diferente de roupas em uma viagem para algum destino remoto se eu lhe dissesse que se espera que a temperatura seja de 21 graus centígrados, com uma margem de erro presumida de 20 graus, do que se eu lhe dissesse que a margem de erro fosse de apenas 4 graus. As políticas necessárias para tomar decisões deveriam depender muito mais da faixa de resultados possíveis do que do número final presumido. Quando trabalhava para um banco, vi como as pessoas projetam fluxos de capital para empresas sem envolvê-los nem mesmo com uma camada muito fina de incerteza sequer. Vá ao corretor de ações e confira qual método é utilizado por ele para prever vendas com dez anos de antecedência a fim de “calibrar” os modelos de avaliação. Descubra como analistas preveem déficits governamentais. Vá a um banco ou a um programa de treinamento de análise de títulos e veja como ensinam os estagiários a fazer suposições; eles não ensinam a construir um índice de erros em torno dessas suposições — mas o índice de erros deles é tão alto que chega a ser mais significativo do que a própria projeção!"
+      "text": "Não atravesse um rio se ele tiver, em média, um metro e vinte de profundidade. Você levaria uma seleção diferente de roupas em uma viagem para algum destino remoto se eu lhe dissesse que se espera que a temperatura seja de 21 graus centígrados, com uma margem de erro presumida de 20 graus, do que se eu lhe dissesse que a margem de erro fosse de apenas 4 graus. As políticas necessárias para tomar decisões deveriam depender muito mais da faixa de resultados possíveis do que do número final presumido. Quando trabalhava para um banco, vi como as pessoas projetam fluxos de capital para empresas sem envolvê-los nem mesmo com uma camada muito fina de incerteza sequer. Vá ao corretor de ações e confira qual método é utilizado por ele para prever vendas com dez anos de antecedência a fim de “calibrar” os modelos de avaliação. Descubra como analistas preveem déficits governamentais. Vá a um banco ou a um programa de treinamento de análise de títulos e veja como ensinam os estagiários a fazer suposições; eles não ensinam a construir um índice de erros em torno dessas suposições — mas o índice de erros deles é tão alto que chega a ser mais significativo do que a própria projeção!",
+      "spans": [
+        {
+          "start": 0,
+          "end": 78,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "A segunda falácia reside em não se levar em consideração a degradação da previsão à medida que o período projetado aumenta. Não percebemos inteiramente a diferença entre o futuro próximo e o futuro distante. Mas a degradação nesse tipo de previsão torna-se evidente ao longo do tempo por meio de um simples exame introspectivo — sem que seja necessário recorrer a artigos científicos, que são suspeitamente raros no que diz respeito ao tópico. Considere previsões, sejam econômicas ou tecnológicas, feitas em 1905 para o quarto de século seguinte. Quão próximo das projeções acabou ficando o ano de 1925? Para uma experiência convincente, leia 1984, de George Orwell. Ou observe previsões mais recentes, feitas em 1975, sobre os prospectos para o novo milênio. Muitos eventos aconteceram e novas tecnologias surgiram sem que fizessem parte da imaginação dos previsores; muitas outras coisas que se esperava que fossem acontecer ou surgir não se realizaram. Nossos erros de previsão têm sido tradicionalmente enormes, e pode ser que não haja razão para acreditarmos que estamos repentinamente em uma posição mais privilegiada para ver o futuro em relação aos nossos antecessores cegos. Previsões feitas por burocratas tendem a ser usadas para alívio de ansiedade, e não para a fomentação adequada de políticas."
+      "text": "A segunda falácia reside em não se levar em consideração a degradação da previsão à medida que o período projetado aumenta. Não percebemos inteiramente a diferença entre o futuro próximo e o futuro distante. Mas a degradação nesse tipo de previsão torna-se evidente ao longo do tempo por meio de um simples exame introspectivo — sem que seja necessário recorrer a artigos científicos, que são suspeitamente raros no que diz respeito ao tópico. Considere previsões, sejam econômicas ou tecnológicas, feitas em 1905 para o quarto de século seguinte. Quão próximo das projeções acabou ficando o ano de 1925? Para uma experiência convincente, leia 1984, de George Orwell. Ou observe previsões mais recentes, feitas em 1975, sobre os prospectos para o novo milênio. Muitos eventos aconteceram e novas tecnologias surgiram sem que fizessem parte da imaginação dos previsores; muitas outras coisas que se esperava que fossem acontecer ou surgir não se realizaram. Nossos erros de previsão têm sido tradicionalmente enormes, e pode ser que não haja razão para acreditarmos que estamos repentinamente em uma posição mais privilegiada para ver o futuro em relação aos nossos antecessores cegos. Previsões feitas por burocratas tendem a ser usadas para alívio de ansiedade, e não para a fomentação adequada de políticas.",
+      "spans": [
+        {
+          "start": 644,
+          "end": 648,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -537,7 +955,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Um dos meus clientes pediu minhas previsões. Quando lhe disse que não tinha nenhuma, ficou ofendido e decidiu dispensar meus serviços. Na verdade, existe um hábito rotineiro e não introspectivo de fazer com que negociantes respondam a questionários e escrevam parágrafos mostrando suas “perspectivas”. Eu nunca tive uma perspectiva nem nunca fiz previsões profissionais — mas pelo menos sei que não posso prever, e um número pequeno de pessoas (aquelas com quem me importo) vê isso como uma qualidade."
+      "text": "Um dos meus clientes pediu minhas previsões. Quando lhe disse que não tinha nenhuma, ficou ofendido e decidiu dispensar meus serviços. Na verdade, existe um hábito rotineiro e não introspectivo de fazer com que negociantes respondam a questionários e escrevam parágrafos mostrando suas “perspectivas”. Eu nunca tive uma perspectiva nem nunca fiz previsões profissionais — mas pelo menos sei que não posso prever, e um número pequeno de pessoas (aquelas com quem me importo) vê isso como uma qualidade.",
+      "spans": [
+        {
+          "start": 387,
+          "end": 411,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -561,7 +986,14 @@
     },
     {
       "type": "paragraph",
-      "text": "No aeroporto JFK, em Nova York, pode-se encontrar bancas de jornais gigantescas com paredes repletas de revistas. Elas costumam ser administradas por famílias muito educadas do subcontinente indiano (mas só pelos pais; os filhos estão na faculdade de medicina). Essas paredes oferecem a você todo o corpus do que uma pessoa “informada” precisa para “saber o que está acontecendo”. Pergunto-me quanto tempo seria necessário para ler cada uma dessas revistas, excluindo os periódicos sobre pescaria e motocicletas (mas incluindo as revistas de fofocas — não há mal em divertir-se um pouco). Metade de uma vida? Uma vida inteira?"
+      "text": "No aeroporto JFK, em Nova York, pode-se encontrar bancas de jornais gigantescas com paredes repletas de revistas. Elas costumam ser administradas por famílias muito educadas do subcontinente indiano (mas só pelos pais; os filhos estão na faculdade de medicina). Essas paredes oferecem a você todo o corpus do que uma pessoa “informada” precisa para “saber o que está acontecendo”. Pergunto-me quanto tempo seria necessário para ler cada uma dessas revistas, excluindo os periódicos sobre pescaria e motocicletas (mas incluindo as revistas de fofocas — não há mal em divertir-se um pouco). Metade de uma vida? Uma vida inteira?",
+      "spans": [
+        {
+          "start": 299,
+          "end": 305,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -569,39 +1001,106 @@
     },
     {
       "type": "paragraph",
-      "text": "Existe outro aspecto do problema da previsão: suas limitações inerentes, aquelas que têm pouco a ver com a natureza humana e que, em vez disso, brotam da natureza da própria informação. Eu disse que o Cisne Negro tem três atributos: imprevisibilidade, consequências e explicabilidade retrospectiva. Examinemos então a questão da imprevisibilidade.***"
+      "text": "Existe outro aspecto do problema da previsão: suas limitações inerentes, aquelas que têm pouco a ver com a natureza humana e que, em vez disso, brotam da natureza da própria informação. Eu disse que o Cisne Negro tem três atributos: imprevisibilidade, consequências e explicabilidade retrospectiva. Examinemos então a questão da imprevisibilidade.",
+      "fnRefs": [
+        {
+          "offset": 347,
+          "id": "ast3b",
+          "marker": "5"
+        }
+      ]
     },
     {
       "type": "quote",
-      "text": "A Quiromante, de Caravaggio. Sempre tivemos uma fraqueza por aqueles que nos falam sobre o futuro. No quadro, a quiromante está roubando o anel da vítima."
+      "text": "A Quiromante, de Caravaggio. Sempre tivemos uma fraqueza por aqueles que nos falam sobre o futuro. No quadro, a quiromante está roubando o anel da vítima.",
+      "spans": [
+        {
+          "start": 2,
+          "end": 12,
+          "mark": "italic"
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "nota1b",
+      "marker": "1",
+      "kind": "translator",
+      "paragraphs": [
+        {
+          "text": "Equivalente ao indicador econômico da taxa de desemprego no Brasil, o Nonfarm Payrolls indica o total de empregos nos Estados Unidos, excluindo a agricultura. (N. do T.)",
+          "spans": [
+            {
+              "start": 160,
+              "end": 167,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "heading",
-      "text": "Notas do capítulo"
+      "id": "nota2b",
+      "marker": "2",
+      "kind": "translator",
+      "paragraphs": [
+        {
+          "text": "A expressão em inglês para esse indicador é “Sales of Durable Goods”. O autor brinca com o trocadilho “doable girls”, que é algo como “garotas namoráveis”, em uma tradução eufemística. (N. do T.)",
+          "spans": [
+            {
+              "start": 103,
+              "end": 115,
+              "mark": "italic"
+            },
+            {
+              "start": 186,
+              "end": 193,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "* O livro que você tem em mãos atrasou aproximada e “inesperadamente” 15 meses."
+      "id": "ast1b",
+      "marker": "3",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "O livro que você tem em mãos atrasou aproximada e “inesperadamente” 15 meses."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "** Apesar dos erros de previsão sempre terem sido divertidos, os preços de commodities têm sido uma grande armadilha para trouxas. Considere essa previsão de 1970 feita por representantes do governo dos Estados Unidos (assinada pelos secretários do Tesouro, do Estado, do Interior e de Defesa): “O preço-padrão de petróleo cru estrangeiro em 1980 pode muito bem cair, e de qualquer modo não experimentará um aumento substancial.” O preço do petróleo estava dez vezes mais alto em 1980. Pergunto-me apenas se os previsores atuais carecem de curiosidade intelectual ou se estão ignorando intencionalmente os erros de previsão."
+      "id": "ast2b",
+      "marker": "4",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Apesar dos erros de previsão sempre terem sido divertidos, os preços de commodities têm sido uma grande armadilha para trouxas. Considere essa previsão de 1970 feita por representantes do governo dos Estados Unidos (assinada pelos secretários do Tesouro, do Estado, do Interior e de Defesa): “O preço-padrão de petróleo cru estrangeiro em 1980 pode muito bem cair, e de qualquer modo não experimentará um aumento substancial.” O preço do petróleo estava dez vezes mais alto em 1980. Pergunto-me apenas se os previsores atuais carecem de curiosidade intelectual ou se estão ignorando intencionalmente os erros de previsão."
+        },
+        {
+          "text": "Observe também essa aberração adicional: como o preço alto do petróleo está aumentando o valor dos estoques, as companhias petrolíferas estão obtendo lucros recordes, e executivos da indústria estão recebendo bonificações gigantescas porque “fizeram um bom trabalho” — como se tivessem obtido lucros gerando o aumento do preço do petróleo.",
+          "spans": [
+            {
+              "start": 300,
+              "end": 307,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "Observe também essa aberração adicional: como o preço alto do petróleo está aumentando o valor dos estoques, as companhias petrolíferas estão obtendo lucros recordes, e executivos da indústria estão recebendo bonificações gigantescas porque “fizeram um bom trabalho” — como se tivessem obtido lucros gerando o aumento do preço do petróleo."
-    },
-    {
-      "type": "paragraph",
-      "text": "*** Devo ao leitor uma resposta em relação ao número de amantes de Catarina. Ela teve apenas 12."
-    },
-    {
-      "type": "paragraph",
-      "text": "¹ Equivalente ao indicador econômico da taxa de desemprego no Brasil, o Nonfarm Payrolls indica o total de empregos nos Estados Unidos, excluindo a agricultura. (N. do T.)"
-    },
-    {
-      "type": "paragraph",
-      "text": "² A expressão em inglês para esse indicador é “Sales of Durable Goods”. O autor brinca com o trocadilho “doable girls”, que é algo como “garotas namoráveis”, em uma tradução eufemística. (N. do T.)"
+      "id": "ast3b",
+      "marker": "5",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Devo ao leitor uma resposta em relação ao número de amantes de Catarina. Ela teve apenas 12."
+        }
+      ]
     }
   ]
 }

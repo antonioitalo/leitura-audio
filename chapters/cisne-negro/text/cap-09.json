@@ -4,11 +4,16 @@
   "number": 9,
   "title": "A falácia lúdica ou a incerteza do nerd",
   "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
-  "wordCount": 5082,
-  "readingMinutes": 23,
+  "wordCount": 4794,
+  "readingMinutes": 22,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "Almoço no lago Como (oeste)",
+        "Os militares como filósofos",
+        "A aleatoriedade de Platão"
+      ],
       "text": "Almoço no lago Como (oeste) — Os militares como filósofos — A aleatoriedade de Platão"
     },
     {
@@ -21,7 +26,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Tony é um não nerd bem-sucedido com um temperamento alegre. Ele vive uma existência gregária. Seu único problema visível parece ser o peso e a censura correspondente por parte da família, de primos distantes e de amigos, que constantemente chamam sua atenção para aquele ataque cardíaco prematuro. Nada parece funcionar; Tony costuma ir para um spa no Arizona para não comer, perder alguns quilos e depois recuperar quase tudo que perdeu no assento de primeira classe no voo de volta para casa. É impressionante como seu autocontrole e sua disciplina pessoal, normalmente admiráveis, não se aplicam à sua cintura."
+      "text": "Tony é um não nerd bem-sucedido com um temperamento alegre. Ele vive uma existência gregária. Seu único problema visível parece ser o peso e a censura correspondente por parte da família, de primos distantes e de amigos, que constantemente chamam sua atenção para aquele ataque cardíaco prematuro. Nada parece funcionar; Tony costuma ir para um spa no Arizona para não comer, perder alguns quilos e depois recuperar quase tudo que perdeu no assento de primeira classe no voo de volta para casa. É impressionante como seu autocontrole e sua disciplina pessoal, normalmente admiráveis, não se aplicam à sua cintura.",
+      "spans": [
+        {
+          "start": 365,
+          "end": 368,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -109,7 +121,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Em um dia de primavera, há alguns anos, fiquei surpreso ao receber um convite de um instituto de pesquisas interdisciplinares patrocinado pelo Departamento de Defesa dos Estados Unidos para um brainstorm sobre risco que aconteceria no outono seguinte em Las Vegas. A pessoa que me convidou anunciou ao telefone: “Teremos um almoço em uma varanda com vista para o lago Como”, o que me colocou em um estado grave de aflição. Las Vegas (assim como seu irmão, o emirado de Dubai) talvez seja um lugar que nunca teria vontade de visitar antes de morrer. Almoço em “falso Como”¹ seria uma tortura. Mas fico feliz de ter ido."
+      "text": "Em um dia de primavera, há alguns anos, fiquei surpreso ao receber um convite de um instituto de pesquisas interdisciplinares patrocinado pelo Departamento de Defesa dos Estados Unidos para um brainstorm sobre risco que aconteceria no outono seguinte em Las Vegas. A pessoa que me convidou anunciou ao telefone: “Teremos um almoço em uma varanda com vista para o lago Como”, o que me colocou em um estado grave de aflição. Las Vegas (assim como seu irmão, o emirado de Dubai) talvez seja um lugar que nunca teria vontade de visitar antes de morrer. Almoço em “falso Como” seria uma tortura. Mas fico feliz de ter ido.",
+      "fnRefs": [
+        {
+          "offset": 571,
+          "id": "nota1b",
+          "marker": "1"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -129,7 +148,24 @@
     },
     {
       "type": "paragraph",
-      "text": "Cada participante fez sua apresentação e ouviu as dos outros. Eu fui até lá para discutir Cisnes Negros, e pretendia lhes dizer que a única coisa que sei é que sabemos pouquíssimo sobre eles, mas que tinham a característica de nos surpreender e que tentativas de platonificá-los levavam a mais enganos. Os militares conseguem entender esse tipo de coisa e, recentemente, a ideia se tornou prevalente em círculos militares com a expressão desconhecido desconhecido (em contraste com o desconhecido conhecido). Mas eu preparara minha palestra (em cinco guardanapos de restaurante, alguns manchados) e estava pronto para discutir uma nova expressão que cunhara para a ocasião: a falácia lúdica. Pretendia dizer a eles que eu não deveria estar falando em um cassino, porque ele não tinha nada a ver com incerteza."
+      "text": "Cada participante fez sua apresentação e ouviu as dos outros. Eu fui até lá para discutir Cisnes Negros, e pretendia lhes dizer que a única coisa que sei é que sabemos pouquíssimo sobre eles, mas que tinham a característica de nos surpreender e que tentativas de platonificá-los levavam a mais enganos. Os militares conseguem entender esse tipo de coisa e, recentemente, a ideia se tornou prevalente em círculos militares com a expressão desconhecido desconhecido (em contraste com o desconhecido conhecido). Mas eu preparara minha palestra (em cinco guardanapos de restaurante, alguns manchados) e estava pronto para discutir uma nova expressão que cunhara para a ocasião: a falácia lúdica. Pretendia dizer a eles que eu não deveria estar falando em um cassino, porque ele não tinha nada a ver com incerteza.",
+      "spans": [
+        {
+          "start": 438,
+          "end": 463,
+          "mark": "italic"
+        },
+        {
+          "start": 484,
+          "end": 506,
+          "mark": "italic"
+        },
+        {
+          "start": 676,
+          "end": 690,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -137,11 +173,57 @@
     },
     {
       "type": "paragraph",
-      "text": "O que é a falácia lúdica? Lúdico vem do latim ludus, jogo."
+      "text": "O que é a falácia lúdica? Lúdico vem do latim ludus, jogo.",
+      "spans": [
+        {
+          "start": 18,
+          "end": 24,
+          "mark": "italic"
+        },
+        {
+          "start": 26,
+          "end": 32,
+          "mark": "italic"
+        },
+        {
+          "start": 46,
+          "end": 51,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Eu estava esperando que os representantes do cassino fossem falar antes de mim para que pudesse atacá-los mostrando (educadamente) que um cassino era justamente o lugar que não se deveria escolher para tal discussão, pois os tipos de riscos enfrentados pelos cassinos são muito insignificantes fora do prédio e o estudo deles não é prontamente transferível. Minha ideia é que o jogo foi esterilizado e domesticou a incerteza. No cassino, você conhece as regras e pode calcular as probabilidades, e como veremos mais tarde, o tipo de incerteza que encontramos aqui é moderado, pertencente ao Mediocristão. A declaração que preparara era a seguinte: “O cassino é o único empreendimento humano que conheço onde as probabilidades são conhecidas, gaussianas (ou seja, em curvas na forma de sino), e quase computáveis.” Não se pode esperar que o cassino pague 1 milhão de vezes o valor da aposta ou que mude abruptamente as regras no meio do jogo — nunca há dias em que o “36 preto” está programado para ser sorteado 95 por cento das vezes.*"
+      "text": "Eu estava esperando que os representantes do cassino fossem falar antes de mim para que pudesse atacá-los mostrando (educadamente) que um cassino era justamente o lugar que não se deveria escolher para tal discussão, pois os tipos de riscos enfrentados pelos cassinos são muito insignificantes fora do prédio e o estudo deles não é prontamente transferível. Minha ideia é que o jogo foi esterilizado e domesticou a incerteza. No cassino, você conhece as regras e pode calcular as probabilidades, e como veremos mais tarde, o tipo de incerteza que encontramos aqui é moderado, pertencente ao Mediocristão. A declaração que preparara era a seguinte: “O cassino é o único empreendimento humano que conheço onde as probabilidades são conhecidas, gaussianas (ou seja, em curvas na forma de sino), e quase computáveis.” Não se pode esperar que o cassino pague 1 milhão de vezes o valor da aposta ou que mude abruptamente as regras no meio do jogo — nunca há dias em que o “36 preto” está programado para ser sorteado 95 por cento das vezes.",
+      "spans": [
+        {
+          "start": 173,
+          "end": 176,
+          "mark": "italic"
+        },
+        {
+          "start": 294,
+          "end": 298,
+          "mark": "italic"
+        },
+        {
+          "start": 387,
+          "end": 399,
+          "mark": "italic"
+        },
+        {
+          "start": 566,
+          "end": 574,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 1034,
+          "id": "ast1b",
+          "marker": "2"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -153,15 +235,36 @@
     },
     {
       "type": "paragraph",
-      "text": "Aqueles que passam tempo demais com o nariz colado em mapas tenderão a confundir o mapa com o território. Compre uma história recente da probabilidade e do pensamento probabilístico; você será soterrado por nomes de supostos “pensadores de probabilidades” que baseiam ideias nesses constructos esterilizados. Vi recentemente o que ensinam aos universitários sobre probabilidade e fiquei horrorizado. Eles sofrem lavagem cerebral com a falácia lúdica e a bizarra curva na forma de sino. O mesmo é verdade em relação a pessoas que fazem doutorado no campo da teoria da probabilidade. Lembro-me de um livro recente escrito por um pensador matemático, Amir Aczel, chamado Quais são suas chances? Excelente livro, talvez, mas, como todos os outros livros modernos, é baseado na falácia lúdica. Além do mais, presumindo que o acaso tenha alguma relação com a matemática, a pouca matematização que podemos fazer no mundo real não pressupõe a aleatoriedade moderada representada pela curva na forma de sino e sim a aleatoriedade intensa de caráter escalável. O que pode ser matematizado em geral não é gaussiano e sim mandelbrotiano."
+      "text": "Aqueles que passam tempo demais com o nariz colado em mapas tenderão a confundir o mapa com o território. Compre uma história recente da probabilidade e do pensamento probabilístico; você será soterrado por nomes de supostos “pensadores de probabilidades” que baseiam ideias nesses constructos esterilizados. Vi recentemente o que ensinam aos universitários sobre probabilidade e fiquei horrorizado. Eles sofrem lavagem cerebral com a falácia lúdica e a bizarra curva na forma de sino. O mesmo é verdade em relação a pessoas que fazem doutorado no campo da teoria da probabilidade. Lembro-me de um livro recente escrito por um pensador matemático, Amir Aczel, chamado Quais são suas chances? Excelente livro, talvez, mas, como todos os outros livros modernos, é baseado na falácia lúdica. Além do mais, presumindo que o acaso tenha alguma relação com a matemática, a pouca matematização que podemos fazer no mundo real não pressupõe a aleatoriedade moderada representada pela curva na forma de sino e sim a aleatoriedade intensa de caráter escalável. O que pode ser matematizado em geral não é gaussiano e sim mandelbrotiano.",
+      "spans": [
+        {
+          "start": 668,
+          "end": 691,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Agora leia qualquer um dos pensadores clássicos que tiveram algo prático a dizer sobre o acaso, como Cícero, e descobrirá algo diferente: uma noção de probabilidade que permanece sempre nebulosa, como deve ser, já que tal nebulosidade é a própria natureza da incerteza. A probabilidade é uma arte liberal; ela é filha do ceticismo e não uma ferramenta para pessoas com calculadoras presas aos cintos satisfazerem desejos de produzir cálculos e certezas extravagantes. Antes de o pensamento ocidental afogar-se na mentalidade “científica”, o que é chamado com arrogância de Iluminismo, as pessoas colocavam os próprios cérebros para pensar — e não para computar. Em um belo tratado que desapareceu de nossa consciência, Dissertação sobre a busca da verdade, publicado em 1673, o polemista Simon Foucher expôs nossa predileção mental por certezas. Ele ensina a arte de duvidar, como posicionar-se entre duvidar e acreditar. Ele escreve: “É preciso abandonar a dúvida para que se produza ciência — mas poucas pessoas prestam atenção à importância de não abandoná-la prematuramente... É fato que se costuma abandonar a dúvida sem que se perceba.” E chama nossa atenção novamente: “Somos propensos a dogmas desde o útero materno.”"
+      "text": "Agora leia qualquer um dos pensadores clássicos que tiveram algo prático a dizer sobre o acaso, como Cícero, e descobrirá algo diferente: uma noção de probabilidade que permanece sempre nebulosa, como deve ser, já que tal nebulosidade é a própria natureza da incerteza. A probabilidade é uma arte liberal; ela é filha do ceticismo e não uma ferramenta para pessoas com calculadoras presas aos cintos satisfazerem desejos de produzir cálculos e certezas extravagantes. Antes de o pensamento ocidental afogar-se na mentalidade “científica”, o que é chamado com arrogância de Iluminismo, as pessoas colocavam os próprios cérebros para pensar — e não para computar. Em um belo tratado que desapareceu de nossa consciência, Dissertação sobre a busca da verdade, publicado em 1673, o polemista Simon Foucher expôs nossa predileção mental por certezas. Ele ensina a arte de duvidar, como posicionar-se entre duvidar e acreditar. Ele escreve: “É preciso abandonar a dúvida para que se produza ciência — mas poucas pessoas prestam atenção à importância de não abandoná-la prematuramente... É fato que se costuma abandonar a dúvida sem que se perceba.” E chama nossa atenção novamente: “Somos propensos a dogmas desde o útero materno.”",
+      "spans": [
+        {
+          "start": 719,
+          "end": 755,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Pelo erro da confirmação discutido no Capítulo 5 usamos o exemplo dos jogos, que a teoria da probabilidade foi bem-sucedida em decifrar, e alegamos que esse é o caso geral. Além do mais, assim como tendemos a subestimar o papel da sorte na vida de forma geral, tendemos a superestimar seu papel nos jogos de azar."
+      "text": "Pelo erro da confirmação discutido no Capítulo 5 usamos o exemplo dos jogos, que a teoria da probabilidade foi bem-sucedida em decifrar, e alegamos que esse é o caso geral. Além do mais, assim como tendemos a subestimar o papel da sorte na vida de forma geral, tendemos a superestimar seu papel nos jogos de azar.",
+      "spans": [
+        {
+          "start": 272,
+          "end": 284,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -185,7 +288,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Primeiro: o cassino perdeu cerca de 100 milhões de dólares quando um artista insubstituível em seu principal show foi mutilado por um tigre (o show, Siegfried and Roy, era uma das principais atrações de Las Vegas). O tigre fora criado pelo artista e até dormia em seu quarto; até então, ninguém suspeitara que o poderoso animal pudesse voltar-se contra o mestre. Em análises de situações possíveis, o cassino até concebera o animal pulando na plateia, mas ninguém chegou perto da ideia de fazer um seguro contra o que ocorreu."
+      "text": "Primeiro: o cassino perdeu cerca de 100 milhões de dólares quando um artista insubstituível em seu principal show foi mutilado por um tigre (o show, Siegfried and Roy, era uma das principais atrações de Las Vegas). O tigre fora criado pelo artista e até dormia em seu quarto; até então, ninguém suspeitara que o poderoso animal pudesse voltar-se contra o mestre. Em análises de situações possíveis, o cassino até concebera o animal pulando na plateia, mas ninguém chegou perto da ideia de fazer um seguro contra o que ocorreu.",
+      "spans": [
+        {
+          "start": 149,
+          "end": 166,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -201,7 +311,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Conclusão: um cálculo aproximado mostra que o valor em dólar dos Cisnes Negros, os golpes fora dos modelos previstos e golpes potenciais que acabo de descrever afundam os riscos previstos pelos modelos por um fator próximo de mil para um. O cassino gastou centenas de milhares de dólares em teoria de jogos e em vigilância de alta tecnologia enquanto a maior parte dos riscos vinha de fora de seus modelos."
+      "text": "Conclusão: um cálculo aproximado mostra que o valor em dólar dos Cisnes Negros, os golpes fora dos modelos previstos e golpes potenciais que acabo de descrever afundam os riscos previstos pelos modelos por um fator próximo de mil para um. O cassino gastou centenas de milhares de dólares em teoria de jogos e em vigilância de alta tecnologia enquanto a maior parte dos riscos vinha de fora de seus modelos.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 9,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -217,11 +334,54 @@
     },
     {
       "type": "paragraph",
-      "text": "Todos os tópicos da Parte Um são, na verdade, um só. Você pode pensar sobre um assunto durante muito tempo, a ponto de ser possuído por ele. De alguma forma, você tem várias ideias, mas elas não parecem ser explicitamente conectadas; a lógica que as conecta permanece oculta. Mas você sabe bem no fundo que todas elas são a mesma ideia. Enquanto isso, o que Nietzsche chama de bildungsphilisters,** ou filisteus educados, trabalhadores braçais do ramo do pensamento dizem-lhe que você está abrangendo campos diferentes; você responde que essas disciplinas são artificiais e arbitrárias, sem nenhum proveito. Então você diz a eles que é um motorista de limusine e eles o deixam em paz — você se sente melhor porque não se identifica com eles e, portanto, não precisa ser amputado para encaixar-se na cama de Procrustes das disciplinas. Finalmente, um pequeno esforço faz com que veja que tudo era um único problema."
+      "text": "Todos os tópicos da Parte Um são, na verdade, um só. Você pode pensar sobre um assunto durante muito tempo, a ponto de ser possuído por ele. De alguma forma, você tem várias ideias, mas elas não parecem ser explicitamente conectadas; a lógica que as conecta permanece oculta. Mas você sabe bem no fundo que todas elas são a mesma ideia. Enquanto isso, o que Nietzsche chama de bildungsphilisters, ou filisteus educados, trabalhadores braçais do ramo do pensamento dizem-lhe que você está abrangendo campos diferentes; você responde que essas disciplinas são artificiais e arbitrárias, sem nenhum proveito. Então você diz a eles que é um motorista de limusine e eles o deixam em paz — você se sente melhor porque não se identifica com eles e, portanto, não precisa ser amputado para encaixar-se na cama de Procrustes das disciplinas. Finalmente, um pequeno esforço faz com que veja que tudo era um único problema.",
+      "spans": [
+        {
+          "start": 322,
+          "end": 329,
+          "mark": "italic"
+        },
+        {
+          "start": 377,
+          "end": 395,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 396,
+          "id": "ast2b",
+          "marker": "3"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Certa noite, eu estava em um coquetel em Munique no apartamento de um ex-historiador da arte que tinha mais livros de arte em sua biblioteca do que eu imaginava que existissem. Eu bebia um Riesling excelente no canto de anglófonos formado espontaneamente no apartamento, na esperança de atingir um estado em que fosse capaz de começar a falar meu alemão fajuto. Um dos pensadores mais perceptivos que conheço, o empresário de computadores Yossi Vardi, pediu-me que resumisse “minha ideia” enquanto ficava em um pé só. Não era muito conveniente ficar em um pé só depois de algumas taças de Riesling perfumado, então falhei no improviso. No dia seguinte, experimentei um episódio de l’esprit de l’escalier.² Pulei da cama com a seguinte ideia: o superficial e o platônico vêm à tona naturalmente. Essa é uma extensão simples do problema do conhecimento. Ela significa simplesmente que um lado da biblioteca de Eco, o que nunca vemos, tem a propriedade de ser ignorado. Esse é também um problema da evidência silenciosa. É por isso que não vemos os Cisnes Negros: preocupamo-nos com os que aconteceram e não com os que podem acontecer mas não acontecem. É por isso que platonificamos, apreciando esquemas conhecidos e o conhecimento bem-organizado — a ponto de ficarmos cegos à realidade. É por isso que caímos no problema da indução, que confirmamos. É por isso que aqueles que “estudam” e saem-se bem na escola têm a tendência de não resistir à falácia lúdica."
+      "text": "Certa noite, eu estava em um coquetel em Munique no apartamento de um ex-historiador da arte que tinha mais livros de arte em sua biblioteca do que eu imaginava que existissem. Eu bebia um Riesling excelente no canto de anglófonos formado espontaneamente no apartamento, na esperança de atingir um estado em que fosse capaz de começar a falar meu alemão fajuto. Um dos pensadores mais perceptivos que conheço, o empresário de computadores Yossi Vardi, pediu-me que resumisse “minha ideia” enquanto ficava em um pé só. Não era muito conveniente ficar em um pé só depois de algumas taças de Riesling perfumado, então falhei no improviso. No dia seguinte, experimentei um episódio de l’esprit de l’escalier. Pulei da cama com a seguinte ideia: o superficial e o platônico vêm à tona naturalmente. Essa é uma extensão simples do problema do conhecimento. Ela significa simplesmente que um lado da biblioteca de Eco, o que nunca vemos, tem a propriedade de ser ignorado. Esse é também um problema da evidência silenciosa. É por isso que não vemos os Cisnes Negros: preocupamo-nos com os que aconteceram e não com os que podem acontecer mas não acontecem. É por isso que platonificamos, apreciando esquemas conhecidos e o conhecimento bem-organizado — a ponto de ficarmos cegos à realidade. É por isso que caímos no problema da indução, que confirmamos. É por isso que aqueles que “estudam” e saem-se bem na escola têm a tendência de não resistir à falácia lúdica.",
+      "spans": [
+        {
+          "start": 681,
+          "end": 704,
+          "mark": "italic"
+        },
+        {
+          "start": 741,
+          "end": 792,
+          "mark": "italic"
+        },
+        {
+          "start": 1335,
+          "end": 1346,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 704,
+          "id": "nota2b",
+          "marker": "4"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -229,11 +389,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Nós amamos o tangível, a confirmação, o palpável, o real, o visível, o concreto, o conhecido, o vívido, o visual, o social, o incrustado, o que é carregado emocionalmente, o saliente, o estereotípico, o emocionante, o teatral, o romantizado, o superficial, o oficial, a verborragia que soa acadêmica (baboseira), o economista gaussiano pomposo, a porcaria matematizada, a pompa, a Académie Française, a Harvard Business School, o Prêmio Nobel, paletós executivos escuros com camisas brancas e gravatas Ferragamo, o discurso emocionante e o lúrido. Acima de tudo, favorecemos o narrado."
+      "text": "Nós amamos o tangível, a confirmação, o palpável, o real, o visível, o concreto, o conhecido, o vívido, o visual, o social, o incrustado, o que é carregado emocionalmente, o saliente, o estereotípico, o emocionante, o teatral, o romantizado, o superficial, o oficial, a verborragia que soa acadêmica (baboseira), o economista gaussiano pomposo, a porcaria matematizada, a pompa, a Académie Française, a Harvard Business School, o Prêmio Nobel, paletós executivos escuros com camisas brancas e gravatas Ferragamo, o discurso emocionante e o lúrido. Acima de tudo, favorecemos o narrado.",
+      "spans": [
+        {
+          "start": 575,
+          "end": 584,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Infelizmente, não somos fabricados, na edição atual da raça humana, para compreender questões abstratas — precisamos de contexto. Aleatoriedade e incerteza são abstrações. Respeitamos o que aconteceu, ignorando o que poderia ter acontecido. Em outras palavras, somos naturalmente rasos e superficiais — e não sabemos disso. Esse não é um problema psicológico; ele vem da propriedade principal da informação. O lado escuro da lua é mais difícil de ser visto; iluminá-lo despende energia. Da mesma forma, iluminar o não visto despende esforço computacional e mental."
+      "text": "Infelizmente, não somos fabricados, na edição atual da raça humana, para compreender questões abstratas — precisamos de contexto. Aleatoriedade e incerteza são abstrações. Respeitamos o que aconteceu, ignorando o que poderia ter acontecido. Em outras palavras, somos naturalmente rasos e superficiais — e não sabemos disso. Esse não é um problema psicológico; ele vem da propriedade principal da informação. O lado escuro da lua é mais difícil de ser visto; iluminá-lo despende energia. Da mesma forma, iluminar o não visto despende esforço computacional e mental.",
+      "spans": [
+        {
+          "start": 217,
+          "end": 224,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -241,35 +415,105 @@
     },
     {
       "type": "paragraph",
-      "text": "Na história, houve muitas distinções entre formas superiores e inferiores de humanos. Para os gregos, havia os gregos e os bárbaros, aquelas pessoas do Norte que pronunciavam frases amorfas parecidas, ao ouvido ático, com gritos de animais. Para os ingleses, uma forma superior de vida era a do gentleman — contrária à definição de hoje, a vida de um gentleman era praticada por meio do ócio e de um código de comportamento que incluía, além de um conjunto de modos, evitar o trabalho além das necessidades de uma subsistência confortável. Para os nova-iorquinos, existem aqueles que possuem um código postal de Manhattan e aqueles que têm algo como um endereço do Brooklyn, ou, pior ainda, do Queens. Para Nietzsche, em sua fase inicial, havia o apolônico comparado ao dionísico; para o Nietzsche mais conhecido, havia o Übermensch, algo que os leitores interpretam da maneira que lhes convier. Para um estoico moderno, um indivíduo superior adota um sistema dignificado de virtude que determina a elegância no comportamento do indivíduo e a capacidade de separar os resultados dos esforços. Todas essas distinções buscam aumentar a distância entre nós e nossos parentes entre os outros primatas. (Continuo insistindo que, no que diz respeito à tomada de decisões, a distância entre nós e nossos primos peludos é muito menor do que imaginamos.)"
+      "text": "Na história, houve muitas distinções entre formas superiores e inferiores de humanos. Para os gregos, havia os gregos e os bárbaros, aquelas pessoas do Norte que pronunciavam frases amorfas parecidas, ao ouvido ático, com gritos de animais. Para os ingleses, uma forma superior de vida era a do gentleman — contrária à definição de hoje, a vida de um gentleman era praticada por meio do ócio e de um código de comportamento que incluía, além de um conjunto de modos, evitar o trabalho além das necessidades de uma subsistência confortável. Para os nova-iorquinos, existem aqueles que possuem um código postal de Manhattan e aqueles que têm algo como um endereço do Brooklyn, ou, pior ainda, do Queens. Para Nietzsche, em sua fase inicial, havia o apolônico comparado ao dionísico; para o Nietzsche mais conhecido, havia o Übermensch, algo que os leitores interpretam da maneira que lhes convier. Para um estoico moderno, um indivíduo superior adota um sistema dignificado de virtude que determina a elegância no comportamento do indivíduo e a capacidade de separar os resultados dos esforços. Todas essas distinções buscam aumentar a distância entre nós e nossos parentes entre os outros primatas. (Continuo insistindo que, no que diz respeito à tomada de decisões, a distância entre nós e nossos primos peludos é muito menor do que imaginamos.)",
+      "spans": [
+        {
+          "start": 822,
+          "end": 832,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Proponho que, caso deseje dar um passo simples em direção a uma forma elevada de vida, tão distante quanto puder dos animais, então pode ser necessário desnarrar, ou seja, desligar a televisão, minimizar o tempo gasto na leitura de jornais e ignorar os blogs. Treine sua capacidade de raciocínio para controlar suas decisões; afaste o Sistema 1 (o sistema heurístico, ou experimental) das decisões importantes. Treine-se para detectar a diferença entre o sensacional e o empírico. Essa insulação da toxicidade do mundo trará um benefício adicional: ela aumentará seu bem-estar. Além disso, tenham em mente o quão superficiais somos com a probabilidade, a maior de todas as noções abstratas. Você não precisa fazer muito mais do que isso para obter uma compreensão mais profunda das coisas ao seu redor. Acima de tudo, aprenda a evitar “entrar em túneis”."
+      "text": "Proponho que, caso deseje dar um passo simples em direção a uma forma elevada de vida, tão distante quanto puder dos animais, então pode ser necessário desnarrar, ou seja, desligar a televisão, minimizar o tempo gasto na leitura de jornais e ignorar os blogs. Treine sua capacidade de raciocínio para controlar suas decisões; afaste o Sistema 1 (o sistema heurístico, ou experimental) das decisões importantes. Treine-se para detectar a diferença entre o sensacional e o empírico. Essa insulação da toxicidade do mundo trará um benefício adicional: ela aumentará seu bem-estar. Além disso, tenham em mente o quão superficiais somos com a probabilidade, a maior de todas as noções abstratas. Você não precisa fazer muito mais do que isso para obter uma compreensão mais profunda das coisas ao seu redor. Acima de tudo, aprenda a evitar “entrar em túneis”.",
+      "spans": [
+        {
+          "start": 253,
+          "end": 258,
+          "mark": "italic"
+        },
+        {
+          "start": 435,
+          "end": 479,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
       "text": "Agora, uma ponte para o que está por vir. A cegueira platônica que ilustrei com a história do cassino tem outra manifestação: foco. Ser capaz de focalizar é uma grande virtude se você é relojoeiro, neurocirurgião ou jogador de xadrez. Mas a última coisa que você precisa fazer ao lidar com a incerteza é “focalizar” (você deveria mandar a incerteza focalizar, não nós). O “foco” faz de você um trouxa; ele resulta em problemas de previsão, como veremos na próxima seção. Previsão, não narração, é o verdadeiro teste de nossa compreensão do mundo."
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "nota1b",
+      "marker": "1",
+      "kind": "translator",
+      "paragraphs": [
+        {
+          "text": "Trocadilho entre “lake Como” e “fake Como”, ou seja, entre “lago Como” e “falso Como”. O lago Como fica na Itália. O lago citado pelo autor é artificial e fica próximo a Las Vegas. (N. do T.)",
+          "spans": [
+            {
+              "start": 182,
+              "end": 190,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "heading",
-      "text": "Notas do capítulo"
+      "id": "ast1b",
+      "marker": "2",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Meu colega Mark Spitznagel encontrou uma versão marcial da falácia lúdica: a luta competitiva organizada treina o atleta a concentrar-se no jogo e, para não dissipar a concentração, a ignorar a possibilidade do que não é especificamente permitido pelas regras, como chutes na virilha, uma faca surpresa etc. Assim, aqueles que conquistam a medalha de ouro podem ser precisamente os que estarão mais vulneráveis na vida real. Da mesma forma, você vê pessoas com músculos enormes (em camisetas pretas) que podem impressioná-lo no ambiente artificial da academia, mas são incapazes de levantar uma pedra."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "* Meu colega Mark Spitznagel encontrou uma versão marcial da falácia lúdica: a luta competitiva organizada treina o atleta a concentrar-se no jogo e, para não dissipar a concentração, a ignorar a possibilidade do que não é especificamente permitido pelas regras, como chutes na virilha, uma faca surpresa etc. Assim, aqueles que conquistam a medalha de ouro podem ser precisamente os que estarão mais vulneráveis na vida real. Da mesma forma, você vê pessoas com músculos enormes (em camisetas pretas) que podem impressioná-lo no ambiente artificial da academia, mas são incapazes de levantar uma pedra."
+      "id": "ast2b",
+      "marker": "3",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "A que Nietzsche refere-se por essa expressão são os leitores de jornal com propensão a dogmas e amantes de ópera que possuem uma exposição cosmética à cultura e são superficiais. Aqui estendo o termo ao filisteu que se esconde no mundo acadêmico, que carece de erudição por falta de curiosidade e é extremamente centrado nas próprias ideias."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "** A que Nietzsche refere-se por essa expressão são os leitores de jornal com propensão a dogmas e amantes de ópera que possuem uma exposição cosmética à cultura e são superficiais. Aqui estendo o termo ao filisteu que se esconde no mundo acadêmico, que carece de erudição por falta de curiosidade e é extremamente centrado nas próprias ideias."
-    },
-    {
-      "type": "paragraph",
-      "text": "¹ Trocadilho entre “lake Como” e “fake Como”, ou seja, entre “lago Como” e “falso Como”. O lago Como fica na Itália. O lago citado pelo autor é artificial e fica próximo a Las Vegas. (N. do T.)"
-    },
-    {
-      "type": "paragraph",
-      "text": "² A expressão usada pelo autor é staircase wit, equivalente à expressão original francesa l’esprit de l’escalier — literalmente, “espírito da escada”. A expressão original, cunhada por Diderot no livro Paradoxe sur le comédien, aplica-se a situações em que alguém está envolvido em uma discussão e não encontra uma resposta apropriada para algum comentário ou argumento do interlocutor. Ao ir embora (ou seja, descendo a escada), a resposta perfeita, que decidiria a discussão, finalmente vem à sua mente — mas já é tarde demais. (N. do T.)"
+      "id": "nota2b",
+      "marker": "4",
+      "kind": "translator",
+      "paragraphs": [
+        {
+          "text": "A expressão usada pelo autor é staircase wit, equivalente à expressão original francesa l’esprit de l’escalier — literalmente, “espírito da escada”. A expressão original, cunhada por Diderot no livro Paradoxe sur le comédien, aplica-se a situações em que alguém está envolvido em uma discussão e não encontra uma resposta apropriada para algum comentário ou argumento do interlocutor. Ao ir embora (ou seja, descendo a escada), a resposta perfeita, que decidiria a discussão, finalmente vem à sua mente — mas já é tarde demais. (N. do T.)",
+          "spans": [
+            {
+              "start": 31,
+              "end": 44,
+              "mark": "italic"
+            },
+            {
+              "start": 88,
+              "end": 110,
+              "mark": "italic"
+            },
+            {
+              "start": 200,
+              "end": 224,
+              "mark": "italic"
+            },
+            {
+              "start": 529,
+              "end": 536,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,4 +1,7 @@
-"""Extrai o texto completo de um livro (EPUB, PDF ou TXT/MD) e gera JSONs limpos por capitulo.
+"""Extrai o texto completo de um livro (EPUB, PDF ou TXT/MD) em JSONs editoriais por capitulo.
+
+Preserva italicos/negritos (spans), notas de rodape interativas vinculadas por ID (footnotes + fnRefs),
+sinopse de abertura (synopsis) e listas estruturadas (list-item).
 
 Uso:
   python scripts/extrair_texto_livro.py --book cisne-negro --source "C:\\caminho\\livro.epub"
@@ -27,11 +30,10 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 LIBRARY_PATH = ROOT / "data" / "library.json"
 DEFAULT_WPM = 220
 
-SUPERSCRIPT_MAP = str.maketrans("0123456789*+-()", "⁰¹²³⁴⁵⁶⁷⁸⁹*⁺⁻⁽⁾")
+SUPERSCRIPT_MAP = str.maketrans("0123456789+-()", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾")
 
 
 def normalize_key(text: str) -> str:
-    """Normaliza texto para comparacao flexivel de titulos de capitulos."""
     text = unicodedata.normalize("NFKD", text or "")
     text = "".join(ch for ch in text if not unicodedata.combining(ch))
     text = text.lower()
@@ -40,56 +42,47 @@ def normalize_key(text: str) -> str:
 
 
 def clean_inline_text(text: str) -> str:
-    """Limpa espacos, hifens quebrados, caracteres invisiveis e artefatos de paginacao."""
     if not text:
         return ""
     text = html.unescape(text)
-    text = text.replace("\u00ad", "")  # soft hyphen
-    text = text.replace("\ufeff", "")  # BOM
-    text = text.replace("\u200b", "")  # zero-width space
-    text = text.replace("\u00a0", " ")  # nbsp
-    # Junta hifenizacao de quebra de linha em PDFs/EPUBs
+    text = text.replace("\u00ad", "").replace("\ufeff", "").replace("\u200b", "").replace("\u00a0", " ")
     text = re.sub(r"([A-Za-zÀ-ÿ])-\s*\n\s*([a-zà-ÿ])", r"\1\2", text)
-    # Normaliza quebras de linha e espacos multiplos
     text = re.sub(r"\s+", " ", text).strip()
-    # Remove espacos antes de pontuacao basica
     text = re.sub(r"\s+([,.;:!?])", r"\1", text)
-    # Normaliza espacamento apos marcadores de lista ou notas (*  texto -> * texto)
     text = re.sub(r"^(\*+|[a-z]\.)\s+", r"\1 ", text)
     return text.strip()
 
 
 def format_heading_case(text: str, toc_label: str | None = None) -> str:
-    """Usa o rotulo do sumario quando o cabecalho HTML esta todo em maiusculas."""
     cleaned = clean_inline_text(text)
     if toc_label:
         toc_clean = clean_inline_text(toc_label)
         if toc_clean and normalize_key(toc_clean) == normalize_key(cleaned):
-            return toc_clean
-    # Caso especial: titulos de figuras e tabelas em CAIXA ALTA ("FIGURA 1: MIL E UM DIAS")
+            cleaned = toc_clean
     if cleaned.isupper() and len(cleaned) > 4:
         m = re.match(r"^(FIGURA|TABELA)\s+(\d+)(?:\s*:\s*(.+))?$", cleaned)
         if m:
             kind = m.group(1).capitalize()
             num = m.group(2)
             rest = m.group(3)
-            if rest:
-                return f"{kind} {num}: {rest[0].upper() + rest[1:].lower()}"
-            return f"{kind} {num}"
+            cleaned = f"{kind} {num}: {rest[0].upper() + rest[1:].lower()}" if rest else f"{kind} {num}"
+    # Corrige unidades coladas em numeros (ex: "4kg depois" -> "4 kg depois")
+    cleaned = re.sub(r"\b(\d+)(kg|km|cm|mm|mg|ml)\b", r"\1 \2", cleaned, flags=re.IGNORECASE)
     return cleaned
 
 
 def is_decorative_divider(text: str) -> bool:
-    """Identifica separadores puramente decorativos como '_____' ou '* * *'."""
     compact = re.sub(r"\s+", "", text)
     if not compact:
         return True
     return bool(re.fullmatch(r"[_\-\*•·—–=.~]+", compact))
 
 
-def count_words(blocks: list[dict[str, str]]) -> int:
+def count_words(blocks: list[dict[str, Any]]) -> int:
     total = 0
     for block in blocks:
+        if block.get("type") == "synopsis":
+            continue
         tokens = re.findall(r"[A-Za-zÀ-ÿ0-9]+(?:['’-][A-Za-zÀ-ÿ0-9]+)*", block.get("text", ""))
         total += len(tokens)
     return total
@@ -101,45 +94,103 @@ def estimate_reading_minutes(word_count: int, wpm: int = DEFAULT_WPM) -> int:
     return max(1, round(word_count / wpm))
 
 
+def build_clean_rich_text(segments: list[tuple[Any, ...]]) -> tuple[str, list[dict[str, Any]], list[dict[str, Any]]]:
+    """Monta texto plano normalizado preservando offsets exatos de spans (italic/bold) e fnRefs."""
+    chars: list[str] = []
+    char_marks: list[str] = []  # "", "italic", "bold", "bold-italic"
+    fn_positions: list[tuple[int, str, str]] = []  # (char_index, fn_id, raw_marker)
+
+    def push_text(raw: str, mark: str) -> None:
+        raw = html.unescape(raw)
+        raw = raw.replace("\u00ad", "").replace("\ufeff", "").replace("\u200b", "").replace("\u00a0", " ")
+        for ch in raw:
+            if ch in ("\r", "\n", "\t"):
+                ch = " "
+            if ch == " ":
+                if not chars or chars[-1] == " ":
+                    continue
+                chars.append(" ")
+                char_marks.append("")
+            else:
+                if ch in ",.;:!?" and chars and chars[-1] == " ":
+                    chars.pop()
+                    char_marks.pop()
+                chars.append(ch)
+                char_marks.append(mark)
+
+    for seg in segments:
+        kind = seg[0]
+        if kind == "text":
+            _, raw, marks = seg
+            if "bold" in marks and "italic" in marks:
+                mark = "bold-italic"
+            elif "italic" in marks:
+                mark = "italic"
+            elif "bold" in marks:
+                mark = "bold"
+            else:
+                mark = ""
+            push_text(raw, mark)
+        elif kind == "fn":
+            _, fn_id, raw_marker = seg
+            pos = len(chars)
+            while pos > 0 and chars[pos - 1] == " ":
+                pos -= 1
+            fn_positions.append((pos, fn_id, raw_marker))
+
+    # Remove espacos no fim
+    while chars and chars[-1] == " ":
+        chars.pop()
+        char_marks.pop()
+
+    text = "".join(chars)
+    text_len = len(text)
+
+    # Constroi spans continuos
+    spans: list[dict[str, Any]] = []
+    i = 0
+    while i < text_len:
+        m = char_marks[i]
+        if not m:
+            i += 1
+            continue
+        start = i
+        while i < text_len and (char_marks[i] == m or (chars[i] == " " and i + 1 < text_len and char_marks[i + 1] == m)):
+            i += 1
+        end = i
+        while end > start and chars[end - 1] == " ":
+            end -= 1
+        if end > start:
+            spans.append({"start": start, "end": end, "mark": m})
+
+    fn_refs = [
+        {"offset": min(pos, text_len), "id": fn_id, "marker": raw_marker}
+        for pos, fn_id, raw_marker in fn_positions
+    ]
+    return text, spans, fn_refs
+
+
 class EpubChapterHTMLParser(HTMLParser):
-    """Converte um XHTML de capitulo EPUB em blocos semanticos limpos."""
+    """Converte um XHTML de capitulo (ou notas) EPUB em blocos editoriais estruturados."""
 
     HEADING_CLASSES = {
-        "sub",
-        "sub1",
-        "sub2",
-        "sub-2-sem-esps",
-        "figura-titulo",
-        "figura-titulo1",
-        "tabela-titulo",
-        "rodape-titulo",
+        "sub", "sub1", "sub2", "sub-2-sem-esps",
+        "figura-titulo", "figura-titulo1", "tabela-titulo", "rodape-titulo",
     }
     SKIP_CLASSES = {
-        "titulo",
-        "titulo1",
-        "suma-titulo",
-        "parte",
-        "parte1",
-        "texto-1-fio",
-        "imagem",
-        "imagem1",
-        "imagem2",
+        "titulo", "titulo1", "titulo2", "titulo3", "suma-titulo",
+        "parte", "parte1", "texto-1-fio", "imagem", "imagem1", "imagem2",
     }
+    SYNOPSIS_CLASSES = {"texto"}
+    LIST_CLASSES = {"miolo-letras", "miolo-letras-1-ent", "miolo-letras-1-esp-acima"}
     QUOTE_CLASSES = {
-        "texto",
-        "miolo-citacao",
-        "miolo-citacao-2-esps",
-        "miolo-citacao-2-ent-esp-abaixo",
-        "miolo-assinat",
-        "legenda",
-        "legenda1",
-        "legenda2",
-        "legenda-tab",
+        "miolo-citacao", "miolo-citacao-2-esps", "miolo-citacao-2-ent-esp-abaixo",
+        "miolo-assinat", "legenda", "legenda1", "legenda2", "legenda-tab",
     }
-    SUPERSCRIPT_CLASSES = {
-        "miolo-superescrito",
-        "rodape-superescrito",
-    }
+    ITALIC_CLASSES = {"miolo-italico", "rodape-italico", "legenda-1-italico-dif"}
+    BOLD_CLASSES = {"gloss-texto-bold", "legenda-1-bold", "miolo-negrito"}
+    BOLD_ITALIC_CLASSES = {"miolo-bold-italico"}
+    SUPERSCRIPT_CLASSES = {"miolo-superescrito", "rodape-superescrito", "notas-texto-sobrescrito"}
 
     def __init__(self, file_href: str, toc_by_anchor: dict[str, str], is_footnotes: bool = False) -> None:
         super().__init__(convert_charrefs=True)
@@ -147,17 +198,22 @@ class EpubChapterHTMLParser(HTMLParser):
         self.toc_by_anchor = toc_by_anchor
         self.is_footnotes = is_footnotes
 
-        self.blocks: list[dict[str, str]] = []
+        self.blocks: list[dict[str, Any]] = []
+        self.footnotes: list[dict[str, Any]] = []
+
         self._in_body = False
         self._skip_depth = 0
-
-        # Estado de bloco atual (<p>, <h1>..<h6>, <blockquote>, <li>)
         self._block_tag: str | None = None
         self._block_class: str = ""
         self._block_anchor_id: str | None = None
-        self._block_parts: list[str] = []
+        self._segments: list[tuple[Any, ...]] = []
+        self._mark_stack: list[tuple[str, set[str]]] = []
         self._sup_depth = 0
         self._in_blockquote = False
+
+        # Captura de links de nota de rodape no corpo
+        self._fn_link_id: str | None = None
+        self._fn_link_buf: list[str] = []
 
         # Estado de tabela
         self._in_table = False
@@ -171,6 +227,23 @@ class EpubChapterHTMLParser(HTMLParser):
             if k.lower() == name:
                 return v or ""
         return ""
+
+    def _active_marks(self) -> set[str]:
+        out: set[str] = set()
+        for _, m in self._mark_stack:
+            out.update(m)
+        return out
+
+    def _is_footnote_href(self, href: str, epub_type: str) -> str | None:
+        if not href:
+            return None
+        if "noteref" in epub_type.lower():
+            _, _, frag = href.partition("#")
+            return frag or href
+        _, _, frag = href.partition("#")
+        if frag and re.match(r"^(ast|nota|fn|note|endnote)\d*[a-z]?$", frag, flags=re.IGNORECASE):
+            return frag
+        return None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         t = tag.lower()
@@ -186,7 +259,10 @@ class EpubChapterHTMLParser(HTMLParser):
             return
 
         cls = self._get_attr(attrs, "class").strip()
+        cls_set = set(cls.split())
         el_id = self._get_attr(attrs, "id").strip()
+        href = self._get_attr(attrs, "href").strip()
+        epub_type = self._get_attr(attrs, "epub:type").strip()
 
         if t == "blockquote":
             self._in_blockquote = True
@@ -207,7 +283,7 @@ class EpubChapterHTMLParser(HTMLParser):
             if t == "br" and self._in_cell:
                 self._cell_parts.append(" ")
                 return
-            if t == "sup" or (t == "span" and any(c in self.SUPERSCRIPT_CLASSES for c in cls.split())):
+            if t == "sup" or (t == "span" and bool(cls_set & self.SUPERSCRIPT_CLASSES)):
                 self._sup_depth += 1
             return
 
@@ -215,16 +291,36 @@ class EpubChapterHTMLParser(HTMLParser):
             self._block_tag = t
             self._block_class = cls
             self._block_anchor_id = el_id or None
-            self._block_parts = []
+            self._segments = []
+            self._mark_stack = []
+            self._fn_link_id = None
+            self._fn_link_buf = []
             return
 
         if self._block_tag is not None:
-            if t == "a" and el_id and not self._block_anchor_id:
-                self._block_anchor_id = el_id
+            if t == "a":
+                if el_id and not self._block_anchor_id:
+                    self._block_anchor_id = el_id
+                if not self.is_footnotes:
+                    fn_target = self._is_footnote_href(href, epub_type)
+                    if fn_target:
+                        self._fn_link_id = fn_target
+                        self._fn_link_buf = []
+                        return
             elif t == "br":
-                self._block_parts.append("\n")
-            elif t == "sup" or (t == "span" and any(c in self.SUPERSCRIPT_CLASSES for c in cls.split())):
+                self._segments.append(("text", " ", set()))
+            elif t == "sup" or (t == "span" and bool(cls_set & self.SUPERSCRIPT_CLASSES)):
                 self._sup_depth += 1
+
+            marks: set[str] = set()
+            if t in ("i", "em") or bool(cls_set & self.ITALIC_CLASSES):
+                marks.add("italic")
+            if t in ("b", "strong") or bool(cls_set & self.BOLD_CLASSES):
+                marks.add("bold")
+            if cls_set & self.BOLD_ITALIC_CLASSES:
+                marks.update({"bold", "italic"})
+            if marks:
+                self._mark_stack.append((t, marks))
 
     def handle_endtag(self, tag: str) -> None:
         t = tag.lower()
@@ -263,26 +359,47 @@ class EpubChapterHTMLParser(HTMLParser):
             return
 
         if self._block_tag is not None:
+            if t == "a" and self._fn_link_id is not None:
+                raw_marker = clean_inline_text("".join(self._fn_link_buf))
+                # Apenas trata como ref se o texto do link for um marcador curto (*..****** ou numero)
+                if raw_marker and len(raw_marker) <= 10:
+                    self._segments.append(("fn", self._fn_link_id, raw_marker))
+                elif raw_marker:
+                    self._segments.append(("text", raw_marker, self._active_marks()))
+                self._fn_link_id = None
+                self._fn_link_buf = []
+                return
+
             if t in ("sup", "span") and self._sup_depth > 0:
                 self._sup_depth -= 1
-            elif t == self._block_tag:
+
+            for idx in range(len(self._mark_stack) - 1, -1, -1):
+                if self._mark_stack[idx][0] == t:
+                    self._mark_stack.pop(idx)
+                    break
+
+            if t == self._block_tag:
                 self._flush_block()
                 self._block_tag = None
                 self._block_class = ""
                 self._block_anchor_id = None
-                self._block_parts = []
+                self._segments = []
+                self._mark_stack = []
 
     def handle_data(self, data: str) -> None:
         if not self._in_body or self._skip_depth > 0:
             return
-        if self._sup_depth > 0:
+        if self._fn_link_id is not None:
+            self._fn_link_buf.append(data)
+            return
+        if self._sup_depth > 0 and not self.is_footnotes:
             stripped = data.strip()
             if stripped and re.fullmatch(r"[0-9]+", stripped):
                 data = stripped.translate(SUPERSCRIPT_MAP)
         if self._in_table and self._in_cell:
             self._cell_parts.append(data)
         elif self._block_tag is not None:
-            self._block_parts.append(data)
+            self._segments.append(("text", data, self._active_marks()))
 
     def _flush_table(self) -> None:
         if not self._table_rows:
@@ -292,62 +409,113 @@ class EpubChapterHTMLParser(HTMLParser):
             if not cells:
                 continue
             line = " | ".join(cells)
-            if idx == 0:
-                self.blocks.append({"type": "quote", "text": line})
-            else:
-                self.blocks.append({"type": "paragraph", "text": line})
+            self.blocks.append({"type": "quote" if idx == 0 else "paragraph", "text": line})
 
-    def _flush_block(self) -> None:
-        raw_text = "".join(self._block_parts)
-        text = clean_inline_text(raw_text)
+    def _flush_footnote_block(self, classes: set[str]) -> None:
+        if "rodape-titulo" in classes:
+            return
+        text, spans, _ = build_clean_rich_text(self._segments)
         if not text or is_decorative_divider(text):
             return
 
+        is_continuation = bool(classes & {"rodape-ent", "rodape-ent1"}) or (
+            not self._block_anchor_id and self.footnotes and not re.match(r"^(\*+|\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s", text)
+        )
+        if is_continuation and self.footnotes:
+            para_obj: dict[str, Any] = {"text": text}
+            if spans:
+                para_obj["spans"] = spans
+            self.footnotes[-1]["paragraphs"].append(para_obj)
+            return
+
+        # Extrai marcador inicial (*..****** ou numero) ajustando offsets dos spans
+        marker = ""
+        strip_len = 0
+        m = re.match(r"^(\*+|\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*(.*)$", text)
+        if m and m.group(2):
+            marker = m.group(1)
+            strip_len = len(text) - len(m.group(2))
+            text = m.group(2)
+            shifted_spans = []
+            for sp in spans:
+                ns = max(0, sp["start"] - strip_len)
+                ne = max(0, sp["end"] - strip_len)
+                if ne > ns:
+                    shifted_spans.append({"start": ns, "end": ne, "mark": sp["mark"]})
+            spans = shifted_spans
+
+        fn_id = self._block_anchor_id or f"fn-{len(self.footnotes) + 1}"
+        kind = "translator" if ("nota" in fn_id.lower() or re.search(r"N\.\s*do\s*T", text, re.I)) else "author"
+        para_obj = {"text": text}
+        if spans:
+            para_obj["spans"] = spans
+        self.footnotes.append({
+            "id": fn_id,
+            "rawMarker": marker,
+            "kind": kind,
+            "paragraphs": [para_obj],
+        })
+
+    def _flush_block(self) -> None:
         classes = set(self._block_class.split())
         if classes & self.SKIP_CLASSES:
             return
-
-        # Rodapes de capitulo (arquivo separado)
         if self.is_footnotes:
-            if "rodape-titulo" in classes:
-                self.blocks.append({"type": "heading", "text": "Notas do capítulo"})
-                return
-            # Garante espaco limpo apos marcadores sobrescritos (ex: "¹Texto" -> "¹ Texto")
-            text = re.sub(r"^([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s*(\S)", r"\1 \2", text)
-            # Remove pontuacao/espaco duplicado no inicio da nota (ex: "1  Texto" -> "1. Texto")
-            m_num = re.match(r"^(\d+)\s+(.+)$", text)
-            if m_num:
-                text = f"{m_num.group(1)}. {m_num.group(2)}"
-            self.blocks.append({"type": "paragraph", "text": text})
+            self._flush_footnote_block(classes)
             return
 
-        # Titulos e subtitulos de secao
-        is_heading = (self._block_tag in ("h1", "h2", "h3", "h4", "h5", "h6")) or bool(
-            classes & self.HEADING_CLASSES
-        )
+        text, spans, fn_refs = build_clean_rich_text(self._segments)
+        if not text or is_decorative_divider(text):
+            return
+
+        # Sinopse de abertura do capitulo (<p class="texto"> com topicos separados por travessao)
+        if (classes & self.SYNOPSIS_CLASSES) and len(self.blocks) <= 1 and ("—" in text or "–" in text):
+            items = [clean_inline_text(part) for part in re.split(r"\s*[—–]\s*", text) if clean_inline_text(part)]
+            if len(items) >= 2:
+                self.blocks.append({"type": "synopsis", "items": items, "text": text})
+                return
+
+        # Titulos e subtitulos
+        is_heading = (self._block_tag in ("h1", "h2", "h3", "h4", "h5", "h6")) or bool(classes & self.HEADING_CLASSES)
         if is_heading:
-            toc_label = None
-            if self._block_anchor_id:
-                toc_label = self.toc_by_anchor.get(f"{self.file_href}#{self._block_anchor_id}")
+            toc_label = self.toc_by_anchor.get(f"{self.file_href}#{self._block_anchor_id}") if self._block_anchor_id else None
             heading_text = format_heading_case(text, toc_label)
             if heading_text:
                 self.blocks.append({"type": "heading", "text": heading_text})
             return
 
-        # Citacoes, epigrafes, legendas e atribuicoes
+        # Itens de lista (a., b., c. ou <li>)
+        if self._block_tag == "li" or bool(classes & self.LIST_CLASSES):
+            block: dict[str, Any] = {"type": "list-item", "text": text}
+            if spans:
+                block["spans"] = spans
+            if fn_refs:
+                block["fnRefs"] = fn_refs
+            self.blocks.append(block)
+            return
+
+        # Citacoes e epigrafes reais
         if self._in_blockquote or bool(classes & self.QUOTE_CLASSES):
-            # Se for atribuicao (miolo-assinat) logo apos uma citacao, anexa com quebra limpa
             if "miolo-assinat" in classes and self.blocks and self.blocks[-1]["type"] == "quote":
                 self.blocks[-1]["text"] = f"{self.blocks[-1]['text']} ({text})"
                 return
-            self.blocks.append({"type": "quote", "text": text})
+            block = {"type": "quote", "text": text}
+            if spans:
+                block["spans"] = spans
+            if fn_refs:
+                block["fnRefs"] = fn_refs
+            self.blocks.append(block)
             return
 
-        self.blocks.append({"type": "paragraph", "text": text})
+        block = {"type": "paragraph", "text": text}
+        if spans:
+            block["spans"] = spans
+        if fn_refs:
+            block["fnRefs"] = fn_refs
+        self.blocks.append(block)
 
 
 def resolve_epub_paths(zf: zipfile.ZipFile) -> tuple[str, list[str], dict[str, str], list[dict[str, Any]]]:
-    """Le container.xml, content.opf e toc.ncx (ou nav.xhtml) do EPUB."""
     opf_path = "content.opf"
     if "META-INF/container.xml" in zf.namelist():
         container = ET.fromstring(zf.read("META-INF/container.xml"))
@@ -357,8 +525,6 @@ def resolve_epub_paths(zf: zipfile.ZipFile) -> tuple[str, list[str], dict[str, s
 
     opf_dir = posixpath.dirname(opf_path)
     opf_root = ET.fromstring(zf.read(opf_path))
-
-    # Descobre namespace do OPF
     ns_match = re.match(r"\{([^}]+)\}", opf_root.tag)
     opf_ns = {"o": ns_match.group(1)} if ns_match else {}
     prefix = "o:" if opf_ns else ""
@@ -406,21 +572,13 @@ def resolve_epub_paths(zf: zipfile.ZipFile) -> tuple[str, list[str], dict[str, s
                     full_file = posixpath.normpath(posixpath.join(ncx_dir, file_part)) if ncx_dir else file_part
                     if frag:
                         toc_by_anchor[f"{full_file}#{frag}"] = label
-                    toc_entries.append(
-                        {
-                            "label": label,
-                            "file": full_file,
-                            "fragment": frag,
-                            "depth": depth,
-                        }
-                    )
+                    toc_entries.append({"label": label, "file": full_file, "fragment": frag, "depth": depth})
                 walk_ncx(np, depth + 1)
 
         nav_map = ncx_root.find(f"{np_p}navMap", ncx_ns)
         if nav_map is not None:
             walk_ncx(nav_map, 0)
     elif nav_href and nav_href in zf.namelist():
-        # Fallback basico para EPUB3 nav.xhtml
         nav_dir = posixpath.dirname(nav_href)
         nav_html = zf.read(nav_href).decode("utf-8", errors="replace")
         for m in re.finditer(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', nav_html, flags=re.S | re.I):
@@ -436,13 +594,11 @@ def resolve_epub_paths(zf: zipfile.ZipFile) -> tuple[str, list[str], dict[str, s
 
 
 def match_chapter_to_toc_file(chapter: dict[str, Any], toc_entries: list[dict[str, Any]]) -> str | None:
-    """Encontra o arquivo inicial do capitulo no sumario do EPUB."""
     code = chapter.get("code", "")
     number = chapter.get("number")
     title = chapter.get("title", "")
     title_norm = normalize_key(title)
 
-    # 1. Match especifico para Prologo / Epilogo
     if code == "prologo":
         for entry in toc_entries:
             lbl_norm = normalize_key(entry["label"])
@@ -454,7 +610,6 @@ def match_chapter_to_toc_file(chapter: dict[str, Any], toc_entries: list[dict[st
             if lbl_norm == "epilogo" or lbl_norm.startswith("epilogo "):
                 return entry["file"]
 
-    # 2. Match por numero de capitulo + titulo ("Capítulo N: ...")
     if isinstance(number, int) and number > 0:
         cap_regex = re.compile(rf"^(?:capitulo|chapter|cap\.?)\s*{number}\b")
         for entry in toc_entries:
@@ -462,13 +617,11 @@ def match_chapter_to_toc_file(chapter: dict[str, Any], toc_entries: list[dict[st
             if cap_regex.match(lbl_norm):
                 return entry["file"]
 
-    # 3. Match exato ou por contencao do titulo normalizado
     for entry in toc_entries:
         lbl_norm = normalize_key(entry["label"])
         if title_norm and (title_norm == lbl_norm or title_norm in lbl_norm):
             return entry["file"]
 
-    # 4. Fallback: sobreposicao significativa de palavras do titulo
     title_words = [w for w in title_norm.split() if len(w) > 2]
     if title_words:
         best_file = None
@@ -493,36 +646,69 @@ def is_footnote_html(raw_html: str) -> bool:
     )
 
 
+def renumber_chapter_footnotes(blocks: list[dict[str, Any]], raw_footnotes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Numera notas em ordem de aparicao no capitulo (1, 2, 3...) e vincula ao array footnotes."""
+    fn_by_id = {f["id"]: f for f in raw_footnotes}
+    ordered_ids: list[str] = []
+    seen: set[str] = set()
+    num_by_id: dict[str, str] = {}
+
+    for block in blocks:
+        refs = block.get("fnRefs")
+        if not refs:
+            continue
+        clean_refs = []
+        for r in refs:
+            fid = r["id"]
+            if fid not in fn_by_id:
+                continue
+            if fid not in seen:
+                seen.add(fid)
+                ordered_ids.append(fid)
+                num_by_id[fid] = str(len(ordered_ids))
+            clean_refs.append({"offset": r["offset"], "id": fid, "marker": num_by_id[fid]})
+        if clean_refs:
+            block["fnRefs"] = clean_refs
+        else:
+            block.pop("fnRefs", None)
+
+    # Inclui eventuais notas nao referenciadas no final sem perder conteudo
+    for f in raw_footnotes:
+        if f["id"] not in seen:
+            ordered_ids.append(f["id"])
+            num_by_id[f["id"]] = str(len(ordered_ids))
+
+    out: list[dict[str, Any]] = []
+    for fid in ordered_ids:
+        f = fn_by_id[fid]
+        out.append({
+            "id": fid,
+            "marker": num_by_id[fid],
+            "kind": f["kind"],
+            "paragraphs": f["paragraphs"],
+        })
+    return out
+
+
 def extract_chapters_from_epub(
     epub_path: pathlib.Path,
     chapters_meta: list[dict[str, Any]],
-) -> dict[str, list[dict[str, str]]]:
-    """Extrai blocos semanticos para todos os capitulos a partir de um arquivo EPUB."""
-    results: dict[str, list[dict[str, str]]] = {}
+) -> dict[str, dict[str, Any]]:
+    results: dict[str, dict[str, Any]] = {}
 
     with zipfile.ZipFile(epub_path, "r") as zf:
         _, spine, toc_by_anchor, toc_entries = resolve_epub_paths(zf)
         spine_index = {href: idx for idx, href in enumerate(spine)}
-
-        # Mapeia todos os arquivos iniciais que correspondem a entradas de nivel capitulo/parte/anexo
-        toc_top_files = {
-            e["file"]
-            for e in toc_entries
-            if e["depth"] <= 1 and e["file"] in spine_index
-        }
+        toc_top_files = {e["file"] for e in toc_entries if e["depth"] <= 1 and e["file"] in spine_index}
 
         for ch in chapters_meta:
             code = ch["code"]
             start_file = match_chapter_to_toc_file(ch, toc_entries)
             if not start_file or start_file not in spine_index:
-                raise RuntimeError(
-                    f"Nao foi possivel localizar o capitulo '{code}' ({ch.get('title')}) no sumario do EPUB."
-                )
+                raise RuntimeError(f"Nao foi possivel localizar '{code}' ({ch.get('title')}) no sumario do EPUB.")
 
             start_idx = spine_index[start_file]
             chapter_files: list[tuple[str, bool]] = [(start_file, False)]
-
-            # Anexa continuacoes imediatas do spine (_split_001, etc.) e arquivo de rodape pareado
             cursor = start_idx + 1
             while cursor < len(spine):
                 next_href = spine[cursor]
@@ -533,33 +719,33 @@ def extract_chapters_from_epub(
                     chapter_files.append((next_href, True))
                     cursor += 1
                     break
-                # Continuacao de split (ex: part0011_split_001.html apos part0011_split_000.html)
                 chapter_files.append((next_href, False))
                 cursor += 1
 
-            blocks: list[dict[str, str]] = []
+            blocks: list[dict[str, Any]] = []
+            raw_footnotes: list[dict[str, Any]] = []
             for href, is_fn in chapter_files:
                 raw_html = zf.read(href).decode("utf-8", errors="replace")
                 parser = EpubChapterHTMLParser(href, toc_by_anchor, is_footnotes=is_fn)
                 parser.feed(raw_html)
                 parser.close()
-                blocks.extend(parser.blocks)
+                if is_fn:
+                    raw_footnotes.extend(parser.footnotes)
+                else:
+                    blocks.extend(parser.blocks)
 
-            results[code] = blocks
+            footnotes = renumber_chapter_footnotes(blocks, raw_footnotes)
+            results[code] = {"blocks": blocks, "footnotes": footnotes}
 
     return results
 
 
 def extract_raw_text_from_pdf(pdf_path: pathlib.Path) -> str:
-    """Extrai texto bruto de um PDF usando pypdf ou PyMuPDF (fitz)."""
     try:
         import fitz  # type: ignore
 
-        pages = []
         with fitz.open(str(pdf_path)) as doc:
-            for page in doc:
-                pages.append(page.get_text("text"))
-        return "\n\n".join(pages)
+            return "\n\n".join(page.get_text("text") for page in doc)
     except ImportError:
         pass
 
@@ -569,25 +755,15 @@ def extract_raw_text_from_pdf(pdf_path: pathlib.Path) -> str:
         reader = PdfReader(str(pdf_path))
         return "\n\n".join((p.extract_text() or "") for p in reader.pages)
     except ImportError as exc:
-        raise RuntimeError(
-            "Para extrair de PDF, instale 'pymupdf' ou 'pypdf' (ou forneca o arquivo EPUB/TXT)."
-        ) from exc
+        raise RuntimeError("Instale 'pymupdf' ou 'pypdf' para extrair PDFs.") from exc
 
 
-def extract_chapters_from_plaintext(
-    raw_text: str,
-    chapters_meta: list[dict[str, Any]],
-) -> dict[str, list[dict[str, str]]]:
-    """Limpa texto bruto (PDF/TXT/MD) e divide em blocos por capitulo usando os titulos do catalogo."""
-    text = raw_text.replace("\r\n", "\n").replace("\r", "\n")
-    text = text.replace("\u00ad", "").replace("\ufeff", "")
-    # Junta palavras hifenizadas no fim da linha
+def extract_chapters_from_plaintext(raw_text: str, chapters_meta: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    text = raw_text.replace("\r\n", "\n").replace("\r", "\n").replace("\u00ad", "").replace("\ufeff", "")
     text = re.sub(r"([A-Za-zÀ-ÿ])-\s*\n\s*([a-zà-ÿ])", r"\1\2", text)
-    # Remove linhas isoladas contendo apenas numeros de pagina
     lines = [ln for ln in text.split("\n") if not re.fullmatch(r"\s*\d{1,4}\s*", ln)]
     cleaned_full = "\n".join(lines)
 
-    # Localiza posicoes de inicio de cada capitulo em ordem crescente
     positions: list[tuple[str, int, int]] = []
     search_from = 0
     for ch in chapters_meta:
@@ -602,8 +778,7 @@ def extract_chapters_from_plaintext(
         elif isinstance(num, int) and num > 0:
             patterns.append(rf"(?im)^\s*cap[ií]tulo\s+{num}\b.*$")
         if title:
-            esc = re.escape(title)
-            patterns.append(rf"(?im)^\s*{esc}\s*$")
+            patterns.append(rf"(?im)^\s*{re.escape(title)}\s*$")
 
         match_found = None
         for pat in patterns:
@@ -616,13 +791,12 @@ def extract_chapters_from_plaintext(
         positions.append((code, match_found[0], match_found[1]))
         search_from = match_found[1]
 
-    results: dict[str, list[dict[str, str]]] = {}
+    results: dict[str, dict[str, Any]] = {}
     for idx, (code, _start, body_start) in enumerate(positions):
         end = positions[idx + 1][1] if idx + 1 < len(positions) else len(cleaned_full)
         chunk = cleaned_full[body_start:end].strip()
-        raw_paras = re.split(r"\n{2,}", chunk)
-        blocks: list[dict[str, str]] = []
-        for para in raw_paras:
+        blocks: list[dict[str, Any]] = []
+        for para in re.split(r"\n{2,}", chunk):
             p_clean = clean_inline_text(para)
             if not p_clean or is_decorative_divider(p_clean):
                 continue
@@ -632,7 +806,7 @@ def extract_chapters_from_plaintext(
                 blocks.append({"type": "quote", "text": p_clean})
             else:
                 blocks.append({"type": "paragraph", "text": p_clean})
-        results[code] = blocks
+        results[code] = {"blocks": blocks, "footnotes": []}
 
     return results
 
@@ -642,25 +816,20 @@ def load_library() -> dict[str, Any]:
 
 
 def save_library(library: dict[str, Any]) -> None:
-    LIBRARY_PATH.write_text(
-        json.dumps(library, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    LIBRARY_PATH.write_text(json.dumps(library, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(
-        description="Extrai o texto de um livro (EPUB, PDF ou TXT) em arquivos JSON por capitulo."
-    )
-    parser.add_argument("--book", required=True, help="Slug do livro em data/library.json (ex: cisne-negro)")
-    parser.add_argument("--source", required=True, help="Caminho para o arquivo .epub, .pdf, .txt ou .md")
-    parser.add_argument("--wpm", type=int, default=DEFAULT_WPM, help="Palavras por minuto para readingMinutes")
-    parser.add_argument("--dry-run", action="store_true", help="Nao escreve arquivos nem altera library.json")
+    parser = argparse.ArgumentParser(description="Extrai livro (EPUB/PDF/TXT) em JSONs editoriais por capitulo.")
+    parser.add_argument("--book", required=True, help="Slug do livro em data/library.json")
+    parser.add_argument("--source", required=True, help="Caminho para .epub, .pdf, .txt ou .md")
+    parser.add_argument("--wpm", type=int, default=DEFAULT_WPM, help="Palavras por minuto")
+    parser.add_argument("--dry-run", action="store_true", help="Nao grava arquivos")
     args = parser.parse_args()
 
     source_path = pathlib.Path(args.source).expanduser().resolve()
     if not source_path.exists():
-        raise FileNotFoundError(f"Arquivo fonte nao encontrado: {source_path}")
+        raise FileNotFoundError(f"Arquivo nao encontrado: {source_path}")
 
     library = load_library()
     book = next((b for b in library.get("books", []) if b.get("id") == args.book), None)
@@ -673,29 +842,33 @@ def main() -> int:
     if ext == ".epub":
         extracted = extract_chapters_from_epub(source_path, chapters_meta)
     elif ext == ".pdf":
-        raw_text = extract_raw_text_from_pdf(source_path)
-        extracted = extract_chapters_from_plaintext(raw_text, chapters_meta)
+        extracted = extract_chapters_from_plaintext(extract_raw_text_from_pdf(source_path), chapters_meta)
     elif ext in (".txt", ".md"):
-        raw_text = source_path.read_text(encoding="utf-8")
-        extracted = extract_chapters_from_plaintext(raw_text, chapters_meta)
+        extracted = extract_chapters_from_plaintext(source_path.read_text(encoding="utf-8"), chapters_meta)
     else:
-        raise ValueError(f"Formato nao suportado: {ext} (use .epub, .pdf, .txt ou .md)")
+        raise ValueError(f"Formato nao suportado: {ext}")
 
     out_dir = ROOT / "chapters" / args.book / "text"
     if not args.dry_run:
         out_dir.mkdir(parents=True, exist_ok=True)
 
-    summary_rows: list[dict[str, Any]] = []
+    total_words = 0
+    total_footnotes = 0
+    total_spans = 0
     for ch in chapters_meta:
         code = ch["code"]
-        blocks = extracted.get(code, [])
+        entry = extracted.get(code) or {}
+        blocks = entry.get("blocks", [])
+        footnotes = entry.get("footnotes", [])
         if not blocks:
-            raise RuntimeError(f"Capitulo '{code}' resultou sem blocos de texto.")
+            raise RuntimeError(f"Capitulo '{code}' sem blocos.")
 
         word_count = count_words(blocks)
         reading_minutes = estimate_reading_minutes(word_count, wpm=args.wpm)
-        rel_text_url = f"./chapters/{args.book}/text/{code}.json"
-        out_path = out_dir / f"{code}.json"
+        span_count = sum(len(b.get("spans", [])) for b in blocks)
+        total_words += word_count
+        total_footnotes += len(footnotes)
+        total_spans += span_count
 
         payload = {
             "bookId": args.book,
@@ -706,41 +879,22 @@ def main() -> int:
             "wordCount": word_count,
             "readingMinutes": reading_minutes,
             "blocks": blocks,
+            "footnotes": footnotes,
         }
 
         if not args.dry_run:
-            out_path.write_text(
-                json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-                encoding="utf-8",
-            )
-            ch["textUrl"] = rel_text_url
+            out_path = out_dir / f"{code}.json"
+            out_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            ch["textUrl"] = f"./chapters/{args.book}/text/{code}.json"
             ch["wordCount"] = word_count
             ch["readingMinutes"] = reading_minutes
 
-        first_para = next((b["text"] for b in blocks if b["type"] == "paragraph"), blocks[0]["text"])
-        summary_rows.append(
-            {
-                "code": code,
-                "path": str(out_path),
-                "blocks": len(blocks),
-                "wordCount": word_count,
-                "readingMinutes": reading_minutes,
-                "firstPara80": first_para[:80],
-            }
-        )
+        print(f"  {code:8s} | blocks={len(blocks):3d} | spans={span_count:3d} | fn={len(footnotes):2d} | words={word_count:5d}")
 
     if not args.dry_run:
         save_library(library)
 
-    print(f"Extraidos {len(summary_rows)} capitulos de '{book['title']}' ({source_path.name}):")
-    total_words = 0
-    for row in summary_rows:
-        total_words += row["wordCount"]
-        print(
-            f"  {row['code']:8s} | blocks={row['blocks']:3d} | words={row['wordCount']:5d} "
-            f"| min={row['readingMinutes']:2d} | {row['firstPara80']}"
-        )
-    print(f"Total de palavras: {total_words} (~{estimate_reading_minutes(total_words, args.wpm)} min)")
+    print(f"Total: {total_words} palavras | {total_spans} spans (italico/negrito) | {total_footnotes} notas de rodape vinculadas")
     return 0
 
 

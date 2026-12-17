@@ -4,11 +4,20 @@
   "number": 11,
   "title": "Como procurar titica de passarinho",
   "part": "Parte II: Nós Simplesmente Não Podemos Prever",
-  "wordCount": 9748,
-  "readingMinutes": 44,
+  "wordCount": 9272,
+  "readingMinutes": 42,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "A previsão de Popper sobre previsores",
+        "Poincaré brinca com bolas de bilhar",
+        "Von Hayek tem permissão para ser irreverente",
+        "Máquinas de expectativa",
+        "Paul Samuelson quer que você seja racional",
+        "Cuidado com o filósofo",
+        "Exija algumas certezas"
+      ],
       "text": "A previsão de Popper sobre previsores — Poincaré brinca com bolas de bilhar — Von Hayek tem permissão para ser irreverente — Máquinas de expectativa — Paul Samuelson quer que você seja racional — Cuidado com o filósofo — Exija algumas certezas"
     },
     {
@@ -25,7 +34,14 @@
     },
     {
       "type": "paragraph",
-      "text": "No verão de 1998, trabalhei em uma instituição financeira europeia. Ela desejava se distinguir sendo rigorosa e previdente. A unidade envolvida com operações com ações tinha cinco gerentes, todos de aparência séria (sempre em ternos azul-escuros, mesmo nas sextas-feiras casuais),* que tinham de se reunir durante o verão com o objetivo de “formular o plano de cinco anos”, que deveria ser um documento volumoso, uma espécie de manual do usuário para a firma. Um plano de cinco anos? Para um cara profundamente cético quanto ao planejador central, a ideia era ridícula; o crescimento dentro da firma fora orgânico e imprevisível, fruto da prática e não de determinações por parte de executivos. Era de conhecimento geral que o departamento mais lucrativo da firma fora produto de um telefonema inesperado de um cliente que solicitou uma transação financeira específica porém estranha. A firma percebeu acidentalmente que poderia construir uma unidade — que rapidamente passou a dominar suas atividades — apenas para lidar com essas transações, já que eram lucrativas."
+      "text": "No verão de 1998, trabalhei em uma instituição financeira europeia. Ela desejava se distinguir sendo rigorosa e previdente. A unidade envolvida com operações com ações tinha cinco gerentes, todos de aparência séria (sempre em ternos azul-escuros, mesmo nas sextas-feiras casuais), que tinham de se reunir durante o verão com o objetivo de “formular o plano de cinco anos”, que deveria ser um documento volumoso, uma espécie de manual do usuário para a firma. Um plano de cinco anos? Para um cara profundamente cético quanto ao planejador central, a ideia era ridícula; o crescimento dentro da firma fora orgânico e imprevisível, fruto da prática e não de determinações por parte de executivos. Era de conhecimento geral que o departamento mais lucrativo da firma fora produto de um telefonema inesperado de um cliente que solicitou uma transação financeira específica porém estranha. A firma percebeu acidentalmente que poderia construir uma unidade — que rapidamente passou a dominar suas atividades — apenas para lidar com essas transações, já que eram lucrativas.",
+      "fnRefs": [
+        {
+          "offset": 280,
+          "id": "ast1b",
+          "marker": "1"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -61,7 +77,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Sir Francis Bacon comentou que os avanços mais importantes são os menos previsíveis, aqueles que “estão fora do caminho da imaginação”. Bacon não foi o último intelectual a destacar esse ponto. A ideia continua ressurgindo, mas logo volta a esvanecer. Quase meio século atrás, o novelista best seller Arthur Koestler escreveu um livro inteiro sobre o tema, apropriadamente intitulado Os sonâmbulos. Ele descreve descobridores como sonâmbulos que tropeçam nos resultados e não percebem o que têm em mãos. Pensamos que a importância das descobertas de Copérnico sobre os movimentos planetários era óbvia para ele e para outros em seu tempo; ele estava morto havia 75 anos quando as autoridades começaram a ficar ofendidas. Da mesma forma, achamos que Galileu foi uma vítima em nome da ciência; na verdade, a Igreja não o levava muito a sério. Em vez disso, parece que o próprio Galileu causou todo o alvoroço ofendendo algumas pessoas. No fim do ano em que Darwin e Wallace apresentaram os artigos sobre evolução por seleção natural que mudaram o modo de se ver o mundo, o presidente da Sociedade Linneana, onde os artigos foram apresentados, anunciou que a sociedade não via “nenhuma descoberta impressionante”, nada em especial que pudesse revolucionar a ciência."
+      "text": "Sir Francis Bacon comentou que os avanços mais importantes são os menos previsíveis, aqueles que “estão fora do caminho da imaginação”. Bacon não foi o último intelectual a destacar esse ponto. A ideia continua ressurgindo, mas logo volta a esvanecer. Quase meio século atrás, o novelista best seller Arthur Koestler escreveu um livro inteiro sobre o tema, apropriadamente intitulado Os sonâmbulos. Ele descreve descobridores como sonâmbulos que tropeçam nos resultados e não percebem o que têm em mãos. Pensamos que a importância das descobertas de Copérnico sobre os movimentos planetários era óbvia para ele e para outros em seu tempo; ele estava morto havia 75 anos quando as autoridades começaram a ficar ofendidas. Da mesma forma, achamos que Galileu foi uma vítima em nome da ciência; na verdade, a Igreja não o levava muito a sério. Em vez disso, parece que o próprio Galileu causou todo o alvoroço ofendendo algumas pessoas. No fim do ano em que Darwin e Wallace apresentaram os artigos sobre evolução por seleção natural que mudaram o modo de se ver o mundo, o presidente da Sociedade Linneana, onde os artigos foram apresentados, anunciou que a sociedade não via “nenhuma descoberta impressionante”, nada em especial que pudesse revolucionar a ciência.",
+      "spans": [
+        {
+          "start": 384,
+          "end": 397,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -69,11 +92,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Observe o seguinte exemplo dramático de uma descoberta serendipitosa: Alexander Fleming estava limpando o laboratório quando descobriu que o fungo penicillium contaminara um de seus experimentos antigos. Assim, deparou com as propriedades antibacterianas da penicilina, razão pela qual muitos de nós estamos vivos hoje (eu inclusive, como disse no Capítulo 8, porque a febre tifoide costuma ser fatal quando não é tratada). É verdade que Fleming estava procurando “alguma coisa”, mas a descoberta propriamente dita foi simplesmente serendipitosa. Além do mais, apesar de, em retrospecto, a descoberta parecer muito importante, passou muito tempo até que oficiais de saúde percebessem a importância do que tinham em mãos. Até mesmo o próprio Fleming perdeu a fé que tinha na ideia antes de ela ser subsequentemente ressuscitada."
+      "text": "Observe o seguinte exemplo dramático de uma descoberta serendipitosa: Alexander Fleming estava limpando o laboratório quando descobriu que o fungo penicillium contaminara um de seus experimentos antigos. Assim, deparou com as propriedades antibacterianas da penicilina, razão pela qual muitos de nós estamos vivos hoje (eu inclusive, como disse no Capítulo 8, porque a febre tifoide costuma ser fatal quando não é tratada). É verdade que Fleming estava procurando “alguma coisa”, mas a descoberta propriamente dita foi simplesmente serendipitosa. Além do mais, apesar de, em retrospecto, a descoberta parecer muito importante, passou muito tempo até que oficiais de saúde percebessem a importância do que tinham em mãos. Até mesmo o próprio Fleming perdeu a fé que tinha na ideia antes de ela ser subsequentemente ressuscitada.",
+      "spans": [
+        {
+          "start": 147,
+          "end": 158,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Em 1965, dois radioastrônomos do Bell Labs, em Nova Jersey, que estavam instalando uma grande antena, foram incomodados por um ruído de fundo, um chiado, como a estática que se ouve quando a recepção de um sinal está ruim. Não era possível erradicar o ruído — mesmo depois de terem limpado o excremento de pássaros da antena por estarem convencidos de que a titica de passarinho estava por trás do ruído. Levou algum tempo até que chegassem à conclusão de que o que estavam ouvindo era o rastro do nascimento do universo, a radiação cósmica de fundo em micro-ondas. Essa descoberta reviveu a teoria do big bang, uma ideia enfraquecida que fora postulada por pesquisadores anteriores. Descobri o seguinte comentário no website da Bell Labs, falando sobre como essa “descoberta” foi um dos avanços centrais do século:"
+      "text": "Em 1965, dois radioastrônomos do Bell Labs, em Nova Jersey, que estavam instalando uma grande antena, foram incomodados por um ruído de fundo, um chiado, como a estática que se ouve quando a recepção de um sinal está ruim. Não era possível erradicar o ruído — mesmo depois de terem limpado o excremento de pássaros da antena por estarem convencidos de que a titica de passarinho estava por trás do ruído. Levou algum tempo até que chegassem à conclusão de que o que estavam ouvindo era o rastro do nascimento do universo, a radiação cósmica de fundo em micro-ondas. Essa descoberta reviveu a teoria do big bang, uma ideia enfraquecida que fora postulada por pesquisadores anteriores. Descobri o seguinte comentário no website da Bell Labs, falando sobre como essa “descoberta” foi um dos avanços centrais do século:",
+      "spans": [
+        {
+          "start": 602,
+          "end": 610,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "quote",
@@ -81,7 +118,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Renascença coisa nenhuma. Os dois sujeitos estavam procurando titica de passarinho! Não só não estavam procurando por nada remotamente parecido com a evidência do big bang como também, como é normal nesses casos, não perceberam imediatamente a importância da descoberta. Infelizmente, o físico Ralph Alpher, quem concebeu inicialmente a ideia, em um artigo escrito em parceria com os pesos pesados George Gamow e Hans Bethe, ficou surpreso ao ler sobre a descoberta no The New York Times. Na verdade, nos artigos enfraquecidos que postulavam o nascimento do universo, os cientistas duvidavam que tal radiação pudesse ser algum dia medida. Como acontece com frequência em descobertas, os que procuravam por evidências não as encontraram; os que não a procuravam a encontraram e foram aclamados como descobridores."
+      "text": "Renascença coisa nenhuma. Os dois sujeitos estavam procurando titica de passarinho! Não só não estavam procurando por nada remotamente parecido com a evidência do big bang como também, como é normal nesses casos, não perceberam imediatamente a importância da descoberta. Infelizmente, o físico Ralph Alpher, quem concebeu inicialmente a ideia, em um artigo escrito em parceria com os pesos pesados George Gamow e Hans Bethe, ficou surpreso ao ler sobre a descoberta no The New York Times. Na verdade, nos artigos enfraquecidos que postulavam o nascimento do universo, os cientistas duvidavam que tal radiação pudesse ser algum dia medida. Como acontece com frequência em descobertas, os que procuravam por evidências não as encontraram; os que não a procuravam a encontraram e foram aclamados como descobridores.",
+      "spans": [
+        {
+          "start": 163,
+          "end": 171,
+          "mark": "italic"
+        },
+        {
+          "start": 469,
+          "end": 487,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -97,11 +146,32 @@
     },
     {
       "type": "paragraph",
-      "text": "Engenheiros tendem a desenvolver ferramentas pelo prazer de desenvolver ferramentas, e não para induzir a natureza a revelar seus segredos. Mas acontece que algumas dessas ferramentas trazem mais conhecimento para nós; por causa do efeito da evidência silenciosa, nós nos esquecemos de considerar as ferramentas que não fizeram nada além de manter os engenheiros fora das ruas. Ferramentas levam a descobertas inesperadas, que por sua vez levam a outras descobertas inesperadas. Mas é raro que as ferramentas pareçam funcionar como pretendido; é somente o gosto e o amor do engenheiro pela construção de brinquedos e máquinas que contribuem para o aumento de nosso conhecimento. O conhecimento não progride a partir de ferramentas projetadas para verificar ou ajudar teorias, muito pelo contrário. O computador não foi construído para permitir que desenvolvêssemos uma matemática nova, visual e geométrica, e sim para outro propósito. Ele, por acaso, permitiu que descobríssemos objetos matemáticos que poucas pessoas davam-se ao trabalho de procurar. Tampouco foi o computador inventado para permitir que você converse com seus amigos na Sibéria, mas ele fez com que se desenvolvessem alguns relacionamentos a longa distância. Como ensaísta, posso atestar que a internet ajudou-me a espalhar minhas ideias eliminando a necessidade de jornalistas. Mas esse não foi o propósito declarado por seu projetista militar."
+      "text": "Engenheiros tendem a desenvolver ferramentas pelo prazer de desenvolver ferramentas, e não para induzir a natureza a revelar seus segredos. Mas acontece que algumas dessas ferramentas trazem mais conhecimento para nós; por causa do efeito da evidência silenciosa, nós nos esquecemos de considerar as ferramentas que não fizeram nada além de manter os engenheiros fora das ruas. Ferramentas levam a descobertas inesperadas, que por sua vez levam a outras descobertas inesperadas. Mas é raro que as ferramentas pareçam funcionar como pretendido; é somente o gosto e o amor do engenheiro pela construção de brinquedos e máquinas que contribuem para o aumento de nosso conhecimento. O conhecimento não progride a partir de ferramentas projetadas para verificar ou ajudar teorias, muito pelo contrário. O computador não foi construído para permitir que desenvolvêssemos uma matemática nova, visual e geométrica, e sim para outro propósito. Ele, por acaso, permitiu que descobríssemos objetos matemáticos que poucas pessoas davam-se ao trabalho de procurar. Tampouco foi o computador inventado para permitir que você converse com seus amigos na Sibéria, mas ele fez com que se desenvolvessem alguns relacionamentos a longa distância. Como ensaísta, posso atestar que a internet ajudou-me a espalhar minhas ideias eliminando a necessidade de jornalistas. Mas esse não foi o propósito declarado por seu projetista militar.",
+      "spans": [
+        {
+          "start": 157,
+          "end": 164,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O laser é a ilustração perfeita de uma ferramenta feita para um propósito específico (na verdade, propósito algum), para o qual, depois, foram encontradas aplicações que nem eram sonhadas na época. Uma típica “solução à procura de um problema”. Entre as aplicações iniciais do laser estava a sutura cirúrgica de retinas descoladas. Meio século depois, The Economist perguntou a Charles Townes, suposto inventor do laser, se ele tinha retinas em mente. Ele não tinha — estava simplesmente satisfazendo o desejo de dividir raios de luz, só. Na verdade, os colegas de Townes o provocaram bastante em relação à irrelevância da descoberta. Mas considere os efeitos do laser no mundo ao seu redor: compact discs, correções de visão, microcirurgia, armazenamento e recuperação de dados — todas aplicações imprevistas da tecnologia.**"
+      "text": "O laser é a ilustração perfeita de uma ferramenta feita para um propósito específico (na verdade, propósito algum), para o qual, depois, foram encontradas aplicações que nem eram sonhadas na época. Uma típica “solução à procura de um problema”. Entre as aplicações iniciais do laser estava a sutura cirúrgica de retinas descoladas. Meio século depois, The Economist perguntou a Charles Townes, suposto inventor do laser, se ele tinha retinas em mente. Ele não tinha — estava simplesmente satisfazendo o desejo de dividir raios de luz, só. Na verdade, os colegas de Townes o provocaram bastante em relação à irrelevância da descoberta. Mas considere os efeitos do laser no mundo ao seu redor: compact discs, correções de visão, microcirurgia, armazenamento e recuperação de dados — todas aplicações imprevistas da tecnologia.",
+      "spans": [
+        {
+          "start": 352,
+          "end": 365,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 824,
+          "id": "ast2b",
+          "marker": "2"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -113,7 +183,14 @@
     },
     {
       "type": "paragraph",
-      "text": "No verão de 2005, fui convidado a visitar uma companhia de biotecnologia da Califórnia que tivera um sucesso surpreendente. Fui recebido com camisetas e broches exibindo um destruidor de curvas na forma de sino¹ e o anúncio da formação do Clube das Caudas Gordas (“caudas gordas” é um termo técnico para Cisnes Negros). Foi meu primeiro encontro com uma firma que vivia de Cisnes Negros do tipo positivo. Disseram-me que um cientista administrava a empresa e que ele tinha o instinto, como cientista, de simplesmente deixar que os cientistas procurassem onde quer que os instintos os levassem. A comercialização veio mais tarde. Meus anfitriões, cientistas de coração, compreendiam que o trabalho de pesquisa envolve um grande elemento de serendipidade, que pode render frutos desde que se saiba quanto o negócio pode ser serendipitoso e que ele seja estruturado em torno desse fato. O Viagra, que mudou a perspectiva mental e as tradições sociais de homens aposentados, era para ser uma droga contra a hipertensão. Outra droga contra hipertensão levou a um medicamento para o crescimento capilar. Meu amigo Bruce Goldberg, que compreende a aleatoriedade, chama essas aplicações secundárias não intencionais de “quinas”. Enquanto muitos se preocupam com consequências não intencionais, aventureiros tecnológicos prosperam graças a elas."
+      "text": "No verão de 2005, fui convidado a visitar uma companhia de biotecnologia da Califórnia que tivera um sucesso surpreendente. Fui recebido com camisetas e broches exibindo um destruidor de curvas na forma de sino e o anúncio da formação do Clube das Caudas Gordas (“caudas gordas” é um termo técnico para Cisnes Negros). Foi meu primeiro encontro com uma firma que vivia de Cisnes Negros do tipo positivo. Disseram-me que um cientista administrava a empresa e que ele tinha o instinto, como cientista, de simplesmente deixar que os cientistas procurassem onde quer que os instintos os levassem. A comercialização veio mais tarde. Meus anfitriões, cientistas de coração, compreendiam que o trabalho de pesquisa envolve um grande elemento de serendipidade, que pode render frutos desde que se saiba quanto o negócio pode ser serendipitoso e que ele seja estruturado em torno desse fato. O Viagra, que mudou a perspectiva mental e as tradições sociais de homens aposentados, era para ser uma droga contra a hipertensão. Outra droga contra hipertensão levou a um medicamento para o crescimento capilar. Meu amigo Bruce Goldberg, que compreende a aleatoriedade, chama essas aplicações secundárias não intencionais de “quinas”. Enquanto muitos se preocupam com consequências não intencionais, aventureiros tecnológicos prosperam graças a elas.",
+      "fnRefs": [
+        {
+          "offset": 210,
+          "id": "nota1b",
+          "marker": "3"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -121,7 +198,24 @@
     },
     {
       "type": "paragraph",
-      "text": "Prever a expansão de uma tecnologia implica na previsão de um grande elemento de modismos e contágios sociais, que residem fora da utilidade objetiva da própria tecnologia (presumindo que exista um animal chamado utilidade objetiva). Quantas ideias maravilhosamente úteis terminaram no cemitério, como a Segway, uma lambreta elétrica que, foi profetizado, mudaria a morfologia das cidades, e muitas outras. Enquanto escrevia mentalmente estas palavras, vi uma capa da revista Times em uma banca no aeroporto anunciando as “invenções significativas” do ano. Essas invenções pareceram significativas na data da edição da revista ou talvez durante as duas semanas seguintes. Jornalistas podem nos ensinar como não aprender."
+      "text": "Prever a expansão de uma tecnologia implica na previsão de um grande elemento de modismos e contágios sociais, que residem fora da utilidade objetiva da própria tecnologia (presumindo que exista um animal chamado utilidade objetiva). Quantas ideias maravilhosamente úteis terminaram no cemitério, como a Segway, uma lambreta elétrica que, foi profetizado, mudaria a morfologia das cidades, e muitas outras. Enquanto escrevia mentalmente estas palavras, vi uma capa da revista Times em uma banca no aeroporto anunciando as “invenções significativas” do ano. Essas invenções pareceram significativas na data da edição da revista ou talvez durante as duas semanas seguintes. Jornalistas podem nos ensinar como não aprender.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 109,
+          "mark": "italic"
+        },
+        {
+          "start": 476,
+          "end": 481,
+          "mark": "italic"
+        },
+        {
+          "start": 707,
+          "end": 710,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -129,11 +223,47 @@
     },
     {
       "type": "paragraph",
-      "text": "Isso nos leva ao ataque de Sir Doktor Professor Karl Raimund Popper contra o historicismo. Como disse no Capítulo 5, esse foi seu insight mais significativo, porém continua sendo o menos conhecido. Pessoas que não conhecem realmente seu trabalho tendem a se concentrar na falsificação popperiana, que aborda a verificação ou não verificação de alegações. O foco obscurece sua ideia central: ele fez do ceticismo um método, transformou o cético em alguém construtivo."
+      "text": "Isso nos leva ao ataque de Sir Doktor Professor Karl Raimund Popper contra o historicismo. Como disse no Capítulo 5, esse foi seu insight mais significativo, porém continua sendo o menos conhecido. Pessoas que não conhecem realmente seu trabalho tendem a se concentrar na falsificação popperiana, que aborda a verificação ou não verificação de alegações. O foco obscurece sua ideia central: ele fez do ceticismo um método, transformou o cético em alguém construtivo.",
+      "spans": [
+        {
+          "start": 415,
+          "end": 421,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Assim como Karl Marx escreveu, com grande irritação, uma diatribe chamada A miséria da filosofia em resposta a A filosofia da miséria, de Proudhon, Popper, irritado com alguns filósofos de seu tempo que acreditavam na compreensão científica da história, escreveu, como uma paródia, A miséria do historicismo (que foi traduzido como A pobreza do historicismo).***"
+      "text": "Assim como Karl Marx escreveu, com grande irritação, uma diatribe chamada A miséria da filosofia em resposta a A filosofia da miséria, de Proudhon, Popper, irritado com alguns filósofos de seu tempo que acreditavam na compreensão científica da história, escreveu, como uma paródia, A miséria do historicismo (que foi traduzido como A pobreza do historicismo).",
+      "spans": [
+        {
+          "start": 74,
+          "end": 96,
+          "mark": "italic"
+        },
+        {
+          "start": 111,
+          "end": 133,
+          "mark": "italic"
+        },
+        {
+          "start": 282,
+          "end": 307,
+          "mark": "italic"
+        },
+        {
+          "start": 332,
+          "end": 357,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 359,
+          "id": "ast3b",
+          "marker": "4"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -145,15 +275,51 @@
     },
     {
       "type": "paragraph",
-      "text": "“Fundamentalmente” imprevisível? Explicarei o que ele quer dizer usando um modelo moderno. Considere a seguinte propriedade do conhecimento: se espera saber amanhã com certeza que seu namorado vem traindo você há tempos, então você sabe hoje com certeza que seu namorado a está traindo e agirá hoje, digamos, pegando um par de tesouras e cortando raivosamente todas as gravatas Ferragamo dele. Você não diz para si mesma “Isso é o que descobrirei amanhã, mas hoje é diferente, então ignorarei a informação e terei um jantar agradável”. Esse ponto pode ser generalizado a todas as formas de conhecimento. Na verdade, existe uma lei no ramo da estatística chamada de lei das expectativas reiteradas, que descrevo aqui em sua forma mais forte: se tenho esperança de esperar alguma coisa em alguma data no futuro, então já aguardo essa coisa no presente."
+      "text": "“Fundamentalmente” imprevisível? Explicarei o que ele quer dizer usando um modelo moderno. Considere a seguinte propriedade do conhecimento: se espera saber amanhã com certeza que seu namorado vem traindo você há tempos, então você sabe hoje com certeza que seu namorado a está traindo e agirá hoje, digamos, pegando um par de tesouras e cortando raivosamente todas as gravatas Ferragamo dele. Você não diz para si mesma “Isso é o que descobrirei amanhã, mas hoje é diferente, então ignorarei a informação e terei um jantar agradável”. Esse ponto pode ser generalizado a todas as formas de conhecimento. Na verdade, existe uma lei no ramo da estatística chamada de lei das expectativas reiteradas, que descrevo aqui em sua forma mais forte: se tenho esperança de esperar alguma coisa em alguma data no futuro, então já aguardo essa coisa no presente.",
+      "spans": [
+        {
+          "start": 157,
+          "end": 163,
+          "mark": "italic"
+        },
+        {
+          "start": 237,
+          "end": 241,
+          "mark": "italic"
+        },
+        {
+          "start": 294,
+          "end": 298,
+          "mark": "italic"
+        },
+        {
+          "start": 665,
+          "end": 696,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Considere novamente a roda. Se você é um pensador histórico da Idade da Pedra a quem pedem que preveja o futuro em um relatório completo para o planejador tribal principal, você precisa projetar a invenção da roda ou perderá praticamente toda a ação. Agora, se você pode profetizar a invenção da roda, já sabe qual é a aparência de uma roda e, portanto, já sabe como construir uma roda, então já está encaminhado. O Cisne Negro precisa ser previsto!"
+      "text": "Considere novamente a roda. Se você é um pensador histórico da Idade da Pedra a quem pedem que preveja o futuro em um relatório completo para o planejador tribal principal, você precisa projetar a invenção da roda ou perderá praticamente toda a ação. Agora, se você pode profetizar a invenção da roda, já sabe qual é a aparência de uma roda e, portanto, já sabe como construir uma roda, então já está encaminhado. O Cisne Negro precisa ser previsto!",
+      "spans": [
+        {
+          "start": 357,
+          "end": 366,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Mas existe uma forma mais fraca dessa lei do conhecimento reiterado. Ela pode ser redigida da seguinte forma: para que o futuro seja compreendido a ponto de que se seja capaz de prevê-lo, é necessário incorporar elementos desse futuro. Se você sabe a respeito da descoberta que fará no futuro, então já quase a fez. Presuma que você seja um acadêmico especial no Departamento de Previsões da Universidade Medieval, especializado na projeção da história futura (para nossos propósitos, o remoto século XX). Você precisaria topar com as invenções da máquina a vapor, da eletricidade, da bomba atômica e da internet, assim como da instituição da massagem a bordo de aviões e aquela atividade estranha chamada reunião de negócios, na qual homens bem alimentados, mas sedentários, restringem voluntariamente a própria circulação sanguínea com um aparelho caro chamado gravata."
+      "text": "Mas existe uma forma mais fraca dessa lei do conhecimento reiterado. Ela pode ser redigida da seguinte forma: para que o futuro seja compreendido a ponto de que se seja capaz de prevê-lo, é necessário incorporar elementos desse futuro. Se você sabe a respeito da descoberta que fará no futuro, então já quase a fez. Presuma que você seja um acadêmico especial no Departamento de Previsões da Universidade Medieval, especializado na projeção da história futura (para nossos propósitos, o remoto século XX). Você precisaria topar com as invenções da máquina a vapor, da eletricidade, da bomba atômica e da internet, assim como da instituição da massagem a bordo de aviões e aquela atividade estranha chamada reunião de negócios, na qual homens bem alimentados, mas sedentários, restringem voluntariamente a própria circulação sanguínea com um aparelho caro chamado gravata.",
+      "spans": [
+        {
+          "start": 110,
+          "end": 235,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -161,11 +327,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Pela mesma lógica, não somos facilmente capazes de conceber invenções futuras (caso o fôssemos, elas já teriam sido inventadas). No dia em que formos capazes de prever invenções, estaremos vivendo em um estado em que tudo concebível já terá sido inventado. Nossa própria condição traz à mente a história apócrifa de 1899 em que o chefe do escritório de patentes dos Estados Unidos pediu demissão por considerar que não restava nada mais a ser descoberto — só que nesse dia a demissão seria justificada.****"
+      "text": "Pela mesma lógica, não somos facilmente capazes de conceber invenções futuras (caso o fôssemos, elas já teriam sido inventadas). No dia em que formos capazes de prever invenções, estaremos vivendo em um estado em que tudo concebível já terá sido inventado. Nossa própria condição traz à mente a história apócrifa de 1899 em que o chefe do escritório de patentes dos Estados Unidos pediu demissão por considerar que não restava nada mais a ser descoberto — só que nesse dia a demissão seria justificada.",
+      "fnRefs": [
+        {
+          "offset": 502,
+          "id": "ast4b",
+          "marker": "5"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Popper não foi o primeiro a procurar os limites de nosso conhecimento. Na Alemanha, no fim do século XIX, Emil du Bois-Reymond alegou que ignoramus et ignorabimus — somos ignorantes e assim permaneceremos. Por qualquer razão, suas ideias caíram no esquecimento. Mas não antes de causarem uma reação: o matemático David Hilbert decidiu desafiá-lo elaborando uma lista de problemas que os matemáticos precisariam resolver no decorrer do século seguinte."
+      "text": "Popper não foi o primeiro a procurar os limites de nosso conhecimento. Na Alemanha, no fim do século XIX, Emil du Bois-Reymond alegou que ignoramus et ignorabimus — somos ignorantes e assim permaneceremos. Por qualquer razão, suas ideias caíram no esquecimento. Mas não antes de causarem uma reação: o matemático David Hilbert decidiu desafiá-lo elaborando uma lista de problemas que os matemáticos precisariam resolver no decorrer do século seguinte.",
+      "spans": [
+        {
+          "start": 138,
+          "end": 162,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -181,7 +361,14 @@
     },
     {
       "type": "quote",
-      "text": "Monsieur le professeur Henri Poincaré. Por algum motivo, não fazem mais esse tipo de pensador. Cortesia da Université Nancy-2."
+      "text": "Monsieur le professeur Henri Poincaré. Por algum motivo, não fazem mais esse tipo de pensador. Cortesia da Université Nancy-2.",
+      "spans": [
+        {
+          "start": 95,
+          "end": 126,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -205,11 +392,25 @@
     },
     {
       "type": "paragraph",
-      "text": "A reputação de Poincaré como pensador dissipou-se rapidamente depois de sua morte. A ideia dele que nos interessa levou quase um século para ressurgir, mas de outra forma. Foi realmente um grande erro não ter lido seus ensaios na infância, pois no magistral La science et l’hypothèse, descobri mais tarde, ele deprecia energicamente o uso da curva na forma de sino."
+      "text": "A reputação de Poincaré como pensador dissipou-se rapidamente depois de sua morte. A ideia dele que nos interessa levou quase um século para ressurgir, mas de outra forma. Foi realmente um grande erro não ter lido seus ensaios na infância, pois no magistral La science et l’hypothèse, descobri mais tarde, ele deprecia energicamente o uso da curva na forma de sino.",
+      "spans": [
+        {
+          "start": 258,
+          "end": 283,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Repetirei que Poincaré era do tipo de filósofo da ciência verdadeiro: seu filosofar vinha do testemunho dos limites do próprio assunto, que é a essência da filosofia verdadeira. Adoro incomodar intelectuais literários franceses citando Poincaré como meu filósofo francês favorito. “Ele, filósofo? O que quer dizer, monsieur?” É sempre frustrante explicar às pessoas que os pensadores que elas colocam nos pedestais, como Henri Bergson ou Jean-Paul Sartre, são em boa parte resultado da moda e não podem chegar perto de Poincaré em termos da pura influência, que continuará ainda por séculos. Na verdade, há aqui o escândalo da previsão, já que é o Ministério de Educação Nacional francês que decide quem é filósofo e quais filósofos devem ser estudados."
+      "text": "Repetirei que Poincaré era do tipo de filósofo da ciência verdadeiro: seu filosofar vinha do testemunho dos limites do próprio assunto, que é a essência da filosofia verdadeira. Adoro incomodar intelectuais literários franceses citando Poincaré como meu filósofo francês favorito. “Ele, filósofo? O que quer dizer, monsieur?” É sempre frustrante explicar às pessoas que os pensadores que elas colocam nos pedestais, como Henri Bergson ou Jean-Paul Sartre, são em boa parte resultado da moda e não podem chegar perto de Poincaré em termos da pura influência, que continuará ainda por séculos. Na verdade, há aqui o escândalo da previsão, já que é o Ministério de Educação Nacional francês que decide quem é filósofo e quais filósofos devem ser estudados.",
+      "spans": [
+        {
+          "start": 281,
+          "end": 325,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -261,7 +462,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Essa dificuldade multiplicativa que leva à necessidade de cada vez mais precisão nas pressuposições pode ser ilustrada com o seguinte exercício simples, que trata da previsão dos movimentos de bolas de bilhar em uma mesa. Eu uso o exemplo da forma como foi computado pelo matemático Michael Berry. Se você conhecer um conjunto básico de parâmetros relativos à bola em repouso, puder computar a resistência da mesa (o que é bastante elementar) e puder calcular a força do impacto, então é muito fácil prever o que aconteceria na primeira tacada. O segundo impacto torna-se mais complicado, porém possível; você precisaria ser mais cuidadoso em relação ao conhecimento dos estados iniciais, e é necessária uma precisão maior. O problema é que, para computar corretamente o nono impacto, você precisaria levar em conta a atração gravitacional de alguém que esteja de pé ao lado da mesa (modestamente, as computações de Berry usam um peso de menos de 75 quilos). E para computar o 56º impacto, cada partícula elementar do universo precisaria estar presente em suas pressuposições! Um elétron na borda do universo, a 10 bilhões de anos-luz de distância de nós, precisaria constar nos cálculos, pois exerce um efeito significativo no resultado. Agora considere o peso adicional da necessidade de se incorporar previsões sobre onde tais variáveis estarão no futuro. Prever o movimento de uma bola de bilhar em uma mesa de sinuca requer conhecimento da dinâmica de todo o universo, considerando cada átomo! Podemos prever facilmente os movimentos de objetos grandes, como planetas (mas não muito à frente no futuro), mas as entidades menores podem ser difíceis de se decifrar — e elas existem em quantidade muito maior."
+      "text": "Essa dificuldade multiplicativa que leva à necessidade de cada vez mais precisão nas pressuposições pode ser ilustrada com o seguinte exercício simples, que trata da previsão dos movimentos de bolas de bilhar em uma mesa. Eu uso o exemplo da forma como foi computado pelo matemático Michael Berry. Se você conhecer um conjunto básico de parâmetros relativos à bola em repouso, puder computar a resistência da mesa (o que é bastante elementar) e puder calcular a força do impacto, então é muito fácil prever o que aconteceria na primeira tacada. O segundo impacto torna-se mais complicado, porém possível; você precisaria ser mais cuidadoso em relação ao conhecimento dos estados iniciais, e é necessária uma precisão maior. O problema é que, para computar corretamente o nono impacto, você precisaria levar em conta a atração gravitacional de alguém que esteja de pé ao lado da mesa (modestamente, as computações de Berry usam um peso de menos de 75 quilos). E para computar o 56º impacto, cada partícula elementar do universo precisaria estar presente em suas pressuposições! Um elétron na borda do universo, a 10 bilhões de anos-luz de distância de nós, precisaria constar nos cálculos, pois exerce um efeito significativo no resultado. Agora considere o peso adicional da necessidade de se incorporar previsões sobre onde tais variáveis estarão no futuro. Prever o movimento de uma bola de bilhar em uma mesa de sinuca requer conhecimento da dinâmica de todo o universo, considerando cada átomo! Podemos prever facilmente os movimentos de objetos grandes, como planetas (mas não muito à frente no futuro), mas as entidades menores podem ser difíceis de se decifrar — e elas existem em quantidade muito maior.",
+      "spans": [
+        {
+          "start": 1320,
+          "end": 1357,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -269,7 +477,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Em um sistema dinâmico, no qual se considera mais do que uma bola isolada, onde, de certo modo, as trajetórias dependem umas das outras, a capacidade de se fazer projeções quanto ao futuro não é apenas reduzida, pois está sujeita a uma limitação fundamental. Poincaré propôs que só podemos trabalhar com questões qualitativas — algumas propriedades dos sistemas podem ser discutidas, mas não computadas. Você pode pensar rigorosamente, mas não pode usar números. Poincaré até inventou um campo para isso, análise in situ, hoje parte da topologia. Fazer previsões e projeções é um negócio muito mais complicado do que se aceita normalmente, mas é preciso saber matemática para compreender essa ideia. Aceitá-la exige compreensão e coragem."
+      "text": "Em um sistema dinâmico, no qual se considera mais do que uma bola isolada, onde, de certo modo, as trajetórias dependem umas das outras, a capacidade de se fazer projeções quanto ao futuro não é apenas reduzida, pois está sujeita a uma limitação fundamental. Poincaré propôs que só podemos trabalhar com questões qualitativas — algumas propriedades dos sistemas podem ser discutidas, mas não computadas. Você pode pensar rigorosamente, mas não pode usar números. Poincaré até inventou um campo para isso, análise in situ, hoje parte da topologia. Fazer previsões e projeções é um negócio muito mais complicado do que se aceita normalmente, mas é preciso saber matemática para compreender essa ideia. Aceitá-la exige compreensão e coragem.",
+      "spans": [
+        {
+          "start": 372,
+          "end": 382,
+          "mark": "italic"
+        },
+        {
+          "start": 513,
+          "end": 520,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -277,7 +497,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Naturalmente, pesquisadores encontraram antecedentes da descoberta de Lorenz não apenas na obra de Poincaré mas também na do perceptivo e intuitivo Jacques Hadamard, que pensou sobre o mesmo ponto em torno de 1898 e depois viveu por mais quase sete décadas — ele morreu aos 98 anos.*****"
+      "text": "Naturalmente, pesquisadores encontraram antecedentes da descoberta de Lorenz não apenas na obra de Poincaré mas também na do perceptivo e intuitivo Jacques Hadamard, que pensou sobre o mesmo ponto em torno de 1898 e depois viveu por mais quase sete décadas — ele morreu aos 98 anos.",
+      "fnRefs": [
+        {
+          "offset": 282,
+          "id": "ast5b",
+          "marker": "6"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -293,7 +520,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Para Hayek, uma previsão verdadeira é feita organicamente por um sistema, não por decreto. Uma única instituição, por exemplo, o planejador central, não pode agregar conhecimento; faltarão muitas peças importantes de informação. Mas a sociedade como um todo será capaz de integrar a seu funcionamento essas múltiplas peças de informação. A sociedade como um todo pensa fora dos padrões. Hayek atacou o socialismo e as economias gerenciadas como sendo produtos do que chamo de conhecimento de nerd ou platonismo — devido ao crescimento do conhecimento científico, superestimamos a capacidade de compreender as mudanças sutis que constituem o mundo, e que peso precisa ser atribuído a cada uma dessas mudanças. Apropriadamente, ele chamou o problema de “cientismo”."
+      "text": "Para Hayek, uma previsão verdadeira é feita organicamente por um sistema, não por decreto. Uma única instituição, por exemplo, o planejador central, não pode agregar conhecimento; faltarão muitas peças importantes de informação. Mas a sociedade como um todo será capaz de integrar a seu funcionamento essas múltiplas peças de informação. A sociedade como um todo pensa fora dos padrões. Hayek atacou o socialismo e as economias gerenciadas como sendo produtos do que chamo de conhecimento de nerd ou platonismo — devido ao crescimento do conhecimento científico, superestimamos a capacidade de compreender as mudanças sutis que constituem o mundo, e que peso precisa ser atribuído a cada uma dessas mudanças. Apropriadamente, ele chamou o problema de “cientismo”.",
+      "spans": [
+        {
+          "start": 158,
+          "end": 165,
+          "mark": "italic"
+        },
+        {
+          "start": 476,
+          "end": 510,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -321,7 +560,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Exploremos mais profundamente o problema do conhecimento e continuemos com a comparação entre Tony Gorducho e o Dr. John do Capítulo 9. Será que os nerds entram em túneis, ou seja, será que se concentram em categorias bem definidas e deixam passar fontes de incerteza? Lembre-se de minha apresentação no Prólogo da platonificação como um foco geral em um mundo composto por essas categorias bem definidas.******"
+      "text": "Exploremos mais profundamente o problema do conhecimento e continuemos com a comparação entre Tony Gorducho e o Dr. John do Capítulo 9. Será que os nerds entram em túneis, ou seja, será que se concentram em categorias bem definidas e deixam passar fontes de incerteza? Lembre-se de minha apresentação no Prólogo da platonificação como um foco geral em um mundo composto por essas categorias bem definidas.",
+      "fnRefs": [
+        {
+          "offset": 405,
+          "id": "ast6b",
+          "marker": "7"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -329,7 +575,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Considere novamente o planejador central. Como com a língua, não existe uma autoridade gramatical codificando eventos sociais e econômicos; mas tente convencer um burocrata ou um cientista social de que o mundo pode não seguir suas equações “científicas”. Na verdade, pensadores da escola austríaca, à qual Hayek pertencia, usavam as designações tácito ou implícito precisamente para a parte do conhecimento que não pode ser colocada no papel, mas que deveríamos evitar reprimir. Eles fazem a distinção que vimos antes entre “saber como” e “saber o quê” — sendo a segunda mais elusiva e sujeita à nerdificação."
+      "text": "Considere novamente o planejador central. Como com a língua, não existe uma autoridade gramatical codificando eventos sociais e econômicos; mas tente convencer um burocrata ou um cientista social de que o mundo pode não seguir suas equações “científicas”. Na verdade, pensadores da escola austríaca, à qual Hayek pertencia, usavam as designações tácito ou implícito precisamente para a parte do conhecimento que não pode ser colocada no papel, mas que deveríamos evitar reprimir. Eles fazem a distinção que vimos antes entre “saber como” e “saber o quê” — sendo a segunda mais elusiva e sujeita à nerdificação.",
+      "spans": [
+        {
+          "start": 346,
+          "end": 352,
+          "mark": "italic"
+        },
+        {
+          "start": 356,
+          "end": 365,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -345,7 +603,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Seus métodos estão sendo revividos hoje como medicina baseada em evidências, depois de dois milênios de persuasão. Considere que antes de sabermos a respeito de bactérias e do papel delas nas doenças os médicos rejeitaram a prática de lavar as mãos porque ela não fazia sentido para eles, apesar da evidência de uma diminuição significativa nas mortes em hospitais. Ignaz Semmelweis, o médico de meados do século XIX que promoveu a ideia de lavar as mãos, não foi vingado até décadas depois de sua morte. Similarmente, pode ser que o fato de a acupuntura funcionar “não faça sentido”, mas se enfiar uma agulha no dedo do pé de alguém sistematicamente alivia a dor (em testes empíricos realizados apropriadamente), então pode ser que existam funções complicadas demais para que as compreendamos, portanto sigamos em frente por enquanto e mantenhamos nossas mentes abertas."
+      "text": "Seus métodos estão sendo revividos hoje como medicina baseada em evidências, depois de dois milênios de persuasão. Considere que antes de sabermos a respeito de bactérias e do papel delas nas doenças os médicos rejeitaram a prática de lavar as mãos porque ela não fazia sentido para eles, apesar da evidência de uma diminuição significativa nas mortes em hospitais. Ignaz Semmelweis, o médico de meados do século XIX que promoveu a ideia de lavar as mãos, não foi vingado até décadas depois de sua morte. Similarmente, pode ser que o fato de a acupuntura funcionar “não faça sentido”, mas se enfiar uma agulha no dedo do pé de alguém sistematicamente alivia a dor (em testes empíricos realizados apropriadamente), então pode ser que existam funções complicadas demais para que as compreendamos, portanto sigamos em frente por enquanto e mantenhamos nossas mentes abertas.",
+      "spans": [
+        {
+          "start": 260,
+          "end": 277,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -361,15 +626,41 @@
     },
     {
       "type": "paragraph",
-      "text": "Se todas as condições possíveis de um sistema físico forem conhecidas, é teoricamente possível (mas não em prática, como vimos) projetar seu comportamento no futuro. Mas isso só diz respeito a objetos inanimados. Tropeçamos em um obstáculo quando questões sociais estão envolvidas. É outra questão projetar um futuro quando humanos estão envolvidos, se eles forem considerados seres vivos dotados de livre-arbítrio."
+      "text": "Se todas as condições possíveis de um sistema físico forem conhecidas, é teoricamente possível (mas não em prática, como vimos) projetar seu comportamento no futuro. Mas isso só diz respeito a objetos inanimados. Tropeçamos em um obstáculo quando questões sociais estão envolvidas. É outra questão projetar um futuro quando humanos estão envolvidos, se eles forem considerados seres vivos dotados de livre-arbítrio.",
+      "spans": [
+        {
+          "start": 350,
+          "end": 415,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Se eu posso prever todas as suas ações, sob certas circunstâncias, então você pode não ser tão livre quanto pensa que é. Você é um autômato que responde a estímulos ambientais. Você é um escravo do destino. E a ilusão de livre-arbítrio poderia ser reduzida a uma equação que descreve o resultado de interações entre moléculas. Seria como estudar o mecanismo de um relógio: um gênio com conhecimento profundo das condições iniciais e das cadeias causais seria capaz de estender o próprio conhecimento ao futuro de suas ações. Não seria sufocante?"
+      "text": "Se eu posso prever todas as suas ações, sob certas circunstâncias, então você pode não ser tão livre quanto pensa que é. Você é um autômato que responde a estímulos ambientais. Você é um escravo do destino. E a ilusão de livre-arbítrio poderia ser reduzida a uma equação que descreve o resultado de interações entre moléculas. Seria como estudar o mecanismo de um relógio: um gênio com conhecimento profundo das condições iniciais e das cadeias causais seria capaz de estender o próprio conhecimento ao futuro de suas ações. Não seria sufocante?",
+      "spans": [
+        {
+          "start": 513,
+          "end": 517,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Contudo, se você acredita em livre-arbítrio, não pode acreditar verdadeiramente em ciências sociais nem em projeções econômicas. Não se pode prever como as pessoas agirão. Exceto, é claro, se houver um truque, e ele é o cordão pelo qual a economia neoclássica é suspensa. Simplesmente, presume-se que os indivíduos serão racionais no futuro e que, por isso, agirão previsivelmente. Existe uma ligação forte entre racionalidade, previsibilidade e tratabilidade matemática. Um indivíduo racional desempenhará uma série única de ações em circunstâncias específicas. Existe apenas uma única resposta à questão de como agiriam as pessoas “racionais” satisfazendo seus melhores interesses. Agentes racionais precisam ser coerentes: não podem preferir maçãs a laranjas, laranjas a peras e depois peras a maçãs. Se o fizessem, seria difícil generalizar seu comportamento. Também seria difícil projetar seu comportamento no tempo."
+      "text": "Contudo, se você acredita em livre-arbítrio, não pode acreditar verdadeiramente em ciências sociais nem em projeções econômicas. Não se pode prever como as pessoas agirão. Exceto, é claro, se houver um truque, e ele é o cordão pelo qual a economia neoclássica é suspensa. Simplesmente, presume-se que os indivíduos serão racionais no futuro e que, por isso, agirão previsivelmente. Existe uma ligação forte entre racionalidade, previsibilidade e tratabilidade matemática. Um indivíduo racional desempenhará uma série única de ações em circunstâncias específicas. Existe apenas uma única resposta à questão de como agiriam as pessoas “racionais” satisfazendo seus melhores interesses. Agentes racionais precisam ser coerentes: não podem preferir maçãs a laranjas, laranjas a peras e depois peras a maçãs. Se o fizessem, seria difícil generalizar seu comportamento. Também seria difícil projetar seu comportamento no tempo.",
+      "spans": [
+        {
+          "start": 321,
+          "end": 330,
+          "mark": "italic"
+        },
+        {
+          "start": 517,
+          "end": 522,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -377,15 +668,41 @@
     },
     {
       "type": "paragraph",
-      "text": "A otimização é um caso de modelagem estéril que discutiremos mais profundamente no Capítulo 17. Ela não tinha qualquer uso prático (nem mesmo teórico), portanto tornou-se principalmente uma competição por posições acadêmicas, uma forma de fazer com que as pessoas competissem com poderes matemáticos. A otimização manteve os economistas platonizados longe dos bares, resolvendo equações à noite. A tragédia é que Paul Samuelson, homem de pensamento rápido, é supostamente um dos acadêmicos mais inteligentes de sua geração. Esse foi claramente um caso de inteligência muito mal investida. De modo característico, Samuelson intimidou aqueles que questionavam suas técnicas afirmando: “Aqueles que podem, fazem ciência, os outros fazem metodologia.” Se você soubesse matemática, poderia “fazer ciência”. Isso é reminiscente dos psicólogos que silenciam os críticos acusando-os de terem problemas com os pais. Infelizmente, no final das contas, era Samuelson, e a maioria de seus seguidores que não sabiam muita matemática, ou não sabiam utilizar a matemática que dominavam, como aplicá-la à realidade. Só sabiam matemática o suficiente para serem cegados por ela."
+      "text": "A otimização é um caso de modelagem estéril que discutiremos mais profundamente no Capítulo 17. Ela não tinha qualquer uso prático (nem mesmo teórico), portanto tornou-se principalmente uma competição por posições acadêmicas, uma forma de fazer com que as pessoas competissem com poderes matemáticos. A otimização manteve os economistas platonizados longe dos bares, resolvendo equações à noite. A tragédia é que Paul Samuelson, homem de pensamento rápido, é supostamente um dos acadêmicos mais inteligentes de sua geração. Esse foi claramente um caso de inteligência muito mal investida. De modo característico, Samuelson intimidou aqueles que questionavam suas técnicas afirmando: “Aqueles que podem, fazem ciência, os outros fazem metodologia.” Se você soubesse matemática, poderia “fazer ciência”. Isso é reminiscente dos psicólogos que silenciam os críticos acusando-os de terem problemas com os pais. Infelizmente, no final das contas, era Samuelson, e a maioria de seus seguidores que não sabiam muita matemática, ou não sabiam utilizar a matemática que dominavam, como aplicá-la à realidade. Só sabiam matemática o suficiente para serem cegados por ela.",
+      "spans": [
+        {
+          "start": 996,
+          "end": 1002,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Tragicamente, antes da proliferação de idiots savants e empiricamente cegos, um trabalho interessante havia sido iniciado por pensadores verdadeiros como J. M. Keynes, Friedrich Hayek e o grande Benoît Mandelbrot — mas todos foram demovidos por terem distanciado a economia da precisão da física de segunda classe. Muito triste. Um grande pensador subestimado é G. L. S. Shackle, hoje quase completamente obscuro, que introduziu a ideia de “desconhecimento”, ou seja, os livros não lidos na biblioteca de Umberto Eco. É muito incomum que a obra de Shackle seja sequer citada, e tive que comprar seus livros em sebos, em Londres."
+      "text": "Tragicamente, antes da proliferação de idiots savants e empiricamente cegos, um trabalho interessante havia sido iniciado por pensadores verdadeiros como J. M. Keynes, Friedrich Hayek e o grande Benoît Mandelbrot — mas todos foram demovidos por terem distanciado a economia da precisão da física de segunda classe. Muito triste. Um grande pensador subestimado é G. L. S. Shackle, hoje quase completamente obscuro, que introduziu a ideia de “desconhecimento”, ou seja, os livros não lidos na biblioteca de Umberto Eco. É muito incomum que a obra de Shackle seja sequer citada, e tive que comprar seus livros em sebos, em Londres.",
+      "spans": [
+        {
+          "start": 39,
+          "end": 53,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Legiões de psicólogos empíricos das escolas heurísticas e de viés mostraram que o modelo de comportamento racional sob incerteza não é apenas grosseiramente inexato e sim simplesmente errado como forma de descrição da realidade. Os resultados também incomodam economistas platonizados porque revelam que existem muitas formas através das quais se pode ser irracional. Tolstoi disse que as famílias felizes eram todas parecidas, enquanto cada família infeliz é infeliz à própria maneira. As pessoas demonstraram que cometem erros equivalentes a preferir maçãs a laranjas, laranjas a peras e peras a maçãs, dependendo da relevância das questões apresentadas a elas. A sequência é importante! Além disso, como vimos com o exemplo da ancoragem, as estimativas do número de dentistas em Manhattan feitas por pessoas submetidas a estudos são influenciadas pelo número aleatório que acaba de ser apresentado a elas — a âncora. Dada a aleatoriedade da âncora, teremos aleatoriedade nas estimativas. Portanto, se pessoas fazem escolhas e decisões inconsistentes, o núcleo central da otimização econômica não funciona. Não se pode mais produzir uma “teoria geral”, e sem ela não se pode prever."
+      "text": "Legiões de psicólogos empíricos das escolas heurísticas e de viés mostraram que o modelo de comportamento racional sob incerteza não é apenas grosseiramente inexato e sim simplesmente errado como forma de descrição da realidade. Os resultados também incomodam economistas platonizados porque revelam que existem muitas formas através das quais se pode ser irracional. Tolstoi disse que as famílias felizes eram todas parecidas, enquanto cada família infeliz é infeliz à própria maneira. As pessoas demonstraram que cometem erros equivalentes a preferir maçãs a laranjas, laranjas a peras e peras a maçãs, dependendo da relevância das questões apresentadas a elas. A sequência é importante! Além disso, como vimos com o exemplo da ancoragem, as estimativas do número de dentistas em Manhattan feitas por pessoas submetidas a estudos são influenciadas pelo número aleatório que acaba de ser apresentado a elas — a âncora. Dada a aleatoriedade da âncora, teremos aleatoriedade nas estimativas. Portanto, se pessoas fazem escolhas e decisões inconsistentes, o núcleo central da otimização econômica não funciona. Não se pode mais produzir uma “teoria geral”, e sem ela não se pode prever.",
+      "spans": [
+        {
+          "start": 590,
+          "end": 603,
+          "mark": "italic"
+        },
+        {
+          "start": 912,
+          "end": 918,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -397,7 +714,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Recorde o problema do peru. Você olha para o passado e deriva alguma regra sobre o futuro. Bem, os problemas em se fazer projeções a partir do passado podem ser ainda piores do que já aprendemos, porque os mesmos dados passados podem confirmar uma teoria e seu contrário exato! Se você sobreviver até amanhã, isso poderia significar que a) é mais provável que seja imortal ou b) que está mais próximo da morte. Ambas as conclusões baseiam-se exatamente nos mesmos dados. Se você é um peru sendo alimentado por um longo período, pode presumir ingenuamente que a alimentação confirma sua segurança ou ser astuto e considerar que ela confirma o perigo de ser transformado em jantar. Um comportamento lisonjeiro por parte de um conhecido no passado pode indicar afeição genuína por mim e sua preocupação com meu bem-estar — mas também pode confirmar seu desejo mercenário e calculista de algum dia tomar meu negócio."
+      "text": "Recorde o problema do peru. Você olha para o passado e deriva alguma regra sobre o futuro. Bem, os problemas em se fazer projeções a partir do passado podem ser ainda piores do que já aprendemos, porque os mesmos dados passados podem confirmar uma teoria e seu contrário exato! Se você sobreviver até amanhã, isso poderia significar que a) é mais provável que seja imortal ou b) que está mais próximo da morte. Ambas as conclusões baseiam-se exatamente nos mesmos dados. Se você é um peru sendo alimentado por um longo período, pode presumir ingenuamente que a alimentação confirma sua segurança ou ser astuto e considerar que ela confirma o perigo de ser transformado em jantar. Um comportamento lisonjeiro por parte de um conhecido no passado pode indicar afeição genuína por mim e sua preocupação com meu bem-estar — mas também pode confirmar seu desejo mercenário e calculista de algum dia tomar meu negócio.",
+      "spans": [
+        {
+          "start": 573,
+          "end": 595,
+          "mark": "italic"
+        },
+        {
+          "start": 631,
+          "end": 648,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -405,7 +734,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Para a versão técnica dessa ideia, considere uma série de pontos em uma página representando um número ao longo do tempo — o gráfico seria parecido com a Figura 1, que mostra os primeiros mil dias no Capítulo 4. Digamos que seu professor do ensino médio lhe peça para estender a série de pontos. Com um modelo linear, ou seja, usando uma régua, você pode traçar uma linha reta, uma única linha reta do passado para o futuro. O modelo linear é único. Existe uma única linha reta que pode ser projetada de diversos pontos. Mas a coisa pode ficar mais complicada. Se não se limitar a uma linha reta, você descobrirá que existe uma família enorme de curvas que podem cumprir a tarefa de ligar os pontos. Se projetar do passado de forma linear, você dará continuidade a uma tendência. Mas possíveis derivações futuras do curso do passado são infinitas."
+      "text": "Para a versão técnica dessa ideia, considere uma série de pontos em uma página representando um número ao longo do tempo — o gráfico seria parecido com a Figura 1, que mostra os primeiros mil dias no Capítulo 4. Digamos que seu professor do ensino médio lhe peça para estender a série de pontos. Com um modelo linear, ou seja, usando uma régua, você pode traçar uma linha reta, uma única linha reta do passado para o futuro. O modelo linear é único. Existe uma única linha reta que pode ser projetada de diversos pontos. Mas a coisa pode ficar mais complicada. Se não se limitar a uma linha reta, você descobrirá que existe uma família enorme de curvas que podem cumprir a tarefa de ligar os pontos. Se projetar do passado de forma linear, você dará continuidade a uma tendência. Mas possíveis derivações futuras do curso do passado são infinitas.",
+      "spans": [
+        {
+          "start": 382,
+          "end": 387,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -449,7 +785,14 @@
     },
     {
       "type": "quote",
-      "text": "E o “processo gerador” real é extremamente simples, mas não tem nada a ver com um modelo linear! Algumas partes dele parecem ser lineares e somos enganados quando o extrapolamos em uma linha direta.********"
+      "text": "E o “processo gerador” real é extremamente simples, mas não tem nada a ver com um modelo linear! Algumas partes dele parecem ser lineares e somos enganados quando o extrapolamos em uma linha direta.",
+      "fnRefs": [
+        {
+          "offset": 198,
+          "id": "ast8b",
+          "marker": "8"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -478,46 +821,151 @@
     {
       "type": "paragraph",
       "text": "Por que damos ouvidos a especialistas e às suas previsões? Uma possível explicação seria que a sociedade repousa na especialização, que é efetivamente a divisão do conhecimento. Você não estuda medicina no instante em que depara com um grande problema de saúde; é menos desgastante (e certamente mais seguro) consultar alguém que já tenha feito isso. Médicos dão ouvidos a mecânicos de automóveis (não em questões de saúde, mas somente no que diz respeito a problemas com seus carros); mecânicos de automóveis dão ouvidos a médicos. Temos uma tendência natural a dar ouvidos ao especialista, mesmo em campos onde é possível que não haja especialistas."
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "ast1b",
+      "marker": "1",
+      "kind": "translator",
+      "paragraphs": [
+        {
+          "text": "Costume americano e canadense no mundo dos negócios de se aliviar a restrição do código de vestimenta nos escritórios nas sextas-feiras, quando é aceitável vestir roupas mais casuais do que a combinação tradicional de terno e gravata. (N. do T.)",
+          "spans": [
+            {
+              "start": 236,
+              "end": 243,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "heading",
-      "text": "Notas do capítulo"
+      "id": "ast2b",
+      "marker": "2",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Boa parte do debate entre criacionistas e teóricos evolucionários (da qual não participo) reside no seguinte: criacionistas acreditam que o mundo é fruto de algum tipo de desígnio, enquanto teóricos evolucionários veem o mundo como resultado de mudanças aleatórias causadas por um processo sem propósito. Mas é difícil olhar para um computador ou para um carro e considerá-los resultados de processos sem propósito. Mas é isso que são."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "* Costume americano e canadense no mundo dos negócios de se aliviar a restrição do código de vestimenta nos escritórios nas sextas-feiras, quando é aceitável vestir roupas mais casuais do que a combinação tradicional de terno e gravata. (N. do T.)"
+      "id": "nota1b",
+      "marker": "3",
+      "kind": "translator",
+      "paragraphs": [
+        {
+          "text": "Em alguns testes escolares nos Estados Unidos a curva na forma de sino é utilizada para graduar o desempenho dos alunos. O estudante cujo desempenho em uma prova é tão bom a ponto de o professor não dar sua nota baseado na curva na forma de sino é chamado de destruidor de curvas (bell-curve buster ou simplesmente curve buster, em inglês). (N. do T.)",
+          "spans": [
+            {
+              "start": 281,
+              "end": 298,
+              "mark": "italic"
+            },
+            {
+              "start": 315,
+              "end": 327,
+              "mark": "italic"
+            },
+            {
+              "start": 342,
+              "end": 349,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "** Boa parte do debate entre criacionistas e teóricos evolucionários (da qual não participo) reside no seguinte: criacionistas acreditam que o mundo é fruto de algum tipo de desígnio, enquanto teóricos evolucionários veem o mundo como resultado de mudanças aleatórias causadas por um processo sem propósito. Mas é difícil olhar para um computador ou para um carro e considerá-los resultados de processos sem propósito. Mas é isso que são."
+      "id": "ast3b",
+      "marker": "4",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Lembre-se que vimos no Capítulo 4 como Algazel e Averroës trocaram insultos por intermédio de títulos de livros. Talvez algum dia eu tenha sorte suficiente para ler um ataque a este livro em uma diatribe intitulada O cisne branco.",
+          "spans": [
+            {
+              "start": 215,
+              "end": 229,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "*** Lembre-se que vimos no Capítulo 4 como Algazel e Averroës trocaram insultos por intermédio de títulos de livros. Talvez algum dia eu tenha sorte suficiente para ler um ataque a este livro em uma diatribe intitulada O cisne branco."
+      "id": "ast4b",
+      "marker": "5",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Tais alegações não são incomuns. Por exemplo, o físico Albert Michelson imaginou, próximo do fim do século XIX, que o que restava por ser descoberto por nós nas ciências da natureza não passava de uma sintonia fina de nossas precisões em uma questão de casas decimais."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "**** Tais alegações não são incomuns. Por exemplo, o físico Albert Michelson imaginou, próximo do fim do século XIX, que o que restava por ser descoberto por nós nas ciências da natureza não passava de uma sintonia fina de nossas precisões em uma questão de casas decimais."
+      "id": "ast5b",
+      "marker": "6",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Existem mais limites que não tentei discutir aqui. Nem estou mencionando a classe de incomputabilidade chamada NP-completude."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "***** Existem mais limites que não tentei discutir aqui. Nem estou mencionando a classe de incomputabilidade chamada NP-completude."
+      "id": "ast6b",
+      "marker": "7",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Essa ideia surge em vários pontos na história, com nomes diferentes. Alfred North Whitehead chamou-a de “falácia da concretude mal atribuída”, ou seja, o erro de se confundir um modelo com a entidade física que ele pretende descrever."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "****** Essa ideia surge em vários pontos na história, com nomes diferentes. Alfred North Whitehead chamou-a de “falácia da concretude mal atribuída”, ou seja, o erro de se confundir um modelo com a entidade física que ele pretende descrever."
+      "id": "ast8b",
+      "marker": "8",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Esses gráficos também ilustram uma versão estatística da falácia narrativa — você encontra um modelo que se encaixa no passado. “Regressão linear” ou “R-quadrado” pode acabar enganando você além da conta, até não ter mais graça. Você pode encaixar a parte linear da curva e alegar um R-quadrado alto, significando que seu modelo se encaixa muito bem nos dados e possui grandes poderes preditivos. Tudo isso do nada: você só encaixa o segmento linear da série. Lembre-se sempre de que o “R-quadrado” é inadequado para o Extremistão — só serve para promoção acadêmica."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "******* O termo usado pelo autor em inglês é grue, palavra criada por Nelson Goodman a partir da combinação das palavras green (verde) e blue (azul) para ilustrar a charada da indução. (N. do T.)"
-    },
-    {
-      "type": "paragraph",
-      "text": "******** Esses gráficos também ilustram uma versão estatística da falácia narrativa — você encontra um modelo que se encaixa no passado. “Regressão linear” ou “R-quadrado” pode acabar enganando você além da conta, até não ter mais graça. Você pode encaixar a parte linear da curva e alegar um R-quadrado alto, significando que seu modelo se encaixa muito bem nos dados e possui grandes poderes preditivos. Tudo isso do nada: você só encaixa o segmento linear da série. Lembre-se sempre de que o “R-quadrado” é inadequado para o Extremistão — só serve para promoção acadêmica."
-    },
-    {
-      "type": "paragraph",
-      "text": "¹ Em alguns testes escolares nos Estados Unidos a curva na forma de sino é utilizada para graduar o desempenho dos alunos. O estudante cujo desempenho em uma prova é tão bom a ponto de o professor não dar sua nota baseado na curva na forma de sino é chamado de destruidor de curvas (bell-curve buster ou simplesmente curve buster, em inglês). (N. do T.)"
+      "id": "ast7b",
+      "marker": "9",
+      "kind": "translator",
+      "paragraphs": [
+        {
+          "text": "O termo usado pelo autor em inglês é grue, palavra criada por Nelson Goodman a partir da combinação das palavras green (verde) e blue (azul) para ilustrar a charada da indução. (N. do T.)",
+          "spans": [
+            {
+              "start": 37,
+              "end": 41,
+              "mark": "italic"
+            },
+            {
+              "start": 113,
+              "end": 118,
+              "mark": "italic"
+            },
+            {
+              "start": 129,
+              "end": 133,
+              "mark": "italic"
+            },
+            {
+              "start": 178,
+              "end": 185,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

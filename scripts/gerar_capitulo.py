@@ -84,7 +84,7 @@ def fetch_gist_progress(gist_id: str, gist_file: str) -> dict:
     if not file_obj or not file_obj.get("content"):
         return empty
     try:
-        return json.loads(file_obj["content"])
+        return json.loads(file_obj["content"].lstrip("\ufeff"))
     except json.JSONDecodeError:
         return empty
 

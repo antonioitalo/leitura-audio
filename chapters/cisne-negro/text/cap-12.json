@@ -4,20 +4,46 @@
   "number": 12,
   "title": "Epistemocracia, um sonho",
   "part": "Parte II: Nós Simplesmente Não Podemos Prever",
-  "wordCount": 4045,
-  "readingMinutes": 18,
+  "wordCount": 3834,
+  "readingMinutes": 17,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "Isso é apenas um ensaio",
+        "Crianças e filósofos vs. adultos e não filósofos",
+        "Ciência como um empreendimento autista",
+        "O passado também tem um passado",
+        "Faça previsões erradas e tenha uma vida longa e feliz (se você sobreviver)"
+      ],
       "text": "Isso é apenas um ensaio — Crianças e filósofos vs. adultos e não filósofos — Ciência como um empreendimento autista — O passado também tem um passado — Faça previsões erradas e tenha uma vida longa e feliz (se você sobreviver)"
     },
     {
       "type": "paragraph",
-      "text": "Uma pessoa com um grau baixo de arrogância epistêmica não é muito visível, assim como uma pessoa tímida em um coquetel. Não somos predispostos a respeitar pessoas humildes, aquelas que tendem a suspender julgamentos. Agora, contemple a humildade epistêmica. Imagine uma pessoa altamente introspectiva, torturada pela consciência da própria ignorância. Ela carece da coragem do idiota, mas possui a coragem rara de dizer “Eu não sei”. Ela não se incomoda em parecer tola ou, pior ainda, ignorante. Ela hesita, não se compromete e se aflige com as consequências de estar errada. Ela introspecta, introspecta e introspecta até atingir a exaustão física e nervosa."
+      "text": "Uma pessoa com um grau baixo de arrogância epistêmica não é muito visível, assim como uma pessoa tímida em um coquetel. Não somos predispostos a respeitar pessoas humildes, aquelas que tendem a suspender julgamentos. Agora, contemple a humildade epistêmica. Imagine uma pessoa altamente introspectiva, torturada pela consciência da própria ignorância. Ela carece da coragem do idiota, mas possui a coragem rara de dizer “Eu não sei”. Ela não se incomoda em parecer tola ou, pior ainda, ignorante. Ela hesita, não se compromete e se aflige com as consequências de estar errada. Ela introspecta, introspecta e introspecta até atingir a exaustão física e nervosa.",
+      "spans": [
+        {
+          "start": 236,
+          "end": 256,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Isso não necessariamente significa que ela careça de confiança, mas apenas que considera o próprio conhecimento suspeito. Chamarei essa pessoa de epistemocrata; chamarei de epistemocracia a província onde as leis são estruturadas tendo em mente esse tipo de falibilidade humana."
+      "text": "Isso não necessariamente significa que ela careça de confiança, mas apenas que considera o próprio conhecimento suspeito. Chamarei essa pessoa de epistemocrata; chamarei de epistemocracia a província onde as leis são estruturadas tendo em mente esse tipo de falibilidade humana.",
+      "spans": [
+        {
+          "start": 146,
+          "end": 159,
+          "mark": "italic"
+        },
+        {
+          "start": 173,
+          "end": 187,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -29,7 +55,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Aos 38 anos de idade, Michel Eyquem de Montaigne recolheu-se à sua propriedade no campo, no Sudoeste da França. Montaigne, que significa montanha em francês antigo, era o nome da propriedade. A região é conhecida hoje pelos vinhos Bordeaux, mas no tempo de Montaigne não eram muitas as pessoas que investiam sua energia mental e sofisticação em vinho. De qualquer forma, Montaigne tinha tendências estóicas e não teria sido fortemente atraído por tais atividades. A ideia dele era escrever uma coleção modesta de “tentativas”, ou seja, de ensaios. A própria palavra ensaio transmite a ideia do tentativo, do especulativo e do não definitivo. Montaigne tinha bom conhecimento dos clássicos e queria meditar sobre vida, morte, educação, conhecimento e alguns aspectos biológicos não desinteressantes da natureza humana (perguntava-se, por exemplo, se aleijados teriam libidos mais vigorosas devido à maior circulação sanguínea nos órgãos sexuais)."
+      "text": "Aos 38 anos de idade, Michel Eyquem de Montaigne recolheu-se à sua propriedade no campo, no Sudoeste da França. Montaigne, que significa montanha em francês antigo, era o nome da propriedade. A região é conhecida hoje pelos vinhos Bordeaux, mas no tempo de Montaigne não eram muitas as pessoas que investiam sua energia mental e sofisticação em vinho. De qualquer forma, Montaigne tinha tendências estóicas e não teria sido fortemente atraído por tais atividades. A ideia dele era escrever uma coleção modesta de “tentativas”, ou seja, de ensaios. A própria palavra ensaio transmite a ideia do tentativo, do especulativo e do não definitivo. Montaigne tinha bom conhecimento dos clássicos e queria meditar sobre vida, morte, educação, conhecimento e alguns aspectos biológicos não desinteressantes da natureza humana (perguntava-se, por exemplo, se aleijados teriam libidos mais vigorosas devido à maior circulação sanguínea nos órgãos sexuais).",
+      "spans": [
+        {
+          "start": 566,
+          "end": 572,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -37,7 +70,19 @@
     },
     {
       "type": "paragraph",
-      "text": "O tema de Montaigne era, oficialmente, ele próprio, mas isso era principalmente um meio de facilitar a discussão; ele não era como aqueles executivos corporativos que escrevem biografias para fazer uma exibição presunçosa de suas honras e conquistas. Ele estava interessado principalmente em descobrir coisas sobre si próprio, em fazer-nos descobrir coisas sobre ele e em apresentar questões que pudessem ser generalizadas — generalizadas para toda a raça humana. Entre as inscrições no estúdio havia uma observação do poeta latino Terêncio: Homo sum, humani a me nil alienum puto — Sou um homem, e nada humano me é estranho."
+      "text": "O tema de Montaigne era, oficialmente, ele próprio, mas isso era principalmente um meio de facilitar a discussão; ele não era como aqueles executivos corporativos que escrevem biografias para fazer uma exibição presunçosa de suas honras e conquistas. Ele estava interessado principalmente em descobrir coisas sobre si próprio, em fazer-nos descobrir coisas sobre ele e em apresentar questões que pudessem ser generalizadas — generalizadas para toda a raça humana. Entre as inscrições no estúdio havia uma observação do poeta latino Terêncio: Homo sum, humani a me nil alienum puto — Sou um homem, e nada humano me é estranho.",
+      "spans": [
+        {
+          "start": 292,
+          "end": 301,
+          "mark": "italic"
+        },
+        {
+          "start": 542,
+          "end": 580,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -45,7 +90,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Montaigne era um homem pensador e ruminante, e suas ideias não surgiam em seu estúdio tranquilo, e sim enquanto ele cavalgava. Saía em longas cavalgadas e retornava com ideias. Ele não era nem um dos acadêmicos da Sorbonne nem um homem de letras profissional, e não era essas duas coisas em dois planos. Primeiro, era um realizador; fora magistrado, homem de negócios e prefeito de Bordeaux antes de se aposentar para refletir sobre a vida e, principalmente, sobre o próprio conhecimento. Segundo, era antidogmático: um cético com charme, um escritor falível, descompromissado, pessoal e introspectivo e, principalmente, alguém que, na grande tradição clássica, desejava ser um homem. Caso tivesse vivido em um período diferente, Montaigne teria sido um cético empírico — ele tinha tendências céticas da variedade pirrônica, era do tipo antidogmático como Sextus Empiricus, particularmente na consciência da necessidade de se suspender julgamentos."
+      "text": "Montaigne era um homem pensador e ruminante, e suas ideias não surgiam em seu estúdio tranquilo, e sim enquanto ele cavalgava. Saía em longas cavalgadas e retornava com ideias. Ele não era nem um dos acadêmicos da Sorbonne nem um homem de letras profissional, e não era essas duas coisas em dois planos. Primeiro, era um realizador; fora magistrado, homem de negócios e prefeito de Bordeaux antes de se aposentar para refletir sobre a vida e, principalmente, sobre o próprio conhecimento. Segundo, era antidogmático: um cético com charme, um escritor falível, descompromissado, pessoal e introspectivo e, principalmente, alguém que, na grande tradição clássica, desejava ser um homem. Caso tivesse vivido em um período diferente, Montaigne teria sido um cético empírico — ele tinha tendências céticas da variedade pirrônica, era do tipo antidogmático como Sextus Empiricus, particularmente na consciência da necessidade de se suspender julgamentos.",
+      "spans": [
+        {
+          "start": 262,
+          "end": 265,
+          "mark": "italic"
+        },
+        {
+          "start": 321,
+          "end": 331,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -65,7 +122,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Observe aqui a seguinte assimetria do Cisne Negro. Acredito que você possa estar absolutamente certo sobre algumas coisas, e que deva estar. Você pode ser mais confiante quanto à desconfirmação do que quanto à confirmação. Karl Popper foi acusado de promover a insegurança escrevendo em um tom agressivo e confiante (acusação que é ocasionalmente feita contra este escritor por pessoas que não seguem minha lógica de empirismo cético). Felizmente, aprendemos muito desde Montaigne sobre como se levar à frente a iniciativa cético-empírica. A assimetria do Cisne Negro permite que se tenha confiança em relação ao que está errado, e não quanto ao que se acredita estar certo. Karl Popper foi perguntado certa vez se “seria possível falsificar a falsificação” (em outras palavras, se seria possível ser cético quanto ao ceticismo). A resposta dele foi que expulsava alunos de suas palestras por fazerem perguntas muito mais inteligentes do que essa. Sir Karl era bastante durão."
+      "text": "Observe aqui a seguinte assimetria do Cisne Negro. Acredito que você possa estar absolutamente certo sobre algumas coisas, e que deva estar. Você pode ser mais confiante quanto à desconfirmação do que quanto à confirmação. Karl Popper foi acusado de promover a insegurança escrevendo em um tom agressivo e confiante (acusação que é ocasionalmente feita contra este escritor por pessoas que não seguem minha lógica de empirismo cético). Felizmente, aprendemos muito desde Montaigne sobre como se levar à frente a iniciativa cético-empírica. A assimetria do Cisne Negro permite que se tenha confiança em relação ao que está errado, e não quanto ao que se acredita estar certo. Karl Popper foi perguntado certa vez se “seria possível falsificar a falsificação” (em outras palavras, se seria possível ser cético quanto ao ceticismo). A resposta dele foi que expulsava alunos de suas palestras por fazerem perguntas muito mais inteligentes do que essa. Sir Karl era bastante durão.",
+      "spans": [
+        {
+          "start": 107,
+          "end": 114,
+          "mark": "italic"
+        },
+        {
+          "start": 599,
+          "end": 628,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -77,7 +146,19 @@
     },
     {
       "type": "paragraph",
-      "text": "A única forma pela qual se pode imaginar um futuro “parecido” com o passado é pressupondo que será uma projeção exata do passado — portanto, previsível. Assim como você sabe com alguma precisão quando nasceu, também deveria saber com a mesma precisão quando morrerá. A ideia de futuro misturado com acaso, e não como uma extensão determinista de sua percepção do passado, é uma operação mental que sua mente não pode executar. O acaso é vago demais para que seja uma categoria por si só. Existe uma assimetria entre o passado e o futuro, e ela é sutil demais para que a compreendamos naturalmente."
+      "text": "A única forma pela qual se pode imaginar um futuro “parecido” com o passado é pressupondo que será uma projeção exata do passado — portanto, previsível. Assim como você sabe com alguma precisão quando nasceu, também deveria saber com a mesma precisão quando morrerá. A ideia de futuro misturado com acaso, e não como uma extensão determinista de sua percepção do passado, é uma operação mental que sua mente não pode executar. O acaso é vago demais para que seja uma categoria por si só. Existe uma assimetria entre o passado e o futuro, e ela é sutil demais para que a compreendamos naturalmente.",
+      "spans": [
+        {
+          "start": 112,
+          "end": 117,
+          "mark": "italic"
+        },
+        {
+          "start": 299,
+          "end": 304,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -121,7 +202,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Superestimamos grosseiramente a duração do efeito de infortúnios em nossas vidas. Você pensa que a perda de sua fortuna ou de sua posição atual será devastadora, mas provavelmente está errado. É mais provável que você se adapte a qualquer coisa, como provavelmente fez depois de infortúnios passados. Você pode sentir uma pontada de dor, mas ela não será tão ruim quanto se espera. Esse tipo de erro de predição pode ter um propósito: motivar-nos a executar atos importantes (como comprar carros novos ou ficar rico) e evitar que corramos certos riscos desnecessários. E isso é parte de um problema mais geral: nós, humanos, devemos enganar um pouco a nós mesmos ocasionalmente. Segundo a teoria da autoenganação de Trivers, isso deveria nos orientar favoravelmente em direção ao futuro. Mas a autoenganação não é uma característica desejável fora de seu domínio natural. Ela previne que corramos alguns riscos desnecessários — mas vimos no Capítulo 6 como ela não cobre tão prontamente uma série de riscos modernos que não tememos por não serem vívidos, como riscos de investimento, perigos ambientais ou segurança a longo prazo."
+      "text": "Superestimamos grosseiramente a duração do efeito de infortúnios em nossas vidas. Você pensa que a perda de sua fortuna ou de sua posição atual será devastadora, mas provavelmente está errado. É mais provável que você se adapte a qualquer coisa, como provavelmente fez depois de infortúnios passados. Você pode sentir uma pontada de dor, mas ela não será tão ruim quanto se espera. Esse tipo de erro de predição pode ter um propósito: motivar-nos a executar atos importantes (como comprar carros novos ou ficar rico) e evitar que corramos certos riscos desnecessários. E isso é parte de um problema mais geral: nós, humanos, devemos enganar um pouco a nós mesmos ocasionalmente. Segundo a teoria da autoenganação de Trivers, isso deveria nos orientar favoravelmente em direção ao futuro. Mas a autoenganação não é uma característica desejável fora de seu domínio natural. Ela previne que corramos alguns riscos desnecessários — mas vimos no Capítulo 6 como ela não cobre tão prontamente uma série de riscos modernos que não tememos por não serem vívidos, como riscos de investimento, perigos ambientais ou segurança a longo prazo.",
+      "spans": [
+        {
+          "start": 463,
+          "end": 474,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -133,7 +221,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Heleno, em A Ilíada, era um tipo diferente de vidente. Filho de Príamo e de Hécuba, era o homem mais esperto no exército de Troia. Foi ele quem, sob tortura, disse aos arcádicos como capturariam Troia (aparentemente, não previu que ele próprio seria capturado). Mas não era isso que o distinguia. Heleno, diferentemente de outros videntes, era capaz de prever o passado com grande precisão — sem que lhe dessem qualquer detalhe sobre o passado. Ele fazia previsões ao contrário."
+      "text": "Heleno, em A Ilíada, era um tipo diferente de vidente. Filho de Príamo e de Hécuba, era o homem mais esperto no exército de Troia. Foi ele quem, sob tortura, disse aos arcádicos como capturariam Troia (aparentemente, não previu que ele próprio seria capturado). Mas não era isso que o distinguia. Heleno, diferentemente de outros videntes, era capaz de prever o passado com grande precisão — sem que lhe dessem qualquer detalhe sobre o passado. Ele fazia previsões ao contrário.",
+      "spans": [
+        {
+          "start": 11,
+          "end": 19,
+          "mark": "italic"
+        },
+        {
+          "start": 360,
+          "end": 369,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -149,11 +249,35 @@
     },
     {
       "type": "paragraph",
-      "text": "Operação 1 (o derretimento do cubo de gelo): imagine um cubo de gelo e considere como ele pode derreter nas próximas duas horas enquanto você joga algumas rodadas de pôquer com os amigos. Tente vislumbrar o formato da poça d’água resultante."
+      "text": "Operação 1 (o derretimento do cubo de gelo): imagine um cubo de gelo e considere como ele pode derreter nas próximas duas horas enquanto você joga algumas rodadas de pôquer com os amigos. Tente vislumbrar o formato da poça d’água resultante.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 10,
+          "mark": "italic"
+        },
+        {
+          "start": 12,
+          "end": 42,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Operação 2 (de onde veio a água?): Considere uma poça d’água no chão. Agora tente reconstruir mentalmente a forma do cubo que ela pode ter sido antes. Observe que a poça pode não necessariamente ter se originado a partir de um cubo de gelo."
+      "text": "Operação 2 (de onde veio a água?): Considere uma poça d’água no chão. Agora tente reconstruir mentalmente a forma do cubo que ela pode ter sido antes. Observe que a poça pode não necessariamente ter se originado a partir de um cubo de gelo.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 10,
+          "mark": "italic"
+        },
+        {
+          "start": 12,
+          "end": 32,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -161,7 +285,29 @@
     },
     {
       "type": "paragraph",
-      "text": "A diferença entre os dois processos reside no seguinte: se você possuir os modelos certos (e algum tempo disponível, além de nada melhor para fazer), poderá prever com grande precisão como o cubo de gelo derreterá — esse é um problema específico de engenharia isento de complexidade, mais fácil do que o problema envolvendo as bolas de bilhar. No entanto, você pode construir infinitos cubos de gelo possíveis a partir da poça d’água, se é que realmente houve um cubo de gelo ali. A primeira direção, do cubo de gelo à poça, é chamada de “processo forward” (para a frente). A segunda direção, o “processo backward” (para trás, inverso), é muito, muito mais complicada. O processo forward é geralmente usado na física e na engenharia; o processo backward em abordagens históricas não experimentais e não repetíveis."
+      "text": "A diferença entre os dois processos reside no seguinte: se você possuir os modelos certos (e algum tempo disponível, além de nada melhor para fazer), poderá prever com grande precisão como o cubo de gelo derreterá — esse é um problema específico de engenharia isento de complexidade, mais fácil do que o problema envolvendo as bolas de bilhar. No entanto, você pode construir infinitos cubos de gelo possíveis a partir da poça d’água, se é que realmente houve um cubo de gelo ali. A primeira direção, do cubo de gelo à poça, é chamada de “processo forward” (para a frente). A segunda direção, o “processo backward” (para trás, inverso), é muito, muito mais complicada. O processo forward é geralmente usado na física e na engenharia; o processo backward em abordagens históricas não experimentais e não repetíveis.",
+      "spans": [
+        {
+          "start": 548,
+          "end": 555,
+          "mark": "italic"
+        },
+        {
+          "start": 605,
+          "end": 613,
+          "mark": "italic"
+        },
+        {
+          "start": 680,
+          "end": 687,
+          "mark": "italic"
+        },
+        {
+          "start": 745,
+          "end": 753,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -169,11 +315,55 @@
     },
     {
       "type": "paragraph",
-      "text": "Agora aumentarei um pouquinho a complexidade do problema forward-backward, presumindo que há não linearidade. Tomemos o que é geralmente chamado de paradigma da “borboleta na Índia” da discussão da descoberta de Lorenz no capítulo anterior. Como vimos, um pequeno estímulo em um sistema complexo pode levar a resultados não aleatórios grandes, dependendo de condições muito especiais. Uma única borboleta batendo as asas em Nova Déli pode ser a causa certa de um furacão na Carolina do Norte, apesar de o furacão só surgir dois anos depois. Contudo, dada a observação de um furacão na Carolina do Norte, é questionável que se possa decifrar as causas com qualquer precisão: existem bilhões de bilhões de coisas pequenas como borboletas batendo asas em Timbuktu ou cachorros selvagens espirrando na Austrália que poderiam ter causado o furacão. O processo da borboleta ao furacão é muito mais simples do que o processo reverso do furacão até a borboleta em potencial."
+      "text": "Agora aumentarei um pouquinho a complexidade do problema forward-backward, presumindo que há não linearidade. Tomemos o que é geralmente chamado de paradigma da “borboleta na Índia” da discussão da descoberta de Lorenz no capítulo anterior. Como vimos, um pequeno estímulo em um sistema complexo pode levar a resultados não aleatórios grandes, dependendo de condições muito especiais. Uma única borboleta batendo as asas em Nova Déli pode ser a causa certa de um furacão na Carolina do Norte, apesar de o furacão só surgir dois anos depois. Contudo, dada a observação de um furacão na Carolina do Norte, é questionável que se possa decifrar as causas com qualquer precisão: existem bilhões de bilhões de coisas pequenas como borboletas batendo asas em Timbuktu ou cachorros selvagens espirrando na Austrália que poderiam ter causado o furacão. O processo da borboleta ao furacão é muito mais simples do que o processo reverso do furacão até a borboleta em potencial.",
+      "spans": [
+        {
+          "start": 57,
+          "end": 73,
+          "mark": "italic"
+        },
+        {
+          "start": 445,
+          "end": 450,
+          "mark": "italic"
+        },
+        {
+          "start": 550,
+          "end": 602,
+          "mark": "italic"
+        },
+        {
+          "start": 926,
+          "end": 928,
+          "mark": "italic"
+        },
+        {
+          "start": 937,
+          "end": 940,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Na cultura geral, a confusão entre os dois processos é desastrosamente difundida. Essa metáfora da “borboleta na Índia” enganou pelo menos um cineasta. Por exemplo, Happenstance (também conhecido como O bater das asas de uma borboleta), filme falado em francês dirigido por um certo Laurent Firode, visava encorajar as pessoas a se concentrarem nas pequenas coisas que podem mudar a direção de suas vidas. Ei, já que um evento pequeno (uma pétala caindo no chão e chamando sua atenção) pode levar você a escolher uma pessoa e não outra como companheira para toda a vida, você deveria se concentrar nesses detalhes muito pequenos. Nem o cineasta nem os críticos perceberam que estavam lidando com o processo backward — existem trilhões dessas pequenas coisas no decorrer de um único dia, e examinar todas elas está além de nosso alcance."
+      "text": "Na cultura geral, a confusão entre os dois processos é desastrosamente difundida. Essa metáfora da “borboleta na Índia” enganou pelo menos um cineasta. Por exemplo, Happenstance (também conhecido como O bater das asas de uma borboleta), filme falado em francês dirigido por um certo Laurent Firode, visava encorajar as pessoas a se concentrarem nas pequenas coisas que podem mudar a direção de suas vidas. Ei, já que um evento pequeno (uma pétala caindo no chão e chamando sua atenção) pode levar você a escolher uma pessoa e não outra como companheira para toda a vida, você deveria se concentrar nesses detalhes muito pequenos. Nem o cineasta nem os críticos perceberam que estavam lidando com o processo backward — existem trilhões dessas pequenas coisas no decorrer de um único dia, e examinar todas elas está além de nosso alcance.",
+      "spans": [
+        {
+          "start": 165,
+          "end": 177,
+          "mark": "italic"
+        },
+        {
+          "start": 201,
+          "end": 234,
+          "mark": "italic"
+        },
+        {
+          "start": 707,
+          "end": 715,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -185,7 +375,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Isso me leva a um problema maior com o trabalho dos historiadores. Colocarei o problema fundamental da prática da seguinte maneira: enquanto, teoricamente, a aleatoriedade é uma propriedade intrínseca, na prática a aleatoriedade é informação incompleta, o que chamo de opacidade no Capítulo 1."
+      "text": "Isso me leva a um problema maior com o trabalho dos historiadores. Colocarei o problema fundamental da prática da seguinte maneira: enquanto, teoricamente, a aleatoriedade é uma propriedade intrínseca, na prática a aleatoriedade é informação incompleta, o que chamo de opacidade no Capítulo 1.",
+      "spans": [
+        {
+          "start": 231,
+          "end": 252,
+          "mark": "italic"
+        },
+        {
+          "start": 269,
+          "end": 278,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -221,19 +423,59 @@
     },
     {
       "type": "paragraph",
-      "text": "O que me traz novamente a Menodoto e ao tratamento do problema do peru e como não ser um trouxa em relação ao passado. A abordagem usada pelo médico empírico em relação ao problema da indução foi saber história sem teorizar a partir dela. Aprenda a ler história, pegue todo o conhecimento que puder, não esnobe a anedota, mas não crie nenhuma ligação causal, não tente fazer engenharia reversa demais — mas, se fizer, não faça grandes alegações científicas. Lembre que os céticos empíricos tinham respeito pelo costume: utilizavam-no como um padrão, uma base para a ação, e para nada mais além disso. Eles chamavam essa abordagem limpa do passado de epilogismo.*"
+      "text": "O que me traz novamente a Menodoto e ao tratamento do problema do peru e como não ser um trouxa em relação ao passado. A abordagem usada pelo médico empírico em relação ao problema da indução foi saber história sem teorizar a partir dela. Aprenda a ler história, pegue todo o conhecimento que puder, não esnobe a anedota, mas não crie nenhuma ligação causal, não tente fazer engenharia reversa demais — mas, se fizer, não faça grandes alegações científicas. Lembre que os céticos empíricos tinham respeito pelo costume: utilizavam-no como um padrão, uma base para a ação, e para nada mais além disso. Eles chamavam essa abordagem limpa do passado de epilogismo.",
+      "spans": [
+        {
+          "start": 196,
+          "end": 201,
+          "mark": "italic"
+        },
+        {
+          "start": 650,
+          "end": 660,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 661,
+          "id": "ast1b",
+          "marker": "1"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Mas a maioria dos historiadores tem outra opinião. Considere a introspecção representativa O que é história?, de Edward Hallett Carr. Você irá encontrá-lo perseguindo explicitamente a causação como um aspecto central de seu trabalho. Você pode ir mais alto: Herodotus, tido como o pai do assunto, definiu seu propósito na abertura de sua obra:"
+      "text": "Mas a maioria dos historiadores tem outra opinião. Considere a introspecção representativa O que é história?, de Edward Hallett Carr. Você irá encontrá-lo perseguindo explicitamente a causação como um aspecto central de seu trabalho. Você pode ir mais alto: Herodotus, tido como o pai do assunto, definiu seu propósito na abertura de sua obra:",
+      "spans": [
+        {
+          "start": 91,
+          "end": 108,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "quote",
-      "text": "Para preservar uma memória dos feitos dos gregos e dos bárbaros, “e em particular, além de tudo mais, para atribuir uma causa [grifo meu] para lutarem entre si”."
+      "text": "Para preservar uma memória dos feitos dos gregos e dos bárbaros, “e em particular, além de tudo mais, para atribuir uma causa [grifo meu] para lutarem entre si”.",
+      "spans": [
+        {
+          "start": 120,
+          "end": 125,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Vê-se o mesmo com todos os teóricos da história, seja Ibn Khaldoun, Marx ou Hegel. Quanto mais tentamos transformar a história em qualquer coisa que não uma enumeração de relatos a ser desfrutada com o mínimo de teorização, mais temos problemas. Somos tão afligidos assim pela falácia narrativa?**"
+      "text": "Vê-se o mesmo com todos os teóricos da história, seja Ibn Khaldoun, Marx ou Hegel. Quanto mais tentamos transformar a história em qualquer coisa que não uma enumeração de relatos a ser desfrutada com o mínimo de teorização, mais temos problemas. Somos tão afligidos assim pela falácia narrativa?",
+      "fnRefs": [
+        {
+          "offset": 295,
+          "id": "ast2b",
+          "marker": "2"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -241,23 +483,40 @@
     },
     {
       "type": "paragraph",
-      "text": "Assim como Popper atacou os historicistas por fazerem alegações sobre o futuro, acabo de apresentar as fraquezas da abordagem histórica no processo de conhecer o próprio passado."
+      "text": "Assim como Popper atacou os historicistas por fazerem alegações sobre o futuro, acabo de apresentar as fraquezas da abordagem histórica no processo de conhecer o próprio passado.",
+      "spans": [
+        {
+          "start": 170,
+          "end": 177,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
       "text": "Depois dessa discussão sobre cegueira quanto ao futuro (e quanto ao passado), vejamos o que se pode fazer a respeito. Notavelmente, existem medidas extremamente práticas que podemos tomar. Isso é o que exploraremos a seguir."
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "ast1b",
+      "marker": "1",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Yogi Berra poderia ter uma teoria do epilogismo com o ditado: “Você pode observar muita coisa apenas olhando.”"
+        }
+      ]
     },
     {
-      "type": "heading",
-      "text": "Notas do capítulo"
-    },
-    {
-      "type": "paragraph",
-      "text": "* Yogi Berra poderia ter uma teoria do epilogismo com o ditado: “Você pode observar muita coisa apenas olhando.”"
-    },
-    {
-      "type": "paragraph",
-      "text": "** Seria uma boa ideia resistir a analogias ingênuas quando se olha para o passado. Muitas pessoas compararam os Estados Unidos de hoje à Roma antiga, tanto do ponto de vista militar (a destruição de Cartago foi frequentemente citada como incentivo para a destruição de regimes inimigos) quanto do social (os avisos banais e intermináveis de declínio e queda iminentes). Infelizmente, precisamos ser extremamente cuidadosos ao transpor conhecimento de um ambiente simples que está mais próximo do tipo 1, como o que tínhamos na Antiguidade, para o sistema complexo de tipo 2 de hoje, com redes intrincadas de ligações causais. Outro erro é elaborar conclusões causais a partir da ausência de guerra nuclear, já que, citando o argumento de Casanova do Capítulo 8, eu repetiria que não estaríamos aqui caso uma guerra nuclear tivesse ocorrido, e não é uma boa ideia para nós derivarmos uma “causa” quando nossa sobrevivência está condicionada a essa causa."
+      "id": "ast2b",
+      "marker": "2",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Seria uma boa ideia resistir a analogias ingênuas quando se olha para o passado. Muitas pessoas compararam os Estados Unidos de hoje à Roma antiga, tanto do ponto de vista militar (a destruição de Cartago foi frequentemente citada como incentivo para a destruição de regimes inimigos) quanto do social (os avisos banais e intermináveis de declínio e queda iminentes). Infelizmente, precisamos ser extremamente cuidadosos ao transpor conhecimento de um ambiente simples que está mais próximo do tipo 1, como o que tínhamos na Antiguidade, para o sistema complexo de tipo 2 de hoje, com redes intrincadas de ligações causais. Outro erro é elaborar conclusões causais a partir da ausência de guerra nuclear, já que, citando o argumento de Casanova do Capítulo 8, eu repetiria que não estaríamos aqui caso uma guerra nuclear tivesse ocorrido, e não é uma boa ideia para nós derivarmos uma “causa” quando nossa sobrevivência está condicionada a essa causa."
+        }
+      ]
     }
   ]
 }

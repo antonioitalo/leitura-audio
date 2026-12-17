@@ -4,11 +4,16 @@
   "number": 19,
   "title": "Meio a meio, ou como ficar quite com o Cisne Negro",
   "part": "Parte IV: Fim",
-  "wordCount": 1179,
+  "wordCount": 1166,
   "readingMinutes": 5,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "A outra metade",
+        "Lembre-se de Apelles",
+        "Quando perder um trem pode ser doloroso"
+      ],
       "text": "A outra metade — Lembre-se de Apelles — Quando perder um trem pode ser doloroso"
     },
     {
@@ -17,7 +22,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Metade do tempo sou hipercético; na outra metade, defendo certezas e posso ser intransigente em relação a elas, com uma atitude muito obstinada. Obviamente, sou hipercético onde outros, especialmente os que chamo de bildungsphilisters, são crédulos, e sou crédulo onde outros parecem ser céticos. Sou cético em relação à confirmação — mas apenas quando os erros têm um preço alto —, mas não quanto à desconfirmação. Ter muitos dados não propicia a confirmação, mas uma única observação pode desconfirmar. Sou cético quando suspeito que haja aleatoriedade descontrolada e crédulo quando acredito que a aleatoriedade é moderada."
+      "text": "Metade do tempo sou hipercético; na outra metade, defendo certezas e posso ser intransigente em relação a elas, com uma atitude muito obstinada. Obviamente, sou hipercético onde outros, especialmente os que chamo de bildungsphilisters, são crédulos, e sou crédulo onde outros parecem ser céticos. Sou cético em relação à confirmação — mas apenas quando os erros têm um preço alto —, mas não quanto à desconfirmação. Ter muitos dados não propicia a confirmação, mas uma única observação pode desconfirmar. Sou cético quando suspeito que haja aleatoriedade descontrolada e crédulo quando acredito que a aleatoriedade é moderada.",
+      "spans": [
+        {
+          "start": 216,
+          "end": 234,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -65,19 +77,57 @@
     },
     {
       "type": "paragraph",
-      "text": "Esnobe seu destino. Ensinei-me a resistir à vontade de correr para chegar na hora. Isso pode parecer um conselho muito pequeno, mas ficou gravado. Ao recusar-me a correr para pegar trens senti o valor verdadeiro da elegância e da estética no comportamento, uma sensação de estar no controle do meu tempo, de minha agenda e de minha vida. Perder um trem só é doloroso se você correr para pegá-lo! Da mesma forma, não estar de acordo com a ideia de sucesso que as pessoas esperam de você só é doloroso se for isso que estiver procurando."
+      "text": "Esnobe seu destino. Ensinei-me a resistir à vontade de correr para chegar na hora. Isso pode parecer um conselho muito pequeno, mas ficou gravado. Ao recusar-me a correr para pegar trens senti o valor verdadeiro da elegância e da estética no comportamento, uma sensação de estar no controle do meu tempo, de minha agenda e de minha vida. Perder um trem só é doloroso se você correr para pegá-lo! Da mesma forma, não estar de acordo com a ideia de sucesso que as pessoas esperam de você só é doloroso se for isso que estiver procurando.",
+      "spans": [
+        {
+          "start": 215,
+          "end": 224,
+          "mark": "italic"
+        },
+        {
+          "start": 338,
+          "end": 395,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Você está acima da competição e da hierarquia social, e não fora delas, se fizer isso por escolha própria."
+      "text": "Você está acima da competição e da hierarquia social, e não fora delas, se fizer isso por escolha própria.",
+      "spans": [
+        {
+          "start": 10,
+          "end": 15,
+          "mark": "italic"
+        },
+        {
+          "start": 60,
+          "end": 64,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Abandonar uma posição bem-remunerada, se for sua decisão, parecerá uma recompensa melhor do que a utilidade do dinheiro envolvido (pode parecer loucura, mas tentei fazer isso, e funciona). Esse é o primeiro passo rumo ao estóico que manda o destino às favas. Você tem muito mais controle sobre a própria vida se decidir seu critério por conta própria."
+      "text": "Abandonar uma posição bem-remunerada, se for sua decisão, parecerá uma recompensa melhor do que a utilidade do dinheiro envolvido (pode parecer loucura, mas tentei fazer isso, e funciona). Esse é o primeiro passo rumo ao estóico que manda o destino às favas. Você tem muito mais controle sobre a própria vida se decidir seu critério por conta própria.",
+      "spans": [
+        {
+          "start": 45,
+          "end": 48,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "A Mãe Natureza deu-nos alguns mecanismos de defesa: como na fábula de Esopo, um deles é a capacidade de considerar que as uvas que não podemos alcançar (ou não alcançamos) estão azedas. Mas um desdém e uma rejeição prévia agressivamente estoica das uvas é ainda mais gratificante. Seja agressivo; seja aquele que renuncia, se tiver coragem."
+      "text": "A Mãe Natureza deu-nos alguns mecanismos de defesa: como na fábula de Esopo, um deles é a capacidade de considerar que as uvas que não podemos alcançar (ou não alcançamos) estão azedas. Mas um desdém e uma rejeição prévia agressivamente estoica das uvas é ainda mais gratificante. Seja agressivo; seja aquele que renuncia, se tiver coragem.",
+      "spans": [
+        {
+          "start": 215,
+          "end": 221,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -85,7 +135,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Em termos de Cisne Negro, isso significa que você é exposto ao improvável somente se permitir que ele o controle. Você sempre pode controlar o que você faz; portanto, faça disso seu objetivo."
+      "text": "Em termos de Cisne Negro, isso significa que você é exposto ao improvável somente se permitir que ele o controle. Você sempre pode controlar o que você faz; portanto, faça disso seu objetivo.",
+      "spans": [
+        {
+          "start": 147,
+          "end": 151,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -103,5 +160,6 @@
       "type": "paragraph",
       "text": "Imagine uma partícula de poeira ao lado de um planeta bilhões de vezes o tamanho da Terra. A partícula de poeira representa a probabilidade a favor de seu nascimento; o planeta gigantesco seria a probabilidade contra. Portanto, deixe de se preocupar com coisas pequenas. Não seja como o ingrato que ganhou um castelo de presente e preocupou-se com o mofo no banheiro. Pare de olhar os dentes do cavalo que ganhou de presente — lembre-se de que você é um Cisne Negro. E obrigado por ler meu livro."
     }
-  ]
+  ],
+  "footnotes": []
 }

@@ -4,16 +4,28 @@
   "number": 2,
   "title": "O Cisne Negro de Yevgenia",
   "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
-  "wordCount": 897,
+  "wordCount": 872,
   "readingMinutes": 4,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "Óculos cor-de-rosa e sucesso",
+        "Como Yevgenia deixa de casar com filósofos",
+        "Eu disse a você"
+      ],
       "text": "Óculos cor-de-rosa e sucesso — Como Yevgenia deixa de casar com filósofos — Eu disse a você"
     },
     {
       "type": "paragraph",
-      "text": "Há cinco anos, Yevgenia Nikolayevna Krasnova era uma romancista obscura e ainda não publicada, com um passado incomum. Ela era uma neurocientista interessada em filosofia (seus três primeiros maridos eram filósofos) e colocou em sua teimosa cabeça franco-russa que expressaria suas pesquisas e ideias em formato literário. Adornava as teorias como histórias e as misturava com toda sorte de comentários autobiográficos. Ela evitava as prevaricações jornalísticas da não ficção narrativa contemporânea (“Em uma manhã clara de abril, John Smith deixou sua casa...”). Diálogos em línguas estrangeiras eram sempre escritos no idioma original, com traduções inseridas como legendas de filmes. Yevgenia recusava-se a traduzir para um inglês ruim conversas que tinham acontecido em um italiano ruim.*"
+      "text": "Há cinco anos, Yevgenia Nikolayevna Krasnova era uma romancista obscura e ainda não publicada, com um passado incomum. Ela era uma neurocientista interessada em filosofia (seus três primeiros maridos eram filósofos) e colocou em sua teimosa cabeça franco-russa que expressaria suas pesquisas e ideias em formato literário. Adornava as teorias como histórias e as misturava com toda sorte de comentários autobiográficos. Ela evitava as prevaricações jornalísticas da não ficção narrativa contemporânea (“Em uma manhã clara de abril, John Smith deixou sua casa...”). Diálogos em línguas estrangeiras eram sempre escritos no idioma original, com traduções inseridas como legendas de filmes. Yevgenia recusava-se a traduzir para um inglês ruim conversas que tinham acontecido em um italiano ruim.",
+      "fnRefs": [
+        {
+          "offset": 792,
+          "id": "ast1b",
+          "marker": "1"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -25,11 +37,30 @@
     },
     {
       "type": "paragraph",
-      "text": "Cinco anos antes, ela participara de uma oficina de redação famosa e saíra de lá nauseada. “Escrever bem” parecia significar obedecer a regras arbitrárias que haviam se tornado dogmas, com o reforço confirmatório do que chamamos de “experiência”. Os escritores que conheceu estavam aprendendo a melhorar incorporando o que era considerado sucesso: todos tentavam imitar histórias que tinham aparecido em edições antigas do The New Yorker — sem perceber que boa parte do que é novo, por definição, não pode ser moldado a partir de edições antigas do The New Yorker. Para Yevgenia, até mesmo a ideia de um “conto” era um conceito baseado em imitações. O instrutor da oficina, gentil mas de discurso firme, disse a ela que seu caso era completamente sem esperança."
+      "text": "Cinco anos antes, ela participara de uma oficina de redação famosa e saíra de lá nauseada. “Escrever bem” parecia significar obedecer a regras arbitrárias que haviam se tornado dogmas, com o reforço confirmatório do que chamamos de “experiência”. Os escritores que conheceu estavam aprendendo a melhorar incorporando o que era considerado sucesso: todos tentavam imitar histórias que tinham aparecido em edições antigas do The New Yorker — sem perceber que boa parte do que é novo, por definição, não pode ser moldado a partir de edições antigas do The New Yorker. Para Yevgenia, até mesmo a ideia de um “conto” era um conceito baseado em imitações. O instrutor da oficina, gentil mas de discurso firme, disse a ela que seu caso era completamente sem esperança.",
+      "spans": [
+        {
+          "start": 423,
+          "end": 437,
+          "mark": "italic"
+        },
+        {
+          "start": 549,
+          "end": 563,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Yevgenia acabou colocando o manuscrito completo de seu principal livro, A Story of Recursion, na Web. Ali, encontrou um pequeno público, que incluía o perspicaz proprietário de uma pequena e desconhecida editora, que usava óculos de armação cor-de-rosa e falava um russo primitivo (convencido de que era fluente). E ofereceu publicá-la e concordou com a condição de manter o texto completamente integral. E ofereceu uma fração do valor-padrão pago pelos direitos autorais em retribuição à restrição editorial — tinha muito pouco a perder. Yevgenia aceitou, uma vez que não tinha escolha."
+      "text": "Yevgenia acabou colocando o manuscrito completo de seu principal livro, A Story of Recursion, na Web. Ali, encontrou um pequeno público, que incluía o perspicaz proprietário de uma pequena e desconhecida editora, que usava óculos de armação cor-de-rosa e falava um russo primitivo (convencido de que era fluente). E ofereceu publicá-la e concordou com a condição de manter o texto completamente integral. E ofereceu uma fração do valor-padrão pago pelos direitos autorais em retribuição à restrição editorial — tinha muito pouco a perder. Yevgenia aceitou, uma vez que não tinha escolha.",
+      "spans": [
+        {
+          "start": 72,
+          "end": 92,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -46,14 +77,18 @@
     {
       "type": "paragraph",
       "text": "O livro de Yevgenia é um Cisne Negro."
-    },
+    }
+  ],
+  "footnotes": [
     {
-      "type": "heading",
-      "text": "Notas do capítulo"
-    },
-    {
-      "type": "paragraph",
-      "text": "* Seu terceiro marido era um filósofo italiano."
+      "id": "ast1b",
+      "marker": "1",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Seu terceiro marido era um filósofo italiano."
+        }
+      ]
     }
   ]
 }

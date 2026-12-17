@@ -4,8 +4,8 @@
   "number": 0,
   "title": "Sobre a plumagem dos pássaros",
   "part": "Prólogo",
-  "wordCount": 4962,
-  "readingMinutes": 23,
+  "wordCount": 4665,
+  "readingMinutes": 21,
   "blocks": [
     {
       "type": "heading",
@@ -13,7 +13,21 @@
     },
     {
       "type": "paragraph",
-      "text": "Antes da descoberta da Austrália, as pessoas do Antigo Mundo estavam convencidas de que todos os cisnes eram brancos. Esta era uma crença inquestionável por ser absolutamente confirmada por evidências empíricas. Deparar-se com o primeiro cisne negro pode ter sido uma surpresa interessante para alguns ornitólogos (e outras pessoas extremamente preocupadas com a coloração dos pássaros), mas não é aí que está a importância dessa história. Ela simplesmente ilustra uma limitação severa no aprendizado por meio de observações ou experiências e a fragilidade de nosso conhecimento. Uma única observação pode invalidar uma afirmação originada pela existência de milhões de cisnes brancos. Tudo que se precisa é de um único pássaro negro (que também, pelo que sei, é muito feio).*"
+      "text": "Antes da descoberta da Austrália, as pessoas do Antigo Mundo estavam convencidas de que todos os cisnes eram brancos. Esta era uma crença inquestionável por ser absolutamente confirmada por evidências empíricas. Deparar-se com o primeiro cisne negro pode ter sido uma surpresa interessante para alguns ornitólogos (e outras pessoas extremamente preocupadas com a coloração dos pássaros), mas não é aí que está a importância dessa história. Ela simplesmente ilustra uma limitação severa no aprendizado por meio de observações ou experiências e a fragilidade de nosso conhecimento. Uma única observação pode invalidar uma afirmação originada pela existência de milhões de cisnes brancos. Tudo que se precisa é de um único pássaro negro (que também, pelo que sei, é muito feio).",
+      "spans": [
+        {
+          "start": 88,
+          "end": 93,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 775,
+          "id": "ast1b",
+          "marker": "1"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -21,11 +35,42 @@
     },
     {
       "type": "paragraph",
-      "text": "Primeiro, o Cisne Negro é um Outlier,¹ pois está fora do âmbito das expectativas comuns, já que nada no passado pode apontar convincentemente para a sua possibilidade. Segundo, ele exerce um impacto extremo. Terceiro, apesar de ser um outlier, a natureza humana faz com que desenvolvamos explicações para sua ocorrência após o evento, tornando-o explicável e previsível."
+      "text": "Primeiro, o Cisne Negro é um Outlier, pois está fora do âmbito das expectativas comuns, já que nada no passado pode apontar convincentemente para a sua possibilidade. Segundo, ele exerce um impacto extremo. Terceiro, apesar de ser um outlier, a natureza humana faz com que desenvolvamos explicações para sua ocorrência após o evento, tornando-o explicável e previsível.",
+      "spans": [
+        {
+          "start": 29,
+          "end": 36,
+          "mark": "italic"
+        },
+        {
+          "start": 234,
+          "end": 242,
+          "mark": "italic"
+        },
+        {
+          "start": 319,
+          "end": 323,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 37,
+          "id": "nota1b",
+          "marker": "2"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Paro agora para resumir o terceto: raridade, impacto extremo e previsibilidade retrospectiva (mas não prospectiva).** Um pequeno número de Cisnes Negros explica quase tudo no mundo, do sucesso de ideias e de religiões às dinâmicas de eventos históricos e a elementos de nossas vidas pessoais. Desde que deixamos o Plistoceno, há cerca de dez milênios, o efeito dos Cisnes Negros vem aumentando. A aceleração começou durante a Revolução Industrial, quando o mundo começou a se tornar mais complicado, enquanto eventos comuns, aqueles que estudamos, discutimos e tentamos prever por meio da leitura de jornais, tornaram-se cada vez menos importantes."
+      "text": "Paro agora para resumir o terceto: raridade, impacto extremo e previsibilidade retrospectiva (mas não prospectiva). Um pequeno número de Cisnes Negros explica quase tudo no mundo, do sucesso de ideias e de religiões às dinâmicas de eventos históricos e a elementos de nossas vidas pessoais. Desde que deixamos o Plistoceno, há cerca de dez milênios, o efeito dos Cisnes Negros vem aumentando. A aceleração começou durante a Revolução Industrial, quando o mundo começou a se tornar mais complicado, enquanto eventos comuns, aqueles que estudamos, discutimos e tentamos prever por meio da leitura de jornais, tornaram-se cada vez menos importantes.",
+      "fnRefs": [
+        {
+          "offset": 115,
+          "id": "ast2b",
+          "marker": "3"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -33,11 +78,30 @@
     },
     {
       "type": "paragraph",
-      "text": "Tal combinação de baixa previsibilidade e grande impacto transforma o Cisne Negro em um grande quebra-cabeça — mas isso ainda não é o foco principal deste livro. Acrescente a esse fenômeno o fato de que tendemos a agir como se ele não existisse! Não estou me referindo apenas a você, seu primo Joey e a mim, e sim a quase todos os “cientistas sociais” que, por mais de um século, operaram sob a crença falsa de que as ferramentas deles poderiam medir a incerteza. Afirmo isso porque as aplicações das ciências da incerteza a problemas do mundo real tiveram efeitos ridículos. Tive o privilégio de testemunhar isso nas finanças e na economia. Pergunte ao gerente de sua carteira de títulos como ele definiria “risco”, e são grandes as chances de que ele forneça a você uma medida que exclui a possibilidade do Cisne Negro — ou seja, algo que não tem mais valor preditivo do que a astrologia para avaliar os riscos totais (veremos como eles enfeitam a fraude intelectual com matemática). Esse problema é endêmico em questões sociais."
+      "text": "Tal combinação de baixa previsibilidade e grande impacto transforma o Cisne Negro em um grande quebra-cabeça — mas isso ainda não é o foco principal deste livro. Acrescente a esse fenômeno o fato de que tendemos a agir como se ele não existisse! Não estou me referindo apenas a você, seu primo Joey e a mim, e sim a quase todos os “cientistas sociais” que, por mais de um século, operaram sob a crença falsa de que as ferramentas deles poderiam medir a incerteza. Afirmo isso porque as aplicações das ciências da incerteza a problemas do mundo real tiveram efeitos ridículos. Tive o privilégio de testemunhar isso nas finanças e na economia. Pergunte ao gerente de sua carteira de títulos como ele definiria “risco”, e são grandes as chances de que ele forneça a você uma medida que exclui a possibilidade do Cisne Negro — ou seja, algo que não tem mais valor preditivo do que a astrologia para avaliar os riscos totais (veremos como eles enfeitam a fraude intelectual com matemática). Esse problema é endêmico em questões sociais.",
+      "spans": [
+        {
+          "start": 772,
+          "end": 778,
+          "mark": "italic"
+        },
+        {
+          "start": 783,
+          "end": 789,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "A ideia central deste livro é abordar nossa cegueira em relação à aleatoriedade, particularmente os grandes desvios: por que motivo nós, cientistas ou não, figurões ou caras comuns, tendemos a ver os centavos em vez dos dólares? Por que continuamos a nos concentrar nas minúcias e não nos eventos significativamente grandes que são possíveis, apesar das provas óbvias de sua influência gigantesca? E se você acompanhar meu argumento, por que motivo ler jornais, na verdade, reduz seu conhecimento sobre o mundo?"
+      "text": "A ideia central deste livro é abordar nossa cegueira em relação à aleatoriedade, particularmente os grandes desvios: por que motivo nós, cientistas ou não, figurões ou caras comuns, tendemos a ver os centavos em vez dos dólares? Por que continuamos a nos concentrar nas minúcias e não nos eventos significativamente grandes que são possíveis, apesar das provas óbvias de sua influência gigantesca? E se você acompanhar meu argumento, por que motivo ler jornais, na verdade, reduz seu conhecimento sobre o mundo?",
+      "spans": [
+        {
+          "start": 474,
+          "end": 479,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -49,11 +113,30 @@
     },
     {
       "type": "paragraph",
-      "text": "A lógica do Cisne Negro torna o que você não sabe mais relevante do que aquilo que você sabe. Leve em consideração que muitos Cisnes Negros podem ser causados ou exacerbados por serem inesperados."
+      "text": "A lógica do Cisne Negro torna o que você não sabe mais relevante do que aquilo que você sabe. Leve em consideração que muitos Cisnes Negros podem ser causados ou exacerbados por serem inesperados.",
+      "spans": [
+        {
+          "start": 30,
+          "end": 49,
+          "mark": "italic"
+        },
+        {
+          "start": 174,
+          "end": 195,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Pense no ataque terrorista de 11 de setembro de 2001: se o risco fosse razoavelmente concebível no dia 10 de setembro, ele não teria acontecido. Se tal possibilidade fosse considerada digna de atenção, caças teriam voado em torno das torres gêmeas, os aviões teriam portas trancadas e à prova de balas e o ataque não teria acontecido, ponto final. Alguma outra coisa poderia ter acontecido. Que coisa? Não sei."
+      "text": "Pense no ataque terrorista de 11 de setembro de 2001: se o risco fosse razoavelmente concebível no dia 10 de setembro, ele não teria acontecido. Se tal possibilidade fosse considerada digna de atenção, caças teriam voado em torno das torres gêmeas, os aviões teriam portas trancadas e à prova de balas e o ataque não teria acontecido, ponto final. Alguma outra coisa poderia ter acontecido. Que coisa? Não sei.",
+      "spans": [
+        {
+          "start": 85,
+          "end": 95,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -73,7 +156,19 @@
     },
     {
       "type": "paragraph",
-      "text": "A incapacidade de se prever outliers implica na incapacidade de se prever o curso da história, dada a participação de tais eventos na dinâmica dos acontecimentos."
+      "text": "A incapacidade de se prever outliers implica na incapacidade de se prever o curso da história, dada a participação de tais eventos na dinâmica dos acontecimentos.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 27,
+          "mark": "italic"
+        },
+        {
+          "start": 37,
+          "end": 93,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -101,11 +196,32 @@
     },
     {
       "type": "paragraph",
-      "text": "Nós não aprendemos espontaneamente que não aprendemos que não aprendemos. O problema está na estrutura de nossas mentes: não aprendemos leis, mas fatos, somente fatos. Não parecemos bons em assimilar metaleis (como a lei que diz que temos uma tendência a não aprender regras). Desdenhamos do abstrato; desdenhamos dele com fervor."
+      "text": "Nós não aprendemos espontaneamente que não aprendemos que não aprendemos. O problema está na estrutura de nossas mentes: não aprendemos leis, mas fatos, somente fatos. Não parecemos bons em assimilar metaleis (como a lei que diz que temos uma tendência a não aprender regras). Desdenhamos do abstrato; desdenhamos dele com fervor.",
+      "spans": [
+        {
+          "start": 39,
+          "end": 72,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Por quê? Torna-se necessário aqui, sendo meu propósito no restante do livro colocar a sabedoria convencional de ponta-cabeça e demonstrar o quão inaplicável ela é ao nosso ambiente moderno, complexo e cada vez mais recursivo.***"
+      "text": "Por quê? Torna-se necessário aqui, sendo meu propósito no restante do livro colocar a sabedoria convencional de ponta-cabeça e demonstrar o quão inaplicável ela é ao nosso ambiente moderno, complexo e cada vez mais recursivo.",
+      "spans": [
+        {
+          "start": 215,
+          "end": 224,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 225,
+          "id": "ast3b",
+          "marker": "4"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -117,7 +233,19 @@
     },
     {
       "type": "paragraph",
-      "text": "É muito triste pensar sobre as pessoas que foram maltratadas pela história. Houve os poètes maudits, como Edgar Allan Poe e Arthur Rimbaud, desprezados pela sociedade e, mais tarde, adorados e servidos à força para as crianças nas escolas. (Até existem escolas batizadas em homenagem a pessoas que abandonaram a escola.) Infelizmente, o reconhecimento veio um pouco tarde demais para gerar no poeta uma descarga prazerosa de serotonina ou para melhorar sua vida romântica na Terra. Mas existem heróis ainda mais maltratados — a tristíssima categoria daqueles que não sabemos que foram heróis, que salvaram nossas vidas, que nos ajudaram a evitar desastres. Eles partiram sem deixar rastro, nem mesmo souberam que estavam fazendo uma contribuição. Lembramos os mártires que morreram por uma causa que conhecíamos, nunca os não menos efetivos em suas contribuições, mas de cujas causas nunca tomamos conhecimento — precisamente por terem sido bem-sucedidos. Nossa ingratidão em relação aos poètes maudits dissipa-se completamente diante de outro tipo de ingratidão, que é de uma espécie muito mais perversa: a sensação de inutilidade por parte do herói silencioso. Ilustrarei a ideia com o seguinte experimento mental."
+      "text": "É muito triste pensar sobre as pessoas que foram maltratadas pela história. Houve os poètes maudits, como Edgar Allan Poe e Arthur Rimbaud, desprezados pela sociedade e, mais tarde, adorados e servidos à força para as crianças nas escolas. (Até existem escolas batizadas em homenagem a pessoas que abandonaram a escola.) Infelizmente, o reconhecimento veio um pouco tarde demais para gerar no poeta uma descarga prazerosa de serotonina ou para melhorar sua vida romântica na Terra. Mas existem heróis ainda mais maltratados — a tristíssima categoria daqueles que não sabemos que foram heróis, que salvaram nossas vidas, que nos ajudaram a evitar desastres. Eles partiram sem deixar rastro, nem mesmo souberam que estavam fazendo uma contribuição. Lembramos os mártires que morreram por uma causa que conhecíamos, nunca os não menos efetivos em suas contribuições, mas de cujas causas nunca tomamos conhecimento — precisamente por terem sido bem-sucedidos. Nossa ingratidão em relação aos poètes maudits dissipa-se completamente diante de outro tipo de ingratidão, que é de uma espécie muito mais perversa: a sensação de inutilidade por parte do herói silencioso. Ilustrarei a ideia com o seguinte experimento mental.",
+      "spans": [
+        {
+          "start": 85,
+          "end": 99,
+          "mark": "italic"
+        },
+        {
+          "start": 988,
+          "end": 1002,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -125,11 +253,25 @@
     },
     {
       "type": "paragraph",
-      "text": "A pessoa que impôs que as cabines de comando fossem trancadas não ganha estátuas em sua homenagem em praças públicas, nem mesmo uma breve menção em seu obituário à contribuição que fez. “Joe Smith, que ajudou a evitar o desastre de 11 de Setembro, morreu de complicações decorrentes de uma doença no fígado.” Vendo o quanto a medida era supérflua e o quanto consumia recursos, o público, com grande ajuda dos pilotos das companhias aéreas, pode até derrubá-lo do cargo. Vox clamantis in deserto. Ele irá se aposentar deprimido, com uma grande sensação de fracasso, e morrerá com a impressão de não ter feito nada de útil. Eu gostaria de ir ao seu funeral, mas, leitor, não consigo encontrá-lo. E, ainda assim, o reconhecimento pode ser um grande estímulo. Acredite em mim, mesmo aqueles que alegam genuinamente que não acreditam em reconhecimento e que separam o trabalho dos frutos do trabalho sentem uma descarga prazerosa de serotonina quando são reconhecidos. Veja como o herói silencioso é recompensado: até seu próprio sistema hormonal conspirará para não lhe oferecer nenhuma recompensa."
+      "text": "A pessoa que impôs que as cabines de comando fossem trancadas não ganha estátuas em sua homenagem em praças públicas, nem mesmo uma breve menção em seu obituário à contribuição que fez. “Joe Smith, que ajudou a evitar o desastre de 11 de Setembro, morreu de complicações decorrentes de uma doença no fígado.” Vendo o quanto a medida era supérflua e o quanto consumia recursos, o público, com grande ajuda dos pilotos das companhias aéreas, pode até derrubá-lo do cargo. Vox clamantis in deserto. Ele irá se aposentar deprimido, com uma grande sensação de fracasso, e morrerá com a impressão de não ter feito nada de útil. Eu gostaria de ir ao seu funeral, mas, leitor, não consigo encontrá-lo. E, ainda assim, o reconhecimento pode ser um grande estímulo. Acredite em mim, mesmo aqueles que alegam genuinamente que não acreditam em reconhecimento e que separam o trabalho dos frutos do trabalho sentem uma descarga prazerosa de serotonina quando são reconhecidos. Veja como o herói silencioso é recompensado: até seu próprio sistema hormonal conspirará para não lhe oferecer nenhuma recompensa.",
+      "spans": [
+        {
+          "start": 470,
+          "end": 494,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Agora considere novamente os eventos de 11 de Setembro. Quem recebeu reconhecimento no rastro do que aconteceu? Aqueles que você viu na mídia e na televisão realizando atos heroicos e aqueles que você viu tentando passar a impressão de que estavam realizando atos heroicos. Essa última categoria inclui alguém como o presidente da Bolsa de Valores de Nova York, Richard Grasso, que “salvou a Bolsa de Valores” e recebeu um bônus gigantesco por sua contribuição (o equivalente a muitos milhares de salários médios). Tudo que ele precisou fazer foi estar presente para tocar o sino de abertura da sessão da Bolsa de Valores na televisão — a televisão que, veremos, é a portadora da injustiça e uma das principais causas da cegueira em relação aos Cisnes Negros."
+      "text": "Agora considere novamente os eventos de 11 de Setembro. Quem recebeu reconhecimento no rastro do que aconteceu? Aqueles que você viu na mídia e na televisão realizando atos heroicos e aqueles que você viu tentando passar a impressão de que estavam realizando atos heroicos. Essa última categoria inclui alguém como o presidente da Bolsa de Valores de Nova York, Richard Grasso, que “salvou a Bolsa de Valores” e recebeu um bônus gigantesco por sua contribuição (o equivalente a muitos milhares de salários médios). Tudo que ele precisou fazer foi estar presente para tocar o sino de abertura da sessão da Bolsa de Valores na televisão — a televisão que, veremos, é a portadora da injustiça e uma das principais causas da cegueira em relação aos Cisnes Negros.",
+      "spans": [
+        {
+          "start": 485,
+          "end": 493,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -145,11 +287,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Este é um livro sobre incerteza; para o autor, um evento raro equivale a incerteza. Essa declaração pode parecer forte — que precisamos estudar principalmente os eventos raros e extremos para que seja possível decifrar os eventos comuns —, mas esclareço-me a seguir. Existem duas formas possíveis de se abordar fenômenos. A primeira é excluir o extraordinário e concentrar-se no “normal”. O examinador deixa de lado as “peculiaridades” e estuda casos comuns. A segunda abordagem é considerar que para que se possa compreender um fenômeno é necessário levar em conta primeiro os extremos — especialmente se, como o Cisne Negro, eles carregarem um efeito cumulativo extraordinário."
+      "text": "Este é um livro sobre incerteza; para o autor, um evento raro equivale a incerteza. Essa declaração pode parecer forte — que precisamos estudar principalmente os eventos raros e extremos para que seja possível decifrar os eventos comuns —, mas esclareço-me a seguir. Existem duas formas possíveis de se abordar fenômenos. A primeira é excluir o extraordinário e concentrar-se no “normal”. O examinador deixa de lado as “peculiaridades” e estuda casos comuns. A segunda abordagem é considerar que para que se possa compreender um fenômeno é necessário levar em conta primeiro os extremos — especialmente se, como o Cisne Negro, eles carregarem um efeito cumulativo extraordinário.",
+      "spans": [
+        {
+          "start": 62,
+          "end": 70,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Eu não me importo particularmente com o comum. Se você quiser ter uma noção do temperamento, da ética e da elegância pessoal de um amigo, é necessário observá-lo sob as provações de circunstâncias severas e não sob o brilho rosado normal da vida cotidiana. É possível avaliar o perigo representado por um criminoso examinando-se apenas o que ele faz em um dia comum? Podemos compreender a saúde sem levarmos em consideração as doenças incontroláveis e as epidemias? Na verdade, o normal costuma ser irrelevante."
+      "text": "Eu não me importo particularmente com o comum. Se você quiser ter uma noção do temperamento, da ética e da elegância pessoal de um amigo, é necessário observá-lo sob as provações de circunstâncias severas e não sob o brilho rosado normal da vida cotidiana. É possível avaliar o perigo representado por um criminoso examinando-se apenas o que ele faz em um dia comum? Podemos compreender a saúde sem levarmos em consideração as doenças incontroláveis e as epidemias? Na verdade, o normal costuma ser irrelevante.",
+      "spans": [
+        {
+          "start": 360,
+          "end": 365,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -161,19 +317,57 @@
     },
     {
       "type": "paragraph",
-      "text": "No começo da revolta judaica no primeiro século de nossa era, boa parte da ira dos judeus foi gerada pela insistência dos romanos em colocar uma estátua de Calígula em seu templo em Jerusalém em troca da colocação de uma estátua do deus judeu Yahweh nos templos romanos. Os romanos não perceberam que o que os judeus (e os monoteístas levantinos subsequentes) queriam dizer por deus era abstrato, envolvia tudo e não tinha nada a ver com a representação antropomórfica e excessivamente humana que os romanos tinham em mente quando diziam deus. Criticamente, o deus judeu não se prestava a representações simbólicas. Da mesma forma, o que muitas pessoas rotulam e ao que atribuem valor como sendo “desconhecido”, “improvável” ou “incerto” não representa a mesma coisa para mim — não é uma categoria precisa do conhecimento, uma área nerdificada, e sim o oposto disso: é a ausência (e limitações) do conhecimento. É o contrário exato do conhecimento; dever-se-ia aprender a se evitar usar termos feitos para o conhecimento a fim de descrever seu oposto."
+      "text": "No começo da revolta judaica no primeiro século de nossa era, boa parte da ira dos judeus foi gerada pela insistência dos romanos em colocar uma estátua de Calígula em seu templo em Jerusalém em troca da colocação de uma estátua do deus judeu Yahweh nos templos romanos. Os romanos não perceberam que o que os judeus (e os monoteístas levantinos subsequentes) queriam dizer por deus era abstrato, envolvia tudo e não tinha nada a ver com a representação antropomórfica e excessivamente humana que os romanos tinham em mente quando diziam deus. Criticamente, o deus judeu não se prestava a representações simbólicas. Da mesma forma, o que muitas pessoas rotulam e ao que atribuem valor como sendo “desconhecido”, “improvável” ou “incerto” não representa a mesma coisa para mim — não é uma categoria precisa do conhecimento, uma área nerdificada, e sim o oposto disso: é a ausência (e limitações) do conhecimento. É o contrário exato do conhecimento; dever-se-ia aprender a se evitar usar termos feitos para o conhecimento a fim de descrever seu oposto.",
+      "spans": [
+        {
+          "start": 378,
+          "end": 382,
+          "mark": "italic"
+        },
+        {
+          "start": 538,
+          "end": 542,
+          "mark": "italic"
+        },
+        {
+          "start": 832,
+          "end": 843,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O que chamo de platonismo, em função das ideias (e da personalidade) do filósofo Platão, é nossa tendência a confundirmos o mapa com o território, a concentrarmo-nos em “formas” puras e bem definidas, sejam elas objetos, como triângulos, ou noções sociais, como utopias (sociedades construídas a partir de um plano do que “faz sentido”), até mesmo nacionalidades. Quando essas ideias e constructos concisos habitam nossas mentes, damos prioridade a eles em face de outros objetos menos elegantes, aqueles que possuem estruturas mais confusas e menos tratáveis (ideia que elaborarei progressivamente ao longo do livro)."
+      "text": "O que chamo de platonismo, em função das ideias (e da personalidade) do filósofo Platão, é nossa tendência a confundirmos o mapa com o território, a concentrarmo-nos em “formas” puras e bem definidas, sejam elas objetos, como triângulos, ou noções sociais, como utopias (sociedades construídas a partir de um plano do que “faz sentido”), até mesmo nacionalidades. Quando essas ideias e constructos concisos habitam nossas mentes, damos prioridade a eles em face de outros objetos menos elegantes, aqueles que possuem estruturas mais confusas e menos tratáveis (ideia que elaborarei progressivamente ao longo do livro).",
+      "spans": [
+        {
+          "start": 15,
+          "end": 25,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O platonismo é o que faz com que achemos que compreendemos mais do que realmente compreendemos. Mas isso não acontece em todas as partes. Não estou dizendo que formas platônicas não existam. Modelos e construções, os mapas intelectuais da realidade, não estão sempre errados; estão errados somente em algumas aplicações específicas. A dificuldade é que a) você não sabe de antemão (somente depois do ocorrido) onde o mapa estará errado e b) os erros podem ter consequências graves. Os modelos são como remédios potencialmente úteis que carregam efeitos colaterais aleatórios, porém muito graves."
+      "text": "O platonismo é o que faz com que achemos que compreendemos mais do que realmente compreendemos. Mas isso não acontece em todas as partes. Não estou dizendo que formas platônicas não existam. Modelos e construções, os mapas intelectuais da realidade, não estão sempre errados; estão errados somente em algumas aplicações específicas. A dificuldade é que a) você não sabe de antemão (somente depois do ocorrido) onde o mapa estará errado e b) os erros podem ter consequências graves. Os modelos são como remédios potencialmente úteis que carregam efeitos colaterais aleatórios, porém muito graves.",
+      "spans": [
+        {
+          "start": 410,
+          "end": 414,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "A dobra platônica é a fronteira explosiva onde a mente platônica entra em contato com a realidade confusa, onde o vão entre o que sabe e o que acha que sabe torna-se perigosamente amplo. É aqui que o Cisne Negro é gerado."
+      "text": "A dobra platônica é a fronteira explosiva onde a mente platônica entra em contato com a realidade confusa, onde o vão entre o que sabe e o que acha que sabe torna-se perigosamente amplo. É aqui que o Cisne Negro é gerado.",
+      "spans": [
+        {
+          "start": 2,
+          "end": 17,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -189,7 +383,34 @@
     },
     {
       "type": "paragraph",
-      "text": "Falar é fácil. Alguém que tenha feito aulas demais de filosofia na faculdade (ou talvez não o suficiente) pode objetar que a observação de um Cisne Negro não invalida a teoria de que todos os cisnes são brancos, já que tal pássaro negro não é tecnicamente um pássaro pois, para essa pessoa, a brancura pode ser a propriedade essencial de um cisne. Realmente, quem leu Wittgenstein demais (e textos sobre comentários a respeito de Wittgenstein) pode ter a impressão de que problemas de linguagem são importantes. Eles podem, certamente, ser importantes para que se obtenha proeminência nos departamentos de filosofia, mas são algo que nós, praticantes e tomadores de decisões no mundo real, deixamos para os finais de semana. Como explico no Capítulo 18, intitulado “A Incerteza do Impostor”, apesar do apelo intelectual, essas formalidades não possuem implicações sérias de segunda a sexta-feira, ao contrário de outras questões mais substanciais (mas negligenciadas). Pessoas na sala de aula, por não terem encarado muitas situações reais de tomadas de decisões diante de incertezas, não percebem o que é e o que não é importante — nem mesmo os acadêmicos da incerteza (ou particularmente os acadêmicos da incerteza). O que chamo de prática da incerteza pode ser pirataria, especulação de commodities, jogar profissionalmente, trabalhar em alguns ramos da máfia ou simplesmente realizar empreendimentos em série. Portanto posiciono-me contra o “ceticismo estéril”, da espécie sobre a qual não podemos fazer nada, e contra os problemas de linguagem excessivamente teóricos que tornaram boa parte da filosofia moderna largamente irrelevante para o que é chamado pejorativamente de “grande público”. (No passado, para melhor ou para pior, os raros filósofos e pensadores que não eram independentes dependiam do apoio de um patrono. Hoje, o estudo acadêmico de disciplinas abstratas depende da opinião de outros, sem conferências externas, com o resultado patológico ocasional e grave de os objetivos serem voltados para competições insulares de exibição de proezas. Independentemente das limitações do sistema antigo, ele ao menos defendia algum padrão de relevância.)"
+      "text": "Falar é fácil. Alguém que tenha feito aulas demais de filosofia na faculdade (ou talvez não o suficiente) pode objetar que a observação de um Cisne Negro não invalida a teoria de que todos os cisnes são brancos, já que tal pássaro negro não é tecnicamente um pássaro pois, para essa pessoa, a brancura pode ser a propriedade essencial de um cisne. Realmente, quem leu Wittgenstein demais (e textos sobre comentários a respeito de Wittgenstein) pode ter a impressão de que problemas de linguagem são importantes. Eles podem, certamente, ser importantes para que se obtenha proeminência nos departamentos de filosofia, mas são algo que nós, praticantes e tomadores de decisões no mundo real, deixamos para os finais de semana. Como explico no Capítulo 18, intitulado “A Incerteza do Impostor”, apesar do apelo intelectual, essas formalidades não possuem implicações sérias de segunda a sexta-feira, ao contrário de outras questões mais substanciais (mas negligenciadas). Pessoas na sala de aula, por não terem encarado muitas situações reais de tomadas de decisões diante de incertezas, não percebem o que é e o que não é importante — nem mesmo os acadêmicos da incerteza (ou particularmente os acadêmicos da incerteza). O que chamo de prática da incerteza pode ser pirataria, especulação de commodities, jogar profissionalmente, trabalhar em alguns ramos da máfia ou simplesmente realizar empreendimentos em série. Portanto posiciono-me contra o “ceticismo estéril”, da espécie sobre a qual não podemos fazer nada, e contra os problemas de linguagem excessivamente teóricos que tornaram boa parte da filosofia moderna largamente irrelevante para o que é chamado pejorativamente de “grande público”. (No passado, para melhor ou para pior, os raros filósofos e pensadores que não eram independentes dependiam do apoio de um patrono. Hoje, o estudo acadêmico de disciplinas abstratas depende da opinião de outros, sem conferências externas, com o resultado patológico ocasional e grave de os objetivos serem voltados para competições insulares de exibição de proezas. Independentemente das limitações do sistema antigo, ele ao menos defendia algum padrão de relevância.)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 13,
+          "mark": "italic"
+        },
+        {
+          "start": 183,
+          "end": 210,
+          "mark": "italic"
+        },
+        {
+          "start": 690,
+          "end": 723,
+          "mark": "italic"
+        },
+        {
+          "start": 1174,
+          "end": 1189,
+          "mark": "italic"
+        },
+        {
+          "start": 2138,
+          "end": 2143,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -213,7 +434,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Observe que, no livro, não recorro ao método bestial de reunir “provas corroborativas” seletivas. Por motivos que explico no Capítulo 5, chamo o excesso de exemplos de empirismo ingênuo — sucessões de anedotas selecionadas para encaixarem-se em uma história não constituem provas. Qualquer pessoa que procure por confirmações encontrará um número suficiente delas para enganar a si próprio — e também, sem dúvida, a seus colegas.**** A ideia do Cisne Negro é baseada na estrutura da aleatoriedade na realidade empírica."
+      "text": "Observe que, no livro, não recorro ao método bestial de reunir “provas corroborativas” seletivas. Por motivos que explico no Capítulo 5, chamo o excesso de exemplos de empirismo ingênuo — sucessões de anedotas selecionadas para encaixarem-se em uma história não constituem provas. Qualquer pessoa que procure por confirmações encontrará um número suficiente delas para enganar a si próprio — e também, sem dúvida, a seus colegas. A ideia do Cisne Negro é baseada na estrutura da aleatoriedade na realidade empírica.",
+      "fnRefs": [
+        {
+          "offset": 429,
+          "id": "ast4b",
+          "marker": "5"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -230,30 +458,94 @@
     {
       "type": "paragraph",
       "text": "Tive uma quantidade inesperada de prazer ao escrever este livro — na verdade, ele escreveu-se sozinho — e espero que o leitor sinta o mesmo. Confesso que fiquei viciado nesse retiro para dentro das ideias puras depois das restrições de uma vida ativa e transacional. Depois de sua publicação, meu objetivo é passar algum tempo longe das atribulações de atividades públicas para pensar sobre a minha ideia científico-filosófica em tranquilidade absoluta."
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "ast1b",
+      "marker": "1",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "A disseminação de telefones celulares com câmeras proporcionou-me uma vasta coleção de fotografias de cisnes negros enviadas por leitores viajantes. No último Natal, recebi também uma caixa de vinho Cisne Negro (que não é meu favorito), uma fita de vídeo (não assisto a vídeos) e dois livros. Prefiro as fotos."
+        }
+      ]
     },
     {
-      "type": "heading",
-      "text": "Notas do capítulo"
+      "id": "nota1b",
+      "marker": "2",
+      "kind": "translator",
+      "paragraphs": [
+        {
+          "text": "Outlier representa os dados espúrios em uma amostra estatística. (N. do R.T.)",
+          "spans": [
+            {
+              "start": 0,
+              "end": 7,
+              "mark": "italic"
+            },
+            {
+              "start": 66,
+              "end": 76,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "* A disseminação de telefones celulares com câmeras proporcionou-me uma vasta coleção de fotografias de cisnes negros enviadas por leitores viajantes. No último Natal, recebi também uma caixa de vinho Cisne Negro (que não é meu favorito), uma fita de vídeo (não assisto a vídeos) e dois livros. Prefiro as fotos."
+      "id": "ast2b",
+      "marker": "3",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "O não evento de algo amplamente esperado também é um Cisne Negro. Observe que, simetricamente, a ocorrência de um evento altamente improvável é equivalente à não ocorrência de um evento altamente provável.",
+          "spans": [
+            {
+              "start": 2,
+              "end": 12,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "** O não evento de algo amplamente esperado também é um Cisne Negro. Observe que, simetricamente, a ocorrência de um evento altamente improvável é equivalente à não ocorrência de um evento altamente provável."
+      "id": "ast3b",
+      "marker": "4",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Aqui, recursivo quer dizer que o mundo em que vivemos possui um número crescente de ciclos de retroalimentação, o que faz com que eventos sejam a causa de mais eventos (por exemplo, pessoas compram um livro porque outras pessoas o compraram), resultando na geração de bolas de neve e efeitos de alcance planetário do tipo “o vencedor leva tudo”, arbitrários e imprevisíveis. Vivemos em um ambiente onde a informação flui rápido demais, acelerando tais epidemias. Da mesma forma, eventos podem acontecer porque não devem acontecer. (Nossas intuições são feitas para um ambiente com causas e efeitos mais simples e com informação que se move lentamente.) Esse tipo de aleatoriedade não prevalecia durante o Plistoceno, já que nele a vida socioeconômica era muito mais simples.",
+          "spans": [
+            {
+              "start": 6,
+              "end": 15,
+              "mark": "italic"
+            },
+            {
+              "start": 207,
+              "end": 213,
+              "mark": "italic"
+            },
+            {
+              "start": 503,
+              "end": 509,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "*** Aqui, recursivo quer dizer que o mundo em que vivemos possui um número crescente de ciclos de retroalimentação, o que faz com que eventos sejam a causa de mais eventos (por exemplo, pessoas compram um livro porque outras pessoas o compraram), resultando na geração de bolas de neve e efeitos de alcance planetário do tipo “o vencedor leva tudo”, arbitrários e imprevisíveis. Vivemos em um ambiente onde a informação flui rápido demais, acelerando tais epidemias. Da mesma forma, eventos podem acontecer porque não devem acontecer. (Nossas intuições são feitas para um ambiente com causas e efeitos mais simples e com informação que se move lentamente.) Esse tipo de aleatoriedade não prevalecia durante o Plistoceno, já que nele a vida socioeconômica era muito mais simples."
-    },
-    {
-      "type": "paragraph",
-      "text": "**** Também é empirismo ingênuo apresentar, com o objetivo de sustentar algum argumento, séries de citações confirmatórias e eloquentes de autoridades mortas. Por meio de pesquisa, é sempre possível encontrar alguém que fez uma declaração sonora que confirma seu ponto de vista — e, em todo tópico, é possível encontrar outro pensador morto que disse exatamente o contrário. Quase todas as citações usadas por mim que não são de Yogi Berra são de pessoas de quem discordo."
-    },
-    {
-      "type": "paragraph",
-      "text": "¹ Outlier representa os dados espúrios em uma amostra estatística. (N. do R.T.)"
+      "id": "ast4b",
+      "marker": "5",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Também é empirismo ingênuo apresentar, com o objetivo de sustentar algum argumento, séries de citações confirmatórias e eloquentes de autoridades mortas. Por meio de pesquisa, é sempre possível encontrar alguém que fez uma declaração sonora que confirma seu ponto de vista — e, em todo tópico, é possível encontrar outro pensador morto que disse exatamente o contrário. Quase todas as citações usadas por mim que não são de Yogi Berra são de pessoas de quem discordo."
+        }
+      ]
     }
   ]
 }

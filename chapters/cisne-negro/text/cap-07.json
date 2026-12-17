@@ -4,11 +4,20 @@
   "number": 7,
   "title": "Vivendo na antecâmara da esperança",
   "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
-  "wordCount": 5963,
+  "wordCount": 5929,
   "readingMinutes": 27,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "Como evitar bebedouros",
+        "Escolha seu cunhado",
+        "O livro favorito de Yevgenia",
+        "O que os desertos podem e não podem dar",
+        "Sobre evitar a esperança",
+        "El desierto de los tártaros",
+        "As virtudes da câmara lenta"
+      ],
       "text": "Como evitar bebedouros — Escolha seu cunhado — O livro favorito de Yevgenia — O que os desertos podem e não podem dar — Sobre evitar a esperança — El desierto de los tártaros — As virtudes da câmara lenta"
     },
     {
@@ -25,7 +34,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Todas as manhãs você deixa seu apartamento apertado no East Village, em Manhattan, para ir ao laboratório na Rockefeller University, na altura da rua Sessenta e poucos, no East Side. Você retorna tarde da noite e as pessoas em seu círculo social perguntam se teve um bom dia, só por educação. No laboratório, as pessoas têm mais tato. É claro que não teve um bom dia; você não descobriu nada. Você não é um relojoeiro. Seu não descobrir nada é muito valioso, pois é parte do processo de descoberta — ei, você sabe onde não procurar. Outros pesquisadores, conhecendo seus resultados, tentariam evitar seu experimento especial, desde que uma publicação seja suficientemente atenciosa a ponto de considerar seu “nada descoberto” uma informação e o publique."
+      "text": "Todas as manhãs você deixa seu apartamento apertado no East Village, em Manhattan, para ir ao laboratório na Rockefeller University, na altura da rua Sessenta e poucos, no East Side. Você retorna tarde da noite e as pessoas em seu círculo social perguntam se teve um bom dia, só por educação. No laboratório, as pessoas têm mais tato. É claro que não teve um bom dia; você não descobriu nada. Você não é um relojoeiro. Seu não descobrir nada é muito valioso, pois é parte do processo de descoberta — ei, você sabe onde não procurar. Outros pesquisadores, conhecendo seus resultados, tentariam evitar seu experimento especial, desde que uma publicação seja suficientemente atenciosa a ponto de considerar seu “nada descoberto” uma informação e o publique.",
+      "spans": [
+        {
+          "start": 423,
+          "end": 441,
+          "mark": "italic"
+        },
+        {
+          "start": 519,
+          "end": 522,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -57,7 +78,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Muitas pessoas trabalham toda a vida com a impressão de que estão fazendo algo certo, mas que pode não apresentar resultados sólidos durante muito tempo. Elas precisam ter a capacidade de adiar continuamente a gratificação para sobreviver a uma dieta contínua de crueldade dos iguais sem que sejam desmoralizadas. Parecem idiotas para os primos, parecem idiotas para os colegas e precisam de coragem para seguir em frente. Não recebem nenhuma confirmação, nenhuma validação, não são cercadas por alunos bajuladores nem recebem um Nobel nem nada. “Como foi seu ano?”, esta pergunta desperta um pequeno mas controlável espasmo de dor dentro delas, já que quase todos os anos parecerão ter sido desperdiçados aos olhos de quem observa sua vida do exterior. Então bang, acontece o evento importante que traz a grande vingança. Ou ele pode nunca acontecer."
+      "text": "Muitas pessoas trabalham toda a vida com a impressão de que estão fazendo algo certo, mas que pode não apresentar resultados sólidos durante muito tempo. Elas precisam ter a capacidade de adiar continuamente a gratificação para sobreviver a uma dieta contínua de crueldade dos iguais sem que sejam desmoralizadas. Parecem idiotas para os primos, parecem idiotas para os colegas e precisam de coragem para seguir em frente. Não recebem nenhuma confirmação, nenhuma validação, não são cercadas por alunos bajuladores nem recebem um Nobel nem nada. “Como foi seu ano?”, esta pergunta desperta um pequeno mas controlável espasmo de dor dentro delas, já que quase todos os anos parecerão ter sido desperdiçados aos olhos de quem observa sua vida do exterior. Então bang, acontece o evento importante que traz a grande vingança. Ou ele pode nunca acontecer.",
+      "spans": [
+        {
+          "start": 760,
+          "end": 764,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -73,11 +101,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Em um ambiente primitivo, o relevante é o sensacional. Isso é aplicável ao conhecimento. Quando tentamos reunir informações sobre o mundo ao nosso redor, tendemos a ser guiados pela biologia, e nossa atenção flui sem esforço rumo ao sensacional — não tanto para o relevante quanto para o sensacional. De alguma forma, o sistema de orientação deu errado em nosso processo de coevolução com o habitat — ele foi transplantado para um mundo no qual o relevante é muitas vezes maçante, não sensacional."
+      "text": "Em um ambiente primitivo, o relevante é o sensacional. Isso é aplicável ao conhecimento. Quando tentamos reunir informações sobre o mundo ao nosso redor, tendemos a ser guiados pela biologia, e nossa atenção flui sem esforço rumo ao sensacional — não tanto para o relevante quanto para o sensacional. De alguma forma, o sistema de orientação deu errado em nosso processo de coevolução com o habitat — ele foi transplantado para um mundo no qual o relevante é muitas vezes maçante, não sensacional.",
+      "spans": [
+        {
+          "start": 38,
+          "end": 39,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Além do mais, pensamos que se, digamos, duas variáveis são ligadas causalmente, então uma entrada constante em uma variável deveria sempre gerar um resultado na outra. Nosso aparato emocional é projetado para a causalidade linear. Por exemplo, se estudar todos os dias, você espera aprender proporcionalmente aos estudos. Se você acha que não está chegando a lugar algum, suas emoções farão com que fique desmoralizado. Mas a realidade moderna raramente nos dá o privilégio de uma progressão satisfatória, linear e positiva: você pode pensar sobre um problema durante um ano e não aprender nada; então, a não ser que se sinta desencorajado pelo vazio dos resultados e desista, algo lhe ocorrerá em um lampejo."
+      "text": "Além do mais, pensamos que se, digamos, duas variáveis são ligadas causalmente, então uma entrada constante em uma variável deveria sempre gerar um resultado na outra. Nosso aparato emocional é projetado para a causalidade linear. Por exemplo, se estudar todos os dias, você espera aprender proporcionalmente aos estudos. Se você acha que não está chegando a lugar algum, suas emoções farão com que fique desmoralizado. Mas a realidade moderna raramente nos dá o privilégio de uma progressão satisfatória, linear e positiva: você pode pensar sobre um problema durante um ano e não aprender nada; então, a não ser que se sinta desencorajado pelo vazio dos resultados e desista, algo lhe ocorrerá em um lampejo.",
+      "spans": [
+        {
+          "start": 132,
+          "end": 138,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -93,7 +135,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Com linearidades, as relações entre as variáveis são claras, acentuadas e constantes — portanto, platonicamente fáceis de se entender em uma única frase, como “Um aumento de 10 por cento no dinheiro depositado no banco corresponde a um aumento de 10 por cento na renda na forma de juros e em um aumento de 5 por cento na solicitude por parte do banqueiro pessoal”. Se você tem mais dinheiro no banco, recebe mais juros. Relações não lineares podem variar; talvez a melhor forma de descrevê-las seja dizer que não podem ser expressas verbalmente de uma maneira que faça jus a elas. Observe a relação entre prazer e beber água. Se estiver em um estado de sede agoniante, uma garrafa d’água aumenta significativamente seu bem-estar. Mais água significa mais prazer. Mas e se eu desse a você uma cisterna d’água? Claramente, o bem-estar torna-se rapidamente insensível a outras quantidades. Na verdade, se eu lhe desse a opção entre uma garrafa e uma cisterna, você preferiria a garrafa — portanto, o prazer diminui com quantidades adicionais."
+      "text": "Com linearidades, as relações entre as variáveis são claras, acentuadas e constantes — portanto, platonicamente fáceis de se entender em uma única frase, como “Um aumento de 10 por cento no dinheiro depositado no banco corresponde a um aumento de 10 por cento na renda na forma de juros e em um aumento de 5 por cento na solicitude por parte do banqueiro pessoal”. Se você tem mais dinheiro no banco, recebe mais juros. Relações não lineares podem variar; talvez a melhor forma de descrevê-las seja dizer que não podem ser expressas verbalmente de uma maneira que faça jus a elas. Observe a relação entre prazer e beber água. Se estiver em um estado de sede agoniante, uma garrafa d’água aumenta significativamente seu bem-estar. Mais água significa mais prazer. Mas e se eu desse a você uma cisterna d’água? Claramente, o bem-estar torna-se rapidamente insensível a outras quantidades. Na verdade, se eu lhe desse a opção entre uma garrafa e uma cisterna, você preferiria a garrafa — portanto, o prazer diminui com quantidades adicionais.",
+      "spans": [
+        {
+          "start": 1004,
+          "end": 1011,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -117,7 +166,19 @@
     },
     {
       "type": "paragraph",
-      "text": "No entanto, aqueles que alegam que preferem o processo aos resultados não estão dizendo toda a verdade, presumindo, é claro, que sejam membros da espécie humana. Ouvimos com frequência a meia mentira de que escritores não escrevem pela glória, que artistas criam pelo bem da arte, porque a atividade é “a própria recompensa”. É verdade que tais atividades podem gerar um fluxo constante de autossatisfação. Mas isso não significa que artistas não desejem alguma forma de atenção nem que não estariam melhor se fossem um pouco divulgados; não significa que escritores não acordem cedo nas manhãs de domingo para conferir se o The New York Times Book Review fala sobre seu trabalho, mesmo que isso seja muito improvável, ou que não fiquem checando a caixa de correio esperando receber aquela tão aguardada resposta do The New Yorker. Até um filósofo do calibre de Hume passou algumas semanas doente, de cama, depois que sua obra-prima (que mais tarde passou a ser conhecida como sua versão do problema do Cisne Negro) foi duramente atacada por um crítico de inteligência limitada — que estava errado e não entendera nada do que fora dito pelo filósofo, como bem sabia Hume."
+      "text": "No entanto, aqueles que alegam que preferem o processo aos resultados não estão dizendo toda a verdade, presumindo, é claro, que sejam membros da espécie humana. Ouvimos com frequência a meia mentira de que escritores não escrevem pela glória, que artistas criam pelo bem da arte, porque a atividade é “a própria recompensa”. É verdade que tais atividades podem gerar um fluxo constante de autossatisfação. Mas isso não significa que artistas não desejem alguma forma de atenção nem que não estariam melhor se fossem um pouco divulgados; não significa que escritores não acordem cedo nas manhãs de domingo para conferir se o The New York Times Book Review fala sobre seu trabalho, mesmo que isso seja muito improvável, ou que não fiquem checando a caixa de correio esperando receber aquela tão aguardada resposta do The New Yorker. Até um filósofo do calibre de Hume passou algumas semanas doente, de cama, depois que sua obra-prima (que mais tarde passou a ser conhecida como sua versão do problema do Cisne Negro) foi duramente atacada por um crítico de inteligência limitada — que estava errado e não entendera nada do que fora dito pelo filósofo, como bem sabia Hume.",
+      "spans": [
+        {
+          "start": 625,
+          "end": 655,
+          "mark": "italic"
+        },
+        {
+          "start": 816,
+          "end": 830,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -129,7 +190,14 @@
     },
     {
       "type": "paragraph",
-      "text": "É verdade que isso desvia sua mente das trivialidades da vida — o cappuccino que está quente ou frio demais, o garçom lento ou intrusivo demais, a comida com muito ou pouco tempero, o quarto caro de hotel que não se parece propriamente com a foto anunciada — todas estas considerações desaparecem porque sua mente está voltada para coisas muito maiores e melhores. Mas isso não significa que a pessoa protegida de buscas materialistas torne-se imune a outras dores, as geradas pelo desrespeito. Com frequência, os caçadores de Cisnes Negros sentem vergonha, ou são forçados a sentir vergonha, por não contribuírem. “Você traiu aqueles que tinham grandes esperanças em você”, dizem-lhes, aumentando o sentimento de culpa. O problema de recompensas irregulares não está tanto na falta de renda envolvida, mas na hierarquia social, a perda de dignidade e as humilhações sutis próximas ao bebedouro."
+      "text": "É verdade que isso desvia sua mente das trivialidades da vida — o cappuccino que está quente ou frio demais, o garçom lento ou intrusivo demais, a comida com muito ou pouco tempero, o quarto caro de hotel que não se parece propriamente com a foto anunciada — todas estas considerações desaparecem porque sua mente está voltada para coisas muito maiores e melhores. Mas isso não significa que a pessoa protegida de buscas materialistas torne-se imune a outras dores, as geradas pelo desrespeito. Com frequência, os caçadores de Cisnes Negros sentem vergonha, ou são forçados a sentir vergonha, por não contribuírem. “Você traiu aqueles que tinham grandes esperanças em você”, dizem-lhes, aumentando o sentimento de culpa. O problema de recompensas irregulares não está tanto na falta de renda envolvida, mas na hierarquia social, a perda de dignidade e as humilhações sutis próximas ao bebedouro.",
+      "spans": [
+        {
+          "start": 66,
+          "end": 76,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -137,7 +205,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Mesmo economicamente, os caçadores individuais de Cisnes Negros não são os que ganham dinheiro. O pesquisador Thomas Astebro demonstrou que os retornos gerados por invenções independentes (levando em conta o cemitério) são muito menores do que os gerados pelo capital em investimento de risco. Alguma cegueira às probabilidades ou uma obsessão com o próprio Cisne Negro positivo é necessária para o funcionamento de empreendedores. O capitalista que investe com risco é que fica com os shekels. O economista William Baumol chama isso de “um toque de loucura”. Tal ideia pode realmente ser aplicável a todos os negócios concentrados: quando se observa o registro empírico, percebe-se que não só os capitalistas que investem com risco saem-se melhor do que os empreendedores, mas também que editores saem-se melhor que escritores, vendedores saem-se melhor que artistas e que a ciência se sai melhor do que cientistas (cerca de 50 por cento dos artigos científicos e acadêmicos, que exigiram meses, às vezes anos, de esforços, nunca são realmente lidos). A pessoa envolvida em tais apostas é paga em uma moeda diferente do sucesso material: esperança."
+      "text": "Mesmo economicamente, os caçadores individuais de Cisnes Negros não são os que ganham dinheiro. O pesquisador Thomas Astebro demonstrou que os retornos gerados por invenções independentes (levando em conta o cemitério) são muito menores do que os gerados pelo capital em investimento de risco. Alguma cegueira às probabilidades ou uma obsessão com o próprio Cisne Negro positivo é necessária para o funcionamento de empreendedores. O capitalista que investe com risco é que fica com os shekels. O economista William Baumol chama isso de “um toque de loucura”. Tal ideia pode realmente ser aplicável a todos os negócios concentrados: quando se observa o registro empírico, percebe-se que não só os capitalistas que investem com risco saem-se melhor do que os empreendedores, mas também que editores saem-se melhor que escritores, vendedores saem-se melhor que artistas e que a ciência se sai melhor do que cientistas (cerca de 50 por cento dos artigos científicos e acadêmicos, que exigiram meses, às vezes anos, de esforços, nunca são realmente lidos). A pessoa envolvida em tais apostas é paga em uma moeda diferente do sucesso material: esperança.",
+      "spans": [
+        {
+          "start": 486,
+          "end": 493,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -149,7 +224,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Faturar 1 milhão de dólares em um ano e nada nos nove anos anteriores não proporciona o mesmo prazer que ter o total dividido igualmente ao longo do mesmo período, ou seja, 100 mil dólares por ano durante dez anos consecutivos. O mesmo aplica-se à ordem inversa — faturando uma quantia alta no primeiro ano e depois mais nada pelo período restante. De alguma forma, o sistema de prazer ficará saturado rapidamente, e não sustentará o equilíbrio hedônico como no caso de uma restituição total de impostos. Na verdade, a felicidade depende muito mais do número de instâncias de sentimentos positivos, chamados pelos psicólogos de “influência positiva”, do que da intensidade deles quando ocorrem. Em outras palavras, boas novas são, antes de tudo, boas novas; o quanto são boas importa muito pouco. Assim, para ter uma vida agradável, você deveria espalhar essas pequenas “influências” ao longo do tempo da maneira mais homogênea possível. Muitas notícias moderadamente boas são preferíveis a uma única notícia muito boa."
+      "text": "Faturar 1 milhão de dólares em um ano e nada nos nove anos anteriores não proporciona o mesmo prazer que ter o total dividido igualmente ao longo do mesmo período, ou seja, 100 mil dólares por ano durante dez anos consecutivos. O mesmo aplica-se à ordem inversa — faturando uma quantia alta no primeiro ano e depois mais nada pelo período restante. De alguma forma, o sistema de prazer ficará saturado rapidamente, e não sustentará o equilíbrio hedônico como no caso de uma restituição total de impostos. Na verdade, a felicidade depende muito mais do número de instâncias de sentimentos positivos, chamados pelos psicólogos de “influência positiva”, do que da intensidade deles quando ocorrem. Em outras palavras, boas novas são, antes de tudo, boas novas; o quanto são boas importa muito pouco. Assim, para ter uma vida agradável, você deveria espalhar essas pequenas “influências” ao longo do tempo da maneira mais homogênea possível. Muitas notícias moderadamente boas são preferíveis a uma única notícia muito boa.",
+      "spans": [
+        {
+          "start": 758,
+          "end": 766,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -161,7 +243,14 @@
     },
     {
       "type": "paragraph",
-      "text": "O problema, obviamente, é que não vivemos em um ambiente em que os resultados são obtidos de forma regular — os Cisnes Negros dominam boa parte da história humana. É uma pena que a estratégia adequada para o ambiente atual possa não oferecer recompensas internas e reações positivas."
+      "text": "O problema, obviamente, é que não vivemos em um ambiente em que os resultados são obtidos de forma regular — os Cisnes Negros dominam boa parte da história humana. É uma pena que a estratégia adequada para o ambiente atual possa não oferecer recompensas internas e reações positivas.",
+      "spans": [
+        {
+          "start": 254,
+          "end": 262,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -177,15 +266,51 @@
     },
     {
       "type": "paragraph",
-      "text": "Para Yevgenia Krasnova, uma pessoa poderia amar um livro, no máximo alguns — mais do que isso seria uma forma de promiscuidade. Aqueles que falam sobre livros como se fossem produtos não são autênticos, da mesma forma que as pessoas que colecionam conhecidos podem ser superficiais nas amizades. Um romance que você gosta é como um amigo. Você lê e relê o livro, passando a conhecê-lo melhor. Como um amigo, você o aceita como é, sem julgá-lo. Perguntaram a Montaigne “por que” ele e o escritor Etienne de la Boétie eram amigos — o tipo de pergunta que lhe fazem em um coquetel como se você soubesse a resposta, ou como se houvesse alguma resposta a saber. Foi típico de Montaigne responder: “Parce que c’était lui, parce que c’était moi” (porque era ele e porque era eu). Da mesma forma, Yevgenia diz que gosta daquele livro “porque ele é ele e porque eu sou eu”. Certa vez, Yevgenia chegou a abandonar a aula de um professor na escola porque ele analisou o livro e violou a regra dela. Não se fica sentado sem fazer nada enquanto analisam profundamente seus amigos. Ela era uma aluna muito teimosa."
+      "text": "Para Yevgenia Krasnova, uma pessoa poderia amar um livro, no máximo alguns — mais do que isso seria uma forma de promiscuidade. Aqueles que falam sobre livros como se fossem produtos não são autênticos, da mesma forma que as pessoas que colecionam conhecidos podem ser superficiais nas amizades. Um romance que você gosta é como um amigo. Você lê e relê o livro, passando a conhecê-lo melhor. Como um amigo, você o aceita como é, sem julgá-lo. Perguntaram a Montaigne “por que” ele e o escritor Etienne de la Boétie eram amigos — o tipo de pergunta que lhe fazem em um coquetel como se você soubesse a resposta, ou como se houvesse alguma resposta a saber. Foi típico de Montaigne responder: “Parce que c’était lui, parce que c’était moi” (porque era ele e porque era eu). Da mesma forma, Yevgenia diz que gosta daquele livro “porque ele é ele e porque eu sou eu”. Certa vez, Yevgenia chegou a abandonar a aula de um professor na escola porque ele analisou o livro e violou a regra dela. Não se fica sentado sem fazer nada enquanto analisam profundamente seus amigos. Ela era uma aluna muito teimosa.",
+      "spans": [
+        {
+          "start": 693,
+          "end": 737,
+          "mark": "italic"
+        },
+        {
+          "start": 812,
+          "end": 819,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O livro que Yevgenia tem como amigo é Il deserto dei tartari, de Dino Buzzati, um romance que era bastante conhecido na Itália e na França durante a infância de Yevgenia, mas que, estranhamente, ninguém que ela conhecia na América ouvira falar a respeito. Seu título em inglês foi traduzido erroneamente como The Tartar Steppe, em vez de The Desert of the Tartars."
+      "text": "O livro que Yevgenia tem como amigo é Il deserto dei tartari, de Dino Buzzati, um romance que era bastante conhecido na Itália e na França durante a infância de Yevgenia, mas que, estranhamente, ninguém que ela conhecia na América ouvira falar a respeito. Seu título em inglês foi traduzido erroneamente como The Tartar Steppe, em vez de The Desert of the Tartars.",
+      "spans": [
+        {
+          "start": 38,
+          "end": 60,
+          "mark": "italic"
+        },
+        {
+          "start": 309,
+          "end": 326,
+          "mark": "italic"
+        },
+        {
+          "start": 338,
+          "end": 363,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Yevgenia encontrou Il deserto aos 13 anos, na casa de campo dos pais, onde passavam o fim de semana, em uma pequena cidade a 200 quilômetros de Paris, onde os livros russos e franceses da família multiplicavam-se sem as limitações de espaço do apartamento abarrotado de Paris. Ela estava tão entediada no campo que nem conseguia ler. Então, uma tarde, abriu o livro e foi tragada por ele."
+      "text": "Yevgenia encontrou Il deserto aos 13 anos, na casa de campo dos pais, onde passavam o fim de semana, em uma pequena cidade a 200 quilômetros de Paris, onde os livros russos e franceses da família multiplicavam-se sem as limitações de espaço do apartamento abarrotado de Paris. Ela estava tão entediada no campo que nem conseguia ler. Então, uma tarde, abriu o livro e foi tragada por ele.",
+      "spans": [
+        {
+          "start": 19,
+          "end": 29,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -217,11 +342,35 @@
     },
     {
       "type": "paragraph",
-      "text": "Yevgenia leu Il deserto diversas vezes; até aprendeu italiano (e talvez tenha casado com um italiano) para que pudesse lê-lo no original. Mas nunca teve coragem de reler o fim doloroso."
+      "text": "Yevgenia leu Il deserto diversas vezes; até aprendeu italiano (e talvez tenha casado com um italiano) para que pudesse lê-lo no original. Mas nunca teve coragem de reler o fim doloroso.",
+      "spans": [
+        {
+          "start": 13,
+          "end": 23,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Apresentei o Cisne Negro como o outlier, o evento importante que não se espera que aconteça. Mas considere o oposto: o evento inesperado que você deseja demais que aconteça. Drogo está obcecado e cego pela possibilidade de um evento improvável; a ocorrência rara é sua raison d’être. Aos 13 anos, quando descobriu o livro, mal sabia Yevgenia que ela própria passaria uma vida inteira interpretando o papel de Giovanni Drogo na antecâmara da esperança, aguardando o grande evento, fazendo sacrifícios por ele e recusando estágios intermediários, os prêmios de consolação."
+      "text": "Apresentei o Cisne Negro como o outlier, o evento importante que não se espera que aconteça. Mas considere o oposto: o evento inesperado que você deseja demais que aconteça. Drogo está obcecado e cego pela possibilidade de um evento improvável; a ocorrência rara é sua raison d’être. Aos 13 anos, quando descobriu o livro, mal sabia Yevgenia que ela própria passaria uma vida inteira interpretando o papel de Giovanni Drogo na antecâmara da esperança, aguardando o grande evento, fazendo sacrifícios por ele e recusando estágios intermediários, os prêmios de consolação.",
+      "spans": [
+        {
+          "start": 30,
+          "end": 39,
+          "mark": "italic"
+        },
+        {
+          "start": 141,
+          "end": 172,
+          "mark": "italic"
+        },
+        {
+          "start": 269,
+          "end": 282,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -237,7 +386,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Repare que não havia nenhum cunhado no círculo social de Drogo. Ele teve a sorte de contar com companheiros em sua missão. Era membro de uma comunidade na entrada do deserto cujos membros olhavam atentamente para o horizonte, juntos. Drogo tinha a vantagem da associação com colegas e da privação de contato social com outras pessoas de fora da comunidade. Somos animais locais, interessados em nossa vizinhança imediata — mesmo que as pessoas longe de nós nos considerem idiotas completos. Esses Homo sapiens são abstratos e distantes e não nos importamos com eles porque são pessoas com quem não queremos nos deparar em elevadores nem estabelecer contato visual. Às vezes, a superficialidade pode funcionar a nosso favor."
+      "text": "Repare que não havia nenhum cunhado no círculo social de Drogo. Ele teve a sorte de contar com companheiros em sua missão. Era membro de uma comunidade na entrada do deserto cujos membros olhavam atentamente para o horizonte, juntos. Drogo tinha a vantagem da associação com colegas e da privação de contato social com outras pessoas de fora da comunidade. Somos animais locais, interessados em nossa vizinhança imediata — mesmo que as pessoas longe de nós nos considerem idiotas completos. Esses Homo sapiens são abstratos e distantes e não nos importamos com eles porque são pessoas com quem não queremos nos deparar em elevadores nem estabelecer contato visual. Às vezes, a superficialidade pode funcionar a nosso favor.",
+      "spans": [
+        {
+          "start": 497,
+          "end": 509,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -269,23 +425,63 @@
     },
     {
       "type": "paragraph",
-      "text": "Nero dizia que, quando bebia, ficava à vontade com o italiano, então Yevgenia deu-lhe uma cópia de Il deserto. Nero não lia romances — “Romances são divertidos de se escrever, não de se ler”, dizia. Assim, deixou o livro na mesa de cabeceira durante algum tempo."
+      "text": "Nero dizia que, quando bebia, ficava à vontade com o italiano, então Yevgenia deu-lhe uma cópia de Il deserto. Nero não lia romances — “Romances são divertidos de se escrever, não de se ler”, dizia. Assim, deixou o livro na mesa de cabeceira durante algum tempo.",
+      "spans": [
+        {
+          "start": 99,
+          "end": 109,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Nero e Yevgenia eram, de certo modo, como noite e dia. Yevgenia ia para a cama ao amanhecer, pois trabalhava em seus manuscritos à noite. Nero levantava ao amanhecer, como a maioria dos operadores, mesmo nos fins de semana. Então, trabalhava por uma hora em sua obra, Tratado sobre probabilidade, e não tocava mais nela depois disso. Ele vinha escrevendo havia uma década e sentiu pressa de terminá-la somente quando sua vida foi ameaçada. Yevgenia fumava, Nero preocupava-se com a saúde e passava pelo menos uma hora por dia na academia de ginástica ou na piscina. Yevgenia relacionava-se com intelectuais e boêmios; Nero costumava sentir-se confortável com operadores safos e homens de negócios que nunca tinham ido à faculdade e falavam com sotaque do Brooklyn carregadíssimo. Yevgenia nunca compreendeu como um classicista e poliglota como Nero relacionava-se com aquele tipo de gente. E o pior era que Yevgenia tinha um desprezo exagerado por dinheiro digno da Quinta República francesa, a não ser que estivesse disfarçado com uma fachada intelectual ou cultural, e ela mal conseguia suportar aqueles sujeitos do Brooklyn com dedos grossos e peludos e contas bancárias gigantescas. Os amigos pós-Brooklyn de Nero, por sua vez, consideravam-na arrogante. (Um dos efeitos da prosperidade foi uma migração constante de pessoas safas do Brooklyn para Staten Island e Nova Jersey.)"
+      "text": "Nero e Yevgenia eram, de certo modo, como noite e dia. Yevgenia ia para a cama ao amanhecer, pois trabalhava em seus manuscritos à noite. Nero levantava ao amanhecer, como a maioria dos operadores, mesmo nos fins de semana. Então, trabalhava por uma hora em sua obra, Tratado sobre probabilidade, e não tocava mais nela depois disso. Ele vinha escrevendo havia uma década e sentiu pressa de terminá-la somente quando sua vida foi ameaçada. Yevgenia fumava, Nero preocupava-se com a saúde e passava pelo menos uma hora por dia na academia de ginástica ou na piscina. Yevgenia relacionava-se com intelectuais e boêmios; Nero costumava sentir-se confortável com operadores safos e homens de negócios que nunca tinham ido à faculdade e falavam com sotaque do Brooklyn carregadíssimo. Yevgenia nunca compreendeu como um classicista e poliglota como Nero relacionava-se com aquele tipo de gente. E o pior era que Yevgenia tinha um desprezo exagerado por dinheiro digno da Quinta República francesa, a não ser que estivesse disfarçado com uma fachada intelectual ou cultural, e ela mal conseguia suportar aqueles sujeitos do Brooklyn com dedos grossos e peludos e contas bancárias gigantescas. Os amigos pós-Brooklyn de Nero, por sua vez, consideravam-na arrogante. (Um dos efeitos da prosperidade foi uma migração constante de pessoas safas do Brooklyn para Staten Island e Nova Jersey.)",
+      "spans": [
+        {
+          "start": 268,
+          "end": 295,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Nero também era elitista, insuportavelmente elitista, mas de uma forma diferente. Ele separava as pessoas que conseguiam ligar os pontos, nascidas no Brooklyn ou não, das que não conseguiam, independentemente do nível de sofisticação e de escolaridade."
+      "text": "Nero também era elitista, insuportavelmente elitista, mas de uma forma diferente. Ele separava as pessoas que conseguiam ligar os pontos, nascidas no Brooklyn ou não, das que não conseguiam, independentemente do nível de sofisticação e de escolaridade.",
+      "spans": [
+        {
+          "start": 121,
+          "end": 136,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Alguns meses mais tarde, depois de livrar-se de Yevgenia (com extremo alívio), Nero abriu Il deserto e foi tragado pelo livro. Yevgenia teve a presciência de que, como ela, Nero iria se identificar com Giovanni Drogo, personagem principal de Il deserto. E foi o que aconteceu."
+      "text": "Alguns meses mais tarde, depois de livrar-se de Yevgenia (com extremo alívio), Nero abriu Il deserto e foi tragado pelo livro. Yevgenia teve a presciência de que, como ela, Nero iria se identificar com Giovanni Drogo, personagem principal de Il deserto. E foi o que aconteceu.",
+      "spans": [
+        {
+          "start": 90,
+          "end": 100,
+          "mark": "italic"
+        },
+        {
+          "start": 242,
+          "end": 252,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Nero, por sua vez, comprou caixas da tradução (ruim) em inglês do livro e passou a dar cópias a qualquer pessoa que dissesse olá educadamente a ele, incluindo seu porteiro em Nova York, que mal falava e muito menos lia inglês. Nero demonstrou tanto entusiasmo ao contar a história que o porteiro ficou interessado e Nero teve que encomendar a tradução em espanhol para ele, El desierto de los tártaros."
+      "text": "Nero, por sua vez, comprou caixas da tradução (ruim) em inglês do livro e passou a dar cópias a qualquer pessoa que dissesse olá educadamente a ele, incluindo seu porteiro em Nova York, que mal falava e muito menos lia inglês. Nero demonstrou tanto entusiasmo ao contar a história que o porteiro ficou interessado e Nero teve que encomendar a tradução em espanhol para ele, El desierto de los tártaros.",
+      "spans": [
+        {
+          "start": 374,
+          "end": 401,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -309,7 +505,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Apresentarei rapidamente a ideia de Nero. A premissa dele era o seguinte ponto trivial: algumas apostas de negócios em que se ganha muito, mas com pouca frequência, mas que perdem pouco, mas com frequência, valem a pena se outras pessoas gostarem muito delas e se você tiver a resistência pessoal e intelectual necessária. Mas você precisa ter essa resistência. Você também precisa lidar com pessoas ao seu redor infligindo toda sorte de insultos contra você, a maioria diretamente. As pessoas costumam aceitar que uma estratégia financeira com uma chance pequena de sucesso não é necessariamente ruim, desde que o sucesso seja grande o suficiente para justificá-la. Por uma série de razões psicológicas, no entanto, as pessoas têm dificuldade em levar a cabo tal estratégia, simplesmente porque ela exige uma mistura de crença, da capacidade de obter uma gratificação adiada e a disposição para não piscar quando os clientes cuspam em você. E aqueles que perdem dinheiro por qualquer motivo começam a parecer cães culpados, despertando mais desprezo por parte das pessoas que os cercam."
+      "text": "Apresentarei rapidamente a ideia de Nero. A premissa dele era o seguinte ponto trivial: algumas apostas de negócios em que se ganha muito, mas com pouca frequência, mas que perdem pouco, mas com frequência, valem a pena se outras pessoas gostarem muito delas e se você tiver a resistência pessoal e intelectual necessária. Mas você precisa ter essa resistência. Você também precisa lidar com pessoas ao seu redor infligindo toda sorte de insultos contra você, a maioria diretamente. As pessoas costumam aceitar que uma estratégia financeira com uma chance pequena de sucesso não é necessariamente ruim, desde que o sucesso seja grande o suficiente para justificá-la. Por uma série de razões psicológicas, no entanto, as pessoas têm dificuldade em levar a cabo tal estratégia, simplesmente porque ela exige uma mistura de crença, da capacidade de obter uma gratificação adiada e a disposição para não piscar quando os clientes cuspam em você. E aqueles que perdem dinheiro por qualquer motivo começam a parecer cães culpados, despertando mais desprezo por parte das pessoas que os cercam.",
+      "spans": [
+        {
+          "start": 261,
+          "end": 322,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -339,5 +542,6 @@
       "type": "paragraph",
       "text": "Quando trabalhava como operador para um banco de investimentos, Nero precisou encarar o típico formulário de avaliação de empregados. O formulário deveria acompanhar o “desempenho”, supostamente para controlar empregados preguiçosos. Nero considerou a avaliação absurda porque ela não só não julgava a qualidade do desempenho do operador, como também o encorajava a entrar no jogo trabalhando em função de lucros a curto prazo à custa de possíveis explosões — como bancos que fazem empréstimos tolos que têm uma pequena probabilidade de explodir porque o gerente de empréstimos está pensando na próxima avaliação quadrimestral. Assim, um dia, no começo da carreira, Nero sentou-se e ouviu muito calmamente a avaliação de seu “supervisor”. Quando Nero recebeu o formulário de avaliação, rasgou-o em pedacinhos diante dele. Fez isso muito lentamente, acentuando o contraste entre a natureza do ato e a tranquilidade com que rasgava o papel. O patrão observou-o, branco de medo e com os olhos esbugalhados. Nero concentrou-se no ato não dramático e em câmara lenta, sentindo-se elevado tanto pela sensação de estar defendendo o que acreditava quanto pela estética da execução. A combinação de elegância e dignidade era revigorante. Ele sabia que ou seria despedido ou que o deixariam em paz. Deixaram-no em paz."
     }
-  ]
+  ],
+  "footnotes": []
 }

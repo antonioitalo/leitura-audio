@@ -4,11 +4,19 @@
   "number": 6,
   "title": "A falácia narrativa",
   "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
-  "wordCount": 9302,
+  "wordCount": 9165,
   "readingMinutes": 42,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "A causa do porquê",
+        "Como dividir um cérebro ao meio",
+        "Métodos efetivos de se apontar para o teto",
+        "Dopamina ajudará você a vencer",
+        "Deixarei de dirigir motocicletas (mas não hoje)",
+        "Empírico e psicólogo? Desde quando?"
+      ],
       "text": "A causa do porquê — Como dividir um cérebro ao meio — Métodos efetivos de se apontar para o teto — Dopamina ajudará você a vencer — Deixarei de dirigir motocicletas (mas não hoje) — Empírico e psicólogo? Desde quando?"
     },
     {
@@ -21,31 +29,120 @@
     },
     {
       "type": "paragraph",
-      "text": "Ele abordou-me durante o almoço para parabenizar-me por demonstrar os efeitos das ligações causais que são mais prevalentes na mente humana do que na realidade. A conversa ficou tão animada que ficamos parados juntos próximos à mesa do bufê, impedindo que os outros delegados chegassem perto da comida. Ele falava um francês carregado (gesticulando) e eu respondia em um italiano primitivo (gesticulando), e estávamos tão empolgados que os outros convidados temiam interromper uma conversa tão importante e animada. Ele identificava-se com meu livro anterior sobre aleatoriedade, uma espécie de reação de um operador raivoso contra a cegueira à sorte na vida e nos mercados, que fora publicado na Itália com o título musical Giocati dal Caso. Tive a sorte de contar com um tradutor que sabia quase mais do que eu sobre o assunto, e o livro encontrou um pequeno grupo de seguidores entre os intelectuais italianos. “Sou um grande fã de suas ideias, mas sinto-me diminuído. Elas também são verdadeiramente minhas, e você escreveu o livro que eu (quase) planejava escrever”, disse. “Você é um homem de sorte; apresentou de forma tão completa o efeito do acaso na sociedade e a superestimação do princípio de causa e efeito. Você mostra o quanto somos burros de tentar sistematicamente explicar habilidades.”"
+      "text": "Ele abordou-me durante o almoço para parabenizar-me por demonstrar os efeitos das ligações causais que são mais prevalentes na mente humana do que na realidade. A conversa ficou tão animada que ficamos parados juntos próximos à mesa do bufê, impedindo que os outros delegados chegassem perto da comida. Ele falava um francês carregado (gesticulando) e eu respondia em um italiano primitivo (gesticulando), e estávamos tão empolgados que os outros convidados temiam interromper uma conversa tão importante e animada. Ele identificava-se com meu livro anterior sobre aleatoriedade, uma espécie de reação de um operador raivoso contra a cegueira à sorte na vida e nos mercados, que fora publicado na Itália com o título musical Giocati dal Caso. Tive a sorte de contar com um tradutor que sabia quase mais do que eu sobre o assunto, e o livro encontrou um pequeno grupo de seguidores entre os intelectuais italianos. “Sou um grande fã de suas ideias, mas sinto-me diminuído. Elas também são verdadeiramente minhas, e você escreveu o livro que eu (quase) planejava escrever”, disse. “Você é um homem de sorte; apresentou de forma tão completa o efeito do acaso na sociedade e a superestimação do princípio de causa e efeito. Você mostra o quanto somos burros de tentar sistematicamente explicar habilidades.”",
+      "spans": [
+        {
+          "start": 725,
+          "end": 741,
+          "mark": "italic"
+        },
+        {
+          "start": 1282,
+          "end": 1290,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Ele parou, e então completou, em um tom mais calmo: “Mas, mon cher ami, deixe-me dizer quelque chose a você [dito muito lentamente, com o polegar batendo nos dedos médio e indicador]: se você tivesse crescido em uma sociedade protestante onde é dito que esforços são ligados a recompensas e onde a responsabilidade individual é enfatizada, nunca teria visto o mundo de tal maneira. Você foi capaz de ver a sorte e separar causa e efeito por causa de sua origem mediterrânea oriental ortodoxa.” Ele estava usando o francês à cause. E foi tão convincente que por um minuto concordei com sua interpretação."
+      "text": "Ele parou, e então completou, em um tom mais calmo: “Mas, mon cher ami, deixe-me dizer quelque chose a você [dito muito lentamente, com o polegar batendo nos dedos médio e indicador]: se você tivesse crescido em uma sociedade protestante onde é dito que esforços são ligados a recompensas e onde a responsabilidade individual é enfatizada, nunca teria visto o mundo de tal maneira. Você foi capaz de ver a sorte e separar causa e efeito por causa de sua origem mediterrânea oriental ortodoxa.” Ele estava usando o francês à cause. E foi tão convincente que por um minuto concordei com sua interpretação.",
+      "spans": [
+        {
+          "start": 58,
+          "end": 70,
+          "mark": "italic"
+        },
+        {
+          "start": 87,
+          "end": 100,
+          "mark": "italic"
+        },
+        {
+          "start": 437,
+          "end": 446,
+          "mark": "italic"
+        },
+        {
+          "start": 522,
+          "end": 529,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Nós gostamos de histórias, gostamos de resumir e gostamos de simplificar, ou seja, de reduzir a dimensão das questões. O primeiro dos problemas da natureza humana que examinamos nesta seção, o que acabamos de ilustrar anteriormente, é o que chamo de falácia narrativa. (Na verdade, é uma fraude, mas para ser mais educado irei chamá-la de falácia.) A falácia está associada à nossa vulnerabilidade em relação à interpretação excessiva e à nossa predileção por histórias compactas sobre verdades cruas. Ela distorce gravemente nossa representação mental do mundo, e é particularmente aguda quando se trata de um evento raro."
+      "text": "Nós gostamos de histórias, gostamos de resumir e gostamos de simplificar, ou seja, de reduzir a dimensão das questões. O primeiro dos problemas da natureza humana que examinamos nesta seção, o que acabamos de ilustrar anteriormente, é o que chamo de falácia narrativa. (Na verdade, é uma fraude, mas para ser mais educado irei chamá-la de falácia.) A falácia está associada à nossa vulnerabilidade em relação à interpretação excessiva e à nossa predileção por histórias compactas sobre verdades cruas. Ela distorce gravemente nossa representação mental do mundo, e é particularmente aguda quando se trata de um evento raro.",
+      "spans": [
+        {
+          "start": 250,
+          "end": 267,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Perceba como meu atento colega viajante italiano compartilhava de minha militância contra a interpretação excessiva e contra a superestimação da causa, mas foi incapaz de ver a mim e a meu trabalho sem uma razão, uma causa, afixada a ambos, como qualquer coisa que não parte de uma história. Ele precisou inventar uma causa. Além do mais, não estava consciente de ter caído na armadilha da causação, e eu próprio também não estava imediatamente consciente disso."
+      "text": "Perceba como meu atento colega viajante italiano compartilhava de minha militância contra a interpretação excessiva e contra a superestimação da causa, mas foi incapaz de ver a mim e a meu trabalho sem uma razão, uma causa, afixada a ambos, como qualquer coisa que não parte de uma história. Ele precisou inventar uma causa. Além do mais, não estava consciente de ter caído na armadilha da causação, e eu próprio também não estava imediatamente consciente disso.",
+      "spans": [
+        {
+          "start": 305,
+          "end": 313,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "A falácia narrativa aborda nossa capacidade limitada de olhar para sequências de fatos sem costurar uma explicação nelas, ou, equivalentemente, forçar uma ligação lógica, uma flecha de relacionamento, sobre elas. Explicações unem fatos. E tornam os fatos mais fáceis de se lembrar; e os ajudam a fazer mais sentido. Essa propensão pode dar errado quando aumenta nossa impressão de entendimento."
+      "text": "A falácia narrativa aborda nossa capacidade limitada de olhar para sequências de fatos sem costurar uma explicação nelas, ou, equivalentemente, forçar uma ligação lógica, uma flecha de relacionamento, sobre elas. Explicações unem fatos. E tornam os fatos mais fáceis de se lembrar; e os ajudam a fazer mais sentido. Essa propensão pode dar errado quando aumenta nossa impressão de entendimento.",
+      "spans": [
+        {
+          "start": 175,
+          "end": 199,
+          "mark": "italic"
+        },
+        {
+          "start": 296,
+          "end": 314,
+          "mark": "italic"
+        },
+        {
+          "start": 368,
+          "end": 377,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Este capítulo cobrirá, como o anterior, um único problema, mas aparentemente em disciplinas diferentes. O problema da narratividade, apesar de extensamente estudado em uma de suas versões pelos psicólogos, não é tão “psicológico”: alguma coisa na maneira pela qual disciplinas são designadas mascara o fato de que é, de maneira mais geral, um problema de informação. Apesar de a narratividade vir de uma necessidade biológica arraigada de se reduzir a dimensionalidade, os robôs também estariam inclinados a recorrer ao mesmo processo de redução. A informação deseja ser reduzida."
+      "text": "Este capítulo cobrirá, como o anterior, um único problema, mas aparentemente em disciplinas diferentes. O problema da narratividade, apesar de extensamente estudado em uma de suas versões pelos psicólogos, não é tão “psicológico”: alguma coisa na maneira pela qual disciplinas são designadas mascara o fato de que é, de maneira mais geral, um problema de informação. Apesar de a narratividade vir de uma necessidade biológica arraigada de se reduzir a dimensionalidade, os robôs também estariam inclinados a recorrer ao mesmo processo de redução. A informação deseja ser reduzida.",
+      "spans": [
+        {
+          "start": 355,
+          "end": 365,
+          "mark": "italic"
+        },
+        {
+          "start": 560,
+          "end": 566,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Para ajudar o leitor a localizar-se: ao estudar o problema da indução no capítulo anterior examinamos o que poderia ser deduzido sobre o não visto, o que reside fora do nosso conjunto de informações. Aqui, olhamos para o visto, o que jaz dentro do conjunto de informações, e examinamos as distorções no ato de processá-lo. Há muito a se dizer sobre o tópico, mas meu ângulo de abordagem diz respeito à simplificação da narrativa do mundo ao nosso redor e a seus efeitos em nossa percepção do Cisne Negro e da incerteza incontrolável."
+      "text": "Para ajudar o leitor a localizar-se: ao estudar o problema da indução no capítulo anterior examinamos o que poderia ser deduzido sobre o não visto, o que reside fora do nosso conjunto de informações. Aqui, olhamos para o visto, o que jaz dentro do conjunto de informações, e examinamos as distorções no ato de processá-lo. Há muito a se dizer sobre o tópico, mas meu ângulo de abordagem diz respeito à simplificação da narrativa do mundo ao nosso redor e a seus efeitos em nossa percepção do Cisne Negro e da incerteza incontrolável.",
+      "spans": [
+        {
+          "start": 161,
+          "end": 165,
+          "mark": "italic"
+        },
+        {
+          "start": 238,
+          "end": 244,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -57,7 +154,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Para mim, uma dessas antilógicas veio com a descoberta — graças à literatura sobre cognição — de que, ao contrário do que todos acreditam, não teorizar é um ato — que teorizar corresponde à ausência de atividade voluntária, à opção “padrão”. É necessário um esforço considerável para se ver fatos (e lembrar-se deles) enquanto se abstém de julgamentos e resiste-se a explicações. E essa doença da teorização está raramente sob nosso controle: ela é largamente anatômica, parte de nossa biologia, de forma que lutar contra ela exige que se lute contra o próprio ser. Assim, os preceitos dos antigos céticos de se abster de julgamentos vão contra nossa natureza. Falar é fácil, o que é um problema da filosofia aconselhadora que veremos no Capítulo 13."
+      "text": "Para mim, uma dessas antilógicas veio com a descoberta — graças à literatura sobre cognição — de que, ao contrário do que todos acreditam, não teorizar é um ato — que teorizar corresponde à ausência de atividade voluntária, à opção “padrão”. É necessário um esforço considerável para se ver fatos (e lembrar-se deles) enquanto se abstém de julgamentos e resiste-se a explicações. E essa doença da teorização está raramente sob nosso controle: ela é largamente anatômica, parte de nossa biologia, de forma que lutar contra ela exige que se lute contra o próprio ser. Assim, os preceitos dos antigos céticos de se abster de julgamentos vão contra nossa natureza. Falar é fácil, o que é um problema da filosofia aconselhadora que veremos no Capítulo 13.",
+      "spans": [
+        {
+          "start": 139,
+          "end": 151,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -65,7 +169,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Racionalização post hoc. Em um experimento, psicólogos pediram que mulheres selecionassem entre 12 pares de meias-calças de náilon aquelas que preferiam. Então, os pesquisadores perguntaram às mulheres as razões para as escolhas. Textura, “sensação” e cor estavam entre as razões escolhidas. Todos os pares de meias-calças eram, na verdade, idênticos. As mulheres ofereceram explicações adaptadas, post hoc. Será que isso sugere que somos melhores em explicar do que em entender? Vejamos."
+      "text": "Racionalização post hoc. Em um experimento, psicólogos pediram que mulheres selecionassem entre 12 pares de meias-calças de náilon aquelas que preferiam. Então, os pesquisadores perguntaram às mulheres as razões para as escolhas. Textura, “sensação” e cor estavam entre as razões escolhidas. Todos os pares de meias-calças eram, na verdade, idênticos. As mulheres ofereceram explicações adaptadas, post hoc. Será que isso sugere que somos melhores em explicar do que em entender? Vejamos.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 14,
+          "mark": "italic"
+        },
+        {
+          "start": 398,
+          "end": 406,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -77,7 +193,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Agora digamos que você tenha induzido alguém com essa condição a executar uma ação — levantar o dedo, gargalhar ou pegar uma pá —, para ter certeza de como ele atribui uma razão à ação (quando na verdade você sabe que não há razão para tal além de você ter induzido a ação). Se você pedir ao hemisfério direito, que nesse caso está isolado do lado esquerdo, que execute a ação, e depois pedir uma explicação ao outro hemisfério, o paciente invariavelmente oferecerá alguma interpretação: “Eu estava apontando para o teto para...”, “Eu vi algo interessante na parede”, ou, se perguntar a este escritor, darei minha resposta usual: “Porque sou originalmente da cidade grega ortodoxa de Amioun, no Norte do Líbano”, et cetera."
+      "text": "Agora digamos que você tenha induzido alguém com essa condição a executar uma ação — levantar o dedo, gargalhar ou pegar uma pá —, para ter certeza de como ele atribui uma razão à ação (quando na verdade você sabe que não há razão para tal além de você ter induzido a ação). Se você pedir ao hemisfério direito, que nesse caso está isolado do lado esquerdo, que execute a ação, e depois pedir uma explicação ao outro hemisfério, o paciente invariavelmente oferecerá alguma interpretação: “Eu estava apontando para o teto para...”, “Eu vi algo interessante na parede”, ou, se perguntar a este escritor, darei minha resposta usual: “Porque sou originalmente da cidade grega ortodoxa de Amioun, no Norte do Líbano”, et cetera.",
+      "spans": [
+        {
+          "start": 713,
+          "end": 722,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -93,7 +216,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Você percebe algo estranho? Tente novamente.*"
+      "text": "Você percebe algo estranho? Tente novamente.",
+      "fnRefs": [
+        {
+          "offset": 44,
+          "id": "ast1b",
+          "marker": "1"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -105,7 +235,14 @@
     },
     {
       "type": "paragraph",
-      "text": "O que faz com que não teorizar consuma muito mais energia do que teorizar? Primeiro, existe a impenetrabilidade da atividade. Eu disse que boa parte dela acontece além de nossa percepção: se você não sabe que está fazendo a inferência, como pode deixar de fazê-la a não ser que permaneça em um estado de alerta constante? E se precisa estar constantemente alerta, isso não é cansativo? Tente fazer isso por uma tarde e veja o que acontece."
+      "text": "O que faz com que não teorizar consuma muito mais energia do que teorizar? Primeiro, existe a impenetrabilidade da atividade. Eu disse que boa parte dela acontece além de nossa percepção: se você não sabe que está fazendo a inferência, como pode deixar de fazê-la a não ser que permaneça em um estado de alerta constante? E se precisa estar constantemente alerta, isso não é cansativo? Tente fazer isso por uma tarde e veja o que acontece.",
+      "spans": [
+        {
+          "start": 31,
+          "end": 38,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -117,11 +254,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Na verdade, enquanto escrevo estas palavras, há a notícia de um processo legal movido por um paciente contra o seu médico, visando uma indenização de mais de 200 mil dólares — quantia que o paciente, supostamente, perdeu no jogo. O paciente alega que o tratamento para mal de Parkinson a que foi submetido fez com que tivesse surtos de apostas descontroladas em cassinos. Descobriu-se que um dos efeitos colaterais da levodopa é que uma pequena mas significativa minoria de pacientes transforma-se em jogadores compulsivos. Como tal jogatina é associada ao fato de os pacientes verem o que acreditam que sejam padrões claros em números aleatórios, isso ilustra a relação entre conhecimento e aleatoriedade. O caso também mostra que alguns aspectos do que chamamos de “conhecimento” (e do que chamo de narrativa) são um mal."
+      "text": "Na verdade, enquanto escrevo estas palavras, há a notícia de um processo legal movido por um paciente contra o seu médico, visando uma indenização de mais de 200 mil dólares — quantia que o paciente, supostamente, perdeu no jogo. O paciente alega que o tratamento para mal de Parkinson a que foi submetido fez com que tivesse surtos de apostas descontroladas em cassinos. Descobriu-se que um dos efeitos colaterais da levodopa é que uma pequena mas significativa minoria de pacientes transforma-se em jogadores compulsivos. Como tal jogatina é associada ao fato de os pacientes verem o que acreditam que sejam padrões claros em números aleatórios, isso ilustra a relação entre conhecimento e aleatoriedade. O caso também mostra que alguns aspectos do que chamamos de “conhecimento” (e do que chamo de narrativa) são um mal.",
+      "spans": [
+        {
+          "start": 663,
+          "end": 705,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Novamente, aviso o leitor de que não estou me concentrando na dopamina como a razão para nossa interpretação excessiva; em vez disso, meu ponto é que há um correlato físico e mental para tal operação e que nossas mentes são, em grande parte, vítimas de nossa corporificação física. Nossas mentes são como prisioneiras, cativas da biologia, a não ser que consigamos realizar uma fuga inteligente. O que estou enfatizando é a ausência de controle sobre tais inferências. Amanhã, alguém pode descobrir outra substância química ou base orgânica para a percepção de padrões, ou rebater o que disse sobre o interpretador do cérebro esquerdo demonstrando o papel de uma estrutura mais complexa; mas isso não negaria a ideia de que a percepção de causação possui uma fundação biológica."
+      "text": "Novamente, aviso o leitor de que não estou me concentrando na dopamina como a razão para nossa interpretação excessiva; em vez disso, meu ponto é que há um correlato físico e mental para tal operação e que nossas mentes são, em grande parte, vítimas de nossa corporificação física. Nossas mentes são como prisioneiras, cativas da biologia, a não ser que consigamos realizar uma fuga inteligente. O que estou enfatizando é a ausência de controle sobre tais inferências. Amanhã, alguém pode descobrir outra substância química ou base orgânica para a percepção de padrões, ou rebater o que disse sobre o interpretador do cérebro esquerdo demonstrando o papel de uma estrutura mais complexa; mas isso não negaria a ideia de que a percepção de causação possui uma fundação biológica.",
+      "spans": [
+        {
+          "start": 78,
+          "end": 83,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -133,11 +284,30 @@
     },
     {
       "type": "paragraph",
-      "text": "O primeiro problema é que a informação custa caro para ser obtida."
+      "text": "O primeiro problema é que a informação custa caro para ser obtida.",
+      "spans": [
+        {
+          "start": 39,
+          "end": 65,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O segundo problema é que a informação também é cara de ser armazenada — como imóveis em Nova York. Quanto mais ordenada, menos aleatória, mais padronizada e narratizada for uma série de palavras ou símbolos, mais fácil será armazenar essa série na mente de alguém ou escrevê-la em um livro para que os netos possam lê-la algum dia."
+      "text": "O segundo problema é que a informação também é cara de ser armazenada — como imóveis em Nova York. Quanto mais ordenada, menos aleatória, mais padronizada e narratizada for uma série de palavras ou símbolos, mais fácil será armazenar essa série na mente de alguém ou escrevê-la em um livro para que os netos possam lê-la algum dia.",
+      "spans": [
+        {
+          "start": 47,
+          "end": 69,
+          "mark": "italic"
+        },
+        {
+          "start": 157,
+          "end": 168,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -149,11 +319,35 @@
     },
     {
       "type": "paragraph",
-      "text": "Imagine uma coleção de palavras coladas umas nas outras para constituir um livro de quinhentas páginas. Se as palavras forem puramente aleatórias, retiradas do dicionário de forma totalmente imprevisível, você não será capaz de resumir, transferir ou reduzir as dimensões do livro sem perder algo importante dele. Você precisa de 100 mil palavras para carregar a mensagem de 100 mil palavras aleatórias com você em sua próxima viagem à Sibéria. Agora imagine o contrário: um livro preenchido com a frase “O presidente da [insira aqui o nome de sua empresa] é um cara de sorte que estava no lugar certo, na hora certa e reivindica crédito pelo sucesso da empresa, sem fazer qualquer concessão à sorte” repetida dez vezes por página, por quinhentas páginas. O livro inteiro pode ser comprimido com precisão, como acabei de fazer, em 29 palavras (entre 100 mil); você poderia reproduzi-lo com fidelidade total a partir dessa essência. Descobrindo o padrão, a lógica da série, não é mais necessário memorizar tudo. Você armazena apenas o padrão. E, como podemos ver aqui, um padrão é obviamente mais compacto que a informação bruta. Você observou o livro e encontrou uma regra. Foi nesse sentido que o grande probabilista Andrey Nikolayevich Kolmogorov definiu o grau de aleatoriedade; ele é chamado de “complexidade de Kolmogorov”."
+      "text": "Imagine uma coleção de palavras coladas umas nas outras para constituir um livro de quinhentas páginas. Se as palavras forem puramente aleatórias, retiradas do dicionário de forma totalmente imprevisível, você não será capaz de resumir, transferir ou reduzir as dimensões do livro sem perder algo importante dele. Você precisa de 100 mil palavras para carregar a mensagem de 100 mil palavras aleatórias com você em sua próxima viagem à Sibéria. Agora imagine o contrário: um livro preenchido com a frase “O presidente da [insira aqui o nome de sua empresa] é um cara de sorte que estava no lugar certo, na hora certa e reivindica crédito pelo sucesso da empresa, sem fazer qualquer concessão à sorte” repetida dez vezes por página, por quinhentas páginas. O livro inteiro pode ser comprimido com precisão, como acabei de fazer, em 29 palavras (entre 100 mil); você poderia reproduzi-lo com fidelidade total a partir dessa essência. Descobrindo o padrão, a lógica da série, não é mais necessário memorizar tudo. Você armazena apenas o padrão. E, como podemos ver aqui, um padrão é obviamente mais compacto que a informação bruta. Você observou o livro e encontrou uma regra. Foi nesse sentido que o grande probabilista Andrey Nikolayevich Kolmogorov definiu o grau de aleatoriedade; ele é chamado de “complexidade de Kolmogorov”.",
+      "spans": [
+        {
+          "start": 522,
+          "end": 555,
+          "mark": "italic"
+        },
+        {
+          "start": 1167,
+          "end": 1172,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Nós, membros da variedade humana dos primatas, temos uma fome por regras porque precisamos reduzir a dimensão das questões para que possam entrar em nossas cabeças. Ou melhor, infelizmente, para que possamos espremê-las em nossas mentes. Quanto mais aleatória a informação, maior é a dimensionalidade, e, portanto, é mais difícil resumi-la. Quanto mais você resumir, mais ordem é atribuída e menor será a aleatoriedade. Portanto, a mesma condição que nos faz simplificar nos força a pensar que o mundo é menos aleatório do que realmente é."
+      "text": "Nós, membros da variedade humana dos primatas, temos uma fome por regras porque precisamos reduzir a dimensão das questões para que possam entrar em nossas cabeças. Ou melhor, infelizmente, para que possamos espremê-las em nossas mentes. Quanto mais aleatória a informação, maior é a dimensionalidade, e, portanto, é mais difícil resumi-la. Quanto mais você resumir, mais ordem é atribuída e menor será a aleatoriedade. Portanto, a mesma condição que nos faz simplificar nos força a pensar que o mundo é menos aleatório do que realmente é.",
+      "spans": [
+        {
+          "start": 208,
+          "end": 219,
+          "mark": "italic"
+        },
+        {
+          "start": 430,
+          "end": 538,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -161,7 +355,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Tanto os empreendimentos artísticos quanto os científicos são produtos da necessidade de se reduzir dimensões e de se infligir alguma ordem nas coisas. Pense no mundo ao seu redor, carregado de trilhões de detalhes. Tente descrevê-lo e será tentado a tecer um fio condutor no que está dizendo. Uma novela, uma história, um mito ou um conto, todos possuem a mesma função: poupam-nos da complexidade do mundo e protegem-nos de sua aleatoriedade. Mitos atribuem ordem à desordem da percepção humana e ao “caos da experiência humana” que é percebido.**"
+      "text": "Tanto os empreendimentos artísticos quanto os científicos são produtos da necessidade de se reduzir dimensões e de se infligir alguma ordem nas coisas. Pense no mundo ao seu redor, carregado de trilhões de detalhes. Tente descrevê-lo e será tentado a tecer um fio condutor no que está dizendo. Uma novela, uma história, um mito ou um conto, todos possuem a mesma função: poupam-nos da complexidade do mundo e protegem-nos de sua aleatoriedade. Mitos atribuem ordem à desordem da percepção humana e ao “caos da experiência humana” que é percebido.",
+      "fnRefs": [
+        {
+          "offset": 546,
+          "id": "ast2b",
+          "marker": "2"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -177,7 +378,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Para ver a força da narrativa, considere a seguinte afirmação: “O rei morreu e a rainha morreu.” Compare-a com “O rei morreu e depois a rainha morreu de tristeza”. O exercício, apresentado pelo romancista E. M. Forster, mostra a distinção entre a mera sucessão de informações e uma trama. Mas observe a armadilha que há aqui: apesar de termos acrescentado informação à segunda afirmação, reduzimos efetivamente a dimensão do total. A segunda frase é, de certa forma, muito mais leve de se carregar e mais fácil de ser lembrada; temos agora uma única peça de informação em vez de duas. Como podemos lembrá-la com menos esforço, podemos também vendê-la a outras pessoas, ou seja, comercializá-la melhor como uma ideia empacotada. Isso, resumindo, é a definição e a função de uma narrativa."
+      "text": "Para ver a força da narrativa, considere a seguinte afirmação: “O rei morreu e a rainha morreu.” Compare-a com “O rei morreu e depois a rainha morreu de tristeza”. O exercício, apresentado pelo romancista E. M. Forster, mostra a distinção entre a mera sucessão de informações e uma trama. Mas observe a armadilha que há aqui: apesar de termos acrescentado informação à segunda afirmação, reduzimos efetivamente a dimensão do total. A segunda frase é, de certa forma, muito mais leve de se carregar e mais fácil de ser lembrada; temos agora uma única peça de informação em vez de duas. Como podemos lembrá-la com menos esforço, podemos também vendê-la a outras pessoas, ou seja, comercializá-la melhor como uma ideia empacotada. Isso, resumindo, é a definição e a função de uma narrativa.",
+      "spans": [
+        {
+          "start": 777,
+          "end": 786,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -189,15 +397,41 @@
     },
     {
       "type": "paragraph",
-      "text": "Nossa tendência a perceber — a impor — narratividade e causalidade são sintomas da mesma doença — redução de dimensão. Além do mais, como a causalidade, a narratividade possui uma dimensão cronológica e conduz à percepção do fluxo temporal. A causalidade faz com que o tempo flua em uma única direção, e a narrativa faz o mesmo."
+      "text": "Nossa tendência a perceber — a impor — narratividade e causalidade são sintomas da mesma doença — redução de dimensão. Além do mais, como a causalidade, a narratividade possui uma dimensão cronológica e conduz à percepção do fluxo temporal. A causalidade faz com que o tempo flua em uma única direção, e a narrativa faz o mesmo.",
+      "spans": [
+        {
+          "start": 39,
+          "end": 52,
+          "mark": "italic"
+        },
+        {
+          "start": 55,
+          "end": 66,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Mas a memória e a direção do tempo podem se confundir. A narratividade pode afetar perversamente a recordação de eventos passados da seguinte maneira: tendemos a lembrar mais facilmente os fatos de nosso passado que se encaixam em uma narrativa, enquanto tendemos a negligenciar outros que não aparentam desempenhar um papel causal nessa narrativa. Considere que nos lembramos de eventos em nossa memória sabendo o tempo todo a resposta do que aconteceu depois. É literalmente impossível ignorar informações posteriores ao resolver um problema. Essa incapacidade simples de recordar não a sequência real dos eventos e sim uma reconstrução dela fará com que, em retrospecto, a história aparente ser muito mais explicável do que realmente foi — ou é."
+      "text": "Mas a memória e a direção do tempo podem se confundir. A narratividade pode afetar perversamente a recordação de eventos passados da seguinte maneira: tendemos a lembrar mais facilmente os fatos de nosso passado que se encaixam em uma narrativa, enquanto tendemos a negligenciar outros que não aparentam desempenhar um papel causal nessa narrativa. Considere que nos lembramos de eventos em nossa memória sabendo o tempo todo a resposta do que aconteceu depois. É literalmente impossível ignorar informações posteriores ao resolver um problema. Essa incapacidade simples de recordar não a sequência real dos eventos e sim uma reconstrução dela fará com que, em retrospecto, a história aparente ser muito mais explicável do que realmente foi — ou é.",
+      "spans": [
+        {
+          "start": 294,
+          "end": 303,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "A sabedoria convencional defende que a memória é como um dispositivo de gravação sequencial, como um disquete de computador. Na realidade, a memória é dinâmica — não estática —, como um papel no qual novos textos (ou novas versões do mesmo texto) serão gravados continuamente, graças ao poder da informação posterior. (Em um insight notável, o poeta parisiense do século XIX Charles Baudelaire comparou a memória a um palimpsesto, uma espécie de pergaminho no qual textos antigos podem ser apagados e textos novos podem ser escritos sobre eles.) A memória é mais como uma máquina de revisão dinâmica que serve a si própria: você lembra da última vez que recordou o evento e, sem perceber, muda a história a cada recordação posterior."
+      "text": "A sabedoria convencional defende que a memória é como um dispositivo de gravação sequencial, como um disquete de computador. Na realidade, a memória é dinâmica — não estática —, como um papel no qual novos textos (ou novas versões do mesmo texto) serão gravados continuamente, graças ao poder da informação posterior. (Em um insight notável, o poeta parisiense do século XIX Charles Baudelaire comparou a memória a um palimpsesto, uma espécie de pergaminho no qual textos antigos podem ser apagados e textos novos podem ser escritos sobre eles.) A memória é mais como uma máquina de revisão dinâmica que serve a si própria: você lembra da última vez que recordou o evento e, sem perceber, muda a história a cada recordação posterior.",
+      "spans": [
+        {
+          "start": 689,
+          "end": 732,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -237,7 +471,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Mas isso não significa que não possamos falar sobre causas; existem maneiras de se escapar da falácia narrativa. Como? Fazendo conjecturas e realizando experimentos, ou como veremos na Parte Dois (infelizmente), fazendo previsões testáveis.*** Os experimentos psicológicos que discuto aqui fazem isso: selecionam uma população e realizam um teste. Os resultados deveriam permanecer iguais no Tennessee, na China e até na França."
+      "text": "Mas isso não significa que não possamos falar sobre causas; existem maneiras de se escapar da falácia narrativa. Como? Fazendo conjecturas e realizando experimentos, ou como veremos na Parte Dois (infelizmente), fazendo previsões testáveis. Os experimentos psicológicos que discuto aqui fazem isso: selecionam uma população e realizam um teste. Os resultados deveriam permanecer iguais no Tennessee, na China e até na França.",
+      "fnRefs": [
+        {
+          "offset": 240,
+          "id": "ast3b",
+          "marker": "3"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -249,11 +490,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Digamos que um evento desagradável, como um acidente automobilístico pelo qual você se sinta indiretamente responsável, deixe-o com uma sensação desagradável que não vai embora. Você é torturado pelo pensamento de que causou ferimentos aos seus passageiros; permanece continuamente consciente de que poderia ter evitado o acidente. Sua mente fica criando situações alternativas que se ramificam de uma árvore principal: se não tivesse acordado três minutos mais tarde que o de costume, teria evitado o acidente. Não foi sua intenção ferir os passageiros, mas ainda assim sua mente é infestada por remorso e culpa. Pessoas em profissões com alta aleatoriedade (como no mercado financeiro) podem sofrer mais do que o necessário com o efeito tóxico dessas feridas retrospectivas: eu deveria ter vendido minha carteira de ações quando estava no valor mais alto; eu deveria ter comprado aquela ação anos atrás por centavos e agora estaria dirigindo um conversível cor-de-rosa et cetera. Se você é um profissional, pode sentir que “cometeu um erro” ou, pior ainda, que “erros foram cometidos”, quando deixou de fazer o equivalente a comprar o bilhete de loteria premiado para seus investidores, e sentir a necessidade de desculpar-se por sua estratégia de investimento “imprudente” (ou seja, que parece imprudente em retrospecto)."
+      "text": "Digamos que um evento desagradável, como um acidente automobilístico pelo qual você se sinta indiretamente responsável, deixe-o com uma sensação desagradável que não vai embora. Você é torturado pelo pensamento de que causou ferimentos aos seus passageiros; permanece continuamente consciente de que poderia ter evitado o acidente. Sua mente fica criando situações alternativas que se ramificam de uma árvore principal: se não tivesse acordado três minutos mais tarde que o de costume, teria evitado o acidente. Não foi sua intenção ferir os passageiros, mas ainda assim sua mente é infestada por remorso e culpa. Pessoas em profissões com alta aleatoriedade (como no mercado financeiro) podem sofrer mais do que o necessário com o efeito tóxico dessas feridas retrospectivas: eu deveria ter vendido minha carteira de ações quando estava no valor mais alto; eu deveria ter comprado aquela ação anos atrás por centavos e agora estaria dirigindo um conversível cor-de-rosa et cetera. Se você é um profissional, pode sentir que “cometeu um erro” ou, pior ainda, que “erros foram cometidos”, quando deixou de fazer o equivalente a comprar o bilhete de loteria premiado para seus investidores, e sentir a necessidade de desculpar-se por sua estratégia de investimento “imprudente” (ou seja, que parece imprudente em retrospecto).",
+      "spans": [
+        {
+          "start": 971,
+          "end": 980,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Como é possível livrar-se desse latejar constante? Não tente evitar voluntariamente pensar a respeito do evento: isso quase certamente piorará a situação. Uma solução mais apropriada é fazer com que o evento pareça mais inevitável. Ei, ele estava destinado a acontecer e parece fútil agonizar sobre isso. Como é possível fazer isso? Bem, com uma narrativa. Pacientes que passam 15 minutos por dia escrevendo um relato dos problemas diários realmente se sentem bem a respeito do que os afligiu. Você sente-se menos culpado por não ter evitado certos eventos; sente-se menos responsável. As coisas parecem ter sido predestinadas."
+      "text": "Como é possível livrar-se desse latejar constante? Não tente evitar voluntariamente pensar a respeito do evento: isso quase certamente piorará a situação. Uma solução mais apropriada é fazer com que o evento pareça mais inevitável. Ei, ele estava destinado a acontecer e parece fútil agonizar sobre isso. Como é possível fazer isso? Bem, com uma narrativa. Pacientes que passam 15 minutos por dia escrevendo um relato dos problemas diários realmente se sentem bem a respeito do que os afligiu. Você sente-se menos culpado por não ter evitado certos eventos; sente-se menos responsável. As coisas parecem ter sido predestinadas.",
+      "spans": [
+        {
+          "start": 338,
+          "end": 355,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -281,7 +536,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Será que os jornalistas vão toda manhã à enfermaria para receber uma dose diária de dopamina para que possam narrar melhor? (Repare que a palavra doping, usada para designar as drogas ilegais tomadas por atletas para melhorar o desempenho, tem a mesma raiz que dopamina.)"
+      "text": "Será que os jornalistas vão toda manhã à enfermaria para receber uma dose diária de dopamina para que possam narrar melhor? (Repare que a palavra doping, usada para designar as drogas ilegais tomadas por atletas para melhorar o desempenho, tem a mesma raiz que dopamina.)",
+      "spans": [
+        {
+          "start": 146,
+          "end": 152,
+          "mark": "italic"
+        },
+        {
+          "start": 261,
+          "end": 269,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -289,7 +556,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Repare que na ausência de outras informações sobre alguém que venha a encontrar você tende a recorrer à nacionalidade e ao passado da pessoa como atributos salientes (como o acadêmico italiano fez comigo). Como sei que essa atribuição ao passado é fajuta? Fiz meu próprio teste empírico checando quantos operadores com um histórico igual ao meu que experimentaram a mesma guerra se tornaram empiristas céticos, e não encontrei nenhum em meio a 26 pessoas. A questão da nacionalidade ajuda você a criar uma ótima história e satisfaz sua fome pela atribuição de causas. Ela parece ser o depósito de lixo para onde todas as explicações vão até que alguém desencave outra mais óbvia (como, por exemplo, algum argumento evolucionário que “faça sentido”). Na verdade, as pessoas tendem a enganar a si próprias com suas autonarrativas de “identidade nacional” — o que foi provado como sendo uma obra de ficção em um artigo revelador escrito por 65 autores e publicado na revista Science. (“Traços nacionais” podem ser ótimos para filmes e podem ajudar muito nas guerras, mas são noções platônicas que não possuem qualquer validade empírica — mas ainda assim, por exemplo, tanto os ingleses quanto os não ingleses acreditam em um “temperamento nacional” inglês.) Empiricamente, sexo, classe social e profissão parecem ser melhores previsores do comportamento de alguém do que a nacionalidade (um homem da Suécia é mais parecido com um homem de Togo do que com uma mulher da Suécia; um filósofo do Peru é mais parecido com um filósofo da Escócia do que com um faxineiro do Peru e daí em diante)."
+      "text": "Repare que na ausência de outras informações sobre alguém que venha a encontrar você tende a recorrer à nacionalidade e ao passado da pessoa como atributos salientes (como o acadêmico italiano fez comigo). Como sei que essa atribuição ao passado é fajuta? Fiz meu próprio teste empírico checando quantos operadores com um histórico igual ao meu que experimentaram a mesma guerra se tornaram empiristas céticos, e não encontrei nenhum em meio a 26 pessoas. A questão da nacionalidade ajuda você a criar uma ótima história e satisfaz sua fome pela atribuição de causas. Ela parece ser o depósito de lixo para onde todas as explicações vão até que alguém desencave outra mais óbvia (como, por exemplo, algum argumento evolucionário que “faça sentido”). Na verdade, as pessoas tendem a enganar a si próprias com suas autonarrativas de “identidade nacional” — o que foi provado como sendo uma obra de ficção em um artigo revelador escrito por 65 autores e publicado na revista Science. (“Traços nacionais” podem ser ótimos para filmes e podem ajudar muito nas guerras, mas são noções platônicas que não possuem qualquer validade empírica — mas ainda assim, por exemplo, tanto os ingleses quanto os não ingleses acreditam em um “temperamento nacional” inglês.) Empiricamente, sexo, classe social e profissão parecem ser melhores previsores do comportamento de alguém do que a nacionalidade (um homem da Suécia é mais parecido com um homem de Togo do que com uma mulher da Suécia; um filósofo do Peru é mais parecido com um filósofo da Escócia do que com um faxineiro do Peru e daí em diante).",
+      "spans": [
+        {
+          "start": 972,
+          "end": 979,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -320,20 +594,56 @@
       "text": "Vejamos como a narratividade afeta nossa compreensão do Cisne Negro. A narrativa, assim como o mecanismo associado de saliência do fato sensacional, pode atrapalhar nossa projeção das probabilidades. Observe o seguinte experimento conduzido por Kahneman e Tversky, a dupla apresentada no capítulo anterior: os examinados eram profissionais de meteorologia, a quem pediram que imaginassem os seguintes cenários e estimassem suas probabilidades."
     },
     {
-      "type": "paragraph",
+      "type": "list-item",
       "text": "a. Uma enchente gigantesca em algum lugar nos Estados Unidos na qual mais de mil pessoas são mortas."
     },
     {
-      "type": "paragraph",
-      "text": "b. Um terremoto na Califórnia, causando uma enchente gigantesca, na qual mais de mil pessoas são mortas."
+      "type": "list-item",
+      "text": "b. Um terremoto na Califórnia, causando uma enchente gigantesca, na qual mais de mil pessoas são mortas.",
+      "spans": [
+        {
+          "start": 3,
+          "end": 29,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Os respondentes estimaram que o primeiro evento seria menos provável que o segundo. Um terremoto na Califórnia, no entanto, é uma causa prontamente imaginável, o que aumenta muito a disponibilidade mental — e, consequentemente, a probabilidade estimada — do cenário da enchente."
+      "text": "Os respondentes estimaram que o primeiro evento seria menos provável que o segundo. Um terremoto na Califórnia, no entanto, é uma causa prontamente imaginável, o que aumenta muito a disponibilidade mental — e, consequentemente, a probabilidade estimada — do cenário da enchente.",
+      "spans": [
+        {
+          "start": 54,
+          "end": 59,
+          "mark": "italic"
+        },
+        {
+          "start": 130,
+          "end": 135,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Da mesma forma, se eu perguntasse a você quantos casos de câncer de pulmão devem ocorrer no país, você forneceria um número, digamos meio milhão. Agora, se em vez disso eu perguntasse quantos casos de câncer devem ocorrer por causa do fumo, é provável que você me desse um número muito maior (eu diria que esse número seria mais do que o dobro do primeiro). Acrescentar o por causa torna essas questões muito mais plausíveis, e muito mais prováveis. Câncer decorrente do tabagismo parece mais provável do que câncer sem uma causa ligada a ele — uma causa não especificada significa que não há causa."
+      "text": "Da mesma forma, se eu perguntasse a você quantos casos de câncer de pulmão devem ocorrer no país, você forneceria um número, digamos meio milhão. Agora, se em vez disso eu perguntasse quantos casos de câncer devem ocorrer por causa do fumo, é provável que você me desse um número muito maior (eu diria que esse número seria mais do que o dobro do primeiro). Acrescentar o por causa torna essas questões muito mais plausíveis, e muito mais prováveis. Câncer decorrente do tabagismo parece mais provável do que câncer sem uma causa ligada a ele — uma causa não especificada significa que não há causa.",
+      "spans": [
+        {
+          "start": 222,
+          "end": 231,
+          "mark": "italic"
+        },
+        {
+          "start": 372,
+          "end": 381,
+          "mark": "italic"
+        },
+        {
+          "start": 439,
+          "end": 448,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -341,11 +651,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Joey parecia ter um casamento feliz. Ele matou a esposa."
+      "text": "Joey parecia ter um casamento feliz. Ele matou a esposa.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 56,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Joey parecia ter um casamento feliz. Ele matou a esposa para ficar com sua herança."
+      "text": "Joey parecia ter um casamento feliz. Ele matou a esposa para ficar com sua herança.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 82,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -369,11 +693,25 @@
     },
     {
       "type": "paragraph",
-      "text": "A primeira questão sobre o paradoxo da percepção do Cisne Negro é a seguinte: por que alguns Cisnes Negros são ampliados por nossas mentes quando o tópico do livro é que, em geral, ignoramos os Cisnes Negros?"
+      "text": "A primeira questão sobre o paradoxo da percepção do Cisne Negro é a seguinte: por que alguns Cisnes Negros são ampliados por nossas mentes quando o tópico do livro é que, em geral, ignoramos os Cisnes Negros?",
+      "spans": [
+        {
+          "start": 86,
+          "end": 92,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "A resposta é que existem duas variedades de eventos raros: a) os Cisnes Negros narrados, aqueles que estão presentes no discurso corrente e sobre os quais você provavelmente ouvirá a respeito na televisão, e b) aqueles sobre os quais ninguém fala, pois fogem dos modelos — aqueles que você sentiria vergonha de discutir em público porque não parecem plausíveis. Posso dizer com segurança que faz parte da natureza humana que as incidências de Cisnes Negros sejam superestimadas no primeiro caso e gravemente subestimadas no segundo."
+      "text": "A resposta é que existem duas variedades de eventos raros: a) os Cisnes Negros narrados, aqueles que estão presentes no discurso corrente e sobre os quais você provavelmente ouvirá a respeito na televisão, e b) aqueles sobre os quais ninguém fala, pois fogem dos modelos — aqueles que você sentiria vergonha de discutir em público porque não parecem plausíveis. Posso dizer com segurança que faz parte da natureza humana que as incidências de Cisnes Negros sejam superestimadas no primeiro caso e gravemente subestimadas no segundo.",
+      "spans": [
+        {
+          "start": 79,
+          "end": 87,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -381,19 +719,67 @@
     },
     {
       "type": "paragraph",
-      "text": "Boa parte da pesquisa empírica concorda com o padrão de superestimação e subestimação de Cisnes Negros. Kahneman e Tversky demonstraram inicialmente que as pessoas reagem exageradamente a resultados de baixa probabilidade quando se discute o evento com elas, quando se faz com que adquiram consciência desses resultados. Se perguntar a alguém, por exemplo, “Qual a probabilidade de se morrer em um acidente aéreo?”, elas irão aumentá-la. No entanto, Slovic e seus colegas descobriram, em padrões de seguros, negligência aos eventos altamente improváveis nas compras de seguros. Eles chamam isso de “preferência por seguro contra pequenas perdas prováveis” — à custa das menos prováveis, mas de impacto maior."
+      "text": "Boa parte da pesquisa empírica concorda com o padrão de superestimação e subestimação de Cisnes Negros. Kahneman e Tversky demonstraram inicialmente que as pessoas reagem exageradamente a resultados de baixa probabilidade quando se discute o evento com elas, quando se faz com que adquiram consciência desses resultados. Se perguntar a alguém, por exemplo, “Qual a probabilidade de se morrer em um acidente aéreo?”, elas irão aumentá-la. No entanto, Slovic e seus colegas descobriram, em padrões de seguros, negligência aos eventos altamente improváveis nas compras de seguros. Eles chamam isso de “preferência por seguro contra pequenas perdas prováveis” — à custa das menos prováveis, mas de impacto maior.",
+      "spans": [
+        {
+          "start": 222,
+          "end": 257,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Finalmente, depois de anos procurando por testes empíricos de nosso desprezo pelo abstrato, encontrei pesquisadores em Israel que fizeram os experimentos que eu estava esperando. Greg Barron e Ido Erev oferecem evidências experimentais de que agentes minimizam pequenas probabilidades quando se envolvem em experimentos sequenciais nos quais eles próprios derivam as probabilidades, quando não lhes fornecem as probabilidades. Se você retirar uma bola de uma urna com um número muito pequeno de bolas vermelhas e um número grande de bolas pretas, e se não possui ideia das proporções relativas, é provável que subestime o número de bolas vermelhas. É apenas quando lhe fornecem a frequência das bolas vermelhas — digamos, informando-o de que três por cento das bolas são vermelhas — que você a superestima na decisão de sua aposta."
+      "text": "Finalmente, depois de anos procurando por testes empíricos de nosso desprezo pelo abstrato, encontrei pesquisadores em Israel que fizeram os experimentos que eu estava esperando. Greg Barron e Ido Erev oferecem evidências experimentais de que agentes minimizam pequenas probabilidades quando se envolvem em experimentos sequenciais nos quais eles próprios derivam as probabilidades, quando não lhes fornecem as probabilidades. Se você retirar uma bola de uma urna com um número muito pequeno de bolas vermelhas e um número grande de bolas pretas, e se não possui ideia das proporções relativas, é provável que subestime o número de bolas vermelhas. É apenas quando lhe fornecem a frequência das bolas vermelhas — digamos, informando-o de que três por cento das bolas são vermelhas — que você a superestima na decisão de sua aposta.",
+      "spans": [
+        {
+          "start": 342,
+          "end": 381,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Passei muito tempo me perguntando como podemos ser tão míopes e imediatistas e ainda assim consigamos sobreviver em um ambiente que não é inteiramente do Mediocristão. Um dia, observando a barba grisalha que me faz parecer dez anos mais velho do que sou e pensando sobre o prazer que tenho em exibi-la, percebi o seguinte: o respeito pelos mais velhos em muitas sociedades pode ser um tipo de compensação por nossa memória de curto prazo. A palavra senado vem de senatus, que significa “envelhecido” em latim; xeque em árabe significa igualmente um membro da elite dominante e “ancião”. Anciões são repositórios de aprendizado indutivo complicado que incluem informações sobre eventos raros. Anciões podem nos assustar com histórias — é por isso que ficamos superexcitados quando pensamos sobre um Cisne Negro específico. Fiquei animado ao descobrir que isso também é verdade no reino animal: um trabalho publicado na Science mostrou que matriarcas de elefantes desempenham o papel de superconselheiras sobre eventos raros."
+      "text": "Passei muito tempo me perguntando como podemos ser tão míopes e imediatistas e ainda assim consigamos sobreviver em um ambiente que não é inteiramente do Mediocristão. Um dia, observando a barba grisalha que me faz parecer dez anos mais velho do que sou e pensando sobre o prazer que tenho em exibi-la, percebi o seguinte: o respeito pelos mais velhos em muitas sociedades pode ser um tipo de compensação por nossa memória de curto prazo. A palavra senado vem de senatus, que significa “envelhecido” em latim; xeque em árabe significa igualmente um membro da elite dominante e “ancião”. Anciões são repositórios de aprendizado indutivo complicado que incluem informações sobre eventos raros. Anciões podem nos assustar com histórias — é por isso que ficamos superexcitados quando pensamos sobre um Cisne Negro específico. Fiquei animado ao descobrir que isso também é verdade no reino animal: um trabalho publicado na Science mostrou que matriarcas de elefantes desempenham o papel de superconselheiras sobre eventos raros.",
+      "spans": [
+        {
+          "start": 449,
+          "end": 455,
+          "mark": "italic"
+        },
+        {
+          "start": 463,
+          "end": 470,
+          "mark": "italic"
+        },
+        {
+          "start": 510,
+          "end": 515,
+          "mark": "italic"
+        },
+        {
+          "start": 810,
+          "end": 820,
+          "mark": "italic"
+        },
+        {
+          "start": 918,
+          "end": 925,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Aprendemos por meio da repetição — à custa de eventos que não aconteceram anteriormente. Eventos que são não passíveis de repetição são ignorados antes de ocorrerem e superestimados depois (por algum tempo). Após um Cisne Negro, como o 11 de Setembro, as pessoas esperam que ele volte a ocorrer, quando na verdade as chances de isso acontecer foram incontestavelmente reduzidas. Gostamos de pensar sobre Cisnes Negros específicos e conhecidos, quando na verdade a própria natureza da aleatoriedade reside em sua abstração. Como disse no Prólogo, ela é a definição errada de um deus."
+      "text": "Aprendemos por meio da repetição — à custa de eventos que não aconteceram anteriormente. Eventos que são não passíveis de repetição são ignorados antes de ocorrerem e superestimados depois (por algum tempo). Após um Cisne Negro, como o 11 de Setembro, as pessoas esperam que ele volte a ocorrer, quando na verdade as chances de isso acontecer foram incontestavelmente reduzidas. Gostamos de pensar sobre Cisnes Negros específicos e conhecidos, quando na verdade a própria natureza da aleatoriedade reside em sua abstração. Como disse no Prólogo, ela é a definição errada de um deus.",
+      "spans": [
+        {
+          "start": 418,
+          "end": 429,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -401,7 +787,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Todos os testes de probabilidade que discuti nesta seção são importantes; mostram como somos enganados pela raridade dos Cisnes Negros, mas não pelo papel desempenhado por eles no agregado, seu impacto. Em um estudo preliminar, o psicólogo Dan Goldstein e eu submetemos estudantes da London Business School a exemplos de dois domínios: Mediocristão e Extremistão. Selecionamos altura, peso e número de visitas por website na internet. Os analisados foram bons em avaliar o papel de eventos raros em ambientes nos moldes do Mediocristão. Mas suas intuições falharam quando se tratava de variáveis alheias ao Mediocristão, mostrando que somos efetivamente inábeis na estimação intuitiva do impacto do improvável, como a contribuição de um grande best seller à venda total de livros. Em um experimento, eles subestimaram em 33 vezes o efeito de um evento raro."
+      "text": "Todos os testes de probabilidade que discuti nesta seção são importantes; mostram como somos enganados pela raridade dos Cisnes Negros, mas não pelo papel desempenhado por eles no agregado, seu impacto. Em um estudo preliminar, o psicólogo Dan Goldstein e eu submetemos estudantes da London Business School a exemplos de dois domínios: Mediocristão e Extremistão. Selecionamos altura, peso e número de visitas por website na internet. Os analisados foram bons em avaliar o papel de eventos raros em ambientes nos moldes do Mediocristão. Mas suas intuições falharam quando se tratava de variáveis alheias ao Mediocristão, mostrando que somos efetivamente inábeis na estimação intuitiva do impacto do improvável, como a contribuição de um grande best seller à venda total de livros. Em um experimento, eles subestimaram em 33 vezes o efeito de um evento raro.",
+      "spans": [
+        {
+          "start": 194,
+          "end": 201,
+          "mark": "italic"
+        },
+        {
+          "start": 832,
+          "end": 838,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -417,11 +815,25 @@
     },
     {
       "type": "paragraph",
-      "text": "O bebê italiano. No fim da década de 1970, um bebê caiu em um fosso na Itália. A equipe de resgate não conseguiu tirá-lo do buraco e a criança permaneceu no fundo do poço, chorando sem parar. Compreensivelmente, a Itália inteira acompanhava os frequentes boletins de notícia. Os gritos da criança provocavam pontadas agudas de culpa nos membros da equipe de resgate, impotentes, e nos repórteres. Seu retrato foi exibido com destaque em revistas e jornais, e mal era possível caminhar pelo centro de Milão sem ser lembrado de sua provação."
+      "text": "O bebê italiano. No fim da década de 1970, um bebê caiu em um fosso na Itália. A equipe de resgate não conseguiu tirá-lo do buraco e a criança permaneceu no fundo do poço, chorando sem parar. Compreensivelmente, a Itália inteira acompanhava os frequentes boletins de notícia. Os gritos da criança provocavam pontadas agudas de culpa nos membros da equipe de resgate, impotentes, e nos repórteres. Seu retrato foi exibido com destaque em revistas e jornais, e mal era possível caminhar pelo centro de Milão sem ser lembrado de sua provação.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 15,
+          "mark": "bold-italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Enquanto isso, a guerra civil prosseguia ferozmente no Líbano, com intervalos ocasionais no conflito. Em meio à própria confusão, os libaneses também ficaram absortos pelo destino da criança. Da criança italiana. A 9 quilômetros de distância, pessoas morriam vítimas da guerra e cidadãos eram ameaçados por carros-bomba, mas o destino da criança italiana estava entre os principais interesses da população do bairro cristão de Beirute. “Veja como aquela pobre coisinha é fofa”, falavam para mim. E a cidade inteira demonstrou alívio com o resgate final."
+      "text": "Enquanto isso, a guerra civil prosseguia ferozmente no Líbano, com intervalos ocasionais no conflito. Em meio à própria confusão, os libaneses também ficaram absortos pelo destino da criança. Da criança italiana. A 9 quilômetros de distância, pessoas morriam vítimas da guerra e cidadãos eram ameaçados por carros-bomba, mas o destino da criança italiana estava entre os principais interesses da população do bairro cristão de Beirute. “Veja como aquela pobre coisinha é fofa”, falavam para mim. E a cidade inteira demonstrou alívio com o resgate final.",
+      "spans": [
+        {
+          "start": 203,
+          "end": 211,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -433,7 +845,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Central Park. Você está em um avião a caminho de um longo fim de semana (etílico) na cidade de Nova York, sentado ao lado de um vendedor de seguros que, sendo um vendedor, não consegue parar de falar. Para ele, não falar é a atividade que requer mais esforço. Ele diz a você que o primo (com quem celebrará o feriado) trabalhou em um escritório de advocacia com alguém que tem um cunhado cujo patrão tem um irmão gêmeo que foi assaltado e assassinado no Central Park. É verdade, o Central Park na gloriosa cidade de Nova York. Isso foi em 1989, se ele não está enganado (estamos em 2007). A pobre vítima tinha apenas 38 anos, era casado e tinha três filhos, dos quais um nascera com um problema e precisava de tratamento especial no Centro Médico de Cornell. Três crianças, das quais uma precisava de tratamento especial, perderam o pai por causa de uma visita tola ao Central Park."
+      "text": "Central Park. Você está em um avião a caminho de um longo fim de semana (etílico) na cidade de Nova York, sentado ao lado de um vendedor de seguros que, sendo um vendedor, não consegue parar de falar. Para ele, não falar é a atividade que requer mais esforço. Ele diz a você que o primo (com quem celebrará o feriado) trabalhou em um escritório de advocacia com alguém que tem um cunhado cujo patrão tem um irmão gêmeo que foi assaltado e assassinado no Central Park. É verdade, o Central Park na gloriosa cidade de Nova York. Isso foi em 1989, se ele não está enganado (estamos em 2007). A pobre vítima tinha apenas 38 anos, era casado e tinha três filhos, dos quais um nascera com um problema e precisava de tratamento especial no Centro Médico de Cornell. Três crianças, das quais uma precisava de tratamento especial, perderam o pai por causa de uma visita tola ao Central Park.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 12,
+          "mark": "bold-italic"
+        },
+        {
+          "start": 211,
+          "end": 220,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -441,7 +865,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Conduzir motocicletas. Da mesma forma, a morte de um parente em um acidente de moto tem mais chances de influenciar sua atitude em relação a motocicletas do que volumes de análises estatísticas. Você pode, sem esforço algum, ver na Web as estatísticas de acidentes, mas eles não vêm à mente com muita facilidade. Repare que eu dirijo minha Vespa vermelha pela cidade, já que ninguém em meu ambiente próximo sofreu um acidente recentemente — apesar de eu ter consciência desse problema lógico, sou incapaz de tomar uma atitude."
+      "text": "Conduzir motocicletas. Da mesma forma, a morte de um parente em um acidente de moto tem mais chances de influenciar sua atitude em relação a motocicletas do que volumes de análises estatísticas. Você pode, sem esforço algum, ver na Web as estatísticas de acidentes, mas eles não vêm à mente com muita facilidade. Repare que eu dirijo minha Vespa vermelha pela cidade, já que ninguém em meu ambiente próximo sofreu um acidente recentemente — apesar de eu ter consciência desse problema lógico, sou incapaz de tomar uma atitude.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 21,
+          "mark": "bold-italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -453,15 +884,61 @@
     },
     {
       "type": "paragraph",
-      "text": "A seguir irei além da narrativa para discutir os atributos mais gerais do pensamento e do raciocínio por trás de nossa superficialidade incapacitante. Esses defeitos no processo de raciocínio foram catalogados e investigados por uma poderosa tradição de pesquisa representada por uma escola chamada de Sociedade de Julgamento e de Tomada de Decisões (a única sociedade acadêmica e profissional de que sou membro, e com orgulho; seus encontros são os únicos em que não sofro de tensão nos ombros nem de acessos de raiva). Ela é associada à escola de pesquisas iniciada por Daniel Kahneman, Amos Tversky e seus amigos, como Robyn Dawes e Paul Slovic. A sociedade é composta principalmente por psicólogos empíricos e cientistas cognitivos cuja metodologia se limita estritamente a executar experimentos muito precisos e controlados (tal como a física) em humanos e a fazer catálogos de como as pessoas reagem, com o mínimo de teorizações. Eles buscam regularidades. Observe que psicólogos empíricos usam a curva na forma de sino para medir erros nos métodos de testagem, mas, como veremos mais tecnicamente no Capítulo 15, essa é uma das raras aplicações adequadas da curva na forma de sino na ciência social, graças à natureza dos experimentos. Já vimos esses tipos de experimentos neste capítulo, com a enchente na Califórnia, e com a identificação da parcialidade confirmatória no Capítulo 5. Os pesquisadores mapearam nossas atividades (grosso modo) em um modo duplo de pensamento, que separam como “Sistema 1” e “Sistema 2”, ou o experiencial e o cogitativo. A distinção é objetiva:"
+      "text": "A seguir irei além da narrativa para discutir os atributos mais gerais do pensamento e do raciocínio por trás de nossa superficialidade incapacitante. Esses defeitos no processo de raciocínio foram catalogados e investigados por uma poderosa tradição de pesquisa representada por uma escola chamada de Sociedade de Julgamento e de Tomada de Decisões (a única sociedade acadêmica e profissional de que sou membro, e com orgulho; seus encontros são os únicos em que não sofro de tensão nos ombros nem de acessos de raiva). Ela é associada à escola de pesquisas iniciada por Daniel Kahneman, Amos Tversky e seus amigos, como Robyn Dawes e Paul Slovic. A sociedade é composta principalmente por psicólogos empíricos e cientistas cognitivos cuja metodologia se limita estritamente a executar experimentos muito precisos e controlados (tal como a física) em humanos e a fazer catálogos de como as pessoas reagem, com o mínimo de teorizações. Eles buscam regularidades. Observe que psicólogos empíricos usam a curva na forma de sino para medir erros nos métodos de testagem, mas, como veremos mais tecnicamente no Capítulo 15, essa é uma das raras aplicações adequadas da curva na forma de sino na ciência social, graças à natureza dos experimentos. Já vimos esses tipos de experimentos neste capítulo, com a enchente na Califórnia, e com a identificação da parcialidade confirmatória no Capítulo 5. Os pesquisadores mapearam nossas atividades (grosso modo) em um modo duplo de pensamento, que separam como “Sistema 1” e “Sistema 2”, ou o experiencial e o cogitativo. A distinção é objetiva:",
+      "spans": [
+        {
+          "start": 1438,
+          "end": 1449,
+          "mark": "italic"
+        },
+        {
+          "start": 1532,
+          "end": 1544,
+          "mark": "italic"
+        },
+        {
+          "start": 1549,
+          "end": 1559,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Sistema 1, o experiencial, não requer esforço e é automático, rápido, opaco (não sabemos que o estamos utilizando), processado paralelamente e está sujeito a erros. É o que chamamos de “intuição”, o que executa os atos rápidos de proeza que se tornaram populares sob o nome de blink [piscar de olhos], inspirado no título do best seller de Malcolm Gladwell. O Sistema 1 é altamente emocional, precisamente por ser rápido. Produz atalhos, chamados de “heurística”, que nos permitem funcionar com rapidez e eficiência. Dan Goldstein chama a heurística de “rápida e frugal”. Outros preferem chamá-la de “veloz e suja”. Agora, os atalhos são certamente virtuosos, já que são rápidos, mas, às vezes, podem nos conduzir a erros graves. Essa ideia central gerou uma escola de pesquisa chamada de abordagem da heurística e dos vieses (a heurística corresponde ao estudo dos atalhos e os vieses correspondem aos erros)."
+      "text": "Sistema 1, o experiencial, não requer esforço e é automático, rápido, opaco (não sabemos que o estamos utilizando), processado paralelamente e está sujeito a erros. É o que chamamos de “intuição”, o que executa os atos rápidos de proeza que se tornaram populares sob o nome de blink [piscar de olhos], inspirado no título do best seller de Malcolm Gladwell. O Sistema 1 é altamente emocional, precisamente por ser rápido. Produz atalhos, chamados de “heurística”, que nos permitem funcionar com rapidez e eficiência. Dan Goldstein chama a heurística de “rápida e frugal”. Outros preferem chamá-la de “veloz e suja”. Agora, os atalhos são certamente virtuosos, já que são rápidos, mas, às vezes, podem nos conduzir a erros graves. Essa ideia central gerou uma escola de pesquisa chamada de abordagem da heurística e dos vieses (a heurística corresponde ao estudo dos atalhos e os vieses correspondem aos erros).",
+      "spans": [
+        {
+          "start": 0,
+          "end": 9,
+          "mark": "bold-italic"
+        },
+        {
+          "start": 277,
+          "end": 282,
+          "mark": "italic"
+        },
+        {
+          "start": 802,
+          "end": 825,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Sistema 2, o cogitativo, é o que chamamos normalmente de pensamento. Ele é o que você usa em uma sala de aula, pois exige esforço (até para os franceses) e raciocínio, e é lento, lógico, sequencial, progressivo e autoconsciente (pode-se seguir os passos do próprio raciocínio). Comete menos erros que o sistema experiencial e, como se sabe como se derivou o resultado, é possível refazer os passos e corrigi-los de maneira adaptativa."
+      "text": "Sistema 2, o cogitativo, é o que chamamos normalmente de pensamento. Ele é o que você usa em uma sala de aula, pois exige esforço (até para os franceses) e raciocínio, e é lento, lógico, sequencial, progressivo e autoconsciente (pode-se seguir os passos do próprio raciocínio). Comete menos erros que o sistema experiencial e, como se sabe como se derivou o resultado, é possível refazer os passos e corrigi-los de maneira adaptativa.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 9,
+          "mark": "bold-italic"
+        },
+        {
+          "start": 57,
+          "end": 67,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -485,7 +962,24 @@
     },
     {
       "type": "paragraph",
-      "text": "Observe que os neurobiólogos fazem, grosso modo, uma distinção similar à que é feita entre o Sistema 1 e o Sistema 2, só que operam segundo linhas anatômicas. Essa distinção estabelece diferenças entre partes do cérebro, a parte cortical, que supostamente usamos para pensar e que nos distingue dos outros animais, e o cérebro límbico, de reação rápida, que compartilhamos com outros mamíferos e é o centro das emoções."
+      "text": "Observe que os neurobiólogos fazem, grosso modo, uma distinção similar à que é feita entre o Sistema 1 e o Sistema 2, só que operam segundo linhas anatômicas. Essa distinção estabelece diferenças entre partes do cérebro, a parte cortical, que supostamente usamos para pensar e que nos distingue dos outros animais, e o cérebro límbico, de reação rápida, que compartilhamos com outros mamíferos e é o centro das emoções.",
+      "spans": [
+        {
+          "start": 36,
+          "end": 47,
+          "mark": "italic"
+        },
+        {
+          "start": 229,
+          "end": 237,
+          "mark": "italic"
+        },
+        {
+          "start": 327,
+          "end": 334,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -513,7 +1007,14 @@
     },
     {
       "type": "paragraph",
-      "text": "A maneira de se evitar os males da falácia narrativa é preferir a experimentação a contar histórias, a experiência à história e o conhecimento clínico às teorias. Certamente, o jornal não pode conduzir um experimento, mas pode escolher um relatório e não outro — existem pesquisas empíricas suficientes que se pode apresentar e interpretar —, como estou fazendo neste livro. Ser empírico não significa manter um laboratório no porão: é apenas uma predisposição mental que prefere certa classe de conhecimento a outras. Não me proíbo de usar a palavra causa, mas as causas que discuto são especulações ousadas (apresentadas como tais) ou resultados de experimentos, não histórias."
+      "text": "A maneira de se evitar os males da falácia narrativa é preferir a experimentação a contar histórias, a experiência à história e o conhecimento clínico às teorias. Certamente, o jornal não pode conduzir um experimento, mas pode escolher um relatório e não outro — existem pesquisas empíricas suficientes que se pode apresentar e interpretar —, como estou fazendo neste livro. Ser empírico não significa manter um laboratório no porão: é apenas uma predisposição mental que prefere certa classe de conhecimento a outras. Não me proíbo de usar a palavra causa, mas as causas que discuto são especulações ousadas (apresentadas como tais) ou resultados de experimentos, não histórias.",
+      "spans": [
+        {
+          "start": 551,
+          "end": 556,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -526,22 +1027,45 @@
     {
       "type": "paragraph",
       "text": "Até agora discutimos dois mecanismos internos por trás da cegueira aos Cisnes Negros: a parcialidade confirmatória e a falácia narrativa. Os próximos capítulos abordarão um mecanismo externo: um defeito no modo como recebemos e interpretamos eventos registrados e um defeito na maneira como agimos em função deles."
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "ast1b",
+      "marker": "1",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "A palavra na está escrita duas vezes.",
+          "spans": [
+            {
+              "start": 10,
+              "end": 12,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "heading",
-      "text": "Notas do capítulo"
+      "id": "ast2b",
+      "marker": "2",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "O novelista parisiense Georges Perec quis se livrar da narrativa e tentou escrever um livro tão grande quanto o mundo. Ele precisou se conformar com um registro exaustivo do que aconteceu na Place Saint-Sulpice entre 18 e 20 de outubro de 1974. Ainda assim, o relato não foi tão completo, e ele acabou com uma narrativa."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "* A palavra na está escrita duas vezes."
-    },
-    {
-      "type": "paragraph",
-      "text": "** O novelista parisiense Georges Perec quis se livrar da narrativa e tentou escrever um livro tão grande quanto o mundo. Ele precisou se conformar com um registro exaustivo do que aconteceu na Place Saint-Sulpice entre 18 e 20 de outubro de 1974. Ainda assim, o relato não foi tão completo, e ele acabou com uma narrativa."
-    },
-    {
-      "type": "paragraph",
-      "text": "*** Esse tipo de teste evita tanto a falácia narrativa quanto boa parte da parcialidade confirmatória, já que os testadores são obrigados a levar em consideração não só os fracassos, mas também os sucessos de seus experimentos."
+      "id": "ast3b",
+      "marker": "3",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Esse tipo de teste evita tanto a falácia narrativa quanto boa parte da parcialidade confirmatória, já que os testadores são obrigados a levar em consideração não só os fracassos, mas também os sucessos de seus experimentos."
+        }
+      ]
     }
   ]
 }

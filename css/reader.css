@@ -130,7 +130,7 @@
   width: 100%;
   max-width: 640px;
   margin: 0 auto;
-  padding: calc(76px + env(safe-area-inset-top, 0px)) 24px calc(108px + env(safe-area-inset-bottom, 0px));
+  padding: calc(88px + env(safe-area-inset-top, 0px)) 24px calc(108px + env(safe-area-inset-bottom, 0px));
   font-family: var(--font-serif);
   font-size: var(--reader-font-size, 18.5px);
   line-height: var(--reader-line-height, 1.72);
@@ -336,6 +336,192 @@
 .reader-hl.is-card {
   background: var(--reader-hl-card-bg);
   border-bottom: 1.5px solid var(--reader-accent);
+}
+.reader-hl.has-new-ai::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--reader-accent);
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+/* Curated Dotted-Underline Terms (Guided Reading) */
+.reader-term {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.25px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, var(--reader-muted) 48%, transparent);
+  text-decoration-skip-ink: auto;
+  cursor: pointer;
+}
+.reader-view[data-reader-theme="amoled"] .reader-term {
+  text-decoration-color: rgba(143, 196, 158, 0.38);
+}
+.reader-view[data-guides="off"] .reader-term {
+  text-decoration: none;
+  pointer-events: none;
+}
+
+/* Interactive Footnote Superscript Buttons */
+.reader-fn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--reader-accent);
+  background: var(--reader-accent-tint);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  vertical-align: super;
+  margin: 0 2px;
+  position: relative;
+  top: -2px;
+}
+.reader-fn::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+}
+
+/* Collapsible Chapter Synopsis & Structured List Items */
+.reader-synopsis {
+  margin: 0 0 24px;
+  border-radius: 12px;
+  background: var(--reader-quote-bg);
+  font-family: var(--font-sans);
+}
+.reader-synopsis summary {
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--reader-muted);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.reader-synopsis summary::-webkit-details-marker { display: none; }
+.reader-synopsis summary::after {
+  content: '+';
+  font-size: 16px;
+  line-height: 1;
+  color: var(--reader-muted);
+}
+.reader-synopsis[open] summary::after { content: '−'; }
+.reader-synopsis ul {
+  margin: 0;
+  padding: 0 16px 14px 30px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--reader-muted);
+}
+.reader-synopsis li { margin-bottom: 4px; }
+.reader-list-item {
+  padding-left: 16px;
+  border-left: 2px solid var(--reader-line);
+}
+
+/* Annotation, Footnote & AI Explanation Bottom Sheets */
+.ann-cat {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-tint);
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+.ann-body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+.ann-note {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  margin: 0 0 14px;
+}
+.ann-visual {
+  margin: 0 0 14px;
+}
+.ann-visual img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 400 / 220;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #F2F0E8;
+  display: block;
+}
+html[data-theme="dark"] .ann-visual img {
+  filter: brightness(0.88) contrast(1.04);
+}
+.ann-visual figcaption {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.45;
+}
+.hl-ai-box {
+  background: var(--surface-subtle);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.hl-ai-box h4 {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+.hl-ai-box p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin: 0 0 8px;
+}
+.hl-ai-box p:last-child { margin-bottom: 0; }
+.hl-ai-pending {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.hl-suggested-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.hl-suggested-card strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.hl-suggested-card span {
+  display: block;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
 }
 .reader-block-flash {
   background: var(--reader-accent-tint);

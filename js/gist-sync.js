@@ -208,8 +208,11 @@ export class GistSync {
       .sort((a, b) => (Date.parse(b.createdAt || '') || 0) - (Date.parse(a.createdAt || '') || 0));
   }
 
-  saveHighlight({ id, bookId, bookTitle, chapterCode, chapterNumber, section, blockIndex, quote, isCard = false }) {
+  saveHighlight({ id, bookId, bookTitle, chapterCode, chapterNumber, section, blockIndex, quote, isCard = false, cardFront = '', cardBack = '', cardDetail = '' }) {
     const now = new Date().toISOString();
+    const cleanQuote = String(quote || '').trim();
+    const wordCount = cleanQuote ? cleanQuote.split(/\s+/).length : 0;
+    const kind = wordCount <= 2 && !/[.!?]/.test(cleanQuote) ? 'word' : 'passage';
     const hlId = id || `hl:${bookId}:${chapterCode}:${Date.now().toString(36)}`;
     this.state.highlights ||= {};
     const existing = this.state.highlights[hlId];
@@ -221,8 +224,14 @@ export class GistSync {
       chapterNumber: chapterNumber ?? existing?.chapterNumber ?? 0,
       section: section || existing?.section || '',
       blockIndex: Number(blockIndex) || 0,
-      quote: String(quote || '').trim(),
+      quote: cleanQuote,
+      kind: existing?.kind || kind,
       isCard: Boolean(isCard),
+      cardFront: cardFront || existing?.cardFront || '',
+      cardBack: cardBack || existing?.cardBack || '',
+      cardDetail: cardDetail || existing?.cardDetail || '',
+      ai: existing?.ai || null,
+      aiSeen: Boolean(existing?.aiSeen),
       deleted: false,
       createdAt: existing?.createdAt || now,
       updatedAt: now,
@@ -232,6 +241,31 @@ export class GistSync {
     this._markDirty();
     this.scheduleSync(800);
     return this.state.highlights[hlId];
+  }
+
+  markHighlightAiSeen(hlId) {
+    const h = this.state.highlights?.[hlId];
+    if (!h || h.deleted || !h.ai || h.aiSeen) return;
+    h.aiSeen = true;
+    h.updatedAt = new Date().toISOString();
+    this._saveState();
+    this._markDirty();
+    this.scheduleSync(1500);
+  }
+
+  applyHighlightCard(hlId, { front, back, detail = '' }) {
+    const h = this.state.highlights?.[hlId];
+    if (!h || h.deleted) return;
+    const now = new Date().toISOString();
+    h.isCard = true;
+    h.cardFront = String(front || '').trim();
+    h.cardBack = String(back || '').trim();
+    h.cardDetail = String(detail || '').trim();
+    h.updatedAt = now;
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this.scheduleSync(800);
   }
 
   setHighlightCard(hlId, isCard) {
@@ -317,9 +351,20 @@ export class GistSync {
 
     for (const [hlId, rHl] of Object.entries(remote.highlights || {})) {
       const lHl = merged.highlights[hlId];
+      if (!lHl) {
+        merged.highlights[hlId] = rHl;
+        continue;
+      }
       const rt = Date.parse(rHl?.updatedAt || rHl?.createdAt || '') || 0;
       const lt = Date.parse(lHl?.updatedAt || lHl?.createdAt || '') || 0;
-      if (!lHl || rt > lt) merged.highlights[hlId] = rHl;
+      const base = rt > lt ? { ...lHl, ...rHl } : { ...rHl, ...lHl };
+      // Merge AI enrichment sub-object independently so phone edits never erase Windows NotebookLM notes
+      const rAiTs = Date.parse(rHl?.ai?.updatedAt || '') || 0;
+      const lAiTs = Date.parse(lHl?.ai?.updatedAt || '') || 0;
+      if (rHl?.ai && rAiTs >= lAiTs) base.ai = rHl.ai;
+      else if (lHl?.ai) base.ai = lHl.ai;
+      base.aiSeen = Boolean(lHl.aiSeen || rHl.aiSeen);
+      merged.highlights[hlId] = base;
     }
 
     this.state = merged;
@@ -352,7 +397,7 @@ export class GistSync {
       const gist = await res.json();
       const fileName = this.config.gistFile || 'leitura-progress.json';
       const file = gist.files?.[fileName] || Object.values(gist.files || {})[0];
-      if (file?.content) this._mergeRemote(JSON.parse(file.content));
+      if (file?.content) this._mergeRemote(JSON.parse(file.content.replace(/^\uFEFF/, '')));
       this.lastSyncAt = Date.now();
       this.lastError = '';
       return true;

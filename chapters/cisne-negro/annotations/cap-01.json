@@ -1,0 +1,158 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-01",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-01:a01",
+      "anchor": "Syria Libanensis",
+      "title": "Syria Libanensis e o Levante",
+      "category": "historico",
+      "body": "Faixa costeira do Mediterrâneo oriental historicamente mercantil e cosmopolita. Após a queda do Império Otomano e o Mandato Francês em 1920, fronteiras novas reuniram maronitas, greco-sírios, sunitas, xiitas e drusos sob um equilíbrio demográfico frágil.",
+      "note": "Taleb usa o passado levantino para mostrar como séculos de estabilidade podem mascarar tensões ocultas.",
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/levante-mapa.svg",
+        "caption": "Costa do Levante, Monte Líbano, Amioun, Beirute e a proximidade com Chipre.",
+        "kind": "diagram"
+      },
+      "blockIndex": 3
+    },
+    {
+      "id": "cisne-negro:cap-01:a02",
+      "anchor": "elísio",
+      "title": "Elísio",
+      "category": "vocabulario",
+      "body": "Relativo aos Campos Elísios da mitologia grega, o paraíso destinado às almas virtuosas. Aqui indica algo idílico e perfeito demais para ser real, usado com ironia para alertar contra a nostalgia que idealiza o Líbano pré-guerra.",
+      "note": "Do grego Elysion, frequentemente empregado para memórias retocadas pelo tempo.",
+      "visual": null,
+      "blockIndex": 6
+    },
+    {
+      "id": "cisne-negro:cap-01:a03",
+      "anchor": "guerra civil feroz",
+      "title": "Guerra Civil Libanesa (1975 a 1990)",
+      "category": "historico",
+      "body": "Conflito de 15 anos que destruiu o centro cosmopolita de Beirute, causou cerca de 120 mil mortes e acelerou a diáspora libanesa. Envolveu milícias locais, a OLP e intervenções militares da Síria e de Israel.",
+      "note": "O choque de ver um país próspero colapsar da noite para o dia moldou toda a obra de Taleb.",
+      "visual": null,
+      "blockIndex": 15
+    },
+    {
+      "id": "cisne-negro:cap-01:a04",
+      "anchor": "terceto da opacidade",
+      "title": "Terceto da Opacidade",
+      "category": "conceito",
+      "body": "Conjunto de três distorções mentais diante da história: ilusão da compreensão, distorção retrospectiva e platonificação. Explica por que eventos imprevisíveis parecem lineares e inevitáveis quando olhamos pelo retrovisor.",
+      "note": "Base epistemológica de toda a Parte I do livro.",
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/terceto-opacidade.svg",
+        "caption": "Os três pilares do terceto e o contraste entre processos forward e backward.",
+        "kind": "diagram"
+      },
+      "blockIndex": 23
+    },
+    {
+      "id": "cisne-negro:cap-01:a05",
+      "anchor": "pensamento quimérico",
+      "title": "Pensamento quimérico",
+      "category": "vocabulario",
+      "body": "Equivalente a wishful thinking, derivado de quimera, uma criatura mitológica impossível. Descreve o viés de confundir o que desejamos com o que é provável, fazendo exilados acreditarem que a guerra acabaria em dias.",
+      "note": "No texto, atua junto com a plausibilidade retrospectiva para distorcer nossa percepção de risco.",
+      "visual": null,
+      "blockIndex": 32
+    },
+    {
+      "id": "cisne-negro:cap-01:a06",
+      "anchor": "Georges Duby",
+      "title": "Georges Duby e o Collège de France",
+      "category": "referencia",
+      "body": "Um dos maiores historiadores franceses do século XX, especialista em Idade Média e titular no prestigioso Collège de France, fundado em Paris em 1530. Estudou grandes rupturas culturais que contradizem a visão linear da história.",
+      "note": "Logo depois Taleb cita Paul Veyne, sucessor na mesma cadeira, que comparou religiões a best sellers.",
+      "visual": null,
+      "blockIndex": 37
+    },
+    {
+      "id": "cisne-negro:cap-01:a07",
+      "anchor": "Funes, o Memorioso",
+      "title": "Funes, o Memorioso (Jorge Luis Borges)",
+      "category": "referencia",
+      "body": "Conto de Ficções (1944) sobre um jovem que lembra de absolutamente cada detalhe vivido e, por isso, não consegue abstrair nem pensar. Taleb usa o contraste para mostrar que nossa memória seletiva descarta ruídos e fabrica coerência falsa.",
+      "note": "Para Borges, pensar é esquecer diferenças e generalizar.",
+      "visual": null,
+      "blockIndex": 41
+    },
+    {
+      "id": "cisne-negro:cap-01:a08",
+      "anchor": "Diário de Berlim, 1934-1941",
+      "title": "William Shirer e o Diário de Berlim",
+      "category": "historico",
+      "body": "Correspondente da rádio CBS em Berlim antes da Segunda Guerra Mundial. Seus registros escritos dia a dia expõem o quanto elites e diplomatas subestimavam Hitler em tempo real, antes de conhecerem o desfecho.",
+      "note": "Serve de exemplo concreto de leitura forward, sem a contaminação do retrospecto.",
+      "visual": null,
+      "blockIndex": 43
+    },
+    {
+      "id": "cisne-negro:cap-01:a09",
+      "anchor": "19 de outubro de 1987",
+      "title": "Segunda-Feira Negra (Crash de 1987)",
+      "category": "historico",
+      "body": "Maior queda percentual diária da história moderna de Wall Street: o índice Dow Jones caiu 22,6% em um único pregão, sem uma notícia detonadora clara. Sob a curva normal usada pelos economistas, era um evento virtualmente impossível.",
+      "note": "O episódio validou na prática a desconfiança de Taleb contra modelos financeiros gaussianos.",
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/crash-1987-cauda-longa.svg",
+        "caption": "Na curva de sino, uma queda acima de 20 desvios-padrão tem probabilidade quase nula.",
+        "kind": "diagram"
+      },
+      "blockIndex": 63
+    },
+    {
+      "id": "cisne-negro:cap-01:a10",
+      "anchor": "vitória pirrônica",
+      "title": "Vitória pírrica (nota de tradução)",
+      "category": "vocabulario",
+      "body": "No original em inglês, Pyrrhic victory refere-se ao rei Pirro do Epiro (279 a.C.): uma vitória tão custosa que equivale à derrota. Em português o adjetivo correto é pírrica; pirrônica refere-se ao filósofo cético Pirro de Élis.",
+      "note": "No crash de 1987, Taleb lucrou com a queda mas temeu o colapso do próprio sistema bancário.",
+      "visual": null,
+      "blockIndex": 66
+    },
+    {
+      "id": "cisne-negro:cap-01:a11",
+      "anchor": "dobra platônica",
+      "title": "Dobra platônica (Platonic Fold)",
+      "category": "conceito",
+      "body": "Fronteira invisível onde nossas representações matemáticas e categorias rígidas deixam de corresponder à realidade sem que percebamos. É exatamente nesse ponto cego que os Cisnes Negros nascem.",
+      "note": "Conceito central que conecta a filosofia platônica aos modelos de risco em finanças.",
+      "visual": null,
+      "blockIndex": 69
+    },
+    {
+      "id": "cisne-negro:cap-01:a12",
+      "anchor": "quant",
+      "title": "Quant (analista quantitativo)",
+      "category": "conceito",
+      "body": "Especialista que usa modelos matemáticos e estatísticos avançados para precificar ativos e derivativos financeiros. Taleb define a si mesmo como um quant ao contrário, focado em descobrir onde os modelos quebram.",
+      "note": "Logo abaixo ele critica quem busca lucros pequenos frequentes exposto a um choque raro devastador.",
+      "visual": null,
+      "blockIndex": 70
+    },
+    {
+      "id": "cisne-negro:cap-01:a13",
+      "anchor": "flâneur",
+      "title": "Flâneur",
+      "category": "vocabulario",
+      "body": "Termo francês popularizado por Charles Baudelaire e Walter Benjamin para o observador urbano ocioso que caminha sem pressa e frequenta cafés para pensar. Resume o ideal de autonomia intelectual de Taleb fora de escritórios.",
+      "note": "Do francês flâner, vagar sem pressa observando a vida ao redor.",
+      "visual": null,
+      "blockIndex": 75
+    },
+    {
+      "id": "cisne-negro:cap-01:a14",
+      "anchor": "Pierre Bourdieu",
+      "title": "Pierre Bourdieu (1930 a 2002)",
+      "category": "referencia",
+      "body": "Sociólogo francês autor de A Distinção (1979), estudo clássico sobre como gostos, marcas e linguagem funcionam como sinais de classe social. A ironia da cena é Taleb ler Bourdieu enquanto desmonta o ritual de status no voo.",
+      "note": "Ao dizer que era motorista de limusine, Taleb testou na prática o efeito dos símbolos de status.",
+      "visual": null,
+      "blockIndex": 79
+    }
+  ]
+}

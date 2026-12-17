@@ -4,11 +4,17 @@
   "number": 18,
   "title": "A incerteza do impostor",
   "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
-  "wordCount": 2367,
+  "wordCount": 2350,
   "readingMinutes": 11,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "Filósofos nos lugares errados",
+        "Incerteza (principalmente) quanto ao almoço",
+        "O que não me importa",
+        "Educação e inteligência"
+      ],
       "text": "Filósofos nos lugares errados — Incerteza (principalmente) quanto ao almoço — O que não me importa — Educação e inteligência"
     },
     {
@@ -25,7 +31,14 @@
     },
     {
       "type": "paragraph",
-      "text": "A falácia lúdica está presente nos seguintes esquemas aleatórios: caminhada aleatória, jogos de dados, jogos de cara ou coroa, a infame “cara ou coroa” digital expressa como 0 ou 1, movimento browniano (que corresponde ao movimento de partículas de pólen na água) e exemplos similares. Esses esquemas geram uma qualidade de aleatoriedade que nem mesmo chega a se qualificar como aleatoriedade — protoaleatoriedade seria uma designação mais apropriada. Essencialmente, todas as teorias construídas em torno da falácia lúdica ignoram uma camada de incerteza. Pior ainda, seus proponentes nem sabem disso!"
+      "text": "A falácia lúdica está presente nos seguintes esquemas aleatórios: caminhada aleatória, jogos de dados, jogos de cara ou coroa, a infame “cara ou coroa” digital expressa como 0 ou 1, movimento browniano (que corresponde ao movimento de partículas de pólen na água) e exemplos similares. Esses esquemas geram uma qualidade de aleatoriedade que nem mesmo chega a se qualificar como aleatoriedade — protoaleatoriedade seria uma designação mais apropriada. Essencialmente, todas as teorias construídas em torno da falácia lúdica ignoram uma camada de incerteza. Pior ainda, seus proponentes nem sabem disso!",
+      "spans": [
+        {
+          "start": 395,
+          "end": 413,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -45,7 +58,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Ouço com frequência as pessoas dizerem: “É claro que existem limites para nosso conhecimento”, e, em seguida, invocarem o princípio da maior incerteza enquanto tentam explicar que “Não podemos modelar tudo” — ouvi tipos como o economista Myron Scholes dizerem isso em conferências. Mas estou sentado aqui em Nova York em agosto de 2006, tentando ir para minha aldeia ancestral de Amioun, Líbano. O aeroporto de Beirute está fechado devido ao conflito entre Israel e a milícia xiita Hezbollah. Não existe uma programação de voos publicada que me informe quando a guerra terminará, caso termine. Não posso saber se minha casa estará de pé, se Amioun ainda estará no mapa — lembre-se que a casa da família já foi destruída uma vez. Não consigo saber se a guerra irá degenerar em algo ainda mais grave. Observando o resultado da guerra, com todos os meus parentes, amigos e propriedades expostos a ela, encaro limites verdadeiros de conhecimento. Será que alguém pode me explicar por que eu deveria me importar com partículas subatômicas que de todo modo convergem em uma curva gaussiana? As pessoas não podem prever quanto tempo ficarão felizes com objetos recém-adquiridos, quanto tempo seus casamentos durarão nem como se sairão em um novo emprego, mas citam as partículas subatômicas como sendo os “limites da predição”. Elas estão ignorando um mamute diante de si em prol de uma questão que não pode ser vista nem mesmo com um microscópio."
+      "text": "Ouço com frequência as pessoas dizerem: “É claro que existem limites para nosso conhecimento”, e, em seguida, invocarem o princípio da maior incerteza enquanto tentam explicar que “Não podemos modelar tudo” — ouvi tipos como o economista Myron Scholes dizerem isso em conferências. Mas estou sentado aqui em Nova York em agosto de 2006, tentando ir para minha aldeia ancestral de Amioun, Líbano. O aeroporto de Beirute está fechado devido ao conflito entre Israel e a milícia xiita Hezbollah. Não existe uma programação de voos publicada que me informe quando a guerra terminará, caso termine. Não posso saber se minha casa estará de pé, se Amioun ainda estará no mapa — lembre-se que a casa da família já foi destruída uma vez. Não consigo saber se a guerra irá degenerar em algo ainda mais grave. Observando o resultado da guerra, com todos os meus parentes, amigos e propriedades expostos a ela, encaro limites verdadeiros de conhecimento. Será que alguém pode me explicar por que eu deveria me importar com partículas subatômicas que de todo modo convergem em uma curva gaussiana? As pessoas não podem prever quanto tempo ficarão felizes com objetos recém-adquiridos, quanto tempo seus casamentos durarão nem como se sairão em um novo emprego, mas citam as partículas subatômicas como sendo os “limites da predição”. Elas estão ignorando um mamute diante de si em prol de uma questão que não pode ser vista nem mesmo com um microscópio.",
+      "spans": [
+        {
+          "start": 914,
+          "end": 925,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -105,7 +125,14 @@
     },
     {
       "type": "quote",
-      "text": "A degeneração das escolas filosóficas é por sua vez a consequência da crença equivocada de que se pode filosofar sem que se tenha sido compelido a filosofar por problemas fora da filosofia (...) Problemas filosóficos genuínos são sempre enraizados fora da filosofia, e eles morrem se essas raízes apodrecerem (...) [grifo meu]. As raízes são facilmente esquecidas por filósofos que “estudam” filosofia em vez de serem forçados rumo à filosofia pela pressão de problemas não filosóficos."
+      "text": "A degeneração das escolas filosóficas é por sua vez a consequência da crença equivocada de que se pode filosofar sem que se tenha sido compelido a filosofar por problemas fora da filosofia (...) Problemas filosóficos genuínos são sempre enraizados fora da filosofia, e eles morrem se essas raízes apodrecerem (...) [grifo meu]. As raízes são facilmente esquecidas por filósofos que “estudam” filosofia em vez de serem forçados rumo à filosofia pela pressão de problemas não filosóficos.",
+      "spans": [
+        {
+          "start": 195,
+          "end": 308,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -132,15 +159,15 @@
       "text": "Eu disse o tempo todo que existe um problema com a indução e o Cisne Negro. Na verdade, a situação é muito pior: pode ser que tenhamos um problema igual com o ceticismo impostor."
     },
     {
-      "type": "paragraph",
+      "type": "list-item",
       "text": "a. Não posso fazer nada para impedir o sol de não nascer amanhã (não importa o quanto me esforce)."
     },
     {
-      "type": "paragraph",
+      "type": "list-item",
       "text": "b. Não posso fazer nada acerca da existência ou não de vida após a morte."
     },
     {
-      "type": "paragraph",
+      "type": "list-item",
       "text": "c. Não posso fazer nada quanto a marcianos ou demônios tomarem conta de meu cérebro."
     },
     {
@@ -151,5 +178,6 @@
       "type": "paragraph",
       "text": "Concluo a Parte Três reiterando que o antídoto para os Cisnes Negros é precisamente ser não comoditizado no meu modo de pensar. Mas além de evitar ser um trouxa, tal atitude presta-se a um protocolo de como agir — não de como pensar e sim de como converter conhecimento em ação e compreender o valor do conhecimento. Vamos examinar o que se deve fazer ou não com isso na seção final do livro."
     }
-  ]
+  ],
+  "footnotes": []
 }

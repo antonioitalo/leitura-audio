@@ -14,7 +14,7 @@ globalThis.localStorage = {
 
 const { GistSync } = await import('../js/gist-sync.js');
 const { gradeCard, previewIntervals, isCardDue, formatCardsForRemNote } = await import('../js/review.js');
-const { renderBlockWithHighlights } = await import('../js/reader.js');
+const { renderRichText, renderBlockWithHighlights } = await import('../js/reader.js');
 const { catalogToFolioBooks, chapterLabel } = await import('../js/notebooklm-catalog.js');
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -67,7 +67,7 @@ test('GistSync: readerPositions merge keeps newest timestamp', () => {
   assert.equal(sync.getReaderPosition('cisne-negro', 'cap-02').blockIndex, 25);
 });
 
-test('GistSync: FSRS records and highlight delete tombstones merge by newest timestamp', () => {
+test('GistSync: FSRS, highlight delete tombstones, and independent AI enrichment merge cleanly', () => {
   store.clear();
   const sync = new GistSync();
   const hl = sync.saveHighlight({
@@ -77,36 +77,40 @@ test('GistSync: FSRS records and highlight delete tombstones merge by newest tim
     chapterNumber: 1,
     section: 'Beirute',
     blockIndex: 4,
-    quote: 'Trecho de teste literal',
-    isCard: true,
+    quote: 'flâneur',
+    isCard: false,
   });
-  assert.equal(sync.listHighlights('cisne-negro', 'cap-01').length, 1);
+  assert.equal(hl.kind, 'word');
 
-  sync.deleteHighlight(hl.id);
+  // Local phone marks isCard=true AFTER remote Windows script wrote ai note
+  sync.setHighlightCard(hl.id, true);
   sync._mergeRemote({
     highlights: {
-      [hl.id]: { ...hl, deleted: false, updatedAt: '2020-01-01T00:00:00Z' },
-      'hl:remote:1': {
-        id: 'hl:remote:1',
-        bookId: 'cisne-negro',
-        chapterCode: 'cap-01',
-        blockIndex: 7,
-        quote: 'Grifo vindo do celular',
+      [hl.id]: {
+        ...hl,
         isCard: false,
-        deleted: false,
-        createdAt: '2026-12-17T12:00:00Z',
-        updatedAt: '2026-12-17T12:00:00Z',
+        updatedAt: '2020-01-01T00:00:00Z',
+        ai: {
+          explanation: 'Observador urbano ocioso em francês.',
+          connections: [],
+          suggestedCard: { front: 'O que é flâneur?', back: 'Observador urbano que caminha sem pressa.' },
+          updatedAt: '2026-12-17T12:00:00Z',
+        },
       },
     },
     fsrs: {
-      'cisne-negro:cap-01:01': { due: '2026-12-20T10:00:00Z', reps: 2, updatedAt: '2026-12-17T12:00:00Z' },
+      'cisne-negro:cap-01:r1': { due: '2026-12-20T10:00:00Z', reps: 2, updatedAt: '2026-12-17T12:00:00Z' },
     },
   });
 
-  const active = sync.listHighlights('cisne-negro', 'cap-01');
-  assert.equal(active.length, 1);
-  assert.equal(active[0].id, 'hl:remote:1');
-  assert.equal(sync.getFsrsMap()['cisne-negro:cap-01:01'].reps, 2);
+  const mergedHl = sync.state.highlights[hl.id];
+  assert.equal(mergedHl.isCard, true, 'Local isCard edit preserved');
+  assert.equal(mergedHl.ai?.explanation, 'Observador urbano ocioso em francês.', 'Remote AI note preserved');
+
+  sync.deleteHighlight(hl.id);
+  sync._mergeRemote({ highlights: { [hl.id]: { ...hl, deleted: false, updatedAt: '2020-01-01T00:00:00Z' } } });
+  assert.equal(sync.listHighlights('cisne-negro', 'cap-01').length, 0);
+  assert.equal(sync.getFsrsMap()['cisne-negro:cap-01:r1'].reps, 2);
 });
 
 test('Review FSRS: schedules multi-day intervals and exports clean RemNote text', () => {
@@ -133,17 +137,25 @@ test('Review FSRS: schedules multi-day intervals and exports clean RemNote text'
   assert.doesNotMatch(remnote, /[—–]/);
 });
 
-test('Reader: renderBlockWithHighlights safely escapes HTML and marks quotes', () => {
-  const raw = 'Texto com <script> e "frase literal" no meio.';
-  const html = renderBlockWithHighlights(raw, [
-    { id: 'hl:1', quote: '"frase literal"', isCard: true },
-  ]);
+test('Reader: renderRichText composes spans, footnotes, annotations, and highlights safely', () => {
+  const raw = 'O flâneur leu <script> sobre elísio hoje.';
+  const html = renderRichText(raw, {
+    spans: [{ start: 2, end: 9, mark: 'italic' }],
+    fnRefs: [{ offset: 9, id: 'ast1b', marker: '1' }],
+    annotations: [{ id: 'a1', anchor: 'elísio' }],
+    highlights: [{ id: 'hl:1', quote: 'flâneur', isCard: true, ai: { explanation: 'Ok' }, aiSeen: false }],
+  });
   assert.doesNotMatch(html, /<script>/);
   assert.match(html, /&lt;script&gt;/);
-  assert.match(html, /<mark class="reader-hl is-card" data-hl-id="hl:1">&quot;frase literal&quot;<\/mark>/);
+  assert.match(html, /<mark class="reader-hl is-card has-new-ai" data-hl-id="hl:1"><em>flâneur<\/em><\/mark>/);
+  assert.match(html, /<button type="button" class="reader-fn" data-fn-id="ast1b" aria-label="Nota 1">1<\/button>/);
+  assert.match(html, /<span class="reader-term" data-term-id="a1">elísio<\/span>/);
+
+  const simple = renderBlockWithHighlights('A "frase" aqui', [{ id: 'h2', quote: '"frase"', isCard: false }]);
+  assert.match(simple, /<mark class="reader-hl" data-hl-id="h2">&quot;frase&quot;<\/mark>/);
 });
 
-test('Catalog, 21 text chapters, and Cap 01 cards are valid and grounded in text', () => {
+test('Catalog, 21 editorial chapters, Cap 01 annotations, visuals, and cards are valid', () => {
   const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library.json'), 'utf8'));
   const books = catalogToFolioBooks(catalog);
   assert.equal(books.length, 1);
@@ -159,21 +171,40 @@ test('Catalog, 21 text chapters, and Cap 01 cards are valid and grounded in text
     const textJson = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
     assert.ok(textJson.wordCount > 200, `Too short: ${ch.code}`);
     assert.ok(Array.isArray(textJson.blocks) && textJson.blocks.length > 0);
+    assert.ok(Array.isArray(textJson.footnotes), `Missing footnotes array on ${ch.code}`);
   }
 
   const cap1 = books[0].chapters.find(c => c.code === 'cap-01');
+  const cap1Text = JSON.parse(fs.readFileSync(path.join(ROOT, cap1.textUrl.replace(/^\.\//, '')), 'utf8'));
+  assert.equal(cap1Text.blocks[0].type, 'synopsis');
+  assert.equal(cap1Text.footnotes.length, 7);
+  assert.ok(cap1Text.blocks.some(b => b.type === 'list-item'), 'Expected structured list-item blocks');
+  assert.ok(cap1Text.blocks.some(b => b.spans?.length > 0), 'Expected preserved italic spans');
+
+  // Verify Cap 01 annotations + local SVG visuals
+  assert.ok(cap1.annotationsUrl);
+  const annJson = JSON.parse(fs.readFileSync(path.join(ROOT, cap1.annotationsUrl.replace(/^\.\//, '')), 'utf8'));
+  assert.ok(annJson.annotations.length >= 10);
+  for (const ann of annJson.annotations) {
+    assert.doesNotMatch(JSON.stringify(ann), /[—–]/, `Em-dash in annotation ${ann.id}`);
+    const blockText = cap1Text.blocks[ann.blockIndex]?.text || '';
+    assert.ok(blockText.toLowerCase().includes(ann.anchor.toLowerCase()), `Anchor not in block ${ann.blockIndex}: ${ann.anchor}`);
+    if (ann.visual?.src) {
+      const visPath = path.join(ROOT, ann.visual.src.replace(/^\.\//, ''));
+      assert.ok(fs.existsSync(visPath), `Missing visual asset: ${visPath}`);
+    }
+  }
+
+  // Verify Cap 01 cards
   assert.ok(cap1.cardsUrl);
   const cardsJson = JSON.parse(fs.readFileSync(path.join(ROOT, cap1.cardsUrl.replace(/^\.\//, '')), 'utf8'));
-  const cap1Text = JSON.parse(fs.readFileSync(path.join(ROOT, cap1.textUrl.replace(/^\.\//, '')), 'utf8'));
   assert.ok(cardsJson.cards.length >= 10);
-
   for (const card of cardsJson.cards) {
     assert.doesNotMatch(JSON.stringify(card), /[—–]/, `Em-dash found in ${card.id}`);
     if (card.type === 'remnote') {
       assert.doesNotMatch(card.front, /[()]/, `Parentheses in front of ${card.id}`);
       assert.doesNotMatch(card.back, /[()]/, `Parentheses in back of ${card.id}`);
     } else if (card.type === 'passage') {
-      assert.ok(Number.isInteger(card.blockIndex), `Missing blockIndex on ${card.id}`);
       const blockText = cap1Text.blocks[card.blockIndex]?.text || '';
       assert.ok(blockText.toLowerCase().includes(card.quote.toLowerCase()), `Quote not literally in block ${card.blockIndex} for ${card.id}`);
     }

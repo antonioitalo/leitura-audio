@@ -76,6 +76,11 @@ export async function fetchChapterText(textUrl) {
   return fetchJsonCached(textUrl);
 }
 
+export async function fetchChapterAnnotations(annotationsUrl) {
+  if (!annotationsUrl) return null;
+  return fetchJsonCached(annotationsUrl);
+}
+
 export async function cacheBookExtras(book, { signal } = {}) {
   if (!('caches' in globalThis) || !book) return;
   const cache = await caches.open(DATA_CACHE);
@@ -83,12 +88,25 @@ export async function cacheBookExtras(book, { signal } = {}) {
   for (const ch of book.chapters || []) {
     if (ch.cardsUrl) urls.add(new URL(ch.cardsUrl, ROOT).href);
     if (ch.textUrl) urls.add(new URL(ch.textUrl, ROOT).href);
+    if (ch.annotationsUrl) urls.add(new URL(ch.annotationsUrl, ROOT).href);
   }
   for (const url of urls) {
     if (signal?.aborted) throw new DOMException('Download pausado.', 'AbortError');
     try {
       const res = await fetch(url, { cache: 'no-cache', signal });
-      if (res.ok) await cache.put(url, res);
+      if (res.ok) {
+        await cache.put(url, res.clone());
+        if (url.includes('/annotations/')) {
+          const data = await res.json().catch(() => null);
+          for (const ann of data?.annotations || []) {
+            if (ann?.visual?.src) {
+              const vUrl = new URL(ann.visual.src, ROOT).href;
+              const vRes = await fetch(vUrl, { cache: 'no-cache', signal }).catch(() => null);
+              if (vRes?.ok) await cache.put(vUrl, vRes);
+            }
+          }
+        }
+      }
     } catch (err) {
       if (err.name === 'AbortError') throw err;
     }
@@ -101,6 +119,7 @@ export async function removeBookExtras(book) {
   for (const ch of book.chapters || []) {
     if (ch.cardsUrl) await cache.delete(new URL(ch.cardsUrl, ROOT).href).catch(() => {});
     if (ch.textUrl) await cache.delete(new URL(ch.textUrl, ROOT).href).catch(() => {});
+    if (ch.annotationsUrl) await cache.delete(new URL(ch.annotationsUrl, ROOT).href).catch(() => {});
   }
 }
 

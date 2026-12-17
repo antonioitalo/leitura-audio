@@ -1,5 +1,5 @@
 import { escapeHTML as e } from './utils.js';
-import { fetchChapterText, chapterShortLabel } from './notebooklm-catalog.js';
+import { fetchChapterText, fetchChapterAnnotations, chapterShortLabel } from './notebooklm-catalog.js';
 
 const THEME_BAR = {
   paper: '#F7F6F2',
@@ -9,48 +9,118 @@ const THEME_BAR = {
 
 const FONT_SIZES = [17, 18.5, 20, 22];
 
-export function renderBlockWithHighlights(rawText, highlights = []) {
-  const text = String(rawText || '');
-  if (!highlights.length || !text) return e(text);
-
+function findRanges(text, items, getPhrase) {
   const lower = text.toLowerCase();
-  const ranges = [];
-  for (const hl of highlights) {
-    const q = String(hl.quote || '').trim();
+  const out = [];
+  for (const item of items) {
+    const q = String(getPhrase(item) || '').trim();
     if (!q) continue;
     let start = text.indexOf(q);
     if (start < 0) start = lower.indexOf(q.toLowerCase());
-    if (start >= 0) ranges.push({ start, end: start + q.length, hl });
+    if (start >= 0) out.push({ start, end: start + q.length, item });
   }
-  if (!ranges.length) return e(text);
-
-  ranges.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
-  let out = '';
+  out.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+  const nonOverlapping = [];
   let cursor = 0;
-  for (const r of ranges) {
+  for (const r of out) {
     if (r.start < cursor) continue;
-    if (r.start > cursor) out += e(text.slice(cursor, r.start));
-    const cls = r.hl.isCard ? 'reader-hl is-card' : 'reader-hl';
-    out += `<mark class="${cls}" data-hl-id="${e(r.hl.id)}">${e(text.slice(r.start, r.end))}</mark>`;
+    nonOverlapping.push(r);
     cursor = r.end;
   }
-  if (cursor < text.length) out += e(text.slice(cursor));
+  return nonOverlapping;
+}
+
+export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = [], annotations = [] } = {}) {
+  const text = String(rawText || '');
+  if (!text) return '';
+
+  const hlRanges = findRanges(text, highlights, h => h.quote);
+  const rawAnnRanges = findRanges(text, annotations, a => a.anchor);
+  // Skip annotation ranges overlapping user highlights so user marks stay visually dominant
+  const annRanges = rawAnnRanges.filter(ar => !hlRanges.some(hr => ar.start < hr.end && ar.end > hr.start));
+
+  const validSpans = (spans || []).filter(s => Number.isFinite(s.start) && Number.isFinite(s.end) && s.end > s.start);
+  const fnByOffset = new Map();
+  for (const fn of (fnRefs || [])) {
+    const off = Math.max(0, Math.min(text.length, Number(fn.offset) || 0));
+    if (!fnByOffset.has(off)) fnByOffset.set(off, []);
+    fnByOffset.get(off).push(fn);
+  }
+
+  const pts = new Set([0, text.length]);
+  for (const sp of validSpans) {
+    pts.add(Math.max(0, Math.min(text.length, sp.start)));
+    pts.add(Math.max(0, Math.min(text.length, sp.end)));
+  }
+  for (const r of hlRanges) { pts.add(r.start); pts.add(r.end); }
+  for (const r of annRanges) { pts.add(r.start); pts.add(r.end); }
+  for (const off of fnByOffset.keys()) pts.add(off);
+
+  const sorted = [...pts].sort((a, b) => a - b);
+  const emitFn = offset => {
+    const list = fnByOffset.get(offset);
+    if (!list) return '';
+    return list.map(f => `<button type="button" class="reader-fn" data-fn-id="${e(f.id)}" aria-label="Nota ${e(f.marker)}">${e(f.marker)}</button>`).join('');
+  };
+
+  let out = '';
+  for (let i = 0; i < sorted.length - 1; i++) {
+    const a = sorted[i];
+    const b = sorted[i + 1];
+    out += emitFn(a);
+    if (b <= a) continue;
+
+    let chunk = e(text.slice(a, b));
+    const sp = validSpans.find(s => s.start <= a && s.end >= b);
+    if (sp) {
+      if (sp.mark === 'bold-italic') chunk = `<strong><em>${chunk}</em></strong>`;
+      else if (sp.mark === 'bold') chunk = `<strong>${chunk}</strong>`;
+      else if (sp.mark === 'italic') chunk = `<em>${chunk}</em>`;
+    }
+
+    const hl = hlRanges.find(r => r.start <= a && r.end >= b);
+    if (hl) {
+      const h = hl.item;
+      const isLastSlice = hl.end === b;
+      const cls = [
+        'reader-hl',
+        h.isCard ? 'is-card' : '',
+        isLastSlice && h.ai && !h.aiSeen ? 'has-new-ai' : '',
+      ].filter(Boolean).join(' ');
+      chunk = `<mark class="${cls}" data-hl-id="${e(h.id)}">${chunk}</mark>`;
+    } else {
+      const ann = annRanges.find(r => r.start <= a && r.end >= b);
+      if (ann) {
+        chunk = `<span class="reader-term" data-term-id="${e(ann.item.id)}">${chunk}</span>`;
+      }
+    }
+    out += chunk;
+  }
+  out += emitFn(text.length);
   return out;
 }
 
+export function renderBlockWithHighlights(rawText, highlights = []) {
+  return renderRichText(rawText, { highlights });
+}
+
 export class BookReader {
-  constructor({ rootEl, icon, gistSync, getSettings, saveSettings, onHighlightTap }) {
+  constructor({ rootEl, icon, gistSync, getSettings, saveSettings, onHighlightTap, onAnnotationTap, onFootnoteTap }) {
     this.root = rootEl;
     this.icon = icon;
     this.gistSync = gistSync;
     this.getSettings = getSettings;
     this.saveSettings = saveSettings;
     this.onHighlightTap = onHighlightTap;
+    this.onAnnotationTap = onAnnotationTap;
+    this.onFootnoteTap = onFootnoteTap;
 
     this.book = null;
     this.chapter = null;
     this.textData = null;
+    this.annotations = [];
     this.cache = new Map();
+    this.annCache = new Map();
     this.openVersion = 0;
     this.lastScrollTop = 0;
     this.saveTimer = null;
@@ -75,12 +145,14 @@ export class BookReader {
       theme: s.readerTheme || (s.darkMode ? 'amoled' : 'paper'),
       fontSize: Number(s.readerFontSize) || 18.5,
       lineHeight: Number(s.readerLineHeight) || 1.72,
+      guides: s.readerGuides !== false,
     };
   }
 
   applyAppearance() {
     const p = this.prefs;
     this.root.dataset.readerTheme = p.theme;
+    this.root.dataset.guides = p.guides ? 'on' : 'off';
     this.root.style.setProperty('--reader-font-size', `${p.fontSize}px`);
     this.root.style.setProperty('--reader-line-height', String(p.lineHeight));
     if (this.isOpen) {
@@ -105,18 +177,26 @@ export class BookReader {
     this.applyAppearance();
 
     const cacheKey = `${book.id}:${chapter.code}`;
-    if (!this.cache.has(cacheKey)) {
-      this.renderShell('<p class="loading">Carregando capítulo...</p>');
+    const needText = !this.cache.has(cacheKey);
+    const needAnn = Boolean(chapter.annotationsUrl) && !this.annCache.has(cacheKey);
+
+    if (needText || needAnn) {
+      if (needText) this.renderShell('<p class="loading">Carregando capítulo...</p>');
       try {
-        const data = await fetchChapterText(chapter.textUrl);
+        const [textData, annData] = await Promise.all([
+          needText ? fetchChapterText(chapter.textUrl) : Promise.resolve(this.cache.get(cacheKey)),
+          needAnn ? fetchChapterAnnotations(chapter.annotationsUrl).catch(() => null) : Promise.resolve(this.annCache.get(cacheKey) || null),
+        ]);
         if (version !== this.openVersion || !this.isOpen) return;
-        this.cache.set(cacheKey, data);
+        this.cache.set(cacheKey, textData);
+        this.annCache.set(cacheKey, annData?.annotations || []);
       } catch (err) {
         if (version === this.openVersion) this.close();
         throw err;
       }
     }
     this.textData = this.cache.get(cacheKey);
+    this.annotations = this.annCache.get(cacheKey) || [];
     this.renderArticle();
     this._restoreScroll();
   }
@@ -133,6 +213,14 @@ export class BookReader {
     this.root.classList.remove('chrome-hidden');
     document.body.classList.remove('is-reading');
     window.FolioTheme?.restoreAppBar();
+  }
+
+  getAnnotationById(annId) {
+    return (this.annotations || []).find(a => a.id === annId) || null;
+  }
+
+  getFootnoteById(fnId) {
+    return (this.textData?.footnotes || []).find(f => f.id === fnId) || null;
   }
 
   refreshAudioIndicator(isPlaying) {
@@ -158,6 +246,17 @@ export class BookReader {
     return map;
   }
 
+  _annotationsByBlock() {
+    const map = new Map();
+    for (const a of (this.annotations || [])) {
+      const idx = Number(a.blockIndex);
+      if (!Number.isFinite(idx)) continue;
+      if (!map.has(idx)) map.set(idx, []);
+      map.get(idx).push(a);
+    }
+    return map;
+  }
+
   _sectionForBlock(blockIndex) {
     const blocks = this.textData?.blocks || [];
     for (let i = Math.min(blockIndex, blocks.length - 1); i >= 0; i--) {
@@ -170,10 +269,16 @@ export class BookReader {
     if (!this.isOpen || !this.textData) return;
     const block = this.textData.blocks?.[blockIndex];
     const el = this.root.querySelector(`[data-block="${blockIndex}"]`);
-    if (!block || !el) return;
+    if (!block || !el || block.type === 'synopsis') return;
     const hls = this.gistSync.listHighlights(this.book.id, this.chapter.code)
       .filter(h => Number(h.blockIndex) === Number(blockIndex));
-    el.innerHTML = renderBlockWithHighlights(block.text, hls);
+    const anns = (this.annotations || []).filter(a => Number(a.blockIndex) === Number(blockIndex));
+    el.innerHTML = renderRichText(block.text, {
+      spans: block.spans,
+      fnRefs: block.fnRefs,
+      highlights: hls,
+      annotations: anns,
+    });
   }
 
   savePendingHighlight({ isCard = false } = {}) {
@@ -221,14 +326,15 @@ export class BookReader {
     }
 
     const blockEl = anchorEl.closest('[data-block]');
-    if (!blockEl) {
+    if (!blockEl || blockEl.tagName === 'DETAILS') {
       this.pendingSelection = null;
       bar.hidden = true;
       return;
     }
 
     const quote = sel.toString().replace(/\s+/g, ' ').trim();
-    if (quote.length < 6) {
+    // Allow single short words (>= 2 alphanumeric chars) like "doxa" or "Roum"
+    if (quote.length < 2 || !/[A-Za-zÀ-ÿ0-9]{2}/.test(quote)) {
       this.pendingSelection = null;
       bar.hidden = true;
       return;
@@ -237,12 +343,11 @@ export class BookReader {
     const blockIndex = Number(blockEl.dataset.block) || 0;
     const blockText = this.textData?.blocks?.[blockIndex]?.text || '';
     const clampedQuote = quote.length > 600 ? quote.slice(0, 600).trim() : quote;
-    // If selection spans multiple paragraphs, trim to the portion inside the anchor block so mark highlights cleanly
     const finalQuote = blockText.toLowerCase().includes(clampedQuote.toLowerCase())
       ? clampedQuote
       : clampedQuote.split('\n')[0].trim();
 
-    if (finalQuote.length < 6) {
+    if (finalQuote.length < 2) {
       this.pendingSelection = null;
       bar.hidden = true;
       return;
@@ -304,17 +409,26 @@ export class BookReader {
     const article = this.root.querySelector('#reader-article');
     article?.addEventListener('pointerup', () => this._onSelectionChange());
     article?.addEventListener('click', ev => {
-      if (ev.target.closest('button, a')) return;
-      const mark = ev.target.closest('mark.reader-hl');
-      if (mark?.dataset.hlId) {
-        const sel = window.getSelection?.()?.toString();
-        if (!sel) {
-          this.onHighlightTap?.(mark.dataset.hlId);
-          return;
-        }
+      const fnBtn = ev.target.closest('button.reader-fn');
+      if (fnBtn?.dataset.fnId) {
+        ev.stopPropagation();
+        this.onFootnoteTap?.(fnBtn.dataset.fnId);
+        return;
       }
+      if (ev.target.closest('button, a, summary')) return;
       const sel = window.getSelection?.()?.toString();
       if (sel) return;
+
+      const mark = ev.target.closest('mark.reader-hl');
+      if (mark?.dataset.hlId) {
+        this.onHighlightTap?.(mark.dataset.hlId);
+        return;
+      }
+      const term = ev.target.closest('span.reader-term');
+      if (term?.dataset.termId && this.prefs.guides) {
+        this.onAnnotationTap?.(term.dataset.termId);
+        return;
+      }
       this.root.classList.toggle('chrome-hidden');
     });
   }
@@ -328,11 +442,22 @@ export class BookReader {
     const nextCh = curIdx >= 0 ? chapters[curIdx + 1] : null;
     const hasCards = this._hasChapterCards();
     const hlMap = this._highlightsByBlock();
+    const annMap = this._annotationsByBlock();
 
     const blocksHtml = (d?.blocks || []).map((b, idx) => {
-      const inner = renderBlockWithHighlights(b.text, hlMap.get(idx) || []);
+      if (b.type === 'synopsis') {
+        const items = (b.items || []).map(it => `<li>${e(it)}</li>`).join('');
+        return `<details class="reader-synopsis" data-block="${idx}"><summary>Roteiro do capítulo</summary><ul>${items}</ul></details>`;
+      }
+      const inner = renderRichText(b.text, {
+        spans: b.spans,
+        fnRefs: b.fnRefs,
+        highlights: hlMap.get(idx) || [],
+        annotations: annMap.get(idx) || [],
+      });
       if (b.type === 'heading') return `<h2 data-block="${idx}">${inner}</h2>`;
       if (b.type === 'quote') return `<blockquote data-block="${idx}">${inner}</blockquote>`;
+      if (b.type === 'list-item') return `<p class="reader-list-item" data-block="${idx}">${inner}</p>`;
       return `<p data-block="${idx}">${inner}</p>`;
     }).join('');
 
@@ -467,6 +592,13 @@ export class BookReader {
         <div class="aa-spacing-grid">
           <button class="${p.lineHeight <= 1.75 ? 'active' : ''}" data-act="reader-spacing" data-value="1.72">Padrão</button>
           <button class="${p.lineHeight > 1.75 ? 'active' : ''}" data-act="reader-spacing" data-value="1.88">Amplo</button>
+        </div>
+      </div>
+      <div class="aa-sheet-group">
+        <span class="aa-label">Anotações</span>
+        <div class="aa-spacing-grid">
+          <button class="${p.guides ? 'active' : ''}" data-act="reader-guides" data-value="1">Guiada</button>
+          <button class="${!p.guides ? 'active' : ''}" data-act="reader-guides" data-value="0">Pura</button>
         </div>
       </div>
     `;

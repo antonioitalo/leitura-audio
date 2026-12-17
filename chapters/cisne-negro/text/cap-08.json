@@ -4,11 +4,21 @@
   "number": 8,
   "title": "A sorte infalível de Giacomo Casanova: O problema da evidência silenciosa",
   "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
-  "wordCount": 8588,
-  "readingMinutes": 39,
+  "wordCount": 8422,
+  "readingMinutes": 38,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "O problema de Diágoras",
+        "Como Cisnes Negros conseguem ser excluídos dos livros de história",
+        "Métodos para ajudar você a evitar se afogar",
+        "Os afogados não costumam votar",
+        "Todos deveríamos ser corretores de ações",
+        "Testemunhas silenciosas contam?",
+        "A étoile de Casanova",
+        "Nova York é “tão invencível”"
+      ],
       "text": "O problema de Diágoras — Como Cisnes Negros conseguem ser excluídos dos livros de história — Métodos para ajudar você a evitar se afogar — Os afogados não costumam votar — Todos deveríamos ser corretores de ações — Testemunhas silenciosas contam? — A étoile de Casanova — Nova York é “tão invencível”"
     },
     {
@@ -29,19 +39,62 @@
     },
     {
       "type": "paragraph",
-      "text": "Isso é o que chamamos de problema da evidência silenciosa. A ideia é simples, porém potente e universal. Enquanto muitos pensadores tentam envergonhar os que vieram antes deles, Cícero humilha quase todos os pensadores empíricos que vieram depois dele, até muito recentemente."
+      "text": "Isso é o que chamamos de problema da evidência silenciosa. A ideia é simples, porém potente e universal. Enquanto muitos pensadores tentam envergonhar os que vieram antes deles, Cícero humilha quase todos os pensadores empíricos que vieram depois dele, até muito recentemente.",
+      "spans": [
+        {
+          "start": 165,
+          "end": 170,
+          "mark": "italic"
+        },
+        {
+          "start": 240,
+          "end": 246,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Mais tarde, tanto meu maior herói, o ensaísta Michel de Montaigne, quanto o empírico Francis Bacon citaram esse ponto em suas obras, aplicando-o à formação de crenças falsas. “E esse é o caminho de toda superstição, seja em astrologia, sonhos, profecias, julgamentos divinos ou algo parecido”, escreveu Bacon em seu Novum Organum. O problema, obviamente, é que, a menos que sejam sistematicamente inculcadas em nós ou integradas ao nosso modo de pensar, essas grandes observações são esquecidas rapidamente."
+      "text": "Mais tarde, tanto meu maior herói, o ensaísta Michel de Montaigne, quanto o empírico Francis Bacon citaram esse ponto em suas obras, aplicando-o à formação de crenças falsas. “E esse é o caminho de toda superstição, seja em astrologia, sonhos, profecias, julgamentos divinos ou algo parecido”, escreveu Bacon em seu Novum Organum. O problema, obviamente, é que, a menos que sejam sistematicamente inculcadas em nós ou integradas ao nosso modo de pensar, essas grandes observações são esquecidas rapidamente.",
+      "spans": [
+        {
+          "start": 316,
+          "end": 329,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "A evidência silenciosa permeia todas as coisas ligadas à noção de história. Por história não me refiro apenas àqueles livros estudados — porém chatos — na seção de história (com pinturas renascentistas nas capas para atrair compradores). História, repito, é qualquer sucessão de eventos vista sob o efeito da posteridade."
+      "text": "A evidência silenciosa permeia todas as coisas ligadas à noção de história. Por história não me refiro apenas àqueles livros estudados — porém chatos — na seção de história (com pinturas renascentistas nas capas para atrair compradores). História, repito, é qualquer sucessão de eventos vista sob o efeito da posteridade.",
+      "spans": [
+        {
+          "start": 66,
+          "end": 74,
+          "mark": "italic"
+        },
+        {
+          "start": 258,
+          "end": 286,
+          "mark": "italic"
+        },
+        {
+          "start": 309,
+          "end": 320,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Esse viés estende-se à atribuição de fatores no sucesso de ideias e religiões, à ilusão de habilidade em muitas profissões, ao sucesso em ocupações artísticas, ao debate natureza versus formação, a erros na utilização de provas em tribunais, a ilusões acerca da “lógica” da história — e, obviamente, mais gravemente, à percepção da natureza de eventos extremos."
+      "text": "Esse viés estende-se à atribuição de fatores no sucesso de ideias e religiões, à ilusão de habilidade em muitas profissões, ao sucesso em ocupações artísticas, ao debate natureza versus formação, a erros na utilização de provas em tribunais, a ilusões acerca da “lógica” da história — e, obviamente, mais gravemente, à percepção da natureza de eventos extremos.",
+      "spans": [
+        {
+          "start": 179,
+          "end": 185,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -49,11 +102,30 @@
     },
     {
       "type": "paragraph",
-      "text": "É muito fácil evitar olhar para o cemitério ao inventar teorias históricas. Mas esse não é um problema apenas da história. É um problema da maneira como construímos amostras e reunimos evidências em todos os domínios. Chamamos essa distorção de viés, ou seja, a diferença entre o que você vê e o que está lá. Por viés refiro-me a um erro sistemático que mostra consistentemente um efeito mais positivo ou negativo do fenômeno, como uma balança que infalivelmente exibe alguns quilos a mais ou a menos do que o peso real, ou uma câmera de vídeo que acrescenta alguns números à sua cintura. Esse viés foi redescoberto aqui e ali ao longo do último século em várias disciplinas, sendo muitas vezes esquecido rapidamente (como a iluminação de Cícero). Como adoradores afogados não escrevem histórias das próprias experiências (é melhor estar vivo para isso), o mesmo vale para os perdedores da história, sejam eles pessoas ou ideias. Notavelmente, historiadores e outros acadêmicos das ciências humanas, que mais do que ninguém precisam compreender a evidência silenciosa, não parecem ter um nome para ela (e tentei muito encontrá-lo). Quanto a jornalistas, nem pensar! Eles são produtores industriais da distorção."
+      "text": "É muito fácil evitar olhar para o cemitério ao inventar teorias históricas. Mas esse não é um problema apenas da história. É um problema da maneira como construímos amostras e reunimos evidências em todos os domínios. Chamamos essa distorção de viés, ou seja, a diferença entre o que você vê e o que está lá. Por viés refiro-me a um erro sistemático que mostra consistentemente um efeito mais positivo ou negativo do fenômeno, como uma balança que infalivelmente exibe alguns quilos a mais ou a menos do que o peso real, ou uma câmera de vídeo que acrescenta alguns números à sua cintura. Esse viés foi redescoberto aqui e ali ao longo do último século em várias disciplinas, sendo muitas vezes esquecido rapidamente (como a iluminação de Cícero). Como adoradores afogados não escrevem histórias das próprias experiências (é melhor estar vivo para isso), o mesmo vale para os perdedores da história, sejam eles pessoas ou ideias. Notavelmente, historiadores e outros acadêmicos das ciências humanas, que mais do que ninguém precisam compreender a evidência silenciosa, não parecem ter um nome para ela (e tentei muito encontrá-lo). Quanto a jornalistas, nem pensar! Eles são produtores industriais da distorção.",
+      "spans": [
+        {
+          "start": 196,
+          "end": 216,
+          "mark": "italic"
+        },
+        {
+          "start": 313,
+          "end": 317,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O termo viés também indica a natureza potencialmente quantificável da condição: você pode ser capaz de calcular a distorção e de fazer correções apropriadas levando em consideração tanto os mortos quanto os vivos, em vez de apenas os vivos."
+      "text": "O termo viés também indica a natureza potencialmente quantificável da condição: você pode ser capaz de calcular a distorção e de fazer correções apropriadas levando em consideração tanto os mortos quanto os vivos, em vez de apenas os vivos.",
+      "spans": [
+        {
+          "start": 8,
+          "end": 12,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -81,19 +153,82 @@
     },
     {
       "type": "paragraph",
-      "text": "Lembre do efeito o-vencedor-leva-tudo do Capítulo 3: repare no grande número de pessoas que se diz escritor, mas está (apenas “temporariamente”) operando as máquinas reluzentes de cappuccino na Starbucks. A desigualdade nesse ramo é maior do que, digamos, na medicina, já que vemos raramente médicos servindo hambúrgueres. Posso, com isso, inferir que se pode medir o desempenho da população inteira da segunda profissão a partir das amostras visíveis. O mesmo vale para encanadores, motoristas de táxi, prostitutas e para profissões isentas do efeito de superstar. Vamos além da discussão sobre o Extremistão e o Mediocristão do Capítulo 3. A consequência da dinâmica do superstar é que o que chamamos de “herança literária”, ou de “tesouros literários”, é uma proporção diminuta do que foi produzido cumulativamente. Esse é o primeiro ponto. Pode-se derivar diretamente dele o modo como invalida a identificação de talento: digamos que você atribua o sucesso do romancista do século XIX Honoré de Balzac à superioridade em “realismo”, “percepção”, “sensibilidade”, “tratamento dos personagens”, “capacidade de prender a atenção do leitor” e daí por diante. Estas podem ser qualidades consideradas “superiores” que conduzem a um desempenho superior se, e apenas se, aqueles que carecem do que chamamos de talento também careçam dessas qualidades. Mas... e caso tenha existido dúzias de obras-primas literárias comparáveis que foram perdidas? E, seguindo minha lógica, se realmente existiram tantos manuscritos perdidos com atributos similares, então, lamento dizer, seu ídolo Balzac foi apenas o beneficiário de uma sorte desproporcional em relação aos colegas. Além do mais, você pode estar cometendo uma injustiça com outros ao favorecê-lo."
+      "text": "Lembre do efeito o-vencedor-leva-tudo do Capítulo 3: repare no grande número de pessoas que se diz escritor, mas está (apenas “temporariamente”) operando as máquinas reluzentes de cappuccino na Starbucks. A desigualdade nesse ramo é maior do que, digamos, na medicina, já que vemos raramente médicos servindo hambúrgueres. Posso, com isso, inferir que se pode medir o desempenho da população inteira da segunda profissão a partir das amostras visíveis. O mesmo vale para encanadores, motoristas de táxi, prostitutas e para profissões isentas do efeito de superstar. Vamos além da discussão sobre o Extremistão e o Mediocristão do Capítulo 3. A consequência da dinâmica do superstar é que o que chamamos de “herança literária”, ou de “tesouros literários”, é uma proporção diminuta do que foi produzido cumulativamente. Esse é o primeiro ponto. Pode-se derivar diretamente dele o modo como invalida a identificação de talento: digamos que você atribua o sucesso do romancista do século XIX Honoré de Balzac à superioridade em “realismo”, “percepção”, “sensibilidade”, “tratamento dos personagens”, “capacidade de prender a atenção do leitor” e daí por diante. Estas podem ser qualidades consideradas “superiores” que conduzem a um desempenho superior se, e apenas se, aqueles que carecem do que chamamos de talento também careçam dessas qualidades. Mas... e caso tenha existido dúzias de obras-primas literárias comparáveis que foram perdidas? E, seguindo minha lógica, se realmente existiram tantos manuscritos perdidos com atributos similares, então, lamento dizer, seu ídolo Balzac foi apenas o beneficiário de uma sorte desproporcional em relação aos colegas. Além do mais, você pode estar cometendo uma injustiça com outros ao favorecê-lo.",
+      "spans": [
+        {
+          "start": 17,
+          "end": 37,
+          "mark": "italic"
+        },
+        {
+          "start": 180,
+          "end": 190,
+          "mark": "italic"
+        },
+        {
+          "start": 1250,
+          "end": 1265,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Meu ponto, repito, não é que Balzac não fosse talentoso, e sim que ele é menos unicamente talentoso do que pensamos. Apenas considere os milhares de escritores que simplesmente desapareceram da consciência: o registro deles não entra em análises. Não vemos as toneladas de manuscritos rejeitados porque esses escritores nunca foram publicados. Somente o The New Yorker rejeita cerca de cem manuscritos por dia, então imagine o número de gênios sobre quem nunca ouviremos falar. Em um país como a França, onde mais pessoas escrevem livros enquanto, infelizmente, menos pessoas os leem, editores literários respeitáveis aceitam um em cada 10 mil manuscritos que recebem de escritores estreantes. Considere o número de atores que nunca foram aprovados em uma audição, mas que teriam se saído muito bem caso tivessem tido aquele lance de sorte na vida."
+      "text": "Meu ponto, repito, não é que Balzac não fosse talentoso, e sim que ele é menos unicamente talentoso do que pensamos. Apenas considere os milhares de escritores que simplesmente desapareceram da consciência: o registro deles não entra em análises. Não vemos as toneladas de manuscritos rejeitados porque esses escritores nunca foram publicados. Somente o The New Yorker rejeita cerca de cem manuscritos por dia, então imagine o número de gênios sobre quem nunca ouviremos falar. Em um país como a França, onde mais pessoas escrevem livros enquanto, infelizmente, menos pessoas os leem, editores literários respeitáveis aceitam um em cada 10 mil manuscritos que recebem de escritores estreantes. Considere o número de atores que nunca foram aprovados em uma audição, mas que teriam se saído muito bem caso tivessem tido aquele lance de sorte na vida.",
+      "spans": [
+        {
+          "start": 79,
+          "end": 89,
+          "mark": "italic"
+        },
+        {
+          "start": 354,
+          "end": 368,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Na próxima vez que visitar um francês com recursos confortáveis, é provável que repare nos livros austeros da coleção Bibliotèque de la Pléiade, cujo dono nunca, quase nunca, lerá, principalmente devido ao tamanho e ao peso desconfortável dos volumes. Ser membro da Pléiade significa ser membro do cânone literário. Os tomos são caros; possuem o cheiro distintivo de papel indiano ultrafino, comprimindo o equivalente a 1.500 páginas no tamanho de um livro de bolso. Eles devem ajudá-lo a maximizar o número de obras-primas por metro quadrado parisiense. A editora Gallimard tem sido extremamente seletiva ao eleger autores para a coleção Pléiade — poucos autores, como o esteta e aventureiro André Malraux, foram incluídos ainda em vida. Dickens, Dostoiévsky, Hugo e Stendhal fazem parte da coleção, ao lado de Mallarmé, Sartre, Camus e... Balzac. Mas, se seguir as ideias do próprio Balzac, que examinarei a seguir, você aceitará que não há uma justificativa definitiva para esse corpus oficial."
+      "text": "Na próxima vez que visitar um francês com recursos confortáveis, é provável que repare nos livros austeros da coleção Bibliotèque de la Pléiade, cujo dono nunca, quase nunca, lerá, principalmente devido ao tamanho e ao peso desconfortável dos volumes. Ser membro da Pléiade significa ser membro do cânone literário. Os tomos são caros; possuem o cheiro distintivo de papel indiano ultrafino, comprimindo o equivalente a 1.500 páginas no tamanho de um livro de bolso. Eles devem ajudá-lo a maximizar o número de obras-primas por metro quadrado parisiense. A editora Gallimard tem sido extremamente seletiva ao eleger autores para a coleção Pléiade — poucos autores, como o esteta e aventureiro André Malraux, foram incluídos ainda em vida. Dickens, Dostoiévsky, Hugo e Stendhal fazem parte da coleção, ao lado de Mallarmé, Sartre, Camus e... Balzac. Mas, se seguir as ideias do próprio Balzac, que examinarei a seguir, você aceitará que não há uma justificativa definitiva para esse corpus oficial.",
+      "spans": [
+        {
+          "start": 118,
+          "end": 143,
+          "mark": "italic"
+        },
+        {
+          "start": 266,
+          "end": 273,
+          "mark": "italic"
+        },
+        {
+          "start": 639,
+          "end": 646,
+          "mark": "italic"
+        },
+        {
+          "start": 982,
+          "end": 988,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Balzac delineou toda a questão da evidência silenciosa no romance Ilusões perdidas. Lucien de Rubempré (pseudônimo de Lucien Chardon), o paupérrimo gênio provinciano, “sobe” até Paris para iniciar uma carreira literária. Dizem-nos que ele é talentoso — na verdade, o círculo semiaristocrático de Angoulême diz isso a ele. Mas é difícil saber se isso é por conta de sua boa aparência ou pela qualidade de suas obras — ou, mesmo, se a qualidade literária é visível, ou, como Balzac parece se perguntar, se qualidade tem muito a ver com qualquer coisa. O sucesso é apresentado com cinismo, como produto de astúcia e promoção ou da onda afortunada de interesse por motivos completamente externos às obras propriamente ditas. Lucien descobre a existência do imenso cemitério habitado pelo que Balzac chama de “rouxinóis”."
+      "text": "Balzac delineou toda a questão da evidência silenciosa no romance Ilusões perdidas. Lucien de Rubempré (pseudônimo de Lucien Chardon), o paupérrimo gênio provinciano, “sobe” até Paris para iniciar uma carreira literária. Dizem-nos que ele é talentoso — na verdade, o círculo semiaristocrático de Angoulême diz isso a ele. Mas é difícil saber se isso é por conta de sua boa aparência ou pela qualidade de suas obras — ou, mesmo, se a qualidade literária é visível, ou, como Balzac parece se perguntar, se qualidade tem muito a ver com qualquer coisa. O sucesso é apresentado com cinismo, como produto de astúcia e promoção ou da onda afortunada de interesse por motivos completamente externos às obras propriamente ditas. Lucien descobre a existência do imenso cemitério habitado pelo que Balzac chama de “rouxinóis”.",
+      "spans": [
+        {
+          "start": 66,
+          "end": 82,
+          "mark": "italic"
+        },
+        {
+          "start": 317,
+          "end": 320,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "quote",
@@ -105,11 +240,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Em outro exemplo de evidência silenciosa, os personagens do livro começam a lamentar que as coisas não são mais como eram antes, sugerindo que a justiça literária prevalecia em tempos mais remotos — como se, antes, não houvesse um cemitério. Eles deixam de levar em conta os rouxinóis entre as obras dos antigos! Perceba que há quase dois séculos as pessoas tinham uma opinião idealizada do próprio passado, assim como temos uma opinião idealizada do passado de hoje."
+      "text": "Em outro exemplo de evidência silenciosa, os personagens do livro começam a lamentar que as coisas não são mais como eram antes, sugerindo que a justiça literária prevalecia em tempos mais remotos — como se, antes, não houvesse um cemitério. Eles deixam de levar em conta os rouxinóis entre as obras dos antigos! Perceba que há quase dois séculos as pessoas tinham uma opinião idealizada do próprio passado, assim como temos uma opinião idealizada do passado de hoje.",
+      "spans": [
+        {
+          "start": 122,
+          "end": 127,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Mencionei anteriormente que para entender os sucessos e analisar o que os causou é necessário estudar as características presentes nos fracassos. Volto a seguir para uma versão mais geral desse ponto."
+      "text": "Mencionei anteriormente que para entender os sucessos e analisar o que os causou é necessário estudar as características presentes nos fracassos. Volto a seguir para uma versão mais geral desse ponto.",
+      "spans": [
+        {
+          "start": 74,
+          "end": 80,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -121,11 +270,39 @@
     },
     {
       "type": "paragraph",
-      "text": "Agora dê uma olhada no cemitério. É bastante difícil fazer isso, pois parece que as pessoas que fracassam não escrevem memórias e, caso escrevessem, os editores que conheço no ramo de negócios jamais considerariam lhes conceder a cortesia de retornar uma ligação (quanto a retornar um e-mail, esqueça). Leitores não pagariam US$ 26,95 por uma história de fracasso, mesmo que fossem convencidos de que ela contivesse mais truques úteis do que uma história de sucesso.* A ideia de uma biografia é justamente baseada na atribuição arbitrária de uma relação causal entre características específicas e eventos subsequentes. Agora considere o cemitério. O cemitério de fracassados estará repleto de pessoas que compartilhavam das mesmas características: coragem, otimismo, corriam riscos et cetera. Justamente como a população de milionários. Pode haver algumas diferenças em habilidades, mas o que de fato separa os dois grupos é principalmente um único fator: sorte. Pura sorte."
+      "text": "Agora dê uma olhada no cemitério. É bastante difícil fazer isso, pois parece que as pessoas que fracassam não escrevem memórias e, caso escrevessem, os editores que conheço no ramo de negócios jamais considerariam lhes conceder a cortesia de retornar uma ligação (quanto a retornar um e-mail, esqueça). Leitores não pagariam US$ 26,95 por uma história de fracasso, mesmo que fossem convencidos de que ela contivesse mais truques úteis do que uma história de sucesso. A ideia de uma biografia é justamente baseada na atribuição arbitrária de uma relação causal entre características específicas e eventos subsequentes. Agora considere o cemitério. O cemitério de fracassados estará repleto de pessoas que compartilhavam das mesmas características: coragem, otimismo, corriam riscos et cetera. Justamente como a população de milionários. Pode haver algumas diferenças em habilidades, mas o que de fato separa os dois grupos é principalmente um único fator: sorte. Pura sorte.",
+      "spans": [
+        {
+          "start": 781,
+          "end": 790,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 466,
+          "id": "ast1b",
+          "marker": "1"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Você não precisa de muito empirismo para chegar a essa conclusão — um simples experimento mental é suficiente. A indústria de gerenciamento de fundos alega que algumas pessoas são extremamente habilidosas, pois ano após ano vêm obtendo resultados acima da média do mercado. Ela identificará esses “gênios” e irá convencer você das habilidades deles. Minha abordagem tem sido criar grupos experimentais de investidores puramente aleatórios, e através da simples simulação em computador demonstrar como seria impossível não ter tais gênios produzidos apenas por sorte. Todo ano os perdedores são demitidos, portanto apenas os vencedores permanecem, de forma que se fica com vencedores constantes a longo prazo. Como não se observa o cemitério de investidores falidos, você pensará que esse é um bom negócio e que alguns operadores são consideravelmente melhores que outros. É claro que uma explicação para o sucesso dos sobreviventes afortunados será apresentada prontamente: “Ele come tofu”, “Ela trabalha até tarde; outro dia mesmo liguei para o escritório dela às oito da noite...”. Ou, é claro, “Ela é naturalmente preguiçosa. Pessoas com esse tipo de preguiça podem ver as coisas claramente”. Por meio do mecanismo de determinismo retrospectivo descobriremos a “causa” — na verdade, precisamos ver a causa. Chamo essas simulações de grupos experimentais hipotéticos, geralmente feitos por computadores, de instrumentos de epistemologia computacional. Seus experimentos mentais podem ser executados em um computador. Você, simplesmente, simula um mundo alternativo, puramente aleatório, e verifica que se parece com o mundo em que vivemos. Não obter bilionários sortudos nesses experimentos seria a exceção.**"
+      "text": "Você não precisa de muito empirismo para chegar a essa conclusão — um simples experimento mental é suficiente. A indústria de gerenciamento de fundos alega que algumas pessoas são extremamente habilidosas, pois ano após ano vêm obtendo resultados acima da média do mercado. Ela identificará esses “gênios” e irá convencer você das habilidades deles. Minha abordagem tem sido criar grupos experimentais de investidores puramente aleatórios, e através da simples simulação em computador demonstrar como seria impossível não ter tais gênios produzidos apenas por sorte. Todo ano os perdedores são demitidos, portanto apenas os vencedores permanecem, de forma que se fica com vencedores constantes a longo prazo. Como não se observa o cemitério de investidores falidos, você pensará que esse é um bom negócio e que alguns operadores são consideravelmente melhores que outros. É claro que uma explicação para o sucesso dos sobreviventes afortunados será apresentada prontamente: “Ele come tofu”, “Ela trabalha até tarde; outro dia mesmo liguei para o escritório dela às oito da noite...”. Ou, é claro, “Ela é naturalmente preguiçosa. Pessoas com esse tipo de preguiça podem ver as coisas claramente”. Por meio do mecanismo de determinismo retrospectivo descobriremos a “causa” — na verdade, precisamos ver a causa. Chamo essas simulações de grupos experimentais hipotéticos, geralmente feitos por computadores, de instrumentos de epistemologia computacional. Seus experimentos mentais podem ser executados em um computador. Você, simplesmente, simula um mundo alternativo, puramente aleatório, e verifica que se parece com o mundo em que vivemos. Não obter bilionários sortudos nesses experimentos seria a exceção.",
+      "spans": [
+        {
+          "start": 549,
+          "end": 565,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 1709,
+          "id": "ast2b",
+          "marker": "2"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -141,7 +318,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Fortalecidos pela Gulag? A frase chamou minha atenção como sendo profundamente errada (e uma inferência razoável). Levei algum tempo até entender a falta de sentido, pois estava protegido por um embrulho; o experimento mental a seguir fornecerá a intuição. Presuma que você seja capaz de encontrar uma grande e variada população de ratos: gordos, magros, doentes, fortes, bem-proporcionados etc. (Você pode obtê-los facilmente nas cozinhas de restaurantes chiques em Nova York.) Com esses milhares de ratos, você constrói um grupo experimental heterogêneo que representa bem a população geral de ratos de Nova York. Você leva os ratos ao meu laboratório na rua 59 leste e colocamos todos em um grande tanque. Sujeitamos os ratos a níveis cada vez mais altos de radiação (como é um experimento mental, disseram-me que não há crueldade envolvida no processo). Em todos os níveis de radiação, os que são naturalmente mais fortes (e essa é a chave do problema) sobreviverão; os mortos serão excluídos da amostragem. Teremos progressivamente uma coleção cada vez mais forte de ratos. Observe o seguinte fato central: cada rato, incluindo os mais fortes, estará mais fraco depois da radiação do que era antes."
+      "text": "Fortalecidos pela Gulag? A frase chamou minha atenção como sendo profundamente errada (e uma inferência razoável). Levei algum tempo até entender a falta de sentido, pois estava protegido por um embrulho; o experimento mental a seguir fornecerá a intuição. Presuma que você seja capaz de encontrar uma grande e variada população de ratos: gordos, magros, doentes, fortes, bem-proporcionados etc. (Você pode obtê-los facilmente nas cozinhas de restaurantes chiques em Nova York.) Com esses milhares de ratos, você constrói um grupo experimental heterogêneo que representa bem a população geral de ratos de Nova York. Você leva os ratos ao meu laboratório na rua 59 leste e colocamos todos em um grande tanque. Sujeitamos os ratos a níveis cada vez mais altos de radiação (como é um experimento mental, disseram-me que não há crueldade envolvida no processo). Em todos os níveis de radiação, os que são naturalmente mais fortes (e essa é a chave do problema) sobreviverão; os mortos serão excluídos da amostragem. Teremos progressivamente uma coleção cada vez mais forte de ratos. Observe o seguinte fato central: cada rato, incluindo os mais fortes, estará mais fraco depois da radiação do que era antes.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 24,
+          "mark": "italic"
+        },
+        {
+          "start": 1156,
+          "end": 1166,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -149,7 +338,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Em seguida, pregamos a seguinte peça no The New York Times: soltamos os ratos sobreviventes na cidade de Nova York e informamos o principal correspondente de roedores sobre a disrupção digna de nota na hierarquia social da população de ratos nova-iorquinos. Ele escreverá um artigo extenso (e analítico) sobre a dinâmica social dos ratos da cidade que inclui a seguinte passagem: “Esses ratos são agora valentões na população de ratos. Eles, literalmente, estão no controle. Fortalecidos pela experiência no laboratório do recluso (mas amigável) estatístico/filósofo/operador Dr. Taleb, eles...”"
+      "text": "Em seguida, pregamos a seguinte peça no The New York Times: soltamos os ratos sobreviventes na cidade de Nova York e informamos o principal correspondente de roedores sobre a disrupção digna de nota na hierarquia social da população de ratos nova-iorquinos. Ele escreverá um artigo extenso (e analítico) sobre a dinâmica social dos ratos da cidade que inclui a seguinte passagem: “Esses ratos são agora valentões na população de ratos. Eles, literalmente, estão no controle. Fortalecidos pela experiência no laboratório do recluso (mas amigável) estatístico/filósofo/operador Dr. Taleb, eles...”",
+      "spans": [
+        {
+          "start": 40,
+          "end": 58,
+          "mark": "italic"
+        },
+        {
+          "start": 475,
+          "end": 487,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -157,7 +358,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Existe uma característica perversa no viés: quanto maior seu impacto, melhor ele consegue se esconder. Devido à invisibilidade dos ratos mortos, quanto mais letais forem os riscos, menos visíveis eles serão, já que é provável que os gravemente vitimizados sejam eliminados da evidência. Quanto mais danoso for o tratamento, maior será a diferença entre os ratos sobreviventes e o resto, e mais enganado você será pelo efeito fortalecedor. Um dos dois ingredientes a seguir é necessário para que haja essa diferença entre o efeito real (enfraquecimento) e o observado (fortalecimento): a) um grau de desigualdade em força ou diversidade, no grupo-base, ou b) desigualdade ou diversidade, em alguma parte do tratamento. Aqui, diversidade tem a ver com o grau de incerteza inerente ao processo."
+      "text": "Existe uma característica perversa no viés: quanto maior seu impacto, melhor ele consegue se esconder. Devido à invisibilidade dos ratos mortos, quanto mais letais forem os riscos, menos visíveis eles serão, já que é provável que os gravemente vitimizados sejam eliminados da evidência. Quanto mais danoso for o tratamento, maior será a diferença entre os ratos sobreviventes e o resto, e mais enganado você será pelo efeito fortalecedor. Um dos dois ingredientes a seguir é necessário para que haja essa diferença entre o efeito real (enfraquecimento) e o observado (fortalecimento): a) um grau de desigualdade em força ou diversidade, no grupo-base, ou b) desigualdade ou diversidade, em alguma parte do tratamento. Aqui, diversidade tem a ver com o grau de incerteza inerente ao processo.",
+      "spans": [
+        {
+          "start": 425,
+          "end": 437,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -169,11 +377,30 @@
     },
     {
       "type": "paragraph",
-      "text": "A estabilidade das espécies. Veja o número de espécies que hoje consideramos extintas. Por muito tempo cientistas chegavam a esse número pelo que era sugerido a partir da análise de fósseis existentes. Mas o número ignora o cemitério silencioso de espécies que surgiram e desapareceram sem deixar rastros em forma de fósseis; os fósseis que conseguimos encontrar correspondem a uma proporção menor de todas as espécies que existiram e desapareceram. Isso sugere que a biodiversidade era muito maior do que aparentava à primeira vista. Uma consequência mais preocupante disso é que a taxa de extinção das espécies possa ser muito maior do que pensamos — cerca de 99,5 por cento das espécies que transitaram pela Terra estão extintas, número que os cientistas vêm aumentando com o passar do tempo. A vida é muito mais frágil do que aceitamos. Mas isso não significa que nós (humanos) devamos sentir culpa pelas extinções ao nosso redor, nem que deveríamos agir para impedi-las — espécies já surgiam e desapareciam antes de começarmos a danificar o meio ambiente. Não há necessidade de sentir responsabilidade moral por cada espécie amea çada de extinção."
+      "text": "A estabilidade das espécies. Veja o número de espécies que hoje consideramos extintas. Por muito tempo cientistas chegavam a esse número pelo que era sugerido a partir da análise de fósseis existentes. Mas o número ignora o cemitério silencioso de espécies que surgiram e desapareceram sem deixar rastros em forma de fósseis; os fósseis que conseguimos encontrar correspondem a uma proporção menor de todas as espécies que existiram e desapareceram. Isso sugere que a biodiversidade era muito maior do que aparentava à primeira vista. Uma consequência mais preocupante disso é que a taxa de extinção das espécies possa ser muito maior do que pensamos — cerca de 99,5 por cento das espécies que transitaram pela Terra estão extintas, número que os cientistas vêm aumentando com o passar do tempo. A vida é muito mais frágil do que aceitamos. Mas isso não significa que nós (humanos) devamos sentir culpa pelas extinções ao nosso redor, nem que deveríamos agir para impedi-las — espécies já surgiam e desapareciam antes de começarmos a danificar o meio ambiente. Não há necessidade de sentir responsabilidade moral por cada espécie amea çada de extinção.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 27,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O crime compensa? Jornais relatam os criminosos que são capturados. Não há uma seção no The New York Times que registra as histórias daqueles que cometeram crimes mas não foram pegos. O mesmo acontece em casos de sonegação de impostos, suborno no governo, círculos de prostituição, envenenamento de esposas ricas (com substâncias que não têm nome e não podem ser detectadas) e tráfico de drogas."
+      "text": "O crime compensa? Jornais relatam os criminosos que são capturados. Não há uma seção no The New York Times que registra as histórias daqueles que cometeram crimes mas não foram pegos. O mesmo acontece em casos de sonegação de impostos, suborno no governo, círculos de prostituição, envenenamento de esposas ricas (com substâncias que não têm nome e não podem ser detectadas) e tráfico de drogas.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 17,
+          "mark": "italic"
+        },
+        {
+          "start": 88,
+          "end": 106,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -209,7 +436,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Eles prometeram fazer isso com o próprio dinheiro? Não. Foi com dinheiro público. Considere que esses recursos serão tirados de outro lugar, como no ditado “Você tira de Pedro para dar a Paulo”. Esse outro lugar será menos divulgado na mídia. Pode ser pesquisa contra câncer financiada por recursos privados ou a nova tentativa de controlar a diabetes. Poucas pessoas parecem prestar atenção nas vítimas de câncer jazendo solitárias em um estado de depressão não televisionada. Os pacientes com câncer não só não votam (estarão mortos na próxima eleição), mas também não se manifestam para nosso sistema emocional. Diariamente, morrem mais dessas pessoas do que as mortas pelo furacão Katrina; são elas quem mais precisam de nós — não apenas nossa ajuda financeira, mas também nossa atenção e bondade. E é possível que o dinheiro seja tirado delas — indireta ou talvez até diretamente. O dinheiro (público ou privado) retirado de pesquisas pode ser responsável pela morte dessas pessoas — em um crime que pode permanecer silencioso."
+      "text": "Eles prometeram fazer isso com o próprio dinheiro? Não. Foi com dinheiro público. Considere que esses recursos serão tirados de outro lugar, como no ditado “Você tira de Pedro para dar a Paulo”. Esse outro lugar será menos divulgado na mídia. Pode ser pesquisa contra câncer financiada por recursos privados ou a nova tentativa de controlar a diabetes. Poucas pessoas parecem prestar atenção nas vítimas de câncer jazendo solitárias em um estado de depressão não televisionada. Os pacientes com câncer não só não votam (estarão mortos na próxima eleição), mas também não se manifestam para nosso sistema emocional. Diariamente, morrem mais dessas pessoas do que as mortas pelo furacão Katrina; são elas quem mais precisam de nós — não apenas nossa ajuda financeira, mas também nossa atenção e bondade. E é possível que o dinheiro seja tirado delas — indireta ou talvez até diretamente. O dinheiro (público ou privado) retirado de pesquisas pode ser responsável pela morte dessas pessoas — em um crime que pode permanecer silencioso.",
+      "spans": [
+        {
+          "start": 200,
+          "end": 211,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -273,7 +507,29 @@
     },
     {
       "type": "paragraph",
-      "text": "O aventureiro Giacomo Casanova, mais tarde autodenominado Jacques, Chevalier de Seingalt, pretenso intelectual e lendário sedutor de mulheres, parece ter tido uma característica similar ao Teflon que despertaria a inveja até nos mais resistentes chefões da máfia: o azar não grudava nele. Apesar de conhecido pelas seduções, Casanova considerava-se uma espécie de acadêmico. Ele tentou obter fama literária com a obra História de minha vida, em 12 volumes e escrita em um francês ruim (charmosamente ruim). Além das lições extremamente úteis sobre como se tornar um sedutor, a História oferece um relato envolvente de uma sucessão de reveses. Casanova sentiu que, sempre que se encontrava em dificuldades, sua estrela da sorte, sua étoile, o livrava dos problemas. Depois que ficavam ruins para ele, as coisas de alguma forma recuperavam-se com o auxílio de uma mão invisível, e ele foi levado a crer que se recuperar de dificuldades deparando sempre com uma nova oportunidade era uma característica intrínseca sua. De alguma forma, ele encontrava alguém in extremis que lhe oferecia uma transação financeira, um novo patrono que não havia traído no passado ou alguém bastante generoso e com uma memória suficientemente fraca para esquecer antigas traições. Seria possível que Casanova tivesse sido escolhido pelo destino para recuperar-se rapidamente de todas as dificuldades?"
+      "text": "O aventureiro Giacomo Casanova, mais tarde autodenominado Jacques, Chevalier de Seingalt, pretenso intelectual e lendário sedutor de mulheres, parece ter tido uma característica similar ao Teflon que despertaria a inveja até nos mais resistentes chefões da máfia: o azar não grudava nele. Apesar de conhecido pelas seduções, Casanova considerava-se uma espécie de acadêmico. Ele tentou obter fama literária com a obra História de minha vida, em 12 volumes e escrita em um francês ruim (charmosamente ruim). Além das lições extremamente úteis sobre como se tornar um sedutor, a História oferece um relato envolvente de uma sucessão de reveses. Casanova sentiu que, sempre que se encontrava em dificuldades, sua estrela da sorte, sua étoile, o livrava dos problemas. Depois que ficavam ruins para ele, as coisas de alguma forma recuperavam-se com o auxílio de uma mão invisível, e ele foi levado a crer que se recuperar de dificuldades deparando sempre com uma nova oportunidade era uma característica intrínseca sua. De alguma forma, ele encontrava alguém in extremis que lhe oferecia uma transação financeira, um novo patrono que não havia traído no passado ou alguém bastante generoso e com uma memória suficientemente fraca para esquecer antigas traições. Seria possível que Casanova tivesse sido escolhido pelo destino para recuperar-se rapidamente de todas as dificuldades?",
+      "spans": [
+        {
+          "start": 418,
+          "end": 440,
+          "mark": "italic"
+        },
+        {
+          "start": 577,
+          "end": 585,
+          "mark": "italic"
+        },
+        {
+          "start": 732,
+          "end": 738,
+          "mark": "italic"
+        },
+        {
+          "start": 1055,
+          "end": 1066,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -281,11 +537,35 @@
     },
     {
       "type": "paragraph",
-      "text": "Na verdade, há uma abundância de aventureiros que se sentem escolhidos pelo destino, simplesmente porque existem muitos aventureiros, e não ouvimos as histórias dos que são azarados. Quando começava a escrever este capítulo, lembrei-me de uma conversa que tive com uma mulher sobre seu noivo extravagante, filho de um servidor público, que conseguiu, através de algumas transações financeiras, catapultar-se para a vida de um personagem em um romance, com sapatos feitos a mão, charutos cubanos, carros de coleção e coisas do gênero. Os franceses têm uma palavra para isso, flambeur, que significa uma combinação de bon vivant extravagante, grande especulador e corredor de riscos, tudo isso mantendo um charme pessoal considerável — palavra que não parece existir em culturas anglo-saxônicas. O noivo estava gastando dinheiro muito rápido, e enquanto conversávamos sobre seu destino (afinal de contas, ela estava prestes a casar com ele), ela explicou-me que ele estava enfrentando um período levemente difícil, mas que não havia motivos para preocupação porque ele sempre se recuperava e acabava melhor do que antes dos problemas. Isso foi há alguns anos. Por curiosidade, acabo de descobrir seu paradeiro (tentando fazer isso com tato): ele (ainda) não se recuperou do último golpe de azar. E também se desligou da cena e não pode mais ser encontrado entre outros flambeurs."
+      "text": "Na verdade, há uma abundância de aventureiros que se sentem escolhidos pelo destino, simplesmente porque existem muitos aventureiros, e não ouvimos as histórias dos que são azarados. Quando começava a escrever este capítulo, lembrei-me de uma conversa que tive com uma mulher sobre seu noivo extravagante, filho de um servidor público, que conseguiu, através de algumas transações financeiras, catapultar-se para a vida de um personagem em um romance, com sapatos feitos a mão, charutos cubanos, carros de coleção e coisas do gênero. Os franceses têm uma palavra para isso, flambeur, que significa uma combinação de bon vivant extravagante, grande especulador e corredor de riscos, tudo isso mantendo um charme pessoal considerável — palavra que não parece existir em culturas anglo-saxônicas. O noivo estava gastando dinheiro muito rápido, e enquanto conversávamos sobre seu destino (afinal de contas, ela estava prestes a casar com ele), ela explicou-me que ele estava enfrentando um período levemente difícil, mas que não havia motivos para preocupação porque ele sempre se recuperava e acabava melhor do que antes dos problemas. Isso foi há alguns anos. Por curiosidade, acabo de descobrir seu paradeiro (tentando fazer isso com tato): ele (ainda) não se recuperou do último golpe de azar. E também se desligou da cena e não pode mais ser encontrado entre outros flambeurs.",
+      "spans": [
+        {
+          "start": 574,
+          "end": 582,
+          "mark": "italic"
+        },
+        {
+          "start": 616,
+          "end": 626,
+          "mark": "italic"
+        },
+        {
+          "start": 1367,
+          "end": 1376,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Como isso está relacionado com a dinâmica da história? Considere o que é geralmente chamado de resistência da cidade de Nova York. Por motivos aparentemente transcendentais, sempre que fica à beira do desastre, a cidade consegue se livrar do problema e se recupera. Algumas pessoas acreditam realmente que essa é uma propriedade interna da cidade de Nova York. A citação a seguir foi retirada de um artigo do The New York Times:"
+      "text": "Como isso está relacionado com a dinâmica da história? Considere o que é geralmente chamado de resistência da cidade de Nova York. Por motivos aparentemente transcendentais, sempre que fica à beira do desastre, a cidade consegue se livrar do problema e se recupera. Algumas pessoas acreditam realmente que essa é uma propriedade interna da cidade de Nova York. A citação a seguir foi retirada de um artigo do The New York Times:",
+      "spans": [
+        {
+          "start": 409,
+          "end": 427,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "quote",
@@ -325,7 +605,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Ouvimos com frequência que nós, humanos, temos uma tendência otimista, e que ela é supostamente boa para nós. O argumento parece justificar que correr riscos seja um empreendimento positivo, glorificado na cultura comum. Ei, veja, nossos ancestrais enfrentaram os desafios — enquanto você, Taleb, está nos encorajando a não fazer nada (eu não estou fazendo isso)."
+      "text": "Ouvimos com frequência que nós, humanos, temos uma tendência otimista, e que ela é supostamente boa para nós. O argumento parece justificar que correr riscos seja um empreendimento positivo, glorificado na cultura comum. Ei, veja, nossos ancestrais enfrentaram os desafios — enquanto você, Taleb, está nos encorajando a não fazer nada (eu não estou fazendo isso).",
+      "spans": [
+        {
+          "start": 77,
+          "end": 108,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -333,7 +620,24 @@
     },
     {
       "type": "paragraph",
-      "text": "Repito que não estou descartando a ideia de se correr riscos, tendo estado eu mesmo envolvido nessa atividade. Apenas sou crítico do encorajamento a que se corra riscos sem informação. O superpsicólogo Danny Kahneman nos mostrou evidências de que costumamos correr riscos não por arrogância e sim por ignorância e cegueira em relação à probabilidade! Os próximos capítulos demonstrarão com mais profundidade como tendemos a descartar os outliers e os resultados adversos quando projetamos o futuro. Mas insisto no seguinte: o fato de termos chegado até aqui por acidente não significa que devamos continuar correndo os mesmos riscos. Somos uma raça suficientemente madura para perceber esse ponto, para desfrutar nossas bênçãos e tentar preservar, passando a ser mais conservadores, o que obtivemos por sorte. Estivemos jogando roleta-russa; agora é hora de parar e arrumar um emprego de verdade."
+      "text": "Repito que não estou descartando a ideia de se correr riscos, tendo estado eu mesmo envolvido nessa atividade. Apenas sou crítico do encorajamento a que se corra riscos sem informação. O superpsicólogo Danny Kahneman nos mostrou evidências de que costumamos correr riscos não por arrogância e sim por ignorância e cegueira em relação à probabilidade! Os próximos capítulos demonstrarão com mais profundidade como tendemos a descartar os outliers e os resultados adversos quando projetamos o futuro. Mas insisto no seguinte: o fato de termos chegado até aqui por acidente não significa que devamos continuar correndo os mesmos riscos. Somos uma raça suficientemente madura para perceber esse ponto, para desfrutar nossas bênçãos e tentar preservar, passando a ser mais conservadores, o que obtivemos por sorte. Estivemos jogando roleta-russa; agora é hora de parar e arrumar um emprego de verdade.",
+      "spans": [
+        {
+          "start": 169,
+          "end": 183,
+          "mark": "italic"
+        },
+        {
+          "start": 437,
+          "end": 445,
+          "mark": "italic"
+        },
+        {
+          "start": 524,
+          "end": 633,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -345,7 +649,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Essa ideia de que estamos aqui, que esse é o melhor entre todos os mundos possíveis e que a evolução fez um ótimo trabalho parece bastante furada sob a luz do efeito da evidência silenciosa. Os tolos, os Casanovas e as pessoas que correm riscos cegamente são, com frequência, quem vence a curto prazo. Pior ainda, em um ambiente de Cisne Negro, onde um único evento raro pode abalar uma espécie depois de um período muito longo de “aptidão”, os tolos que correm riscos podem também vencer a longo prazo! Revisitarei essa ideia na Parte Três, onde mostro como o Extremistão agrava o efeito da evidência silenciosa."
+      "text": "Essa ideia de que estamos aqui, que esse é o melhor entre todos os mundos possíveis e que a evolução fez um ótimo trabalho parece bastante furada sob a luz do efeito da evidência silenciosa. Os tolos, os Casanovas e as pessoas que correm riscos cegamente são, com frequência, quem vence a curto prazo. Pior ainda, em um ambiente de Cisne Negro, onde um único evento raro pode abalar uma espécie depois de um período muito longo de “aptidão”, os tolos que correm riscos podem também vencer a longo prazo! Revisitarei essa ideia na Parte Três, onde mostro como o Extremistão agrava o efeito da evidência silenciosa.",
+      "spans": [
+        {
+          "start": 86,
+          "end": 122,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -361,7 +672,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Uma onda recente de filósofos e físicos (e de pessoas que combinam as duas categorias) vem examinando a hipótese da autoamostragem, que é uma generalização do princípio do viés de Casanova para nossa própria existência."
+      "text": "Uma onda recente de filósofos e físicos (e de pessoas que combinam as duas categorias) vem examinando a hipótese da autoamostragem, que é uma generalização do princípio do viés de Casanova para nossa própria existência.",
+      "spans": [
+        {
+          "start": 102,
+          "end": 130,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -369,11 +687,30 @@
     },
     {
       "type": "paragraph",
-      "text": "No entanto nossa presença na amostra invalida completamente o cálculo da probabilidade. Novamente, a história de Casanova pode tornar esse ponto bastante simples — muito mais simples do que na formulação original. Pense novamente em todos os mundos possíveis como pequenos Casanovas seguindo cada um o próprio destino. O que permanece vivo (por acidente) sentirá que, considerando que não poderia ter sido tão sortudo, deveria haver alguma força transcendental guiando-o e supervisionando seu destino: “Ei, de outra forma as chances seriam pequenas demais para chegar aqui somente por sorte.” Para alguém que observa todos os aventureiros, as chances de encontrar um Casanova não são nada pequenas: existem muitos aventureiros, e alguns estão destinados a receber o bilhete de loteria premiado."
+      "text": "No entanto nossa presença na amostra invalida completamente o cálculo da probabilidade. Novamente, a história de Casanova pode tornar esse ponto bastante simples — muito mais simples do que na formulação original. Pense novamente em todos os mundos possíveis como pequenos Casanovas seguindo cada um o próprio destino. O que permanece vivo (por acidente) sentirá que, considerando que não poderia ter sido tão sortudo, deveria haver alguma força transcendental guiando-o e supervisionando seu destino: “Ei, de outra forma as chances seriam pequenas demais para chegar aqui somente por sorte.” Para alguém que observa todos os aventureiros, as chances de encontrar um Casanova não são nada pequenas: existem muitos aventureiros, e alguns estão destinados a receber o bilhete de loteria premiado.",
+      "spans": [
+        {
+          "start": 11,
+          "end": 36,
+          "mark": "italic"
+        },
+        {
+          "start": 617,
+          "end": 622,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Aqui, o problema com o universo e com a raça humana é que somos os Casanovas sobreviventes. Quando você começa com muitos Casanovas aventurosos, com certeza haverá um vencedor, e adivinhe só: se você está aqui falando sobre isso, é provável que ele seja você (observe a “condição”: você sobreviveu para falar sobre o assunto). Portanto, não podemos mais calcular probabilidades ingenuamente sem considerar que a condição de existir impõe restrições ao processo que nos trouxe até aqui."
+      "text": "Aqui, o problema com o universo e com a raça humana é que somos os Casanovas sobreviventes. Quando você começa com muitos Casanovas aventurosos, com certeza haverá um vencedor, e adivinhe só: se você está aqui falando sobre isso, é provável que ele seja você (observe a “condição”: você sobreviveu para falar sobre o assunto). Portanto, não podemos mais calcular probabilidades ingenuamente sem considerar que a condição de existir impõe restrições ao processo que nos trouxe até aqui.",
+      "spans": [
+        {
+          "start": 58,
+          "end": 90,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -389,7 +726,19 @@
     },
     {
       "type": "paragraph",
-      "text": "O argumento do ponto de referência é o seguinte: não calcule probabilidades a partir do ponto de vista do jogador vencedor (ou do Casanova sortudo, ou da cidade de Nova York, que sempre se recupera, ou da cidade invencível de Cartago), e sim do ponto de vista de todos aqueles que começaram no grupo observado. Considere novamente o exemplo do jogador. Se olhar a população de jogadores iniciantes como um todo, você pode ter quase certeza absoluta de que um deles (mas não se sabe de antemão qual) apresentará resultados maravilhosos apenas por sorte. Portanto, do ponto de referência do grupo inicial, isso não importa muito. Mas do ponto de referência do vencedor (que não leva os perdedores em consideração, e isso é muito importante), uma longa série de vitórias parecerá uma ocorrência extraordinária demais para que seja explicada pela sorte. Observe que uma “história” é apenas uma série de números ao longo do tempo. Os números podem representar graus de riqueza, saúde, peso ou qualquer outra coisa."
+      "text": "O argumento do ponto de referência é o seguinte: não calcule probabilidades a partir do ponto de vista do jogador vencedor (ou do Casanova sortudo, ou da cidade de Nova York, que sempre se recupera, ou da cidade invencível de Cartago), e sim do ponto de vista de todos aqueles que começaram no grupo observado. Considere novamente o exemplo do jogador. Se olhar a população de jogadores iniciantes como um todo, você pode ter quase certeza absoluta de que um deles (mas não se sabe de antemão qual) apresentará resultados maravilhosos apenas por sorte. Portanto, do ponto de referência do grupo inicial, isso não importa muito. Mas do ponto de referência do vencedor (que não leva os perdedores em consideração, e isso é muito importante), uma longa série de vitórias parecerá uma ocorrência extraordinária demais para que seja explicada pela sorte. Observe que uma “história” é apenas uma série de números ao longo do tempo. Os números podem representar graus de riqueza, saúde, peso ou qualquer outra coisa.",
+      "spans": [
+        {
+          "start": 2,
+          "end": 34,
+          "mark": "italic"
+        },
+        {
+          "start": 566,
+          "end": 585,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -397,19 +746,67 @@
     },
     {
       "type": "paragraph",
-      "text": "Isso por si só enfraquece muito a noção de “porquê” proposta muitas vezes pelos cientistas e quase sempre utilizada inadequadamente pelos historiadores. Temos de aceitar a nebulosidade do “porquê” familiar, não importa o quanto isso nos cause desconforto (pois a remoção da ilusão analgésica da causalidade realmente causa desconforto). Repito que somos animais que buscam explicações, com uma tendência a pensar que tudo possui uma causa identificável e a agarrar a causa mais aparente como sendo a explicação. Mas pode ser que não haja um porquê visível; pelo contrário, frequentemente não há nada, nem mesmo um espectro de explicações possíveis. Mas a evidência silenciosa mascara esse fato. Sempre que nossa sobrevivência está em jogo, a própria noção de porquê é gravemente enfraquecida. A condição de sobrevivência afoga todas as explicações possíveis. O “porquê” aristotélico não está lá para responder por uma ligação sólida entre dois itens, e sim, como vimos no Capítulo 6, para suprir nossa fraqueza oculta por dar explicações."
+      "text": "Isso por si só enfraquece muito a noção de “porquê” proposta muitas vezes pelos cientistas e quase sempre utilizada inadequadamente pelos historiadores. Temos de aceitar a nebulosidade do “porquê” familiar, não importa o quanto isso nos cause desconforto (pois a remoção da ilusão analgésica da causalidade realmente causa desconforto). Repito que somos animais que buscam explicações, com uma tendência a pensar que tudo possui uma causa identificável e a agarrar a causa mais aparente como sendo a explicação. Mas pode ser que não haja um porquê visível; pelo contrário, frequentemente não há nada, nem mesmo um espectro de explicações possíveis. Mas a evidência silenciosa mascara esse fato. Sempre que nossa sobrevivência está em jogo, a própria noção de porquê é gravemente enfraquecida. A condição de sobrevivência afoga todas as explicações possíveis. O “porquê” aristotélico não está lá para responder por uma ligação sólida entre dois itens, e sim, como vimos no Capítulo 6, para suprir nossa fraqueza oculta por dar explicações.",
+      "spans": [
+        {
+          "start": 498,
+          "end": 499,
+          "mark": "italic"
+        },
+        {
+          "start": 541,
+          "end": 547,
+          "mark": "italic"
+        },
+        {
+          "start": 759,
+          "end": 765,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Aplique esse raciocínio à seguinte questão: por que a peste bubônica não matou mais gente? As pessoas darão diversas explicações envolvendo teorias sobre a intensidade da peste e “modelos científicos” de epidemias. Agora experimente o argumento da causalidade enfraquecida que acabo de enfatizar neste capítulo: se a peste bubônica tivesse matado mais gente, os observadores (nós) não estariam aqui para observar. Portanto, poupar a nós, humanos, pode não ser necessariamente uma característica das doenças. Sempre que sua sobrevivência estiver em jogo, não procure imediatamente por causas e efeitos. A principal razão identificável para nossa sobrevivência a tais doenças pode simplesmente ser inacessível para nós: estamos aqui porque, ao estilo de Casanova, o cenário “esperançoso” prevaleceu, e se isso parece difícil demais de se entender é porque estamos excessivamente condicionados por noções de causalidade e pensamos que é mais inteligente dizer por que do que aceitar a aleatoriedade."
+      "text": "Aplique esse raciocínio à seguinte questão: por que a peste bubônica não matou mais gente? As pessoas darão diversas explicações envolvendo teorias sobre a intensidade da peste e “modelos científicos” de epidemias. Agora experimente o argumento da causalidade enfraquecida que acabo de enfatizar neste capítulo: se a peste bubônica tivesse matado mais gente, os observadores (nós) não estariam aqui para observar. Portanto, poupar a nós, humanos, pode não ser necessariamente uma característica das doenças. Sempre que sua sobrevivência estiver em jogo, não procure imediatamente por causas e efeitos. A principal razão identificável para nossa sobrevivência a tais doenças pode simplesmente ser inacessível para nós: estamos aqui porque, ao estilo de Casanova, o cenário “esperançoso” prevaleceu, e se isso parece difícil demais de se entender é porque estamos excessivamente condicionados por noções de causalidade e pensamos que é mais inteligente dizer por que do que aceitar a aleatoriedade.",
+      "spans": [
+        {
+          "start": 957,
+          "end": 964,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Meu maior problema em relação ao sistema educacional jaz precisamente no fato de que ele força os estudantes a espremer explicações dos assuntos e humilha-os por absterem-se de fazer um julgamento, por proferirem “Eu não sei”. Por que a Guerra Fria terminou? Por que os persas perderam a batalha de Salamis? Por que Aníbal foi derrotado? Por que Casanova se recuperava das dificuldades? Em cada um dos exemplos, estamos pegando uma condição, a sobrevivência, e procurando pelas explicações, em vez de colocarmos o argumento de ponta-cabeça e afirmarmos que, condicionalmente a essa sobrevivência, não se pode analisar tão profundamente o processo e que deveríamos, em vez disso, aprender a invocar alguma medida de aleatoriedade (aleatoriedade é o que não sabemos; invocar a aleatoriedade é alegar ignorância). Não é somente seu professor na faculdade que lhe ensina maus hábitos. Mostrei no Capítulo 6 como os jornais precisam rechear os textos com ligações causais para que as narrativas sejam desfrutadas. Mas tenha a integridade de usar o “porquê” com muita economia; tente limitá-lo a situações em que o “porquê” é derivado de experimentos e não de uma história que olha para trás."
+      "text": "Meu maior problema em relação ao sistema educacional jaz precisamente no fato de que ele força os estudantes a espremer explicações dos assuntos e humilha-os por absterem-se de fazer um julgamento, por proferirem “Eu não sei”. Por que a Guerra Fria terminou? Por que os persas perderam a batalha de Salamis? Por que Aníbal foi derrotado? Por que Casanova se recuperava das dificuldades? Em cada um dos exemplos, estamos pegando uma condição, a sobrevivência, e procurando pelas explicações, em vez de colocarmos o argumento de ponta-cabeça e afirmarmos que, condicionalmente a essa sobrevivência, não se pode analisar tão profundamente o processo e que deveríamos, em vez disso, aprender a invocar alguma medida de aleatoriedade (aleatoriedade é o que não sabemos; invocar a aleatoriedade é alegar ignorância). Não é somente seu professor na faculdade que lhe ensina maus hábitos. Mostrei no Capítulo 6 como os jornais precisam rechear os textos com ligações causais para que as narrativas sejam desfrutadas. Mas tenha a integridade de usar o “porquê” com muita economia; tente limitá-lo a situações em que o “porquê” é derivado de experimentos e não de uma história que olha para trás.",
+      "spans": [
+        {
+          "start": 147,
+          "end": 157,
+          "mark": "italic"
+        },
+        {
+          "start": 558,
+          "end": 595,
+          "mark": "italic"
+        },
+        {
+          "start": 618,
+          "end": 621,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Observe aqui que não estou dizendo que causas não existam; não use esse argumento para evitar aprender com a história. Tudo que estou dizendo é que não é tão simples assim; suspeite do “porquê” e manuseie-o com cuidado — especialmente em situações em que suspeite da presença da evidência silenciosa."
+      "text": "Observe aqui que não estou dizendo que causas não existam; não use esse argumento para evitar aprender com a história. Tudo que estou dizendo é que não é tão simples assim; suspeite do “porquê” e manuseie-o com cuidado — especialmente em situações em que suspeite da presença da evidência silenciosa.",
+      "spans": [
+        {
+          "start": 148,
+          "end": 171,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -422,18 +819,35 @@
     {
       "type": "paragraph",
       "text": "Isso será ilustrado mais detalhadamente no próximo capítulo."
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "ast1b",
+      "marker": "1",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "O melhor livro não charlatanesco de finanças que conheço é chamado O que aprendi perdendo 1 milhão de dólares, de D. Paul e B. Moynihan. Os autores tiveram de pagar a publicação do livro com o próprio dinheiro.",
+          "spans": [
+            {
+              "start": 67,
+              "end": 109,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "heading",
-      "text": "Notas do capítulo"
-    },
-    {
-      "type": "paragraph",
-      "text": "* O melhor livro não charlatanesco de finanças que conheço é chamado O que aprendi perdendo 1 milhão de dólares, de D. Paul e B. Moynihan. Os autores tiveram de pagar a publicação do livro com o próprio dinheiro."
-    },
-    {
-      "type": "paragraph",
-      "text": "** Médicos são correta e vigorosamente céticos em relação a resultados curiosos e exigem que estudos sobre a eficácia de medicamentos investiguem o cemitério de evidências silenciosas. No entanto, os mesmos médicos caem na parcialidade em outro lugar! Onde? Em suas vidas pessoais ou em suas atividades de investimento. Pagando o preço de ser repetitivo, tenho que declarar novamente como fico impressionado com o aspecto da natureza humana que nos permite combinar o ceticismo mais rigoroso com a ingenuidade mais aguda."
+      "id": "ast2b",
+      "marker": "2",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Médicos são correta e vigorosamente céticos em relação a resultados curiosos e exigem que estudos sobre a eficácia de medicamentos investiguem o cemitério de evidências silenciosas. No entanto, os mesmos médicos caem na parcialidade em outro lugar! Onde? Em suas vidas pessoais ou em suas atividades de investimento. Pagando o preço de ser repetitivo, tenho que declarar novamente como fico impressionado com o aspecto da natureza humana que nos permite combinar o ceticismo mais rigoroso com a ingenuidade mais aguda."
+        }
+      ]
     }
   ]
 }

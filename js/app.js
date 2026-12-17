@@ -8,7 +8,7 @@ import { escapeHTML as e, clock, duration, bytes, sumDuration, playbackChapter }
 import { CATALOG_SERVER, fetchLibraryCatalog, catalogToFolioBooks, fetchChapterCards, cacheBookExtras, removeBookExtras, chapterShortLabel } from './notebooklm-catalog.js';
 import { GistSync } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, formatCardsForRemNote } from './review.js';
-import { BookReader } from './reader.js';
+import { BookReader, renderRichText } from './reader.js';
 
 // Uniform Lucide outline SVG paths (stroke-width 1.75, fill none)
 const paths = {
@@ -121,6 +121,8 @@ const reader = new BookReader({
   getSettings: () => settings,
   saveSettings: () => saveSettings(),
   onHighlightTap: hlId => showHighlightSheet(hlId),
+  onAnnotationTap: annId => showAnnotationSheet(annId),
+  onFootnoteTap: fnId => showFootnoteSheet(fnId),
 });
 
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = I(el.dataset.icon); });
@@ -344,18 +346,31 @@ function assembleReviewCards() {
     if (!h.isCard) continue;
     if (reviewState.filterBookId && h.bookId !== reviewState.filterBookId) continue;
     if (reviewState.filterChapterCode && h.chapterCode !== reviewState.filterChapterCode) continue;
-    list.push({
+    const base = {
       id: h.id,
-      type: 'passage',
       bookId: h.bookId,
       bookTitle: h.bookTitle || books.find(b => b.id === h.bookId)?.title || '',
       chapterCode: h.chapterCode,
       chapterNumber: h.chapterNumber || 0,
       section: h.section || '',
       blockIndex: h.blockIndex,
-      quote: h.quote,
-      context: '',
-    });
+    };
+    if (h.cardFront && h.cardBack) {
+      list.push({
+        ...base,
+        type: 'remnote',
+        front: h.cardFront,
+        back: h.cardBack,
+        detail: h.cardDetail || '',
+      });
+    } else {
+      list.push({
+        ...base,
+        type: 'passage',
+        quote: h.quote,
+        context: h.ai?.explanation || '',
+      });
+    }
   }
   return list;
 }
@@ -419,14 +434,80 @@ function openReviewFor(bookId = null, chapterCode = null) {
   window.scrollTo(0, 0);
 }
 
-// ================= GRIFOS =================
+// ================= ANOTAÇÕES, RODAPÉS E GRIFOS =================
+const ANN_CATEGORY_LABELS = {
+  vocabulario: 'Vocabulário',
+  historico: 'História',
+  referencia: 'Referência',
+  conceito: 'Conceito',
+};
+
+function showFootnoteSheet(fnId) {
+  const fn = reader.getFootnoteById(fnId);
+  if (!fn) return;
+  const label = fn.kind === 'translator' ? `Nota ${fn.marker} · Tradutor` : `Nota ${fn.marker} · Autor`;
+  const body = (fn.paragraphs || []).map(p => `<p class="ann-body">${renderRichText(p.text, { spans: p.spans })}</p>`).join('');
+  showModal(label, body, '', { pushHistory: true });
+}
+
+function showAnnotationSheet(annId) {
+  const ann = reader.getAnnotationById(annId);
+  if (!ann) return;
+  const catLabel = ANN_CATEGORY_LABELS[ann.category] || 'Nota';
+  const visualHtml = ann.visual?.src
+    ? `<figure class="ann-visual"><img src="${e(ann.visual.src)}" alt="${e(ann.visual.caption || ann.title)}" loading="lazy">${ann.visual.caption ? `<figcaption>${e(ann.visual.caption)}</figcaption>` : ''}</figure>`
+    : '';
+  showModal(ann.title, `
+    <span class="ann-cat">${e(catLabel)}</span>
+    <p class="ann-body">${e(ann.body)}</p>
+    ${visualHtml}
+    ${ann.note ? `<p class="ann-note">${e(ann.note)}</p>` : ''}
+    <div class="modal-actions">
+      <button class="button secondary" data-act="create-ann-card" data-id="${e(ann.id)}">${I('review')} Criar card</button>
+    </div>
+  `, '', { pushHistory: true });
+}
+
 function showHighlightSheet(hlId) {
   const h = gistSync.state.highlights?.[hlId];
   if (!h || h.deleted) return;
+  if (h.ai && !h.aiSeen) {
+    gistSync.markHighlightAiSeen(hlId);
+    if (reader.isOpen) reader.refreshBlock(h.blockIndex);
+  }
+
+  let aiHtml = '<p class="hl-ai-pending">Sem explicação da IA ainda. Rode o enriquecimento no PC quando quiser detalhar este grifo.</p>';
+  if (h.ai?.explanation) {
+    const connHtml = (h.ai.connections || []).length
+      ? `<p><strong>Conexões:</strong> ${e(h.ai.connections.join(' · '))}</p>`
+      : '';
+    const sug = h.ai.suggestedCard;
+    const sugHtml = sug?.front && sug?.back
+      ? `
+        <div class="hl-suggested-card">
+          <strong>${e(sug.front)}</strong>
+          <span>${e(sug.back)}</span>
+        </div>
+        <div style="margin-top:10px">
+          <button class="button" style="width:100%" data-act="apply-hl-ai-card" data-id="${e(h.id)}">${I('review')} ${h.cardFront ? 'Atualizar card sugerido' : 'Usar card sugerido'}</button>
+        </div>
+      `
+      : '';
+    aiHtml = `
+      <div class="hl-ai-box">
+        <h4>${h.kind === 'word' ? 'Definição e contexto' : 'Explicação'}</h4>
+        <p>${e(h.ai.explanation)}</p>
+        ${connHtml}
+        ${sugHtml}
+      </div>
+    `;
+  }
+
   showModal('Grifo', `
-    <blockquote class="rc-passage" style="margin-bottom:18px;font-size:16px">${e(h.quote)}</blockquote>
+    <blockquote class="rc-passage" style="margin-bottom:16px;font-size:16px">${e(h.quote)}</blockquote>
+    ${aiHtml}
     <div class="modal-actions" style="flex-direction:column;align-items:stretch">
-      <button class="button" data-act="toggle-hl-card" data-id="${e(h.id)}">${I('review')} ${h.isCard ? 'Remover da revisão' : 'Criar card de revisão'}</button>
+      <button class="button secondary" data-act="toggle-hl-card" data-id="${e(h.id)}">${I('review')} ${h.isCard ? 'Remover da revisão' : 'Criar card literal'}</button>
       <button class="button outline danger" data-act="delete-hl" data-id="${e(h.id)}">${I('trash')} Remover grifo</button>
     </div>
   `, '', { pushHistory: true });
@@ -434,18 +515,20 @@ function showHighlightSheet(hlId) {
 
 function renderHighlights() {
   const rows = gistSync.listHighlights().filter(h =>
-    `${h.quote} ${h.bookTitle} ${h.section}`.toLowerCase().includes(query.toLowerCase())
+    `${h.quote} ${h.bookTitle} ${h.section} ${h.ai?.explanation || ''}`.toLowerCase().includes(query.toLowerCase())
   );
   content.innerHTML = heading('Grifos', `${rows.length}`) +
     (rows.length
       ? rows.map(h => {
         const chTag = chapterShortLabel({ code: h.chapterCode, number: h.chapterNumber });
-        const meta = [h.bookTitle, chTag].filter(Boolean).join(' · ');
+        const meta = [h.bookTitle, chTag, h.isCard ? 'Card' : '', h.ai?.explanation ? (h.aiSeen ? 'Explicado' : 'Nova nota') : ''].filter(Boolean).join(' · ');
         return `
           <article class="hl-card">
-            <p class="hl-quote">${e(h.quote)}</p>
+            <button style="text-align:left;width:100%;padding:0" data-act="open-hl-sheet" data-id="${e(h.id)}">
+              <p class="hl-quote">${e(h.quote)}</p>
+            </button>
             <div class="hl-footer">
-              <span>${e(meta)}${h.isCard ? ' · Card' : ''}</span>
+              <span>${e(meta)}</span>
               <div class="hl-footer-actions">
                 <button class="icon-button" data-act="open-reader-block" data-book-id="${e(h.bookId)}" data-chapter="${e(h.chapterCode)}" data-block="${h.blockIndex}" aria-label="Abrir no texto">${I('book-open')}</button>
                 <button class="icon-button ${h.isCard ? 'is-accent' : ''}" data-act="toggle-hl-card" data-id="${e(h.id)}" aria-label="${h.isCard ? 'Remover da revisão' : 'Adicionar à revisão'}">${I('review')}</button>
@@ -455,7 +538,7 @@ function renderHighlights() {
           </article>
         `;
       }).join('')
-      : empty('Sem grifos', 'Selecione qualquer trecho no leitor para grifar ou criar um card.', 'highlighter'));
+      : empty('Sem grifos', 'Selecione qualquer palavra ou trecho no leitor para grifar ou criar um card.', 'highlighter'));
 }
 
 // ================= DOWNLOADS, MARCADORES, HISTÓRICO, AJUSTES =================
@@ -1230,6 +1313,7 @@ document.addEventListener('click', async event => {
       case 'reader-font': settings.readerFontSize = Number(value); await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
       case 'reader-theme': settings.readerTheme = value; await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
       case 'reader-spacing': settings.readerLineHeight = Number(value); await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
+      case 'reader-guides': settings.readerGuides = value === '1'; await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
       case 'toggle': await player.toggle(); break;
       case 'back': await player.skip(-15); break;
       case 'forward': await player.skip(30); break;
@@ -1332,6 +1416,40 @@ document.addEventListener('click', async event => {
         } catch {
           showModal('RemNote', `<label class="field">Copie os cartões<textarea readonly rows="10" style="font:12px monospace">${e(text)}</textarea></label>`);
         }
+        break;
+      }
+      case 'open-hl-sheet': showHighlightSheet(id); break;
+      case 'create-ann-card': {
+        const ann = reader.getAnnotationById(id);
+        if (!ann || !reader.book || !reader.chapter) break;
+        gistSync.saveHighlight({
+          id: `ann:${ann.id}`,
+          bookId: reader.book.id,
+          bookTitle: reader.book.title,
+          chapterCode: reader.chapter.code,
+          chapterNumber: reader.chapter.number,
+          section: ann.title,
+          blockIndex: ann.blockIndex,
+          quote: ann.anchor,
+          isCard: true,
+          cardFront: `O que significa ${ann.title} no contexto do capítulo?`,
+          cardBack: ann.body,
+          cardDetail: ann.note || '',
+        });
+        reader.refreshBlock(ann.blockIndex);
+        closeModalClean();
+        toast('Card adicionado à revisão.');
+        break;
+      }
+      case 'apply-hl-ai-card': {
+        const h = gistSync.state.highlights?.[id];
+        const sug = h?.ai?.suggestedCard;
+        if (!h || !sug?.front || !sug?.back) break;
+        gistSync.applyHighlightCard(id, { front: sug.front, back: sug.back, detail: h.quote });
+        if (reader.isOpen) reader.refreshBlock(h.blockIndex);
+        closeModalClean();
+        if (view === 'highlights' || view === 'review') render();
+        toast('Card da IA adicionado à revisão.');
         break;
       }
       case 'toggle-hl-card': {
@@ -1547,7 +1665,7 @@ async function reloadState() {
   progress = new Map(savedProgress.map(p => [p.id, p]));
   bookmarks = savedBookmarks;
   historyList = savedHistory;
-  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, readerFontSize: 18.5, readerLineHeight: 1.72, ...savedSettings };
+  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, readerFontSize: 18.5, readerLineHeight: 1.72, readerGuides: true, ...savedSettings };
   Object.assign(player.settings, settings);
   window.FolioTheme?.apply(settings.darkMode === true);
   downloadRecords = new Map(savedDownloads.map(d => [d.id, d]));

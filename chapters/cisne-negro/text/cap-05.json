@@ -4,11 +4,17 @@
   "number": 5,
   "title": "Confirmação coisa nenhuma!",
   "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
-  "wordCount": 4632,
-  "readingMinutes": 21,
+  "wordCount": 4307,
+  "readingMinutes": 20,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "Eu tenho tantas provas",
+        "Podem zoogles ser (às vezes) boogles?",
+        "Corroboração coisa nenhuma",
+        "A ideia de Popper"
+      ],
       "text": "Eu tenho tantas provas — Podem zoogles ser (às vezes) boogles? — Corroboração coisa nenhuma — A ideia de Popper"
     },
     {
@@ -17,11 +23,45 @@
     },
     {
       "type": "paragraph",
-      "text": "Suponha que eu dissesse a você que tinha provas de que o jogador de futebol americano O. J. Simpson (que foi acusado de matar a esposa na década de 1990) não era um criminoso. Veja bem, outro dia tomei café da manhã com ele e ele não matou ninguém. Sério, não o vi matar uma única pessoa. Isso não confirmaria a inocência dele? Se eu dissesse tal coisa, você certamente chamaria um psiquiatra, uma ambulância ou talvez até a polícia, pois pode achar que passei tempo demais em salas de transações de ações ou em cafés pensando sobre o tópico do Cisne Negro e que minha lógica possa representar um perigo tão imediato à sociedade que eu próprio precise ser trancafiado imediatamente."
+      "text": "Suponha que eu dissesse a você que tinha provas de que o jogador de futebol americano O. J. Simpson (que foi acusado de matar a esposa na década de 1990) não era um criminoso. Veja bem, outro dia tomei café da manhã com ele e ele não matou ninguém. Sério, não o vi matar uma única pessoa. Isso não confirmaria a inocência dele? Se eu dissesse tal coisa, você certamente chamaria um psiquiatra, uma ambulância ou talvez até a polícia, pois pode achar que passei tempo demais em salas de transações de ações ou em cafés pensando sobre o tópico do Cisne Negro e que minha lógica possa representar um perigo tão imediato à sociedade que eu próprio precise ser trancafiado imediatamente.",
+      "spans": [
+        {
+          "start": 226,
+          "end": 247,
+          "mark": "italic"
+        },
+        {
+          "start": 298,
+          "end": 309,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Você teria a mesma reação se eu lhe dissesse que outro dia tirei um cochilo nos trilhos da estrada de ferro em New Rochelle, Nova York, e não fui morto. Ei, olhe para mim, estou vivo, eu diria, e essa é a prova de que deitar em trilhos da estrada de ferro é isento de riscos. Mas considere o seguinte: olhe novamente para a Figura 1 no Capítulo 4; alguém que tenha observado os primeiros mil dias do peru (mas não o choque do milésimo primeiro) diria, e corretamente, que não há evidência da possibilidade de grandes eventos, ou seja, de Cisnes Negros. Contudo, você provavelmente confundiria essa declaração, especialmente se não prestar muita atenção, com a declaração de que há evidência de nenhuma possibilidade de Cisnes Negros. Apesar de na verdade ser grande, a distância lógica entre as duas afirmações parecerá muito pequena em sua mente, de forma que uma possa ser facilmente substituída pela outra. Daqui a dez dias, se for capaz de ao menos lembrar a primeira declaração, você provavelmente reterá a segunda versão, menos precisa — que há provas de nenhum Cisne Negro. Chamo essa confusão de falácia de ida-e-volta, pois essas declarações não são intercambiáveis."
+      "text": "Você teria a mesma reação se eu lhe dissesse que outro dia tirei um cochilo nos trilhos da estrada de ferro em New Rochelle, Nova York, e não fui morto. Ei, olhe para mim, estou vivo, eu diria, e essa é a prova de que deitar em trilhos da estrada de ferro é isento de riscos. Mas considere o seguinte: olhe novamente para a Figura 1 no Capítulo 4; alguém que tenha observado os primeiros mil dias do peru (mas não o choque do milésimo primeiro) diria, e corretamente, que não há evidência da possibilidade de grandes eventos, ou seja, de Cisnes Negros. Contudo, você provavelmente confundiria essa declaração, especialmente se não prestar muita atenção, com a declaração de que há evidência de nenhuma possibilidade de Cisnes Negros. Apesar de na verdade ser grande, a distância lógica entre as duas afirmações parecerá muito pequena em sua mente, de forma que uma possa ser facilmente substituída pela outra. Daqui a dez dias, se for capaz de ao menos lembrar a primeira declaração, você provavelmente reterá a segunda versão, menos precisa — que há provas de nenhum Cisne Negro. Chamo essa confusão de falácia de ida-e-volta, pois essas declarações não são intercambiáveis.",
+      "spans": [
+        {
+          "start": 472,
+          "end": 488,
+          "mark": "italic"
+        },
+        {
+          "start": 681,
+          "end": 715,
+          "mark": "italic"
+        },
+        {
+          "start": 1051,
+          "end": 1079,
+          "mark": "italic"
+        },
+        {
+          "start": 1159,
+          "end": 1174,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -45,7 +85,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Nosso maquinário dedutivo, aquele que usamos na vida cotidiana, não foi feito para um ambiente complicado no qual uma declaração é alterada de modo significativo quando sua construção é levemente modificada. Considere que em um ambiente primitivo não há uma diferença marcante entre as declarações a maioria dos assassinos são animais selvagens e a maioria dos animais selvagens são assassinos. Existe um erro aqui, mas ele é quase sem importância. Nossas intuições estatísticas não evoluíram para um habitat em que tais sutilezas possam fazer grande diferença."
+      "text": "Nosso maquinário dedutivo, aquele que usamos na vida cotidiana, não foi feito para um ambiente complicado no qual uma declaração é alterada de modo significativo quando sua construção é levemente modificada. Considere que em um ambiente primitivo não há uma diferença marcante entre as declarações a maioria dos assassinos são animais selvagens e a maioria dos animais selvagens são assassinos. Existe um erro aqui, mas ele é quase sem importância. Nossas intuições estatísticas não evoluíram para um habitat em que tais sutilezas possam fazer grande diferença.",
+      "spans": [
+        {
+          "start": 298,
+          "end": 344,
+          "mark": "italic"
+        },
+        {
+          "start": 347,
+          "end": 393,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -53,11 +105,42 @@
     },
     {
       "type": "paragraph",
-      "text": "Todos os zoogles são boogles. Você viu um boogle. Ele é um zoogle? Não necessariamente, pois nem todos os boogles são zoogles. Adolescentes que erram ao responder a esse tipo de questão no SAT¹ podem não conseguir entrar na universidade. No entanto, outra pessoa pode obter uma pontuação muito alta no SAT e ainda sentir uma pontada de medo quando alguém do lado errado da cidade entra no elevador. Essa inabilidade de transferir automaticamente conhecimento e sofisticação de uma situação para outra, ou da teoria para a prática, é um atributo bastante perturbador da natureza humana."
+      "text": "Todos os zoogles são boogles. Você viu um boogle. Ele é um zoogle? Não necessariamente, pois nem todos os boogles são zoogles. Adolescentes que erram ao responder a esse tipo de questão no SAT podem não conseguir entrar na universidade. No entanto, outra pessoa pode obter uma pontuação muito alta no SAT e ainda sentir uma pontada de medo quando alguém do lado errado da cidade entra no elevador. Essa inabilidade de transferir automaticamente conhecimento e sofisticação de uma situação para outra, ou da teoria para a prática, é um atributo bastante perturbador da natureza humana.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 66,
+          "mark": "italic"
+        },
+        {
+          "start": 88,
+          "end": 125,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 192,
+          "id": "nota1b",
+          "marker": "1"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Chamemos isso de a especificidade de domínio de nossas reações. Por especificidade de domínio quero dizer que nossas reações, nosso modo de pensar, nossas intuições, dependem do contexto em que a matéria é apresentada, o que psicólogos evolucionários chamam de “domínio” do objeto ou do evento. A sala de aula é um domínio, a vida real é outro. Reagimos a uma informação não por seu mérito lógico e sim tendo por base a estrutura pela qual é envolvida, e como é registrada em nosso sistema socioemocional. Problemas lógicos abordados de uma maneira na sala de aula podem ser tratados de modo diferente na vida cotidiana. Na verdade, são tratados diferentemente na vida cotidiana."
+      "text": "Chamemos isso de a especificidade de domínio de nossas reações. Por especificidade de domínio quero dizer que nossas reações, nosso modo de pensar, nossas intuições, dependem do contexto em que a matéria é apresentada, o que psicólogos evolucionários chamam de “domínio” do objeto ou do evento. A sala de aula é um domínio, a vida real é outro. Reagimos a uma informação não por seu mérito lógico e sim tendo por base a estrutura pela qual é envolvida, e como é registrada em nosso sistema socioemocional. Problemas lógicos abordados de uma maneira na sala de aula podem ser tratados de modo diferente na vida cotidiana. Na verdade, são tratados diferentemente na vida cotidiana.",
+      "spans": [
+        {
+          "start": 19,
+          "end": 44,
+          "mark": "italic"
+        },
+        {
+          "start": 633,
+          "end": 636,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -65,7 +148,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Para outra ilustração da maneira pela qual podemos ser ridiculamente domínio-específicos na vida cotidiana, vá ao luxuoso Reebok Sports Club em Nova York e veja o número de pessoas que, depois de subir dois lances de escada rolante, seguem direto para o StairMasters.²"
+      "text": "Para outra ilustração da maneira pela qual podemos ser ridiculamente domínio-específicos na vida cotidiana, vá ao luxuoso Reebok Sports Club em Nova York e veja o número de pessoas que, depois de subir dois lances de escada rolante, seguem direto para o StairMasters.",
+      "fnRefs": [
+        {
+          "offset": 267,
+          "id": "nota2b",
+          "marker": "2"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -73,7 +163,24 @@
     },
     {
       "type": "paragraph",
-      "text": "E, como disse, podemos cometer um erro lógico na realidade e não na sala de aula. Essa assimetria é mais evidente na detecção de câncer. Vejamos médicos examinando um paciente em busca de sinais de câncer; os testes são feitos tipicamente em pacientes que desejam saber se estão curados ou se há “recorrência”. (Na verdade, recorrência é um termo errôneo; ela significa simplesmente que o tratamento não matou todas as células cancerosas e que essas células malignas não detectadas começaram a se multiplicar descontroladamente.) Não é viável, no estado atual da tecnologia, examinar cada célula do paciente para saber se todas são não malignas, de forma que o médico obtém uma amostra escaneando o corpo com o máximo possível de precisão. Então, ele faz uma suposição acerca do que não viu. Uma vez, fiquei chocado quando um médico disse para mim depois de um check-up de câncer de rotina: “Pare de se preocupar, temos evidência de cura.” “Por quê?”, perguntei. “Existe evidência de que não há câncer”, foi a resposta. “Como você sabe?”, perguntei. Ele respondeu: “O scan deu negativo.” Ainda assim, ele continuava andando por aí dizendo-se médico!"
+      "text": "E, como disse, podemos cometer um erro lógico na realidade e não na sala de aula. Essa assimetria é mais evidente na detecção de câncer. Vejamos médicos examinando um paciente em busca de sinais de câncer; os testes são feitos tipicamente em pacientes que desejam saber se estão curados ou se há “recorrência”. (Na verdade, recorrência é um termo errôneo; ela significa simplesmente que o tratamento não matou todas as células cancerosas e que essas células malignas não detectadas começaram a se multiplicar descontroladamente.) Não é viável, no estado atual da tecnologia, examinar cada célula do paciente para saber se todas são não malignas, de forma que o médico obtém uma amostra escaneando o corpo com o máximo possível de precisão. Então, ele faz uma suposição acerca do que não viu. Uma vez, fiquei chocado quando um médico disse para mim depois de um check-up de câncer de rotina: “Pare de se preocupar, temos evidência de cura.” “Por quê?”, perguntei. “Existe evidência de que não há câncer”, foi a resposta. “Como você sabe?”, perguntei. Ele respondeu: “O scan deu negativo.” Ainda assim, ele continuava andando por aí dizendo-se médico!",
+      "spans": [
+        {
+          "start": 31,
+          "end": 80,
+          "mark": "italic"
+        },
+        {
+          "start": 988,
+          "end": 994,
+          "mark": "italic"
+        },
+        {
+          "start": 1068,
+          "end": 1072,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -81,7 +188,19 @@
     },
     {
       "type": "paragraph",
-      "text": "No meio da arrogância científica dos anos 1960, médicos olhavam com desdém para o leite materno, considerando-o algo primitivo, como se pudesse ser reproduzido pelos laboratórios — sem perceber que o leite materno pode incluir componentes úteis que poderiam ter eludido a compreensão científica deles —, uma confusão simples entre ausência de evidência dos benefícios do leite materno com evidência de ausência dos benefícios (mais um caso de platonismo, pois “não fazia sentido” amamentar quando poderíamos simplesmente usar mamadeiras). Muitas pessoas pagaram o preço dessa inferência ingênua: descobriu-se que os que não foram amamentados na infância corriam um risco maior de sofrer uma série de problemas de saúde, incluindo maior chance de desenvolver certos tipos de câncer — deve haver alguns nutrientes necessários no leite materno que ainda nos eludem. Além do mais, os benefícios às mães que amamentam também foram ignorados, como a redução do risco de câncer de mama."
+      "text": "No meio da arrogância científica dos anos 1960, médicos olhavam com desdém para o leite materno, considerando-o algo primitivo, como se pudesse ser reproduzido pelos laboratórios — sem perceber que o leite materno pode incluir componentes úteis que poderiam ter eludido a compreensão científica deles —, uma confusão simples entre ausência de evidência dos benefícios do leite materno com evidência de ausência dos benefícios (mais um caso de platonismo, pois “não fazia sentido” amamentar quando poderíamos simplesmente usar mamadeiras). Muitas pessoas pagaram o preço dessa inferência ingênua: descobriu-se que os que não foram amamentados na infância corriam um risco maior de sofrer uma série de problemas de saúde, incluindo maior chance de desenvolver certos tipos de câncer — deve haver alguns nutrientes necessários no leite materno que ainda nos eludem. Além do mais, os benefícios às mães que amamentam também foram ignorados, como a redução do risco de câncer de mama.",
+      "spans": [
+        {
+          "start": 331,
+          "end": 352,
+          "mark": "italic"
+        },
+        {
+          "start": 389,
+          "end": 410,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -97,11 +216,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Por meio de um mecanismo mental que chamo de empirismo ingênuo, temos uma tendência natural a procurar por instâncias que confirmam nossa história e nossa visão do mundo — tais instâncias são sempre fáceis de se encontrar. Infelizmente, com ferramentas e com tolos, qualquer coisa pode ser fácil de se encontrar. Você pega instâncias passadas que corroboram suas teorias e trata-as como provas. Por exemplo, um diplomata mostrará a você suas “realizações”, e não o que não conseguiu fazer. Matemáticos tentarão convencê-lo de que a ciência deles é útil para a sociedade indicando instâncias em que se mostrou como tal, e não onde foi um desperdício de tempo, ou, pior, aquelas numerosas aplicações matemáticas que infligiram um grande custo à sociedade devido à natureza não empírica das teorias matemáticas elegantes."
+      "text": "Por meio de um mecanismo mental que chamo de empirismo ingênuo, temos uma tendência natural a procurar por instâncias que confirmam nossa história e nossa visão do mundo — tais instâncias são sempre fáceis de se encontrar. Infelizmente, com ferramentas e com tolos, qualquer coisa pode ser fácil de se encontrar. Você pega instâncias passadas que corroboram suas teorias e trata-as como provas. Por exemplo, um diplomata mostrará a você suas “realizações”, e não o que não conseguiu fazer. Matemáticos tentarão convencê-lo de que a ciência deles é útil para a sociedade indicando instâncias em que se mostrou como tal, e não onde foi um desperdício de tempo, ou, pior, aquelas numerosas aplicações matemáticas que infligiram um grande custo à sociedade devido à natureza não empírica das teorias matemáticas elegantes.",
+      "spans": [
+        {
+          "start": 387,
+          "end": 393,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Mesmo ao testar uma hipótese, tendemos a procurar por instâncias em que a hipótese prove ser verdadeira. É claro que podemos encontrar confirmações facilmente; tudo que precisamos fazer é procurar, ou fazer com que um pesquisador faça isso por nós. Eu posso encontrar confirmação para praticamente qualquer coisa, assim como um motorista de táxi habilidoso de Londres consegue encontrar o trânsito para aumentar o valor da corrida, mesmo em um feriado."
+      "text": "Mesmo ao testar uma hipótese, tendemos a procurar por instâncias em que a hipótese prove ser verdadeira. É claro que podemos encontrar confirmações facilmente; tudo que precisamos fazer é procurar, ou fazer com que um pesquisador faça isso por nós. Eu posso encontrar confirmação para praticamente qualquer coisa, assim como um motorista de táxi habilidoso de Londres consegue encontrar o trânsito para aumentar o valor da corrida, mesmo em um feriado.",
+      "spans": [
+        {
+          "start": 258,
+          "end": 279,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -113,7 +246,19 @@
     },
     {
       "type": "paragraph",
-      "text": "A boa notícia é que existe uma forma de se contornar o empirismo ingênuo. Estou dizendo que uma série de fatos corroborativos não é necessariamente evidência. Ver cisnes brancos não confirma a não existência de cisnes negros. Contudo, existe uma exceção: eu sei qual afirmação está errada, mas não necessariamente qual afirmação está correta. Se vejo um cisne negro, posso confirmar que todos os cisnes não são brancos! Se vejo alguém matar uma pessoa, posso estar praticamente certo de que é um criminoso. Se não o vejo matar alguém, não posso ter certeza que é inocente. O mesmo aplica-se à detecção de câncer: a descoberta de um único tumor maligno prova que você tem câncer, mas a ausência de tal descoberta não pode permitir que você diga com certeza que não tem câncer."
+      "text": "A boa notícia é que existe uma forma de se contornar o empirismo ingênuo. Estou dizendo que uma série de fatos corroborativos não é necessariamente evidência. Ver cisnes brancos não confirma a não existência de cisnes negros. Contudo, existe uma exceção: eu sei qual afirmação está errada, mas não necessariamente qual afirmação está correta. Se vejo um cisne negro, posso confirmar que todos os cisnes não são brancos! Se vejo alguém matar uma pessoa, posso estar praticamente certo de que é um criminoso. Se não o vejo matar alguém, não posso ter certeza que é inocente. O mesmo aplica-se à detecção de câncer: a descoberta de um único tumor maligno prova que você tem câncer, mas a ausência de tal descoberta não pode permitir que você diga com certeza que não tem câncer.",
+      "spans": [
+        {
+          "start": 132,
+          "end": 147,
+          "mark": "italic"
+        },
+        {
+          "start": 387,
+          "end": 418,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -121,7 +266,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Essa assimetria é imensamente prática. Ela nos diz que não precisamos ser completamente céticos, apenas semicéticos. A sutileza da vida real em relação aos livros é que, na tomada de decisões, você precisa estar interessado em apenas um lado da história: se você busca ter certeza que o paciente tem câncer ou não, e não ter certeza que é saudável, então poderá ficar satisfeito com uma inferência negativa, já que ela lhe proporcionará a certeza que procura. Então, podemos aprender muito a partir de dados — mas não tanto quanto esperamos. Às vezes, um grande volume de dados pode ser sem sentido; em outras, uma única peça de informação pode ser muito significativa. É verdade que mil dias não podem provar que você está certo, mas um dia pode provar que está errado."
+      "text": "Essa assimetria é imensamente prática. Ela nos diz que não precisamos ser completamente céticos, apenas semicéticos. A sutileza da vida real em relação aos livros é que, na tomada de decisões, você precisa estar interessado em apenas um lado da história: se você busca ter certeza que o paciente tem câncer ou não, e não ter certeza que é saudável, então poderá ficar satisfeito com uma inferência negativa, já que ela lhe proporcionará a certeza que procura. Então, podemos aprender muito a partir de dados — mas não tanto quanto esperamos. Às vezes, um grande volume de dados pode ser sem sentido; em outras, uma única peça de informação pode ser muito significativa. É verdade que mil dias não podem provar que você está certo, mas um dia pode provar que está errado.",
+      "spans": [
+        {
+          "start": 273,
+          "end": 280,
+          "mark": "italic"
+        },
+        {
+          "start": 325,
+          "end": 332,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -129,11 +286,37 @@
     },
     {
       "type": "paragraph",
-      "text": "Popper gerou uma teoria em larga escala em torno dessa assimetria, baseada em uma técnica chamada “falsificação” (falsificar é provar que algo está errado), destinada a distinguir entre ciência e não ciência, e as pessoas começaram imediatamente a se concentrar em minúcias sobre suas tecnicalidades, apesar de ela não ser a mais interessante, nem a mais original, das ideias de Popper. Essa ideia sobre a assimetria do conhecimento é tão apreciada por praticantes porque lhes é óbvia; é assim que administram seus negócios. O filósofo maudit Charles Sanders Peirce, que, como artista, só obteve respeito postumamente, também desenvolveu uma versão dessa solução para o Cisne Negro quando Popper ainda usava fraldas — algumas pessoas até a chamaram de abordagem de Peirce-Popper. A ideia muito mais poderosa e original de Popper é a sociedade “aberta”, que confia no ceticismo como um modus operandi, recusando e resistindo a verdades definitivas. Ele acusou Platão de fechar nossas mentes, segundo os argumentos que descrevi no Prólogo. Mas a maior ideia de Popper foi seu insight relativo à imprevisibilidade fundamental, grave e incurável do mundo — deixarei isso para o capítulo sobre previsões.*"
+      "text": "Popper gerou uma teoria em larga escala em torno dessa assimetria, baseada em uma técnica chamada “falsificação” (falsificar é provar que algo está errado), destinada a distinguir entre ciência e não ciência, e as pessoas começaram imediatamente a se concentrar em minúcias sobre suas tecnicalidades, apesar de ela não ser a mais interessante, nem a mais original, das ideias de Popper. Essa ideia sobre a assimetria do conhecimento é tão apreciada por praticantes porque lhes é óbvia; é assim que administram seus negócios. O filósofo maudit Charles Sanders Peirce, que, como artista, só obteve respeito postumamente, também desenvolveu uma versão dessa solução para o Cisne Negro quando Popper ainda usava fraldas — algumas pessoas até a chamaram de abordagem de Peirce-Popper. A ideia muito mais poderosa e original de Popper é a sociedade “aberta”, que confia no ceticismo como um modus operandi, recusando e resistindo a verdades definitivas. Ele acusou Platão de fechar nossas mentes, segundo os argumentos que descrevi no Prólogo. Mas a maior ideia de Popper foi seu insight relativo à imprevisibilidade fundamental, grave e incurável do mundo — deixarei isso para o capítulo sobre previsões.",
+      "spans": [
+        {
+          "start": 536,
+          "end": 542,
+          "mark": "italic"
+        },
+        {
+          "start": 885,
+          "end": 899,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 1199,
+          "id": "ast1b",
+          "marker": "3"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Obviamente, não é fácil “falsificar”, ou seja, afirmar que algo está errado com certeza absoluta. Imperfeições no método de testagem podem apresentar um “não” equivocado. O médico que procura células cancerosas pode ter um equipamento defeituoso que cause ilusões de ótica, ou poderia ser um economista que utiliza a curva na forma de sino disfarçado de médico. Uma testemunha ocular de um crime poderia estar bêbada. Mas o caso continua sendo que você sabe o que está errado com muito mais certeza do que o que sabe que está certo. Todas as peças de informação não são de igual importância."
+      "text": "Obviamente, não é fácil “falsificar”, ou seja, afirmar que algo está errado com certeza absoluta. Imperfeições no método de testagem podem apresentar um “não” equivocado. O médico que procura células cancerosas pode ter um equipamento defeituoso que cause ilusões de ótica, ou poderia ser um economista que utiliza a curva na forma de sino disfarçado de médico. Uma testemunha ocular de um crime poderia estar bêbada. Mas o caso continua sendo que você sabe o que está errado com muito mais certeza do que o que sabe que está certo. Todas as peças de informação não são de igual importância.",
+      "spans": [
+        {
+          "start": 418,
+          "end": 531,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -145,23 +328,58 @@
     },
     {
       "type": "paragraph",
-      "text": "Cientistas cognitivos estudaram nossa tendência natural a procurar somente por corroborações; eles chamam essa vulnerabilidade ao erro da corroboração de viés confirmatório. Existem alguns experimentos que demonstram que as pessoas se concentram apenas nos livros lidos na biblioteca de Umberto Eco. Pode-se testar uma regra específica diretamente, observando as instâncias em que funciona, ou indiretamente, concentrando-se nas em que não funciona. Como vimos anteriormente, instâncias não confirmatórias são muito mais poderosas no estabelecimento da verdade. Ainda assim, tendemos a não ter consciência dessa propriedade."
+      "text": "Cientistas cognitivos estudaram nossa tendência natural a procurar somente por corroborações; eles chamam essa vulnerabilidade ao erro da corroboração de viés confirmatório. Existem alguns experimentos que demonstram que as pessoas se concentram apenas nos livros lidos na biblioteca de Umberto Eco. Pode-se testar uma regra específica diretamente, observando as instâncias em que funciona, ou indiretamente, concentrando-se nas em que não funciona. Como vimos anteriormente, instâncias não confirmatórias são muito mais poderosas no estabelecimento da verdade. Ainda assim, tendemos a não ter consciência dessa propriedade.",
+      "spans": [
+        {
+          "start": 154,
+          "end": 172,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O primeiro experimento que conheço em torno desse fenômeno foi feito pelo psicólogo P. C. Wason. Ele apresentou às cobaias a sequência de três números 2, 4, 6 e pediu-lhes que adivinhassem a regra que a gerava. O método de adivinhação era produzir outras sequências de três números, às quais o experimentador responderia “sim” ou “não”, dependendo se as novas sequências eram consistentes com a regra. Uma vez confiantes com as respostas, as cobaias deveriam formular a regra. (Observe a similaridade do experimento com a discussão no Capítulo 1 sobre a forma que a história se apresenta a nós: supondo que a história é gerada segundo alguma lógica, vimos apenas os eventos, nunca as regras, mas precisamos adivinhar como ela funciona.) A regra correta era “números em ordem ascendente”, nada mais. Pouquíssimas cobaias a descobriram, porque para fazê-lo precisaram apresentar uma série em ordem descendente (à qual o experimentador diria “não”). Wason percebeu que as cobaias tinham uma regra em mente, mas apresentavam-lhe exemplos destinados a confirmá-la em vez de tentar oferecer séries que fossem inconsistentes com suas hipóteses. As cobaias continuavam tentando tenazmente confirmar as regras que eles tinham criado."
+      "text": "O primeiro experimento que conheço em torno desse fenômeno foi feito pelo psicólogo P. C. Wason. Ele apresentou às cobaias a sequência de três números 2, 4, 6 e pediu-lhes que adivinhassem a regra que a gerava. O método de adivinhação era produzir outras sequências de três números, às quais o experimentador responderia “sim” ou “não”, dependendo se as novas sequências eram consistentes com a regra. Uma vez confiantes com as respostas, as cobaias deveriam formular a regra. (Observe a similaridade do experimento com a discussão no Capítulo 1 sobre a forma que a história se apresenta a nós: supondo que a história é gerada segundo alguma lógica, vimos apenas os eventos, nunca as regras, mas precisamos adivinhar como ela funciona.) A regra correta era “números em ordem ascendente”, nada mais. Pouquíssimas cobaias a descobriram, porque para fazê-lo precisaram apresentar uma série em ordem descendente (à qual o experimentador diria “não”). Wason percebeu que as cobaias tinham uma regra em mente, mas apresentavam-lhe exemplos destinados a confirmá-la em vez de tentar oferecer séries que fossem inconsistentes com suas hipóteses. As cobaias continuavam tentando tenazmente confirmar as regras que eles tinham criado.",
+      "spans": [
+        {
+          "start": 1205,
+          "end": 1209,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O experimento inspirou uma série de testes parecidos, entre os quais se encontra o seguinte exemplo: pediram que as cobaias dissessem quais perguntas deveriam ser feitas para que se descobrisse se uma pessoa era extrovertida ou não, propositadamente para outro tipo de experimento. Estabeleceu-se que as cobaias apresentavam principalmente perguntas para as quais a resposta “sim” apoiaria a hipótese."
+      "text": "O experimento inspirou uma série de testes parecidos, entre os quais se encontra o seguinte exemplo: pediram que as cobaias dissessem quais perguntas deveriam ser feitas para que se descobrisse se uma pessoa era extrovertida ou não, propositadamente para outro tipo de experimento. Estabeleceu-se que as cobaias apresentavam principalmente perguntas para as quais a resposta “sim” apoiaria a hipótese.",
+      "spans": [
+        {
+          "start": 381,
+          "end": 389,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Mas existem exceções. Entre elas estão os grandes mestres do xadrez, que, foi provado, na verdade concentram-se nos pontos em que um movimento especulativo possa ser fraco; novatos, em comparação, procuram por instâncias confirmatórias em vez de falsificadoras. Mas não jogue xadrez para praticar ceticismo. Cientistas acreditam que é a busca pelas próprias fraquezas que faz deles bons jogadores de xadrez, e não a prática do xadrez que os torna céticos. Similarmente, o especulador George Soros, ao fazer uma aposta financeira, fica procurando por instâncias que provariam que a teoria inicial estivesse errada. Isso, talvez, seja a verdadeira autoconfiança: a capacidade de olhar para o mundo sem a necessidade de encontrar sinais que afaguem o próprio ego.**"
+      "text": "Mas existem exceções. Entre elas estão os grandes mestres do xadrez, que, foi provado, na verdade concentram-se nos pontos em que um movimento especulativo possa ser fraco; novatos, em comparação, procuram por instâncias confirmatórias em vez de falsificadoras. Mas não jogue xadrez para praticar ceticismo. Cientistas acreditam que é a busca pelas próprias fraquezas que faz deles bons jogadores de xadrez, e não a prática do xadrez que os torna céticos. Similarmente, o especulador George Soros, ao fazer uma aposta financeira, fica procurando por instâncias que provariam que a teoria inicial estivesse errada. Isso, talvez, seja a verdadeira autoconfiança: a capacidade de olhar para o mundo sem a necessidade de encontrar sinais que afaguem o próprio ego.",
+      "fnRefs": [
+        {
+          "offset": 760,
+          "id": "ast2b",
+          "marker": "4"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Tristemente, a noção de corroboração está enraizada em nossos hábitos intelectuais e em nosso discurso. Considere esse comentário do escritor e crítico John Updike: “Quando Julian Jaynes (...) especula que até o final do segundo milênio antes de Cristo os homens não tinham consciência pois estavam obedecendo automaticamente às vozes dos deuses, ficamos impressionados mas somos impelidos a seguir essa tese notável através de todas as evidências corroborativas.” A tese de Jaynes pode estar certa, mas, sr. Updike, o problema central do conhecimento (e o ponto deste capítulo) é que o animal chamado evidência corroborativa não existe."
+      "text": "Tristemente, a noção de corroboração está enraizada em nossos hábitos intelectuais e em nosso discurso. Considere esse comentário do escritor e crítico John Updike: “Quando Julian Jaynes (...) especula que até o final do segundo milênio antes de Cristo os homens não tinham consciência pois estavam obedecendo automaticamente às vozes dos deuses, ficamos impressionados mas somos impelidos a seguir essa tese notável através de todas as evidências corroborativas.” A tese de Jaynes pode estar certa, mas, sr. Updike, o problema central do conhecimento (e o ponto deste capítulo) é que o animal chamado evidência corroborativa não existe.",
+      "spans": [
+        {
+          "start": 612,
+          "end": 625,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -169,11 +387,25 @@
     },
     {
       "type": "paragraph",
-      "text": "O ponto a seguir ilustra ainda mais o absurdo da confirmação. Se você acredita que ver um cisne branco a mais trará a confirmação de que não existem cisnes negros, então também deveria aceitar a afirmação, com base puramente na lógica, que o avistamento de um Mini Cooper vermelho deveria confirmar que não há cisnes negros."
+      "text": "O ponto a seguir ilustra ainda mais o absurdo da confirmação. Se você acredita que ver um cisne branco a mais trará a confirmação de que não existem cisnes negros, então também deveria aceitar a afirmação, com base puramente na lógica, que o avistamento de um Mini Cooper vermelho deveria confirmar que não há cisnes negros.",
+      "spans": [
+        {
+          "start": 303,
+          "end": 323,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Por quê? Simplesmente considere que a afirmação “todos os cisnes são brancos” implica que todos os objetos não brancos não são cisnes. O que confirma a última afirmação deveria confirmar a primeira. Portanto, o avistamento de um objeto não branco que não seja um cisne deveria levar a essa confirmação. Esse argumento, conhecido como o paradoxo do corvo de Hempel, foi redescoberto por meu amigo, o matemático (pensante) Bruno Dupire, durante uma de nossas intensas caminhadas meditativas em Londres — uma dessas caminhadas-discussões intensas, intensas a ponto de não percebermos a chuva. Ele apontou para um Mini vermelho e gritou: “Veja, Nassim, veja! Nenhum Cisne Negro!”"
+      "text": "Por quê? Simplesmente considere que a afirmação “todos os cisnes são brancos” implica que todos os objetos não brancos não são cisnes. O que confirma a última afirmação deveria confirmar a primeira. Portanto, o avistamento de um objeto não branco que não seja um cisne deveria levar a essa confirmação. Esse argumento, conhecido como o paradoxo do corvo de Hempel, foi redescoberto por meu amigo, o matemático (pensante) Bruno Dupire, durante uma de nossas intensas caminhadas meditativas em Londres — uma dessas caminhadas-discussões intensas, intensas a ponto de não percebermos a chuva. Ele apontou para um Mini vermelho e gritou: “Veja, Nassim, veja! Nenhum Cisne Negro!”",
+      "spans": [
+        {
+          "start": 90,
+          "end": 133,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -185,11 +417,30 @@
     },
     {
       "type": "paragraph",
-      "text": "Por exemplo, quando se apresenta a crianças uma fotografia de um único membro de um grupo e pede-se a elas que adivinhem as características dos outros membros que não são vistos, elas são capazes de selecionar quais atributos irão generalizar. Mostre a fotografia de alguém obeso a uma criança e peça-lhe que descreva o resto da população: ela (provavelmente) não chegará à conclusão de que todos os membros da tribo têm problemas de peso. Mas ela responderia diferentemente a generalizações envolvendo a cor da pele. Se você mostrar à criança pessoas de pele escura e pedir-lhe que descreva os outros membros da tribo, ela presumirá que eles também têm pele escura."
+      "text": "Por exemplo, quando se apresenta a crianças uma fotografia de um único membro de um grupo e pede-se a elas que adivinhem as características dos outros membros que não são vistos, elas são capazes de selecionar quais atributos irão generalizar. Mostre a fotografia de alguém obeso a uma criança e peça-lhe que descreva o resto da população: ela (provavelmente) não chegará à conclusão de que todos os membros da tribo têm problemas de peso. Mas ela responderia diferentemente a generalizações envolvendo a cor da pele. Se você mostrar à criança pessoas de pele escura e pedir-lhe que descreva os outros membros da tribo, ela presumirá que eles também têm pele escura.",
+      "spans": [
+        {
+          "start": 210,
+          "end": 215,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Assim, parece que somos dotados com instintos indutivos específicos e elaborados que nos guiam. Contrário à opinião do grande David Hume, e à da tradição empírica britânica, de que essa crença vem do costume, porque eles supunham que aprendemos generalizações somente a partir da experiência e de observações empíricas, foi demonstrado por meio de estudos do comportamento infantil que nascemos equipados com um mecanismo mental que faz com que generalizemos seletivamente a partir de nossas experiências (ou seja, que adquirimos seletivamente o aprendizado indutivo em alguns domínios, mas permanecemos céticos em outros). Ao fazermos isso, não estamos aprendendo através de meros mil dias e sim nos beneficiando, graças à evolução, do aprendizado de nossos ancestrais — que se infiltrou em nossa biologia."
+      "text": "Assim, parece que somos dotados com instintos indutivos específicos e elaborados que nos guiam. Contrário à opinião do grande David Hume, e à da tradição empírica britânica, de que essa crença vem do costume, porque eles supunham que aprendemos generalizações somente a partir da experiência e de observações empíricas, foi demonstrado por meio de estudos do comportamento infantil que nascemos equipados com um mecanismo mental que faz com que generalizemos seletivamente a partir de nossas experiências (ou seja, que adquirimos seletivamente o aprendizado indutivo em alguns domínios, mas permanecemos céticos em outros). Ao fazermos isso, não estamos aprendendo através de meros mil dias e sim nos beneficiando, graças à evolução, do aprendizado de nossos ancestrais — que se infiltrou em nossa biologia.",
+      "spans": [
+        {
+          "start": 186,
+          "end": 207,
+          "mark": "italic"
+        },
+        {
+          "start": 459,
+          "end": 472,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -205,31 +456,80 @@
     },
     {
       "type": "paragraph",
-      "text": "Além do mais, hoje, as fontes de Cisne Negro multiplicaram-se além da mensurabilidade.*** No ambiente primitivo, elas eram limitadas às descobertas de novos animais selvagens, novos inimigos e a mudanças climáticas abruptas. Os eventos eram suficientemente passíveis de repetição para que desenvolvêssemos um medo natural deles. O instinto de se fazer inferências muito rápido e de se “entrar em túneis” (ou seja, de se concentrar em um número pequeno de fontes de incerteza, ou de causas de Cisnes Negros conhecidos) permanece bastante enraizado em nós. Esse instinto, em uma palavra, é nosso contratempo."
+      "text": "Além do mais, hoje, as fontes de Cisne Negro multiplicaram-se além da mensurabilidade. No ambiente primitivo, elas eram limitadas às descobertas de novos animais selvagens, novos inimigos e a mudanças climáticas abruptas. Os eventos eram suficientemente passíveis de repetição para que desenvolvêssemos um medo natural deles. O instinto de se fazer inferências muito rápido e de se “entrar em túneis” (ou seja, de se concentrar em um número pequeno de fontes de incerteza, ou de causas de Cisnes Negros conhecidos) permanece bastante enraizado em nós. Esse instinto, em uma palavra, é nosso contratempo.",
+      "fnRefs": [
+        {
+          "offset": 86,
+          "id": "ast3b",
+          "marker": "5"
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "nota1b",
+      "marker": "1",
+      "kind": "translator",
+      "paragraphs": [
+        {
+          "text": "Sigla em inglês para o Scholastic Aptitude Test [Exame de Aptidão Escolástica], prova que estudantes secundaristas americanos têm que fazer antes de ingressar na universidade. (N. do T.)",
+          "spans": [
+            {
+              "start": 177,
+              "end": 184,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "heading",
-      "text": "Notas do capítulo"
+      "id": "nota2b",
+      "marker": "2",
+      "kind": "translator",
+      "paragraphs": [
+        {
+          "text": "Aparelho de ginástica que simula o ato de subir escadas. (N. do T.)",
+          "spans": [
+            {
+              "start": 58,
+              "end": 65,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "* O primeiro a conceber essa assimetria não foi Peirce nem Popper. Em 1878, o filósofo Victor Brochard mencionou a importância do empirismo negativo como se fosse uma questão defendida pelos empiristas como a forma mais saudável de se realizar negócios — os antigos a compreendiam implicitamente. Livros esgotados proporcionam muitas surpresas."
+      "id": "ast1b",
+      "marker": "3",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "O primeiro a conceber essa assimetria não foi Peirce nem Popper. Em 1878, o filósofo Victor Brochard mencionou a importância do empirismo negativo como se fosse uma questão defendida pelos empiristas como a forma mais saudável de se realizar negócios — os antigos a compreendiam implicitamente. Livros esgotados proporcionam muitas surpresas."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "** Esse problema da confirmação permeia nossa vida moderna, já que muitos conflitos são enraizados no seguinte viés mental: quando árabes e israelenses assistem ao noticiário, eles veem histórias diferentes na mesma sucessão de eventos. Da mesma forma, democratas e republicanos observam partes diferentes dos mesmos dados e nunca convergem para as mesmas opiniões. Depois que sua mente é habitada por uma certa visão do mundo, você tenderá a considerar apenas as instâncias que provem que está certo. Paradoxalmente, quanto mais informação tiver, mais você sentirá que suas visões são justificadas."
+      "id": "ast2b",
+      "marker": "4",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Esse problema da confirmação permeia nossa vida moderna, já que muitos conflitos são enraizados no seguinte viés mental: quando árabes e israelenses assistem ao noticiário, eles veem histórias diferentes na mesma sucessão de eventos. Da mesma forma, democratas e republicanos observam partes diferentes dos mesmos dados e nunca convergem para as mesmas opiniões. Depois que sua mente é habitada por uma certa visão do mundo, você tenderá a considerar apenas as instâncias que provem que está certo. Paradoxalmente, quanto mais informação tiver, mais você sentirá que suas visões são justificadas."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "*** Claramente, eventos geodésicos ou ligados ao clima (como tornados e terremotos) não mudaram muito no último milênio, mas o que mudou foram as consequências socioeconômicas de tais ocorrências. Hoje, um terremoto ou furacão resulta em consequências econômicas cada vez mais graves do que no passado por causa das relações interconectadas entre as entidades econômicas e a intensificação dos “efeitos em rede” que discutiremos na Parte Três. Questões que costumavam ter efeitos moderados resultam agora em um alto impacto. O terremoto de 1923 em Tóquio causou uma queda de um terço no PIB do Japão. Extrapolando a partir da tragédia de Kobe de 1994, podemos deduzir facilmente que as consequências de um terremoto igual em Tóquio resultaria em prejuízos muito maiores do que o anterior."
-    },
-    {
-      "type": "paragraph",
-      "text": "¹ Sigla em inglês para o Scholastic Aptitude Test [Exame de Aptidão Escolástica], prova que estudantes secundaristas americanos têm que fazer antes de ingressar na universidade. (N. do T.)"
-    },
-    {
-      "type": "paragraph",
-      "text": "² Aparelho de ginástica que simula o ato de subir escadas. (N. do T.)"
+      "id": "ast3b",
+      "marker": "5",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Claramente, eventos geodésicos ou ligados ao clima (como tornados e terremotos) não mudaram muito no último milênio, mas o que mudou foram as consequências socioeconômicas de tais ocorrências. Hoje, um terremoto ou furacão resulta em consequências econômicas cada vez mais graves do que no passado por causa das relações interconectadas entre as entidades econômicas e a intensificação dos “efeitos em rede” que discutiremos na Parte Três. Questões que costumavam ter efeitos moderados resultam agora em um alto impacto. O terremoto de 1923 em Tóquio causou uma queda de um terço no PIB do Japão. Extrapolando a partir da tragédia de Kobe de 1994, podemos deduzir facilmente que as consequências de um terremoto igual em Tóquio resultaria em prejuízos muito maiores do que o anterior."
+        }
+      ]
     }
   ]
 }

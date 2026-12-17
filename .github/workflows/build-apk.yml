@@ -1,0 +1,154 @@
+name: Build Android APK (Galaxy S20 FE)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Prepare Capacitor wrapper project
+        run: |
+          mkdir -p /tmp/leitura-apk/www
+          cp index.html /tmp/leitura-apk/www/
+          cat > /tmp/leitura-apk/package.json << 'EOF'
+          {
+            "name": "leitura-apk",
+            "version": "1.0.0",
+            "private": true,
+            "dependencies": {
+              "@capacitor/core": "^6.2.0",
+              "@capacitor/android": "^6.2.0"
+            },
+            "devDependencies": {
+              "@capacitor/cli": "^6.2.0"
+            }
+          }
+          EOF
+          cat > /tmp/leitura-apk/capacitor.config.json << 'EOF'
+          {
+            "appId": "io.github.antonioitalo.leitura",
+            "appName": "Leitura",
+            "webDir": "www",
+            "backgroundColor": "#090B0A",
+            "server": {
+              "url": "https://antonioitalo.github.io/leitura-audio/",
+              "cleartext": false,
+              "allowNavigation": ["antonioitalo.github.io", "api.github.com"]
+            },
+            "android": {
+              "allowMixedContent": false,
+              "backgroundColor": "#090B0A"
+            }
+          }
+          EOF
+          cd /tmp/leitura-apk
+          npm install --no-audit --no-fund
+          npx cap add android
+
+      - name: Configure S20 FE icon, dark status bar, audio and back navigation
+        run: |
+          RES="/tmp/leitura-apk/android/app/src/main/res"
+          for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
+            mkdir -p "$RES/$d"
+            cp assets/icon-512.png "$RES/$d/ic_launcher.png"
+            cp assets/icon-512.png "$RES/$d/ic_launcher_round.png"
+            cp assets/icon-512.png "$RES/$d/ic_launcher_foreground.png"
+          done
+          cat > "$RES/values/ic_launcher_background.xml" << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#184233</color>
+          </resources>
+          EOF
+
+          MAIN_JAVA="/tmp/leitura-apk/android/app/src/main/java/io/github/antonioitalo/leitura/MainActivity.java"
+          cat > "$MAIN_JAVA" << 'EOF'
+          package io.github.antonioitalo.leitura;
+
+          import android.os.Bundle;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  WebView webView = getBridge().getWebView();
+                  if (webView != null) {
+                      WebSettings ws = webView.getSettings();
+                      ws.setMediaPlaybackRequiresUserGesture(false);
+                      ws.setDomStorageEnabled(true);
+                      ws.setDatabaseEnabled(true);
+                  }
+              }
+
+              @Override
+              public void onBackPressed() {
+                  WebView webView = getBridge().getWebView();
+                  if (webView != null && webView.canGoBack()) {
+                      webView.goBack();
+                  } else {
+                      super.onBackPressed();
+                  }
+              }
+          }
+          EOF
+
+      - name: Generate signing keystore and build signed release APK
+        run: |
+          cd /tmp/leitura-apk/android
+          keytool -genkeypair -v \
+            -keystore release.keystore \
+            -storepass leitura2026 \
+            -keypass leitura2026 \
+            -alias leitura \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=Leitura, OU=Personal, O=Antonio, L=Brasilia, ST=DF, C=BR"
+          chmod +x gradlew
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file=/tmp/leitura-apk/android/release.keystore \
+            -Pandroid.injected.signing.store.password=leitura2026 \
+            -Pandroid.injected.signing.key.alias=leitura \
+            -Pandroid.injected.signing.key.password=leitura2026
+          mkdir -p "${GITHUB_WORKSPACE}/dist-apk"
+          cp app/build/outputs/apk/release/app-release.apk "${GITHUB_WORKSPACE}/dist-apk/leitura-s20fe.apk"
+          ls -lh "${GITHUB_WORKSPACE}/dist-apk/leitura-s20fe.apk"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: leitura-s20fe-apk
+          path: dist-apk/leitura-s20fe.apk
+
+      - name: Publish APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="apk-latest"
+          gh release delete "$TAG" --yes || true
+          git push --delete origin "$TAG" || true
+          gh release create "$TAG" dist-apk/leitura-s20fe.apk \
+            --title "Leitura para Android (Galaxy S20 FE)" \
+            --notes "APK instalavel para Samsung Galaxy S20 FE. Conecta automaticamente ao catalogo e atualizacoes do GitHub Pages."

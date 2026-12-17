@@ -4,11 +4,18 @@
   "number": 4,
   "title": "Mil e um dias, ou como não ser um trouxa",
   "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
-  "wordCount": 4894,
-  "readingMinutes": 22,
+  "wordCount": 4539,
+  "readingMinutes": 21,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "Surpresa, surpresa",
+        "Métodos sofisticados para aprender com o futuro",
+        "Sextus estava sempre à frente",
+        "A ideia principal é não ser um trouxa",
+        "Vamos nos mudar para o Mediocristão, se conseguirmos encontrá-lo"
+      ],
       "text": "Surpresa, surpresa — Métodos sofisticados para aprender com o futuro — Sextus estava sempre à frente — A ideia principal é não ser um trouxa — Vamos nos mudar para o Mediocristão, se conseguirmos encontrá-lo"
     },
     {
@@ -25,7 +32,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Confesso ter desenvolvido um gosto incorrigível por esse tipo de travessura durante meu primeiro acampamento de férias. Introduzida na narina de um campista adormecido, uma pena induzia um pânico repentino. Passei parte da infância praticando variações da travessura: em vez de uma pena fina, pode-se enrolar a ponta de um lenço de papel para torná-lo longo e fino. Pratiquei um pouco com meu irmão menor. Uma travessura igualmente efetiva seria colocar um cubo de gelo dentro da gola de uma pessoa quando ela menos estiver esperando — em um jantar oficial, por exemplo. Tive que parar com essas travessuras à medida que avançava na vida adulta, obviamente, mas sou com frequência atingido involuntariamente por tal imagem quando estou completamente enfastiado com pessoas de negócios de aparência séria (de ternos escuros e mentes padronizadas) teorizando, explicando coisas ou falando sobre eventos aleatórios com muitos “porquês” na conversa. Concentro-me em um deles e imagino o cubo de gelo descendo por suas costas — seria menos elegante, mas, com certeza, mais espetacular, se colocasse um camundongo vivo por dentro da gola, especialmente se a pessoa sentir cócegas e estiver usando gravata, o que bloquearia a rota de fuga do roedor.*"
+      "text": "Confesso ter desenvolvido um gosto incorrigível por esse tipo de travessura durante meu primeiro acampamento de férias. Introduzida na narina de um campista adormecido, uma pena induzia um pânico repentino. Passei parte da infância praticando variações da travessura: em vez de uma pena fina, pode-se enrolar a ponta de um lenço de papel para torná-lo longo e fino. Pratiquei um pouco com meu irmão menor. Uma travessura igualmente efetiva seria colocar um cubo de gelo dentro da gola de uma pessoa quando ela menos estiver esperando — em um jantar oficial, por exemplo. Tive que parar com essas travessuras à medida que avançava na vida adulta, obviamente, mas sou com frequência atingido involuntariamente por tal imagem quando estou completamente enfastiado com pessoas de negócios de aparência séria (de ternos escuros e mentes padronizadas) teorizando, explicando coisas ou falando sobre eventos aleatórios com muitos “porquês” na conversa. Concentro-me em um deles e imagino o cubo de gelo descendo por suas costas — seria menos elegante, mas, com certeza, mais espetacular, se colocasse um camundongo vivo por dentro da gola, especialmente se a pessoa sentir cócegas e estiver usando gravata, o que bloquearia a rota de fuga do roedor.",
+      "fnRefs": [
+        {
+          "offset": 1242,
+          "id": "ast1b",
+          "marker": "1"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -33,7 +47,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Não preciso de muita ajuda do destino para ter entretenimento em larga escala: a realidade oferece revisões forçadas de crenças em um ritmo muito acelerado. Muitas delas são bastante espetaculares. Na verdade, todo empreendimento da busca de conhecimento baseia-se em pegar a sabedoria convencional e crenças científicas aceitas e estilhaçá-las com novas provas contraintuitivas, seja em escala microscópica (toda descoberta científica é uma tentativa de produzir um microCisne Negro) ou em grande escala (como com a relatividade de Poincaré e de Einstein). Os cientistas podem estar no ramo de rir dos predecessores, mas em virtude de uma rede de disposições mentais humanas poucos percebem que alguém rirá de suas crenças no futuro (decepcionantemente próximo). Nesse caso, meus leitores e eu estamos rindo do estado presente do conhecimento social. Os figurões não pressentem a chegada da revisão inevitável de seu trabalho, o que significa que, geralmente, você pode acreditar que eles terão uma surpresa."
+      "text": "Não preciso de muita ajuda do destino para ter entretenimento em larga escala: a realidade oferece revisões forçadas de crenças em um ritmo muito acelerado. Muitas delas são bastante espetaculares. Na verdade, todo empreendimento da busca de conhecimento baseia-se em pegar a sabedoria convencional e crenças científicas aceitas e estilhaçá-las com novas provas contraintuitivas, seja em escala microscópica (toda descoberta científica é uma tentativa de produzir um microCisne Negro) ou em grande escala (como com a relatividade de Poincaré e de Einstein). Os cientistas podem estar no ramo de rir dos predecessores, mas em virtude de uma rede de disposições mentais humanas poucos percebem que alguém rirá de suas crenças no futuro (decepcionantemente próximo). Nesse caso, meus leitores e eu estamos rindo do estado presente do conhecimento social. Os figurões não pressentem a chegada da revisão inevitável de seu trabalho, o que significa que, geralmente, você pode acreditar que eles terão uma surpresa.",
+      "spans": [
+        {
+          "start": 819,
+          "end": 827,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -41,11 +62,32 @@
     },
     {
       "type": "paragraph",
-      "text": "O superfilósofo Bertrand Russell apresenta uma variação especialmente tóxica do meu choque de surpresa em sua ilustração do que pessoas em seu ramo chamam de Problema de Indução ou Problema de Conhecimento Indutivo (com letras maiúsculas devido à seriedade) — certamente o maior de todos os problemas na vida. Como é logicamente possível irmos de instâncias específicas até alcançarmos conclusões gerais? Como sabemos o que sabemos? Como sabemos que o que observamos a partir de certos objetos e eventos é suficiente para que tenhamos a capacidade de descobrir suas outras propriedades? Essas são armadilhas embutidas em qualquer tipo de conhecimento adquirido por meio da observação."
+      "text": "O superfilósofo Bertrand Russell apresenta uma variação especialmente tóxica do meu choque de surpresa em sua ilustração do que pessoas em seu ramo chamam de Problema de Indução ou Problema de Conhecimento Indutivo (com letras maiúsculas devido à seriedade) — certamente o maior de todos os problemas na vida. Como é logicamente possível irmos de instâncias específicas até alcançarmos conclusões gerais? Como sabemos o que sabemos? Como sabemos que o que observamos a partir de certos objetos e eventos é suficiente para que tenhamos a capacidade de descobrir suas outras propriedades? Essas são armadilhas embutidas em qualquer tipo de conhecimento adquirido por meio da observação.",
+      "spans": [
+        {
+          "start": 317,
+          "end": 328,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Imagine um peru que é alimentado diariamente. Cada refeição servida reforçará a crença do pássaro de que a regra geral da vida é ser alimentado diariamente por membros amigáveis da raça humana que “zelam por seu melhor interesse”, como diria um político. Na tarde da quarta-feira que antecede o Dia de Ação de Graças, algo inesperado acontecerá ao peru. Ele estará sujeito a uma revisão de suas crenças.**"
+      "text": "Imagine um peru que é alimentado diariamente. Cada refeição servida reforçará a crença do pássaro de que a regra geral da vida é ser alimentado diariamente por membros amigáveis da raça humana que “zelam por seu melhor interesse”, como diria um político. Na tarde da quarta-feira que antecede o Dia de Ação de Graças, algo inesperado acontecerá ao peru. Ele estará sujeito a uma revisão de suas crenças.",
+      "spans": [
+        {
+          "start": 323,
+          "end": 333,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 403,
+          "id": "ast2b",
+          "marker": "2"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -53,15 +95,41 @@
     },
     {
       "type": "paragraph",
-      "text": "O problema do peru pode ser generalizado para qualquer situação em que a mesma mão que o alimenta possa ser a que torce seu pescoço. Considere o caso dos judeus alemães na década de 1930, cada vez mais integrados — ou a descrição no Capítulo 1 de como a população do Líbano foi tranquilizada por uma sensação falsa de segurança com a aparência de amizade e tolerância mútua."
+      "text": "O problema do peru pode ser generalizado para qualquer situação em que a mesma mão que o alimenta possa ser a que torce seu pescoço. Considere o caso dos judeus alemães na década de 1930, cada vez mais integrados — ou a descrição no Capítulo 1 de como a população do Líbano foi tranquilizada por uma sensação falsa de segurança com a aparência de amizade e tolerância mútua.",
+      "spans": [
+        {
+          "start": 71,
+          "end": 131,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Vamos dar mais um passo e levemos em conta o aspecto mais preocupante da indução: aprender de trás para a frente. Considere que a experiência do peru possa ter, em vez de valor algum, um valor negativo. Ele aprendeu a partir da observação, como todos somos aconselhados a fazer (ei, afinal de contas é isso o que se acredita que seja o método científico). Sua confiança aumentou à medida que o número de alimentações amigáveis cresceu, e o peru sentiu-se cada vez mais seguro, apesar de sua morte ser cada vez mais iminente. Considere que a sensação de segurança tenha atingido o ponto máximo quando o risco estava no ponto mais alto! Mas o problema é ainda mais geral, pois atinge a natureza do próprio conhecimento empírico. Algo funcionou no passado, até... bem, até que, inesperadamente, não funcione mais, e o que aprendemos do passado revele-se, na melhor das hipóteses, como irrelevante ou falso, e na pior das hipóteses, perversamente enganador."
+      "text": "Vamos dar mais um passo e levemos em conta o aspecto mais preocupante da indução: aprender de trás para a frente. Considere que a experiência do peru possa ter, em vez de valor algum, um valor negativo. Ele aprendeu a partir da observação, como todos somos aconselhados a fazer (ei, afinal de contas é isso o que se acredita que seja o método científico). Sua confiança aumentou à medida que o número de alimentações amigáveis cresceu, e o peru sentiu-se cada vez mais seguro, apesar de sua morte ser cada vez mais iminente. Considere que a sensação de segurança tenha atingido o ponto máximo quando o risco estava no ponto mais alto! Mas o problema é ainda mais geral, pois atinge a natureza do próprio conhecimento empírico. Algo funcionou no passado, até... bem, até que, inesperadamente, não funcione mais, e o que aprendemos do passado revele-se, na melhor das hipóteses, como irrelevante ou falso, e na pior das hipóteses, perversamente enganador.",
+      "spans": [
+        {
+          "start": 58,
+          "end": 69,
+          "mark": "italic"
+        },
+        {
+          "start": 193,
+          "end": 201,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "A Figura 1 demonstra o caso prototípico do problema da indução na forma que é encontrado na vida real. Você observa uma variável hipotética durante mil dias. Ela pode ser qualquer coisa (com poucas transformações moderadas): vendas de livros, pressão sanguínea, crimes, sua renda pessoal, alguma ação específica, os juros em um empréstimo ou a frequência dominical em uma igreja ortodoxa grega específica. Subsequentemente, você deriva, somente a partir de dados passados, algumas conclusões relativas às propriedades do padrão com projeções para os próximos mil dias, ou até 5 mil. No milésimo primeiro dia — bum! Acontece uma grande mudança para a qual o passado deixou-o completamente despreparado."
+      "text": "A Figura 1 demonstra o caso prototípico do problema da indução na forma que é encontrado na vida real. Você observa uma variável hipotética durante mil dias. Ela pode ser qualquer coisa (com poucas transformações moderadas): vendas de livros, pressão sanguínea, crimes, sua renda pessoal, alguma ação específica, os juros em um empréstimo ou a frequência dominical em uma igreja ortodoxa grega específica. Subsequentemente, você deriva, somente a partir de dados passados, algumas conclusões relativas às propriedades do padrão com projeções para os próximos mil dias, ou até 5 mil. No milésimo primeiro dia — bum! Acontece uma grande mudança para a qual o passado deixou-o completamente despreparado.",
+      "spans": [
+        {
+          "start": 437,
+          "end": 471,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -77,7 +145,24 @@
     },
     {
       "type": "paragraph",
-      "text": "Observe que depois do evento começa-se a prever a possibilidade de outros outliers acontecerem localmente, ou seja, no processo em que você acabou de ser surpreendido, mas não em outras situações. Depois da quebra da Bolsa de 1987, metade dos operadores americanos preparava-se para outra quebra todo outubro — sem levar em consideração que não houve antecedente para a primeira. Preocupamo-nos tarde demais — ex post. Confundir uma observação inocente do passado com algo definitivo ou representativo do futuro é a única causa de nossa incapacidade de compreender o Cisne Negro."
+      "text": "Observe que depois do evento começa-se a prever a possibilidade de outros outliers acontecerem localmente, ou seja, no processo em que você acabou de ser surpreendido, mas não em outras situações. Depois da quebra da Bolsa de 1987, metade dos operadores americanos preparava-se para outra quebra todo outubro — sem levar em consideração que não houve antecedente para a primeira. Preocupamo-nos tarde demais — ex post. Confundir uma observação inocente do passado com algo definitivo ou representativo do futuro é a única causa de nossa incapacidade de compreender o Cisne Negro.",
+      "spans": [
+        {
+          "start": 74,
+          "end": 82,
+          "mark": "italic"
+        },
+        {
+          "start": 168,
+          "end": 195,
+          "mark": "italic"
+        },
+        {
+          "start": 410,
+          "end": 417,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -85,11 +170,25 @@
     },
     {
       "type": "quote",
-      "text": "Mas em toda a minha experiência nunca estive em nenhum acidente... de qualquer tipo digno de menção. Só vi uma única embarcação em perigo em todos os meus anos no mar. Nunca vi um naufrágio nem nunca naufraguei, tampouco enfrentei qualquer contratempo que ameaçasse terminar em qualquer tipo de desastre. (E. J. Smith, 1907, capitão, RMS Titanic)"
+      "text": "Mas em toda a minha experiência nunca estive em nenhum acidente... de qualquer tipo digno de menção. Só vi uma única embarcação em perigo em todos os meus anos no mar. Nunca vi um naufrágio nem nunca naufraguei, tampouco enfrentei qualquer contratempo que ameaçasse terminar em qualquer tipo de desastre. (E. J. Smith, 1907, capitão, RMS Titanic)",
+      "spans": [
+        {
+          "start": 0,
+          "end": 304,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O navio do capitão Smith afundou em 1912, no que se tornou o naufrágio mais comentado da história.***"
+      "text": "O navio do capitão Smith afundou em 1912, no que se tornou o naufrágio mais comentado da história.",
+      "fnRefs": [
+        {
+          "offset": 98,
+          "id": "ast3b",
+          "marker": "3"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -105,7 +204,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Outro invento recente foi a falência quase instantânea, em 1998, de uma companhia de investimentos financeiros (fundos de investimento financeiro) chamada Long-Term Capital Management (LTCM), que usava os métodos e conhecimento de riscos de dois “economistas Nobel”, que eram chamados de “gênios” mas, na verdade, estavam usando matemática fajuta, baseada na curva na forma de sino, enquanto conseguiam convencer a si mesmos que o que faziam era uma grande ciência e, com isso, transformaram todo o establishment financeiro em trouxas. Uma das maiores perdas em ações da história aconteceu quase em um piscar de olhos, sem nenhum aviso (mais, muito mais sobre isso no Capítulo 17).****"
+      "text": "Outro invento recente foi a falência quase instantânea, em 1998, de uma companhia de investimentos financeiros (fundos de investimento financeiro) chamada Long-Term Capital Management (LTCM), que usava os métodos e conhecimento de riscos de dois “economistas Nobel”, que eram chamados de “gênios” mas, na verdade, estavam usando matemática fajuta, baseada na curva na forma de sino, enquanto conseguiam convencer a si mesmos que o que faziam era uma grande ciência e, com isso, transformaram todo o establishment financeiro em trouxas. Uma das maiores perdas em ações da história aconteceu quase em um piscar de olhos, sem nenhum aviso (mais, muito mais sobre isso no Capítulo 17).",
+      "fnRefs": [
+        {
+          "offset": 681,
+          "id": "ast4b",
+          "marker": "4"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -117,7 +223,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Observe que tais eventos não precisam ser surpresas instantâneas. Algumas das rupturas históricas que cito no Capítulo 1 duraram algumas décadas, como, por exemplo, o computador, que teve efeitos importantes na sociedade sem que sua invasão em nossas vidas fosse perceptível no dia a dia. Alguns Cisnes Negros podem vir do acúmulo lento de mudanças incrementais na mesma direção, como com livros que vendem grandes quantidades ao longo de anos, nunca despontando nas listagens de mais vendidos, ou de tecnologias que entram em nossas vidas de maneira lenta e eficaz. Da mesma forma, o aumento do valor das ações da Nasdaq no final da década de 1990 levou alguns anos para acontecer — mas pareceria mais acentuado se fosse inserido em uma linha histórica mais longa. As coisas deveriam ser vistas em uma escala de tempo relativa, e não absoluta: terremotos duram minutos, o 11 de Setembro durou horas, mas mudanças históricas e implementações tecnológicas são Cisnes Negros que podem durar décadas. De modo geral, Cisnes Negros positivos levam tempo para apresentar seus efeitos, enquanto os negativos acontecem muito rapidamente — é muito mais fácil e muito mais rápido destruir que construir. (Durante a guerra libanesa, a casa de meus pais em Amioun e a casa de meu avô em uma vila próxima foram destruídas em poucas horas, dinamitadas por inimigos de meu avô que controlavam a área. Foi necessário 7 mil vezes mais tempo — dois anos — para reconstruí-las. Essa assimetria em escalas temporais explica a dificuldade em se reverter o tempo.)"
+      "text": "Observe que tais eventos não precisam ser surpresas instantâneas. Algumas das rupturas históricas que cito no Capítulo 1 duraram algumas décadas, como, por exemplo, o computador, que teve efeitos importantes na sociedade sem que sua invasão em nossas vidas fosse perceptível no dia a dia. Alguns Cisnes Negros podem vir do acúmulo lento de mudanças incrementais na mesma direção, como com livros que vendem grandes quantidades ao longo de anos, nunca despontando nas listagens de mais vendidos, ou de tecnologias que entram em nossas vidas de maneira lenta e eficaz. Da mesma forma, o aumento do valor das ações da Nasdaq no final da década de 1990 levou alguns anos para acontecer — mas pareceria mais acentuado se fosse inserido em uma linha histórica mais longa. As coisas deveriam ser vistas em uma escala de tempo relativa, e não absoluta: terremotos duram minutos, o 11 de Setembro durou horas, mas mudanças históricas e implementações tecnológicas são Cisnes Negros que podem durar décadas. De modo geral, Cisnes Negros positivos levam tempo para apresentar seus efeitos, enquanto os negativos acontecem muito rapidamente — é muito mais fácil e muito mais rápido destruir que construir. (Durante a guerra libanesa, a casa de meus pais em Amioun e a casa de meu avô em uma vila próxima foram destruídas em poucas horas, dinamitadas por inimigos de meu avô que controlavam a área. Foi necessário 7 mil vezes mais tempo — dois anos — para reconstruí-las. Essa assimetria em escalas temporais explica a dificuldade em se reverter o tempo.)",
+      "spans": [
+        {
+          "start": 52,
+          "end": 64,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -129,11 +242,25 @@
     },
     {
       "type": "paragraph",
-      "text": "As pessoas imaginam que nós, céticos e empiristas, somos morosos, paranoicos e torturados em nossas vidas privadas, o que pode ser o oposto exato do que é relatado pela história (e por minha experiência pessoal). Como muitos dos céticos com quem convivo, Hume era um bon vivant jovial, ansioso por fama literária, por frequentar salões e por conversas agradáveis. Sua vida não foi isenta de anedotas. Certa vez, caiu em um pântano próximo à casa que estava construindo em Edimburgo. Devido à reputação de ateu entre os locais, uma mulher recusou-se a ajudá-lo a sair do pântano até que recitasse o pai-nosso e o credo apostólico, o que, sendo de natureza prática, ele fez — mas não antes de discutir com ela se os cristãos seriam ou não obrigados a ajudar os inimigos. Hume era pouco atraente. “Ele ostentava aquele olhar preocupado do acadêmico pensativo que muito comumente transmite uma impressão de imbecilidade para quem não tem discernimento”, escreveu um biógrafo."
+      "text": "As pessoas imaginam que nós, céticos e empiristas, somos morosos, paranoicos e torturados em nossas vidas privadas, o que pode ser o oposto exato do que é relatado pela história (e por minha experiência pessoal). Como muitos dos céticos com quem convivo, Hume era um bon vivant jovial, ansioso por fama literária, por frequentar salões e por conversas agradáveis. Sua vida não foi isenta de anedotas. Certa vez, caiu em um pântano próximo à casa que estava construindo em Edimburgo. Devido à reputação de ateu entre os locais, uma mulher recusou-se a ajudá-lo a sair do pântano até que recitasse o pai-nosso e o credo apostólico, o que, sendo de natureza prática, ele fez — mas não antes de discutir com ela se os cristãos seriam ou não obrigados a ajudar os inimigos. Hume era pouco atraente. “Ele ostentava aquele olhar preocupado do acadêmico pensativo que muito comumente transmite uma impressão de imbecilidade para quem não tem discernimento”, escreveu um biógrafo.",
+      "spans": [
+        {
+          "start": 267,
+          "end": 277,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Estranhamente, em seu tempo, Hume não era principalmente conhecido pelos trabalhos que geraram sua reputação atual — tornou-se rico e famoso escrevendo uma história da Inglaterra que foi um sucesso de vendas. Ironicamente, quando Hume estava vivo, seus trabalhos filosóficos, aos quais hoje ligamos sua fama, “saíram natimortos da gráfica”, enquanto as obras pelas quais era famoso em seu tempo são agora mais difíceis de se encontrar. Hume escrevia com tal clareza que envergonha quase todos os pensadores atuais, e certamente também todo o currículo alemão de pós-graduação. Diferentemente de Kant, Fichte, Schopenhauer e Hegel, Hume é o tipo de pensador que, às vezes, é lido pela pessoa que cita sua obra."
+      "text": "Estranhamente, em seu tempo, Hume não era principalmente conhecido pelos trabalhos que geraram sua reputação atual — tornou-se rico e famoso escrevendo uma história da Inglaterra que foi um sucesso de vendas. Ironicamente, quando Hume estava vivo, seus trabalhos filosóficos, aos quais hoje ligamos sua fama, “saíram natimortos da gráfica”, enquanto as obras pelas quais era famoso em seu tempo são agora mais difíceis de se encontrar. Hume escrevia com tal clareza que envergonha quase todos os pensadores atuais, e certamente também todo o currículo alemão de pós-graduação. Diferentemente de Kant, Fichte, Schopenhauer e Hegel, Hume é o tipo de pensador que, às vezes, é lido pela pessoa que cita sua obra.",
+      "spans": [
+        {
+          "start": 662,
+          "end": 671,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -145,7 +272,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Escritor violentamente antiacadêmico e ativista antidogma, Sextus Empiricus atuou cerca de um milênio e meio antes de Hume e formulou o problema do peru com grande precisão. Sabemos muito pouco sobre ele; não sabemos se era filósofo ou mais um copista de textos filosóficos de autores que hoje, para nós, são obscuros. Presumimos que tenha vivido em Alexandria, no segundo século de nossa era. Pertenceu a uma escola de medicina chamada “empírica”, já que os praticantes duvidavam de teorias e da causalidade, e confiavam em experiências passadas como orientações nos tratamentos, mas sem depositar confiança demais nelas. Além disso, não confiavam que a anatomia revelasse funções tão obviamente. Diz-se que o proponente mais famoso da escola empírica, Menodoto de Nicomédia, que fundiu empirismo e ceticismo filosófico, manteve a medicina uma forma de arte, não uma “ciência”, e isolou a prática dos problemas da ciência dogmática. A prática da medicina explica a adição de empiricus (“o empírico”) ao nome de Sextus."
+      "text": "Escritor violentamente antiacadêmico e ativista antidogma, Sextus Empiricus atuou cerca de um milênio e meio antes de Hume e formulou o problema do peru com grande precisão. Sabemos muito pouco sobre ele; não sabemos se era filósofo ou mais um copista de textos filosóficos de autores que hoje, para nós, são obscuros. Presumimos que tenha vivido em Alexandria, no segundo século de nossa era. Pertenceu a uma escola de medicina chamada “empírica”, já que os praticantes duvidavam de teorias e da causalidade, e confiavam em experiências passadas como orientações nos tratamentos, mas sem depositar confiança demais nelas. Além disso, não confiavam que a anatomia revelasse funções tão obviamente. Diz-se que o proponente mais famoso da escola empírica, Menodoto de Nicomédia, que fundiu empirismo e ceticismo filosófico, manteve a medicina uma forma de arte, não uma “ciência”, e isolou a prática dos problemas da ciência dogmática. A prática da medicina explica a adição de empiricus (“o empírico”) ao nome de Sextus.",
+      "spans": [
+        {
+          "start": 976,
+          "end": 985,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -153,7 +287,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Entre as obras remanescentes de Sextus está uma diatribe com o belo título Adversos Mathematicos, ocasionalmente traduzido como Contra os professores. Boa parte dela poderia ter sido escrita na última quarta-feira!"
+      "text": "Entre as obras remanescentes de Sextus está uma diatribe com o belo título Adversos Mathematicos, ocasionalmente traduzido como Contra os professores. Boa parte dela poderia ter sido escrita na última quarta-feira!",
+      "spans": [
+        {
+          "start": 75,
+          "end": 96,
+          "mark": "italic"
+        },
+        {
+          "start": 128,
+          "end": 149,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -169,7 +315,29 @@
     },
     {
       "type": "paragraph",
-      "text": "O terceiro maior pensador que lidou com o problema foi Al-Ghazali, cético arabófono do século XI, conhecido em latim como Algazel. O nome dado por ele para uma classe de acadêmicos dogmáticos era ghabi — literalmente, “os imbecis” —, uma forma árabe que é mais engraçada do que “idiota” e mais expressiva do que “obscurantista”. Algazel escreveu seu próprio Contra os professores, uma diatribe chamada Tahafut al falasifa, que traduzo como “A incompetência da filosofia”. Ela era direcionada à escola falasifah — o establishment intelectual árabe era o herdeiro direto da filosofia clássica da academia, e eles conseguiram reconciliá-la com o islã por meio da argumentação racional."
+      "text": "O terceiro maior pensador que lidou com o problema foi Al-Ghazali, cético arabófono do século XI, conhecido em latim como Algazel. O nome dado por ele para uma classe de acadêmicos dogmáticos era ghabi — literalmente, “os imbecis” —, uma forma árabe que é mais engraçada do que “idiota” e mais expressiva do que “obscurantista”. Algazel escreveu seu próprio Contra os professores, uma diatribe chamada Tahafut al falasifa, que traduzo como “A incompetência da filosofia”. Ela era direcionada à escola falasifah — o establishment intelectual árabe era o herdeiro direto da filosofia clássica da academia, e eles conseguiram reconciliá-la com o islã por meio da argumentação racional.",
+      "spans": [
+        {
+          "start": 196,
+          "end": 201,
+          "mark": "italic"
+        },
+        {
+          "start": 358,
+          "end": 379,
+          "mark": "italic"
+        },
+        {
+          "start": 402,
+          "end": 421,
+          "mark": "italic"
+        },
+        {
+          "start": 501,
+          "end": 510,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -181,11 +349,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Enquanto os céticos antigos defendiam a ignorância aprendida como o primeiro passo em indagações honestas em direção da verdade, os céticos medievais que vieram depois, tanto muçulmanos quanto cristãos, usaram o ceticismo como uma ferramenta para evitar a aceitação do que chamamos hoje de ciência. Crença na importância do problema do Cisne Negro, preocupações sobre indução e o ceticismo podem fazer com que alguns argumentos religiosos fiquem mais atraentes, se bem que de forma simplificada, anticlerical e teísta. Essa ideia de se confiar na fé, e não na razão, era conhecida como fideísmo. Assim, existe uma tradição de céticos do Cisne Negro que encontram refúgio na religião, representados principalmente por Pierre Bayle, francófono protestante erudito, filósofo e teólogo, que, exilado na Holanda, construiu uma extensa arquitetura filosófica relacionada aos céticos pirrônicos. Os textos de Bayle exerceram influência considerável sobre Hume, apresentando-o ao ceticismo antigo — a ponto de Hume abraçar ideias de Bayle em grande escala. O Dictionaire historique et critique de Bayle foi a obra acadêmica mais lida do século XVIII, mas, como muitos dos meus heróis franceses (como Frédéric Bastiat), Bayle não parece ser parte do currículo francês e é quase impossível de ser encontrado em sua língua original, o francês. O mesmo acontece com Nicolas de Autrecourt, seguidor de Algazel do século XIV."
+      "text": "Enquanto os céticos antigos defendiam a ignorância aprendida como o primeiro passo em indagações honestas em direção da verdade, os céticos medievais que vieram depois, tanto muçulmanos quanto cristãos, usaram o ceticismo como uma ferramenta para evitar a aceitação do que chamamos hoje de ciência. Crença na importância do problema do Cisne Negro, preocupações sobre indução e o ceticismo podem fazer com que alguns argumentos religiosos fiquem mais atraentes, se bem que de forma simplificada, anticlerical e teísta. Essa ideia de se confiar na fé, e não na razão, era conhecida como fideísmo. Assim, existe uma tradição de céticos do Cisne Negro que encontram refúgio na religião, representados principalmente por Pierre Bayle, francófono protestante erudito, filósofo e teólogo, que, exilado na Holanda, construiu uma extensa arquitetura filosófica relacionada aos céticos pirrônicos. Os textos de Bayle exerceram influência considerável sobre Hume, apresentando-o ao ceticismo antigo — a ponto de Hume abraçar ideias de Bayle em grande escala. O Dictionaire historique et critique de Bayle foi a obra acadêmica mais lida do século XVIII, mas, como muitos dos meus heróis franceses (como Frédéric Bastiat), Bayle não parece ser parte do currículo francês e é quase impossível de ser encontrado em sua língua original, o francês. O mesmo acontece com Nicolas de Autrecourt, seguidor de Algazel do século XIV.",
+      "spans": [
+        {
+          "start": 1051,
+          "end": 1085,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Na verdade, não é um fato muito conhecido que a exposição mais completa das ideias do ceticismo, até recentemente, permaneça sendo a obra de um bispo católico poderoso que foi um membro augusto da Academia Francesa. Pierre-Daniel Huet escreveu seu Tratado filosófico sobre as fraquezas da mente humana em 1690, um livro notável que critica dogmas e questiona a percepção humana. Huet apresenta argumentos bastante poderosos contra a causalidade — declara, por exemplo, que qualquer evento pode ter uma infinidade de causas possíveis."
+      "text": "Na verdade, não é um fato muito conhecido que a exposição mais completa das ideias do ceticismo, até recentemente, permaneça sendo a obra de um bispo católico poderoso que foi um membro augusto da Academia Francesa. Pierre-Daniel Huet escreveu seu Tratado filosófico sobre as fraquezas da mente humana em 1690, um livro notável que critica dogmas e questiona a percepção humana. Huet apresenta argumentos bastante poderosos contra a causalidade — declara, por exemplo, que qualquer evento pode ter uma infinidade de causas possíveis.",
+      "spans": [
+        {
+          "start": 248,
+          "end": 301,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -205,7 +387,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Muitas pessoas de nível médio perguntaram-me ao longo dos anos: “Como você, Taleb, atravessa a rua, considerando sua consciência extrema dos riscos?”, ou fizeram a declaração mais tola: “Você está pedindo que não corramos riscos.” É claro que não estou defendendo a fobia total de riscos (veremos que favoreço um tipo agressivo de exposição a riscos): tudo que mostrarei é como evitar atravessar a rua de olhos vendados."
+      "text": "Muitas pessoas de nível médio perguntaram-me ao longo dos anos: “Como você, Taleb, atravessa a rua, considerando sua consciência extrema dos riscos?”, ou fizeram a declaração mais tola: “Você está pedindo que não corramos riscos.” É claro que não estou defendendo a fobia total de riscos (veremos que favoreço um tipo agressivo de exposição a riscos): tudo que mostrarei é como evitar atravessar a rua de olhos vendados.",
+      "spans": [
+        {
+          "start": 209,
+          "end": 212,
+          "mark": "italic"
+        },
+        {
+          "start": 402,
+          "end": 419,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -232,48 +426,84 @@
       "text": "Agora, existem outros temas que surgem de nossa cegueira em relação ao Cisne Negro:"
     },
     {
-      "type": "paragraph",
+      "type": "list-item",
       "text": "a. Nós nos concentramos em segmentos pré-selecionados do visto e generalizamos a partir deles para o não visto: o erro da confirmação."
     },
     {
-      "type": "paragraph",
+      "type": "list-item",
       "text": "b. Nós nos enganamos com histórias que saciam nossa sede platônica por padrões distintos: a falácia narrativa."
     },
     {
-      "type": "paragraph",
+      "type": "list-item",
       "text": "c. Nós nos comportamos como se o Cisne Negro não existisse: a natureza humana não é programada para Cisnes Negros."
     },
     {
-      "type": "paragraph",
+      "type": "list-item",
       "text": "d. O que vemos não é necessariamente tudo que está lá. A história oculta os Cisnes Negros de nós e transmite-nos uma ideia errônea acerca das probabilidades de tais eventos: essa é a distorção da evidência silenciosa."
     },
     {
-      "type": "paragraph",
+      "type": "list-item",
       "text": "e. Nós “entramos em túneis”: ou seja, concentramo-nos em poucas fontes bem definidas de incerteza, em uma lista específica demais de Cisnes Negros (à custa dos outros que não nos ocorrem facilmente)."
     },
     {
       "type": "paragraph",
-      "text": "Discutirei cada um dos pontos nos cinco capítulos seguintes. Então, na conclusão da Parte Um, mostrarei como, na prática, são o mesmo tópico."
+      "text": "Discutirei cada um dos pontos nos cinco capítulos seguintes. Então, na conclusão da Parte Um, mostrarei como, na prática, são o mesmo tópico.",
+      "spans": [
+        {
+          "start": 128,
+          "end": 133,
+          "mark": "italic"
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "ast1b",
+      "marker": "1",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Estou seguro porque nunca uso gravatas (exceto em funerais)."
+        }
+      ]
     },
     {
-      "type": "heading",
-      "text": "Notas do capítulo"
+      "id": "ast2b",
+      "marker": "2",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Como o exemplo original de Russell usava uma galinha, essa é a adaptação norte-americana expandida."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "* Estou seguro porque nunca uso gravatas (exceto em funerais)."
+      "id": "ast3b",
+      "marker": "3",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Declarações como essa do capitão Smith são tão comuns que nem têm graça. Em setembro de 2006, um fundo chamado Amaranth, ironicamente batizado com o nome de uma flor que “nunca morre”, teve que encerrar as atividades depois de perder quase 7 bilhões de dólares em poucos dias, a perda mais impressionante da história do mercado de ações (outra ironia: eu compartilhava o escritório com os operadores). Alguns dias antes do evento, a companhia fez uma declaração dizendo que os investidores não deveriam ficar preocupados porque tinham 12 gerenciadores de riscos — pessoas que usam modelos do passado para produzir medidas de risco para as chances de tal evento. Mesmo que tivessem 112 gerenciadores de riscos, não haveria qualquer diferença significativa; ainda teriam quebrado. Claramente, não é possível produzir mais informação do que o passado pode oferecer; se você comprar cem cópias do The New York Times, não estou muito certo de que isso o ajudaria a obter conhecimento incremental do futuro. Nós simplesmente não sabemos quanta informação existe no passado.",
+          "spans": [
+            {
+              "start": 893,
+              "end": 911,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "** Como o exemplo original de Russell usava uma galinha, essa é a adaptação norte-americana expandida."
-    },
-    {
-      "type": "paragraph",
-      "text": "*** Declarações como essa do capitão Smith são tão comuns que nem têm graça. Em setembro de 2006, um fundo chamado Amaranth, ironicamente batizado com o nome de uma flor que “nunca morre”, teve que encerrar as atividades depois de perder quase 7 bilhões de dólares em poucos dias, a perda mais impressionante da história do mercado de ações (outra ironia: eu compartilhava o escritório com os operadores). Alguns dias antes do evento, a companhia fez uma declaração dizendo que os investidores não deveriam ficar preocupados porque tinham 12 gerenciadores de riscos — pessoas que usam modelos do passado para produzir medidas de risco para as chances de tal evento. Mesmo que tivessem 112 gerenciadores de riscos, não haveria qualquer diferença significativa; ainda teriam quebrado. Claramente, não é possível produzir mais informação do que o passado pode oferecer; se você comprar cem cópias do The New York Times, não estou muito certo de que isso o ajudaria a obter conhecimento incremental do futuro. Nós simplesmente não sabemos quanta informação existe no passado."
-    },
-    {
-      "type": "paragraph",
-      "text": "**** A principal tragédia do evento de alto impacto e baixa probabilidade vem do desencontro entre o tempo necessário para compensar alguém e o tempo que uma pessoa precisa para sentir-se confortável com não estar fazendo uma aposta contra o evento raro. As pessoas têm um incentivo para apostar contra ele, ou para jogar com o sistema, já que podem receber um bônus refletindo seu desempenho anual, quando na verdade tudo que estão fazendo é produzir lucros ilusórios que perderão algum dia. Na verdade, a tragédia do capitalismo é que, já que a qualidade dos retornos não é observável a partir de dados passados, proprietários de companhias, especificamente acionistas, podem ser enganados pelos gerentes que apresentam retornos e lucratividade cosmética mas que, na verdade, estão correndo riscos ocultos."
+      "id": "ast4b",
+      "marker": "4",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "A principal tragédia do evento de alto impacto e baixa probabilidade vem do desencontro entre o tempo necessário para compensar alguém e o tempo que uma pessoa precisa para sentir-se confortável com não estar fazendo uma aposta contra o evento raro. As pessoas têm um incentivo para apostar contra ele, ou para jogar com o sistema, já que podem receber um bônus refletindo seu desempenho anual, quando na verdade tudo que estão fazendo é produzir lucros ilusórios que perderão algum dia. Na verdade, a tragédia do capitalismo é que, já que a qualidade dos retornos não é observável a partir de dados passados, proprietários de companhias, especificamente acionistas, podem ser enganados pelos gerentes que apresentam retornos e lucratividade cosmética mas que, na verdade, estão correndo riscos ocultos."
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,5 @@
 importScripts('js/background-downloads-sw.js');
-const SHELL_CACHE = 'leitura-shell-v6';
+const SHELL_CACHE = 'leitura-shell-v7';
 const MEDIA_CACHE = 'folio-media-v1';
 const DATA_CACHE = 'leitura-data-v2';
 const ROOT = new URL(self.registration.scope);
@@ -127,7 +127,7 @@ self.addEventListener('fetch', event => {
   }
   if (request.method !== 'GET') return;
 
-  if (path.startsWith('data/') || path.startsWith('chapters/') || path.startsWith('assets/covers/')) {
+  if (path.startsWith('data/') || path.startsWith('chapters/') || path.startsWith('assets/covers/') || path.startsWith('assets/visuals/')) {
     event.respondWith(networkFirstWithTimeout(request, DATA_CACHE, 6000));
     return;
   }

@@ -29,8 +29,8 @@
           "title": "Sobre a plumagem dos pássaros",
           "status": "skipped",
           "textUrl": "./chapters/cisne-negro/text/prologo.json",
-          "wordCount": 4962,
-          "readingMinutes": 23
+          "wordCount": 4665,
+          "readingMinutes": 21
         },
         {
           "number": 1,
@@ -49,9 +49,10 @@
             "Ceticismo empírico"
           ],
           "textUrl": "./chapters/cisne-negro/text/cap-01.json",
-          "wordCount": 8226,
-          "readingMinutes": 37,
-          "cardsUrl": "./chapters/cisne-negro/cards/cap-01.json"
+          "wordCount": 7744,
+          "readingMinutes": 35,
+          "cardsUrl": "./chapters/cisne-negro/cards/cap-01.json",
+          "annotationsUrl": "./chapters/cisne-negro/annotations/cap-01.json"
         },
         {
           "number": 2,
@@ -60,7 +61,7 @@
           "title": "O Cisne Negro de Yevgenia",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-02.json",
-          "wordCount": 897,
+          "wordCount": 872,
           "readingMinutes": 4
         },
         {
@@ -70,7 +71,7 @@
           "title": "O especulador e a prostituta",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-03.json",
-          "wordCount": 4702,
+          "wordCount": 4617,
           "readingMinutes": 21
         },
         {
@@ -80,8 +81,8 @@
           "title": "Mil e um dias, ou como não ser um trouxa",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-04.json",
-          "wordCount": 4894,
-          "readingMinutes": 22
+          "wordCount": 4539,
+          "readingMinutes": 21
         },
         {
           "number": 5,
@@ -90,8 +91,8 @@
           "title": "Confirmação coisa nenhuma!",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-05.json",
-          "wordCount": 4632,
-          "readingMinutes": 21
+          "wordCount": 4307,
+          "readingMinutes": 20
         },
         {
           "number": 6,
@@ -100,7 +101,7 @@
           "title": "A falácia narrativa",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-06.json",
-          "wordCount": 9302,
+          "wordCount": 9165,
           "readingMinutes": 42
         },
         {
@@ -110,7 +111,7 @@
           "title": "Vivendo na antecâmara da esperança",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-07.json",
-          "wordCount": 5963,
+          "wordCount": 5929,
           "readingMinutes": 27
         },
         {
@@ -120,8 +121,8 @@
           "title": "A sorte infalível de Giacomo Casanova: O problema da evidência silenciosa",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-08.json",
-          "wordCount": 8588,
-          "readingMinutes": 39
+          "wordCount": 8422,
+          "readingMinutes": 38
         },
         {
           "number": 9,
@@ -130,8 +131,8 @@
           "title": "A falácia lúdica ou a incerteza do nerd",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-09.json",
-          "wordCount": 5082,
-          "readingMinutes": 23
+          "wordCount": 4794,
+          "readingMinutes": 22
         },
         {
           "number": 10,
@@ -140,8 +141,8 @@
           "title": "O escândalo da predição",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-10.json",
-          "wordCount": 11854,
-          "readingMinutes": 54
+          "wordCount": 11588,
+          "readingMinutes": 53
         },
         {
           "number": 11,
@@ -150,8 +151,8 @@
           "title": "Como procurar titica de passarinho",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-11.json",
-          "wordCount": 9748,
-          "readingMinutes": 44
+          "wordCount": 9272,
+          "readingMinutes": 42
         },
         {
           "number": 12,
@@ -160,8 +161,8 @@
           "title": "Epistemocracia, um sonho",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-12.json",
-          "wordCount": 4045,
-          "readingMinutes": 18
+          "wordCount": 3834,
+          "readingMinutes": 17
         },
         {
           "number": 13,
@@ -170,8 +171,8 @@
           "title": "Apelles, o pintor, ou o que você faz se não souber prever?",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-13.json",
-          "wordCount": 4345,
-          "readingMinutes": 20
+          "wordCount": 3933,
+          "readingMinutes": 18
         },
         {
           "number": 14,
@@ -180,8 +181,8 @@
           "title": "Do Mediocristão ao Extremistão, e de volta ao Mediocristão",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-14.json",
-          "wordCount": 5540,
-          "readingMinutes": 25
+          "wordCount": 5183,
+          "readingMinutes": 24
         },
         {
           "number": 15,
@@ -190,8 +191,8 @@
           "title": "A curva na forma de sino, a grande fraude intelectual",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-15.json",
-          "wordCount": 9230,
-          "readingMinutes": 42
+          "wordCount": 8721,
+          "readingMinutes": 40
         },
         {
           "number": 16,
@@ -200,7 +201,7 @@
           "title": "A estética da aleatoriedade",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-16.json",
-          "wordCount": 7560,
+          "wordCount": 7470,
           "readingMinutes": 34
         },
         {
@@ -210,8 +211,8 @@
           "title": "Os loucos de Locke, ou curvas na forma de sino nos lugares errados",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-17.json",
-          "wordCount": 4520,
-          "readingMinutes": 21
+          "wordCount": 4144,
+          "readingMinutes": 19
         },
         {
           "number": 18,
@@ -220,7 +221,7 @@
           "title": "A incerteza do impostor",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-18.json",
-          "wordCount": 2367,
+          "wordCount": 2350,
           "readingMinutes": 11
         },
         {
@@ -230,7 +231,7 @@
           "title": "Meio a meio, ou como ficar quite com o Cisne Negro",
           "status": "pending",
           "textUrl": "./chapters/cisne-negro/text/cap-19.json",
-          "wordCount": 1179,
+          "wordCount": 1166,
           "readingMinutes": 5
         },
         {

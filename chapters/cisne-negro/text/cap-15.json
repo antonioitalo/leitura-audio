@@ -4,11 +4,19 @@
   "number": 15,
   "title": "A curva na forma de sino, a grande fraude intelectual",
   "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
-  "wordCount": 9230,
-  "readingMinutes": 42,
+  "wordCount": 8721,
+  "readingMinutes": 40,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "Não vale um pastis",
+        "O erro de Quételet",
+        "O homem médio é um monstro",
+        "Vamos deificá-la",
+        "Sim ou não",
+        "Um experimento não tão literário"
+      ],
       "text": "Não vale um pastis — O erro de Quételet — O homem médio é um monstro — Vamos deificá-la — Sim ou não — Um experimento não tão literário"
     },
     {
@@ -33,7 +41,19 @@
     },
     {
       "type": "paragraph",
-      "text": "A ironia marcante aqui é que o último objeto que pode ser relacionado à moeda alemã trata-se precisamente dessa curva: o reichsmark (nome anterior da moeda) passou da cotação de quatro por dólar para quatro trilhões por dólar no espaço de poucos anos durante a década de 1920, resultado que nos diz que a curva na forma de sino não tem sentido como descrição da aleatoriedade em flutuações monetárias. Para que se rejeite a curva na forma de sino, basta que tal movimento ocorra somente uma única vez — apenas considere as consequências. Contudo, ali estava a curva na forma de sino, e ao lado dela Herr Professor Doktor Gauss, pouco gracioso, um pouco austero, certamente alguém com quem eu não gostaria de passar o tempo ociosamente em um terraço, bebendo pastis e travando uma conversa sem assunto."
+      "text": "A ironia marcante aqui é que o último objeto que pode ser relacionado à moeda alemã trata-se precisamente dessa curva: o reichsmark (nome anterior da moeda) passou da cotação de quatro por dólar para quatro trilhões por dólar no espaço de poucos anos durante a década de 1920, resultado que nos diz que a curva na forma de sino não tem sentido como descrição da aleatoriedade em flutuações monetárias. Para que se rejeite a curva na forma de sino, basta que tal movimento ocorra somente uma única vez — apenas considere as consequências. Contudo, ali estava a curva na forma de sino, e ao lado dela Herr Professor Doktor Gauss, pouco gracioso, um pouco austero, certamente alguém com quem eu não gostaria de passar o tempo ociosamente em um terraço, bebendo pastis e travando uma conversa sem assunto.",
+      "spans": [
+        {
+          "start": 121,
+          "end": 131,
+          "mark": "italic"
+        },
+        {
+          "start": 200,
+          "end": 215,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -45,7 +65,21 @@
     },
     {
       "type": "paragraph",
-      "text": "O ponto principal da curva na forma de sino gaussiana, como já disse, é que a maioria das observações flutuam em torno do medíocre, o médio; a probabilidade de um desvio declinam cada vez mais rápido (exponencialmente) à medida que nos afastamos da média. Se você precisa ter uma única peça de informação, aqui está ela: o aumento dramático na velocidade do declínio das probabilidades à medida que nos afastamos do centro, ou da média. Veja a lista abaixo para uma demonstração disso. Estou usando o exemplo de uma quantidade gaussiana, como a altura, e simplificando-a para torná-la um pouco mais ilustrativa. Presuma que a altura média (entre homens e mulheres) seja de 1,67 m, ou de cinco pés e sete polegadas. Considere o que chamo aqui de unidade de desvio como sendo 10 centímetros. Observemos incrementos acima de 1,67 m e consideremos as probabilidades de alguém ter tal altura.**"
+      "text": "O ponto principal da curva na forma de sino gaussiana, como já disse, é que a maioria das observações flutuam em torno do medíocre, o médio; a probabilidade de um desvio declinam cada vez mais rápido (exponencialmente) à medida que nos afastamos da média. Se você precisa ter uma única peça de informação, aqui está ela: o aumento dramático na velocidade do declínio das probabilidades à medida que nos afastamos do centro, ou da média. Veja a lista abaixo para uma demonstração disso. Estou usando o exemplo de uma quantidade gaussiana, como a altura, e simplificando-a para torná-la um pouco mais ilustrativa. Presuma que a altura média (entre homens e mulheres) seja de 1,67 m, ou de cinco pés e sete polegadas. Considere o que chamo aqui de unidade de desvio como sendo 10 centímetros. Observemos incrementos acima de 1,67 m e consideremos as probabilidades de alguém ter tal altura.",
+      "spans": [
+        {
+          "start": 745,
+          "end": 762,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 887,
+          "id": "ast2b",
+          "marker": "1"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -101,11 +135,25 @@
     },
     {
       "type": "paragraph",
-      "text": "O ponto dessa lista é ilustrar a aceleração. Observe a diferença nas probabilidades entre 60 e 70 centímetros mais alto do que a média: devido a um aumento de apenas 10 centímetros, passamos de uma pessoa em 1 bilhão para uma em 780 bilhões! Quanto ao salto entre 70 e 80 centímetros: dez centímetros a mais acima da média e passamos de 1 em 780 bilhões para 1 em 1,6 milhão de bilhões!***"
+      "text": "O ponto dessa lista é ilustrar a aceleração. Observe a diferença nas probabilidades entre 60 e 70 centímetros mais alto do que a média: devido a um aumento de apenas 10 centímetros, passamos de uma pessoa em 1 bilhão para uma em 780 bilhões! Quanto ao salto entre 70 e 80 centímetros: dez centímetros a mais acima da média e passamos de 1 em 780 bilhões para 1 em 1,6 milhão de bilhões!",
+      "fnRefs": [
+        {
+          "offset": 386,
+          "id": "ast3b",
+          "marker": "2"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O declínio acentuado nas chances de se encontrar algo é o que permite que se ignorem os outliers. Somente uma curva pode apresentar tal declínio — a curva na forma de sino (e suas irmãs não escaláveis)."
+      "text": "O declínio acentuado nas chances de se encontrar algo é o que permite que se ignorem os outliers. Somente uma curva pode apresentar tal declínio — a curva na forma de sino (e suas irmãs não escaláveis).",
+      "spans": [
+        {
+          "start": 88,
+          "end": 96,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -113,7 +161,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Em comparação, observe a probabilidade de se ser rico na Europa. Presuma que lá a riqueza seja escalável, isto é, mandelbrotiana. (Essa não é uma descrição precisa da riqueza na Europa; ela está simplificada para enfatizar a lógica da distribuição escalável.)****"
+      "text": "Em comparação, observe a probabilidade de se ser rico na Europa. Presuma que lá a riqueza seja escalável, isto é, mandelbrotiana. (Essa não é uma descrição precisa da riqueza na Europa; ela está simplificada para enfatizar a lógica da distribuição escalável.)",
+      "fnRefs": [
+        {
+          "offset": 259,
+          "id": "ast4b",
+          "marker": "3"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -149,7 +204,14 @@
     },
     {
       "type": "paragraph",
-      "text": "A velocidade da diminuição permanece constante aqui (ou não declina)! Quando se dobra a quantidade de dinheiro, divide-se a incidência por um fator de quatro, independentemente do nível, esteja você em 8 milhões ou em 16 milhões. Resumidamente, isso ilustra a diferença entre o Mediocristão e o Extremistão."
+      "text": "A velocidade da diminuição permanece constante aqui (ou não declina)! Quando se dobra a quantidade de dinheiro, divide-se a incidência por um fator de quatro, independentemente do nível, esteja você em 8 milhões ou em 16 milhões. Resumidamente, isso ilustra a diferença entre o Mediocristão e o Extremistão.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 69,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -225,7 +287,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Maior do que 16 milhões de euros: 1 em... nenhum de meus computadores é capaz de lidar com o cálculo."
+      "text": "Maior do que 16 milhões de euros: 1 em... nenhum de meus computadores é capaz de lidar com o cálculo.",
+      "spans": [
+        {
+          "start": 42,
+          "end": 101,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -241,7 +310,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Lembre-se disso: as variações das curvas na forma de sino gaussianas enfrentam um vento contrário que faz com que as probabilidades caiam cada vez mais rápido à medida que você se afasta da média, enquanto variações “escaláveis”, ou mandelbrotianas, não têm tal restrição. É basicamente isso que você precisa saber.*****"
+      "text": "Lembre-se disso: as variações das curvas na forma de sino gaussianas enfrentam um vento contrário que faz com que as probabilidades caiam cada vez mais rápido à medida que você se afasta da média, enquanto variações “escaláveis”, ou mandelbrotianas, não têm tal restrição. É basicamente isso que você precisa saber.",
+      "fnRefs": [
+        {
+          "offset": 315,
+          "id": "ast5b",
+          "marker": "4"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -249,7 +325,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Observemos mais atentamente a natureza da desigualdade. No esquema gaussiano, a desigualdade diminui à medida que os desvios aumentam — o que é causado pelo aumento da taxa de diminuição. O mesmo não ocorre com o escalável: a desigualdade sempre permanece igual. A desigualdade entre os super-ricos é a mesma desigualdade entre os simplesmente ricos — sua velocidade não diminui.******"
+      "text": "Observemos mais atentamente a natureza da desigualdade. No esquema gaussiano, a desigualdade diminui à medida que os desvios aumentam — o que é causado pelo aumento da taxa de diminuição. O mesmo não ocorre com o escalável: a desigualdade sempre permanece igual. A desigualdade entre os super-ricos é a mesma desigualdade entre os simplesmente ricos — sua velocidade não diminui.",
+      "fnRefs": [
+        {
+          "offset": 379,
+          "id": "ast6b",
+          "marker": "5"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -257,7 +340,14 @@
     },
     {
       "type": "paragraph",
-      "text": "A situação é ainda mais desigual com vendas de livros. Se eu dissesse a você que dois escritores venderam um total de 1 milhão de cópias de seus livros, a combinação mais provável é de 993 mil cópias vendidas por um e 7 mil para o outro. Isso é muito mais provável do que cada livro vender 500 mil cópias. Para qualquer total grande, a divisão será cada vez mais assimétrica."
+      "text": "A situação é ainda mais desigual com vendas de livros. Se eu dissesse a você que dois escritores venderam um total de 1 milhão de cópias de seus livros, a combinação mais provável é de 993 mil cópias vendidas por um e 7 mil para o outro. Isso é muito mais provável do que cada livro vender 500 mil cópias. Para qualquer total grande, a divisão será cada vez mais assimétrica.",
+      "spans": [
+        {
+          "start": 306,
+          "end": 375,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -281,7 +371,19 @@
     },
     {
       "type": "paragraph",
-      "text": "Repare aqui que não é tudo incerteza. Em algumas situações, pode haver uma concentração, do tipo 80/20, com propriedades muito previsíveis e tratáveis, o que possibilita uma tomada clara de decisão, especialmente porque se pode identificar de antemão onde estão os 20 por cento significativos. Essas situações são muito fáceis de se controlar. Por exemplo, Malcolm Gladwell escreveu em um artigo no The New Yorker que a maior parte dos casos de abusos contra prisioneiros é atribuível a um número muito pequeno de guardas perversos. Remova esses guardas e a taxa de abuso contra prisioneiros cairá dramaticamente. (No ramo editorial, por outro lado, não se sabe de antemão qual livro será um sucesso de vendas. O mesmo acontece com as guerras, pois não se sabe de antemão qual conflito matará parte dos residentes do planeta.)"
+      "text": "Repare aqui que não é tudo incerteza. Em algumas situações, pode haver uma concentração, do tipo 80/20, com propriedades muito previsíveis e tratáveis, o que possibilita uma tomada clara de decisão, especialmente porque se pode identificar de antemão onde estão os 20 por cento significativos. Essas situações são muito fáceis de se controlar. Por exemplo, Malcolm Gladwell escreveu em um artigo no The New Yorker que a maior parte dos casos de abusos contra prisioneiros é atribuível a um número muito pequeno de guardas perversos. Remova esses guardas e a taxa de abuso contra prisioneiros cairá dramaticamente. (No ramo editorial, por outro lado, não se sabe de antemão qual livro será um sucesso de vendas. O mesmo acontece com as guerras, pois não se sabe de antemão qual conflito matará parte dos residentes do planeta.)",
+      "spans": [
+        {
+          "start": 240,
+          "end": 250,
+          "mark": "italic"
+        },
+        {
+          "start": 399,
+          "end": 413,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -289,11 +391,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Resumirei e repetirei aqui os argumentos feitos previamente ao longo do livro. Medidas de incerteza baseadas na curva na forma de sino simplesmente desconsideram a possibilidade, e também o impacto, de grandes saltos ou descontinuidades e, por isso, não são aplicáveis no Extremistão. Utilizá-las é como concentrar-se na grama e não observar as árvores (gigantescas). Apesar de grandes desvios imprevisíveis serem raros, eles não podem ser desconsiderados como outliers porque, cumulativamente, seu impacto é dramático demais."
+      "text": "Resumirei e repetirei aqui os argumentos feitos previamente ao longo do livro. Medidas de incerteza baseadas na curva na forma de sino simplesmente desconsideram a possibilidade, e também o impacto, de grandes saltos ou descontinuidades e, por isso, não são aplicáveis no Extremistão. Utilizá-las é como concentrar-se na grama e não observar as árvores (gigantescas). Apesar de grandes desvios imprevisíveis serem raros, eles não podem ser desconsiderados como outliers porque, cumulativamente, seu impacto é dramático demais.",
+      "spans": [
+        {
+          "start": 461,
+          "end": 469,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "A forma gaussiana tradicional de se ver o mundo começa através do foco no ordinário e depois lida com exceções ou supostos outliers como se fossem ancilares. Mas existe um segundo modo, que toma o experimental como ponto de partida e trata o ordinário como subordinado."
+      "text": "A forma gaussiana tradicional de se ver o mundo começa através do foco no ordinário e depois lida com exceções ou supostos outliers como se fossem ancilares. Mas existe um segundo modo, que toma o experimental como ponto de partida e trata o ordinário como subordinado.",
+      "spans": [
+        {
+          "start": 123,
+          "end": 131,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -305,7 +421,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Repare que não estou dizendo que o tipo de aleatoriedade do Mediocristão não permita alguns extremos. Mas ela nos diz que eles são tão raros que não desempenham um papel significativo no total. O efeito de tais extremos é pequeno demais e diminui à medida que a população aumenta."
+      "text": "Repare que não estou dizendo que o tipo de aleatoriedade do Mediocristão não permita alguns extremos. Mas ela nos diz que eles são tão raros que não desempenham um papel significativo no total. O efeito de tais extremos é pequeno demais e diminui à medida que a população aumenta.",
+      "spans": [
+        {
+          "start": 85,
+          "end": 91,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -333,7 +456,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Contudo, a realidade física torna possível que minha xícara de café pule — é muito improvável, mas possível. Partículas saltam o tempo todo. Como é que a xícara de café, ela própria composta de partículas saltitantes, não faz o mesmo? O motivo é, simplesmente, que para que a xícara pulasse seria necessário que todas as partículas pulassem na mesma direção, e que o fizessem simultaneamente diversas vezes seguidas (com um movimento compensatório da mesa na direção oposta). Todos os vários trilhões de partículas em minha xícara de café não vão saltar na mesma direção; isso não acontecerá durante a vida do universo. Então posso colocar com segurança a xícara de café na borda da escrivaninha e me preocupar com fontes mais sérias de incerteza."
+      "text": "Contudo, a realidade física torna possível que minha xícara de café pule — é muito improvável, mas possível. Partículas saltam o tempo todo. Como é que a xícara de café, ela própria composta de partículas saltitantes, não faz o mesmo? O motivo é, simplesmente, que para que a xícara pulasse seria necessário que todas as partículas pulassem na mesma direção, e que o fizessem simultaneamente diversas vezes seguidas (com um movimento compensatório da mesa na direção oposta). Todos os vários trilhões de partículas em minha xícara de café não vão saltar na mesma direção; isso não acontecerá durante a vida do universo. Então posso colocar com segurança a xícara de café na borda da escrivaninha e me preocupar com fontes mais sérias de incerteza.",
+      "spans": [
+        {
+          "start": 344,
+          "end": 349,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -373,7 +503,24 @@
     },
     {
       "type": "paragraph",
-      "text": "Existem outras ideias que possuem pouca ou nenhuma importância fora da curva na forma de sino gaussiana: correlação e, pior ainda, regressão. Mas elas estão profundamente incrustadas em nossos métodos; é difícil ter uma conversa de negócios sem ouvir a palavra correlação."
+      "text": "Existem outras ideias que possuem pouca ou nenhuma importância fora da curva na forma de sino gaussiana: correlação e, pior ainda, regressão. Mas elas estão profundamente incrustadas em nossos métodos; é difícil ter uma conversa de negócios sem ouvir a palavra correlação.",
+      "spans": [
+        {
+          "start": 105,
+          "end": 115,
+          "mark": "italic"
+        },
+        {
+          "start": 131,
+          "end": 140,
+          "mark": "italic"
+        },
+        {
+          "start": 261,
+          "end": 271,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -393,11 +540,25 @@
     },
     {
       "type": "paragraph",
-      "text": "Se você usa o termo estatisticamente significante, cuidado com as ilusões de certeza. É bem provável que alguém tenha olhado para os próprios erros de observação e tenha presumido que fossem gaussianos, o que necessita de um contexto gaussiano, ou seja, o Mediocristão, para ser aceitável."
+      "text": "Se você usa o termo estatisticamente significante, cuidado com as ilusões de certeza. É bem provável que alguém tenha olhado para os próprios erros de observação e tenha presumido que fossem gaussianos, o que necessita de um contexto gaussiano, ou seja, o Mediocristão, para ser aceitável.",
+      "spans": [
+        {
+          "start": 20,
+          "end": 49,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Para mostrar o quanto o problema do uso errôneo da gaussiana é endêmico, e o quanto pode ser perigoso, considere um livro (chato) chamado Catástrofe, do juiz Richard Posner, um escritor prolífico. Posner reclama da incompreensão da aleatoriedade por parte dos servidores públicos e recomenda, entre outras coisas, que os criadores de políticas governamentais aprendam estatística... com economistas. O juiz Posner parece estar tentando fomentar catástrofes. Contudo, apesar de ser uma daquelas pessoas que deveria passar mais tempo lendo e menos escrevendo, ele pode ser um pensador perceptivo, profundo e original; como muitas pessoas, ele simplesmente não tem consciência da distinção entre Mediocristão e Extremistão e acredita que a estatística é uma “ciência”, nunca uma fraude. Se você topar com ele, por favor informe-o dessas coisas."
+      "text": "Para mostrar o quanto o problema do uso errôneo da gaussiana é endêmico, e o quanto pode ser perigoso, considere um livro (chato) chamado Catástrofe, do juiz Richard Posner, um escritor prolífico. Posner reclama da incompreensão da aleatoriedade por parte dos servidores públicos e recomenda, entre outras coisas, que os criadores de políticas governamentais aprendam estatística... com economistas. O juiz Posner parece estar tentando fomentar catástrofes. Contudo, apesar de ser uma daquelas pessoas que deveria passar mais tempo lendo e menos escrevendo, ele pode ser um pensador perceptivo, profundo e original; como muitas pessoas, ele simplesmente não tem consciência da distinção entre Mediocristão e Extremistão e acredita que a estatística é uma “ciência”, nunca uma fraude. Se você topar com ele, por favor informe-o dessas coisas.",
+      "spans": [
+        {
+          "start": 138,
+          "end": 148,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -417,15 +578,41 @@
     },
     {
       "type": "paragraph",
-      "text": "Adolphe Quételet (1796-1874) desenvolveu a ideia de um humano fisicamente médio, l’homme moyen. Não havia nada de moyen em Quételet, “homem de grandes paixões criativas, um homem criativo cheio de energia”. Escrevia poesia e até coescreveu uma ópera. O problema básico de Quételet era ser matemático, e não cientista empírico — mas sem saber. Ele encontrou harmonia na curva na forma de sino."
+      "text": "Adolphe Quételet (1796-1874) desenvolveu a ideia de um humano fisicamente médio, l’homme moyen. Não havia nada de moyen em Quételet, “homem de grandes paixões criativas, um homem criativo cheio de energia”. Escrevia poesia e até coescreveu uma ópera. O problema básico de Quételet era ser matemático, e não cientista empírico — mas sem saber. Ele encontrou harmonia na curva na forma de sino.",
+      "spans": [
+        {
+          "start": 81,
+          "end": 94,
+          "mark": "italic"
+        },
+        {
+          "start": 114,
+          "end": 119,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O problema existe em dois níveis. Primo, Quételet tinha uma ideia normativa, fazer o mundo encaixar em sua média, no sentido de que a média, para ele, era o “normal”. Seria maravilhoso ser capaz de ignorar a contribuição do incomum, do “não normal”, do Cisne Negro, ao total. Mas deixemos esse sonho para a utopia."
+      "text": "O problema existe em dois níveis. Primo, Quételet tinha uma ideia normativa, fazer o mundo encaixar em sua média, no sentido de que a média, para ele, era o “normal”. Seria maravilhoso ser capaz de ignorar a contribuição do incomum, do “não normal”, do Cisne Negro, ao total. Mas deixemos esse sonho para a utopia.",
+      "spans": [
+        {
+          "start": 34,
+          "end": 39,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Secondo, havia um grave erro empírico associado à ideia de Quételet. Ele via curvas na forma de sino em todos os lugares. E foi cegado pelas curvas na forma de sino — aprendi, repito, que uma vez que se coloca uma curva na forma de sino na cabeça é difícil tirá-la de lá. Mais tarde, Frank Ysidro Edgeworth chamaria o erro grave de se ver curvas na forma de sino em todos os lugares de Quételesmus."
+      "text": "Secondo, havia um grave erro empírico associado à ideia de Quételet. Ele via curvas na forma de sino em todos os lugares. E foi cegado pelas curvas na forma de sino — aprendi, repito, que uma vez que se coloca uma curva na forma de sino na cabeça é difícil tirá-la de lá. Mais tarde, Frank Ysidro Edgeworth chamaria o erro grave de se ver curvas na forma de sino em todos os lugares de Quételesmus.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 7,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -433,27 +620,94 @@
     },
     {
       "type": "paragraph",
-      "text": "Quételet forneceu um produto muito requisitado pelos apetites ideológicos de seu tempo. Como viveu entre 1796 e 1874, considere o grupo formado por seus contemporâneos: Saint-Simon (1760-1825), Pierre-Joseph Proudhon (1809-1865) e Karl Marx (1818-1883) — cada um fonte de uma versão diferente de socialismo. Nesse momento pós-Iluminismo, todos ansiavam pela aurea mediocritas, a média dourada: em riqueza, altura, peso e daí em diante. Tal ânsia contém um pouco de pensamento positivo combinado com uma grande dose de harmonia e... platonismo."
+      "text": "Quételet forneceu um produto muito requisitado pelos apetites ideológicos de seu tempo. Como viveu entre 1796 e 1874, considere o grupo formado por seus contemporâneos: Saint-Simon (1760-1825), Pierre-Joseph Proudhon (1809-1865) e Karl Marx (1818-1883) — cada um fonte de uma versão diferente de socialismo. Nesse momento pós-Iluminismo, todos ansiavam pela aurea mediocritas, a média dourada: em riqueza, altura, peso e daí em diante. Tal ânsia contém um pouco de pensamento positivo combinado com uma grande dose de harmonia e... platonismo.",
+      "spans": [
+        {
+          "start": 358,
+          "end": 375,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Sempre me lembro do conselho de meu pai, in medio stat virtus, “a virtude está na moderação”. Bem, durante muito tempo isso era o ideal; a mediocridade, nesse sentido, chegava a ser considerada de ouro. A mediocridade que envolve tudo."
+      "text": "Sempre me lembro do conselho de meu pai, in medio stat virtus, “a virtude está na moderação”. Bem, durante muito tempo isso era o ideal; a mediocridade, nesse sentido, chegava a ser considerada de ouro. A mediocridade que envolve tudo.",
+      "spans": [
+        {
+          "start": 41,
+          "end": 61,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Mas Quételet levou a ideia para outro nível. Reunindo estatísticas, começou a criar padrões de “médias”. Tamanho do tórax, altura, o peso de bebês na hora do nascimento, poucas coisas escapavam de seus padrões. Ele descobriu que desvios da norma se tornavam exponencialmente mais raros à medida que a magnitude do desvio aumentava. Assim, tendo concebido a ideia das características físicas do l’homme moyen, Monsieur Quételet voltou-se para questões sociais. L’homme moyen tinha hábitos, consumo e métodos."
+      "text": "Mas Quételet levou a ideia para outro nível. Reunindo estatísticas, começou a criar padrões de “médias”. Tamanho do tórax, altura, o peso de bebês na hora do nascimento, poucas coisas escapavam de seus padrões. Ele descobriu que desvios da norma se tornavam exponencialmente mais raros à medida que a magnitude do desvio aumentava. Assim, tendo concebido a ideia das características físicas do l’homme moyen, Monsieur Quételet voltou-se para questões sociais. L’homme moyen tinha hábitos, consumo e métodos.",
+      "spans": [
+        {
+          "start": 202,
+          "end": 209,
+          "mark": "italic"
+        },
+        {
+          "start": 394,
+          "end": 407,
+          "mark": "italic"
+        },
+        {
+          "start": 460,
+          "end": 473,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Por meio do construto do l’homme moyen physique e l’homme moyen moral, o homem física e moralmente médio, Quételet criou um espectro de desvios da média que coloca todas as pessoas ou à esquerda ou à direita do centro e, verdadeiramente, pune aqueles que ocupam as extremidades direita ou esquerda da curva na forma de sino estatística. Essas pessoas tornam-se anormais. É óbvio como isso inspirou Marx, que cita Quételet em relação ao conceito de um homem médio normal: “Desvios sociais em termos da distribuição de renda, por exemplo, devem ser minimizados”, escreveu em Das Kapital."
+      "text": "Por meio do construto do l’homme moyen physique e l’homme moyen moral, o homem física e moralmente médio, Quételet criou um espectro de desvios da média que coloca todas as pessoas ou à esquerda ou à direita do centro e, verdadeiramente, pune aqueles que ocupam as extremidades direita ou esquerda da curva na forma de sino estatística. Essas pessoas tornam-se anormais. É óbvio como isso inspirou Marx, que cita Quételet em relação ao conceito de um homem médio normal: “Desvios sociais em termos da distribuição de renda, por exemplo, devem ser minimizados”, escreveu em Das Kapital.",
+      "spans": [
+        {
+          "start": 25,
+          "end": 47,
+          "mark": "italic"
+        },
+        {
+          "start": 50,
+          "end": 69,
+          "mark": "italic"
+        },
+        {
+          "start": 361,
+          "end": 369,
+          "mark": "italic"
+        },
+        {
+          "start": 573,
+          "end": 584,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "É necessário dar algum crédito ao establishment científico da época de Quételet. Os argumentos dele não foram aceitos imediatamente. O filósofo/matemático/economista Augustin Cournot, para começar, não acreditou que fosse possível estabelecer um humano-padrão com bases puramente quantitativas. Tal padrão seria dependente do atributo sob consideração. Uma medição feita em uma província pode ser diferente em outra. Qual delas deveria ser o padrão? L’homme moyen seria um monstro, disse Cournot. Explicarei esse ponto a seguir."
+      "text": "É necessário dar algum crédito ao establishment científico da época de Quételet. Os argumentos dele não foram aceitos imediatamente. O filósofo/matemático/economista Augustin Cournot, para começar, não acreditou que fosse possível estabelecer um humano-padrão com bases puramente quantitativas. Tal padrão seria dependente do atributo sob consideração. Uma medição feita em uma província pode ser diferente em outra. Qual delas deveria ser o padrão? L’homme moyen seria um monstro, disse Cournot. Explicarei esse ponto a seguir.",
+      "spans": [
+        {
+          "start": 450,
+          "end": 463,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Presumindo que haja algo desejável em ser um homem médio, ele precisa ter uma especialidade não especificada na qual seria mais dotado do que as outras pessoas — não pode ser médio em tudo. Um pianista seria, na média, melhor em tocar piano, mas seria pior do que a norma em, digamos, cavalgar. Um escrevente teria habilidades melhores de escrituração e daí em diante. A ideia de um homem dito médio é diferente da de um homem que está na média em tudo que faz. Na verdade, um humano exatamente médio precisaria ser metade masculino e metade feminino. Quételet ignorou completamente esse ponto."
+      "text": "Presumindo que haja algo desejável em ser um homem médio, ele precisa ter uma especialidade não especificada na qual seria mais dotado do que as outras pessoas — não pode ser médio em tudo. Um pianista seria, na média, melhor em tocar piano, mas seria pior do que a norma em, digamos, cavalgar. Um escrevente teria habilidades melhores de escrituração e daí em diante. A ideia de um homem dito médio é diferente da de um homem que está na média em tudo que faz. Na verdade, um humano exatamente médio precisaria ser metade masculino e metade feminino. Quételet ignorou completamente esse ponto.",
+      "spans": [
+        {
+          "start": 369,
+          "end": 460,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -461,11 +715,30 @@
     },
     {
       "type": "paragraph",
-      "text": "Um aspecto muito mais preocupante da discussão é que, na época de Quételet, o nome da distribuição gaussiana era la loi des erreurs, a lei dos erros, já que uma de suas primeiras aplicações foi a distribuição de erros em medições astronômicas. Você está tão preocupado quanto eu? Divergência da média (aqui, também do mediano) era tratada precisamente como um erro! Não é de se surpreender que Marx tenha abraçado as ideias de Quételet."
+      "text": "Um aspecto muito mais preocupante da discussão é que, na época de Quételet, o nome da distribuição gaussiana era la loi des erreurs, a lei dos erros, já que uma de suas primeiras aplicações foi a distribuição de erros em medições astronômicas. Você está tão preocupado quanto eu? Divergência da média (aqui, também do mediano) era tratada precisamente como um erro! Não é de se surpreender que Marx tenha abraçado as ideias de Quételet.",
+      "spans": [
+        {
+          "start": 113,
+          "end": 131,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "O conceito decolou muito rápido. O deveria ser foi confundido com o é, e com aprovação da ciência. A noção do homem médio é calcada na cultura que assistiu ao nascimento da classe média europeia, a cultura nascente pós-napoleônica dos donos de lojas, relutantes em relação à riqueza excessiva e ao brilhantismo intelectual. Na verdade, o sonho de uma sociedade com resultados comprimidos supostamente corresponde às aspirações de um ser humano racional diante de uma loteria genética. Se você tivesse que escolher uma sociedade para nascer na próxima vida, mas não pudesse saber qual resultado o estaria aguardando, presume-se que, provavelmente, não correria riscos — você preferiria pertencer a uma sociedade sem resultados divergentes."
+      "text": "O conceito decolou muito rápido. O deveria ser foi confundido com o é, e com aprovação da ciência. A noção do homem médio é calcada na cultura que assistiu ao nascimento da classe média europeia, a cultura nascente pós-napoleônica dos donos de lojas, relutantes em relação à riqueza excessiva e ao brilhantismo intelectual. Na verdade, o sonho de uma sociedade com resultados comprimidos supostamente corresponde às aspirações de um ser humano racional diante de uma loteria genética. Se você tivesse que escolher uma sociedade para nascer na próxima vida, mas não pudesse saber qual resultado o estaria aguardando, presume-se que, provavelmente, não correria riscos — você preferiria pertencer a uma sociedade sem resultados divergentes.",
+      "spans": [
+        {
+          "start": 35,
+          "end": 46,
+          "mark": "italic"
+        },
+        {
+          "start": 68,
+          "end": 69,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -489,7 +762,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Deixe-me afirmar aqui que, exceto pela mentalidade de mercearia, acredito verdadeiramente no valor do mediano e da mediocridade — que humanista não deseja minimizar a discrepância entre os humanos? Nada é mais repugnante do que o ideal insensível do Übermensch! Meu problema verdadeiro é epistemológico. A realidade não é o Mediocristão, então precisamos aprender a viver com isso."
+      "text": "Deixe-me afirmar aqui que, exceto pela mentalidade de mercearia, acredito verdadeiramente no valor do mediano e da mediocridade — que humanista não deseja minimizar a discrepância entre os humanos? Nada é mais repugnante do que o ideal insensível do Übermensch! Meu problema verdadeiro é epistemológico. A realidade não é o Mediocristão, então precisamos aprender a viver com isso.",
+      "spans": [
+        {
+          "start": 250,
+          "end": 260,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -517,7 +797,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Discutirei aqui a extensão do estrago. Se você estiver lidando com inferências qualitativas, como em psicologia ou medicina, em busca de respostas sim/não, às quais magnitudes não se aplicam, então pode presumir que está no Mediocristão sem ter problemas graves. O impacto do improvável não pode ser grande demais. Ou você tem câncer ou não, está grávida ou não et cetera. Graus de morte ou de gravidez não são relevantes (a não ser que esteja lidando com epidemias). Mas se estiver lidando com agregados, onde magnitudes importam, como renda, riqueza, retornos de uma carteira de ações ou vendas de livros, então você terá um problema e obterá a distribuição errada se utilizar a curva gaussiana, pois ela não pertence a esse lugar. Um único número pode comprometer todas as médias; uma única perda pode erradicar um século de lucros. Não se pode mais dizer “Isso é uma exceção”. A afirmação “Bem, eu posso perder dinheiro” não é informacional, a menos que se possa atribuir uma quantidade à perda. Você pode perder todo o seu patrimônio líquido ou pode perder uma fração de sua renda diária; existe uma diferença."
+      "text": "Discutirei aqui a extensão do estrago. Se você estiver lidando com inferências qualitativas, como em psicologia ou medicina, em busca de respostas sim/não, às quais magnitudes não se aplicam, então pode presumir que está no Mediocristão sem ter problemas graves. O impacto do improvável não pode ser grande demais. Ou você tem câncer ou não, está grávida ou não et cetera. Graus de morte ou de gravidez não são relevantes (a não ser que esteja lidando com epidemias). Mas se estiver lidando com agregados, onde magnitudes importam, como renda, riqueza, retornos de uma carteira de ações ou vendas de livros, então você terá um problema e obterá a distribuição errada se utilizar a curva gaussiana, pois ela não pertence a esse lugar. Um único número pode comprometer todas as médias; uma única perda pode erradicar um século de lucros. Não se pode mais dizer “Isso é uma exceção”. A afirmação “Bem, eu posso perder dinheiro” não é informacional, a menos que se possa atribuir uma quantidade à perda. Você pode perder todo o seu patrimônio líquido ou pode perder uma fração de sua renda diária; existe uma diferença.",
+      "spans": [
+        {
+          "start": 362,
+          "end": 371,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -525,7 +812,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Em seguida, farei uma apresentação sui generis da ideia da curva na forma de sino, partindo do princípio."
+      "text": "Em seguida, farei uma apresentação sui generis da ideia da curva na forma de sino, partindo do princípio.",
+      "spans": [
+        {
+          "start": 35,
+          "end": 46,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -537,7 +831,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Em seguida, considere um gedanken, um experimento mental. Um homem joga uma moeda para o alto e, depois de cada lance, dá um passo para a esquerda ou um passo para a direita, dependendo de a moeda dar cara ou coroa. Isso é chamado de passeio aleatório, mas não necessariamente é algo que tem a ver com passear. Você poderia dizer identicamente que, em vez de dar um passo para a esquerda ou para a direita, você ganharia ou perderia 1 dólar a cada lance e manteria um histórico da quantia cumulativa que tem no bolso."
+      "text": "Em seguida, considere um gedanken, um experimento mental. Um homem joga uma moeda para o alto e, depois de cada lance, dá um passo para a esquerda ou um passo para a direita, dependendo de a moeda dar cara ou coroa. Isso é chamado de passeio aleatório, mas não necessariamente é algo que tem a ver com passear. Você poderia dizer identicamente que, em vez de dar um passo para a esquerda ou para a direita, você ganharia ou perderia 1 dólar a cada lance e manteria um histórico da quantia cumulativa que tem no bolso.",
+      "spans": [
+        {
+          "start": 25,
+          "end": 33,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -557,7 +858,14 @@
     },
     {
       "type": "quote",
-      "text": "Jogue bolas que, em cada pino, caiam aleatoriamente para a direita ou para a esquerda. Acima está o cenário mais provável, que é muito parecido com a curva na forma de sino (também conhecida como distribuição gaussiana). Cortesia de Alexander Taleb."
+      "text": "Jogue bolas que, em cada pino, caiam aleatoriamente para a direita ou para a esquerda. Acima está o cenário mais provável, que é muito parecido com a curva na forma de sino (também conhecida como distribuição gaussiana). Cortesia de Alexander Taleb.",
+      "spans": [
+        {
+          "start": 221,
+          "end": 248,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -565,7 +873,49 @@
     },
     {
       "type": "paragraph",
-      "text": "Agora temos oito casos, todos igualmente prováveis. Repare que você pode agrupar novamente os resultados medianos, nos quais uma vitória cancela uma perda. (No quincunx de Galton, situações em que a bola cai para a esquerda e depois para a direita, ou vice-versa, são dominantes, de forma que se acaba com muitas bolas no meio.) O resultado líquido, ou cumulativo, é o seguinte: 1) três vitórias; 2) duas vitórias, uma derrota, líquido de uma vitória; 3) duas vitórias, uma derrota, líquido de uma vitória; 4) uma vitória, duas derrotas, líquido de uma derrota; 5) duas vitórias, uma derrota, líquido de uma vitória; 6) duas derrotas, uma vitória, líquido de uma derrota; 7) duas derrotas, uma vitória, líquido de uma derrota; e, finalmente, 8) três derrotas."
+      "text": "Agora temos oito casos, todos igualmente prováveis. Repare que você pode agrupar novamente os resultados medianos, nos quais uma vitória cancela uma perda. (No quincunx de Galton, situações em que a bola cai para a esquerda e depois para a direita, ou vice-versa, são dominantes, de forma que se acaba com muitas bolas no meio.) O resultado líquido, ou cumulativo, é o seguinte: 1) três vitórias; 2) duas vitórias, uma derrota, líquido de uma vitória; 3) duas vitórias, uma derrota, líquido de uma vitória; 4) uma vitória, duas derrotas, líquido de uma derrota; 5) duas vitórias, uma derrota, líquido de uma vitória; 6) duas derrotas, uma vitória, líquido de uma derrota; 7) duas derrotas, uma vitória, líquido de uma derrota; e, finalmente, 8) três derrotas.",
+      "spans": [
+        {
+          "start": 382,
+          "end": 395,
+          "mark": "italic"
+        },
+        {
+          "start": 439,
+          "end": 450,
+          "mark": "italic"
+        },
+        {
+          "start": 494,
+          "end": 505,
+          "mark": "italic"
+        },
+        {
+          "start": 549,
+          "end": 560,
+          "mark": "italic"
+        },
+        {
+          "start": 604,
+          "end": 615,
+          "mark": "italic"
+        },
+        {
+          "start": 659,
+          "end": 670,
+          "mark": "italic"
+        },
+        {
+          "start": 714,
+          "end": 725,
+          "mark": "italic"
+        },
+        {
+          "start": 745,
+          "end": 758,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -625,7 +975,39 @@
     },
     {
       "type": "paragraph",
-      "text": "Agora, algo completamente abstrato não deve existir, portanto, por favor, nem tente compreender a Figura 10. Simplesmente, esteja consciente de seu uso. Pense nela como um termômetro: você não precisa compreender o que temperatura significa para que possa falar sobre ela. Você só precisa saber a correspondência entre temperatura e conforto (ou alguma outra consideração empírica). Quinze graus correspondem a um clima agradável; 23 abaixo de zero não é algo que se espera com ansiedade. Você não necessariamente se importa com a velocidade real das colisões entre partículas que explicam mais tecnicamente a temperatura. Graus são, de certo modo, um meio para que a mente traduza em números algum fenômeno externo. Da mesma forma, a curva na forma de sino gaussiana é organizada de forma que 68,2 por cento das observações caiam entre -1 e +1 desvio-padrão de distância da média. Repito: nem tente compreender se desvio-padrão é desvio médio — não é, e um número grande (demais) de pessoas que usam a expressão desvio-padrão não compreende esse ponto. Desvio-padrão é apenas um número que se usa para escalar as coisas, uma questão de simples correspondência se os fenômenos forem gaussianos."
+      "text": "Agora, algo completamente abstrato não deve existir, portanto, por favor, nem tente compreender a Figura 10. Simplesmente, esteja consciente de seu uso. Pense nela como um termômetro: você não precisa compreender o que temperatura significa para que possa falar sobre ela. Você só precisa saber a correspondência entre temperatura e conforto (ou alguma outra consideração empírica). Quinze graus correspondem a um clima agradável; 23 abaixo de zero não é algo que se espera com ansiedade. Você não necessariamente se importa com a velocidade real das colisões entre partículas que explicam mais tecnicamente a temperatura. Graus são, de certo modo, um meio para que a mente traduza em números algum fenômeno externo. Da mesma forma, a curva na forma de sino gaussiana é organizada de forma que 68,2 por cento das observações caiam entre -1 e +1 desvio-padrão de distância da média. Repito: nem tente compreender se desvio-padrão é desvio médio — não é, e um número grande (demais) de pessoas que usam a expressão desvio-padrão não compreende esse ponto. Desvio-padrão é apenas um número que se usa para escalar as coisas, uma questão de simples correspondência se os fenômenos forem gaussianos.",
+      "spans": [
+        {
+          "start": 63,
+          "end": 107,
+          "mark": "italic"
+        },
+        {
+          "start": 231,
+          "end": 240,
+          "mark": "italic"
+        },
+        {
+          "start": 915,
+          "end": 928,
+          "mark": "italic"
+        },
+        {
+          "start": 931,
+          "end": 943,
+          "mark": "italic"
+        },
+        {
+          "start": 1013,
+          "end": 1026,
+          "mark": "italic"
+        },
+        {
+          "start": 1161,
+          "end": 1193,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -637,7 +1019,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Como o leitor pode ver, o ponto principal da curva gaussiana é, como venho dizendo, que a maioria das observações flutua em torno do medíocre, do médio, enquanto as chances de um desvio declinam cada vez mais rápido (exponencialmente) à medida que nos afastamos da média. Se você precisa guardar uma única informação, lembre-se apenas dessa velocidade dramática de diminuição nas probabilidades à medida que se afasta da média. Outliers são cada vez menos prováveis. Eles podem ser ignorados com segurança."
+      "text": "Como o leitor pode ver, o ponto principal da curva gaussiana é, como venho dizendo, que a maioria das observações flutua em torno do medíocre, do médio, enquanto as chances de um desvio declinam cada vez mais rápido (exponencialmente) à medida que nos afastamos da média. Se você precisa guardar uma única informação, lembre-se apenas dessa velocidade dramática de diminuição nas probabilidades à medida que se afasta da média. Outliers são cada vez menos prováveis. Eles podem ser ignorados com segurança.",
+      "spans": [
+        {
+          "start": 428,
+          "end": 436,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -657,7 +1046,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Primeira pressuposição central: Os lances são independentes entre si. A moeda não tem memória. O fato de ter tirado cara ou coroa no lance anterior não muda as chances de se tirar cara ou coroa no lance seguinte. Você não se torna um jogador de moedas “melhor” com o tempo. Se a memória ou habilidades forem introduzidas nos lances, toda a estrutura gaussiana será abalada."
+      "text": "Primeira pressuposição central: Os lances são independentes entre si. A moeda não tem memória. O fato de ter tirado cara ou coroa no lance anterior não muda as chances de se tirar cara ou coroa no lance seguinte. Você não se torna um jogador de moedas “melhor” com o tempo. Se a memória ou habilidades forem introduzidas nos lances, toda a estrutura gaussiana será abalada.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 30,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -665,7 +1061,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Segunda pressuposição central: Não existem saltos “descontrolados”. O tamanho de cada passo na estruturação do passeio aleatório básico sempre é conhecido, ou seja, um passo. Não existe incerteza em relação ao tamanho do passo. Não encontramos situações nas quais a movimentação variou descontroladamente."
+      "text": "Segunda pressuposição central: Não existem saltos “descontrolados”. O tamanho de cada passo na estruturação do passeio aleatório básico sempre é conhecido, ou seja, um passo. Não existe incerteza em relação ao tamanho do passo. Não encontramos situações nas quais a movimentação variou descontroladamente.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 29,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -693,35 +1096,88 @@
     },
     {
       "type": "paragraph",
-      "text": "Às vezes, fico um pouco emotivo porque passei boa parte da vida refletindo sobre o problema. Desde que comecei a pensar sobre ele e a realizar uma variedade de experimentos mentais como fiz anteriormente, não consegui encontrar de jeito nenhum uma única pessoa ao meu redor no mundo dos negócios e da estatística que tenha sido intelectualmente consistente ao aceitar o Cisne Negro e ao mesmo tempo rejeitar a curva gaussiana e as ferramentas gaussianas. Muitas pessoas aceitaram a ideia do Cisne Negro, mas não conseguiram levá-la até sua conclusão lógica — que não se pode utilizar uma única medida chamada desvio-padrão para a aleatoriedade (e chamá-la de “risco”); não se pode esperar uma resposta simples para caracterizar a incerteza. Dar esse passo a mais requer coragem, comprometimento, capacidade de ligar os pontos e um desejo de compreender plenamente a aleatoriedade, além de significar não aceitar a sabedoria de outras pessoas como dogmas. Assim, comecei a encontrar físicos que haviam rejeitado as ferramentas gaussianas, mas cometeram outro pecado: credulidade em relação a modelos preditivos precisos, principalmente elaborações em torno da ligação preferencial do Capítulo 14 — outra forma de platonismo. Não consegui encontrar ninguém com profundidade e técnica científica que olhasse para o mundo da aleatoriedade e compreendesse sua natureza, que visse cálculos como um auxílio e não como objetivo principal. Levei quase uma década e meia para encontrar tal pensador, o homem que transformou muitos cisnes em cinzentos: Mandelbrot — o grande Benoît Mandelbrot."
+      "text": "Às vezes, fico um pouco emotivo porque passei boa parte da vida refletindo sobre o problema. Desde que comecei a pensar sobre ele e a realizar uma variedade de experimentos mentais como fiz anteriormente, não consegui encontrar de jeito nenhum uma única pessoa ao meu redor no mundo dos negócios e da estatística que tenha sido intelectualmente consistente ao aceitar o Cisne Negro e ao mesmo tempo rejeitar a curva gaussiana e as ferramentas gaussianas. Muitas pessoas aceitaram a ideia do Cisne Negro, mas não conseguiram levá-la até sua conclusão lógica — que não se pode utilizar uma única medida chamada desvio-padrão para a aleatoriedade (e chamá-la de “risco”); não se pode esperar uma resposta simples para caracterizar a incerteza. Dar esse passo a mais requer coragem, comprometimento, capacidade de ligar os pontos e um desejo de compreender plenamente a aleatoriedade, além de significar não aceitar a sabedoria de outras pessoas como dogmas. Assim, comecei a encontrar físicos que haviam rejeitado as ferramentas gaussianas, mas cometeram outro pecado: credulidade em relação a modelos preditivos precisos, principalmente elaborações em torno da ligação preferencial do Capítulo 14 — outra forma de platonismo. Não consegui encontrar ninguém com profundidade e técnica científica que olhasse para o mundo da aleatoriedade e compreendesse sua natureza, que visse cálculos como um auxílio e não como objetivo principal. Levei quase uma década e meia para encontrar tal pensador, o homem que transformou muitos cisnes em cinzentos: Mandelbrot — o grande Benoît Mandelbrot.",
+      "spans": [
+        {
+          "start": 702,
+          "end": 709,
+          "mark": "italic"
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "ast2b",
+      "marker": "1",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Maquiei um pouco os números em prol da simplicidade."
+        }
+      ]
     },
     {
-      "type": "heading",
-      "text": "Notas do capítulo"
+      "id": "ast3b",
+      "marker": "2",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Um dos aspectos mais incompreendidos da curva na forma de sino gaussiana é sua fragilidade e vulnerabilidade na estimativa de eventos com cauda. As chances de um movimento 4 sigmas são duas vezes maiores do que a de um movimento 4,15 sigmas. As chances de um 20 sigmas são 1 trilhão de vezes maiores do que a de um 21 sigmas! Isso significa que um pequeno erro de medição do sigma levará a uma subestimação gigantesca da probabilidade. Podemos estar 1 trilhão de vezes errados em relação a alguns eventos."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "* O leitor não técnico (ou intuitivo) pode pular este capítulo, pois ele explora mais detalhadamente a curva na forma de sino. Você também pode pular este capítulo caso pertença à afortunada categoria de pessoas que não conhecem a curva na forma de sino."
+      "id": "ast4b",
+      "marker": "3",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Meu ponto principal, o qual repito de uma forma ou de outra ao longo da Parte III, é o seguinte: tudo fica fácil, conceitualmente, quando se considera que existem dois, e apenas dois, paradigmas possíveis: não escalável (como a gaussiana) e outro (como a aleatoriedade mandelbrotiana). A rejeição da aplicação do não escalável é suficiente, como veremos, para eliminar uma certa visão do mundo. Isto é como empirismo negativo: sei muita coisa determinando o que está errado.",
+          "spans": [
+            {
+              "start": 241,
+              "end": 246,
+              "mark": "italic"
+            },
+            {
+              "start": 355,
+              "end": 393,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "** Maquiei um pouco os números em prol da simplicidade."
+      "id": "ast5b",
+      "marker": "4",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Repare que variáveis podem não ser indefinidamente escaláveis; poderia existir um limite máximo muito, muito remoto — mas não sabemos onde ele fica, de forma que tratamos uma situação específica como se fosse infinitamente escalável. Tecnicamente, não se pode vender um número de cópias de um livro que seja maior do que o número de habitantes no planeta — mas esse limite superior é suficientemente grande para que seja tratado como se não existisse. Além do mais, quem sabe, reformulando a roupagem do livro, talvez seja possível vendê-lo duas vezes para a mesma pessoa, ou fazer com que ela assista ao mesmo filme várias vezes."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "*** Um dos aspectos mais incompreendidos da curva na forma de sino gaussiana é sua fragilidade e vulnerabilidade na estimativa de eventos com cauda. As chances de um movimento 4 sigmas são duas vezes maiores do que a de um movimento 4,15 sigmas. As chances de um 20 sigmas são 1 trilhão de vezes maiores do que a de um 21 sigmas! Isso significa que um pequeno erro de medição do sigma levará a uma subestimação gigantesca da probabilidade. Podemos estar 1 trilhão de vezes errados em relação a alguns eventos."
+      "id": "ast6b",
+      "marker": "5",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Enquanto revisava este rascunho, em agosto de 2006, hospedei-me em um hotel em Dedham, Massachusets, próximo da colônia de férias de um de meus filhos. Ali, fiquei um pouco intrigado com a abundância de pessoas com excesso de peso caminhando pelo saguão e gerando problemas com os geradores de reserva dos elevadores. Descobri que no hotel estava acontecendo a convenção anual da Associação Nacional para a Aceitação dos Gordos (NAFA, na sigla em inglês). Como a maioria dos membros estava excessivamente acima do peso, não fui capaz de descobrir qual delegado era o mais pesado: uma forma de igualdade prevalecia entre os muito pesados (uma pessoa muito mais pesada do que as que vi estaria morta). Tenho certeza de que na convenção da NARA (sigla em inglês para a Associação Nacional para a Aceitação dos Ricos), uma pessoa faria as outras parecerem pequenas e, mesmo entre os super-ricos, uma porcentagem muito pequena representaria uma grande porção da riqueza total."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "**** Meu ponto principal, o qual repito de uma forma ou de outra ao longo da Parte III, é o seguinte: tudo fica fácil, conceitualmente, quando se considera que existem dois, e apenas dois, paradigmas possíveis: não escalável (como a gaussiana) e outro (como a aleatoriedade mandelbrotiana). A rejeição da aplicação do não escalável é suficiente, como veremos, para eliminar uma certa visão do mundo. Isto é como empirismo negativo: sei muita coisa determinando o que está errado."
-    },
-    {
-      "type": "paragraph",
-      "text": "***** Repare que variáveis podem não ser indefinidamente escaláveis; poderia existir um limite máximo muito, muito remoto — mas não sabemos onde ele fica, de forma que tratamos uma situação específica como se fosse infinitamente escalável. Tecnicamente, não se pode vender um número de cópias de um livro que seja maior do que o número de habitantes no planeta — mas esse limite superior é suficientemente grande para que seja tratado como se não existisse. Além do mais, quem sabe, reformulando a roupagem do livro, talvez seja possível vendê-lo duas vezes para a mesma pessoa, ou fazer com que ela assista ao mesmo filme várias vezes."
-    },
-    {
-      "type": "paragraph",
-      "text": "****** Enquanto revisava este rascunho, em agosto de 2006, hospedei-me em um hotel em Dedham, Massachusets, próximo da colônia de férias de um de meus filhos. Ali, fiquei um pouco intrigado com a abundância de pessoas com excesso de peso caminhando pelo saguão e gerando problemas com os geradores de reserva dos elevadores. Descobri que no hotel estava acontecendo a convenção anual da Associação Nacional para a Aceitação dos Gordos (NAFA, na sigla em inglês). Como a maioria dos membros estava excessivamente acima do peso, não fui capaz de descobrir qual delegado era o mais pesado: uma forma de igualdade prevalecia entre os muito pesados (uma pessoa muito mais pesada do que as que vi estaria morta). Tenho certeza de que na convenção da NARA (sigla em inglês para a Associação Nacional para a Aceitação dos Ricos), uma pessoa faria as outras parecerem pequenas e, mesmo entre os super-ricos, uma porcentagem muito pequena representaria uma grande porção da riqueza total."
+      "id": "ast1b",
+      "marker": "6",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "O leitor não técnico (ou intuitivo) pode pular este capítulo, pois ele explora mais detalhadamente a curva na forma de sino. Você também pode pular este capítulo caso pertença à afortunada categoria de pessoas que não conhecem a curva na forma de sino."
+        }
+      ]
     }
   ]
 }

@@ -4,11 +4,18 @@
   "number": 14,
   "title": "Do Mediocristão ao Extremistão, e de volta ao Mediocristão",
   "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
-  "wordCount": 5540,
-  "readingMinutes": 25,
+  "wordCount": 5183,
+  "readingMinutes": 24,
   "blocks": [
     {
-      "type": "quote",
+      "type": "synopsis",
+      "items": [
+        "Prefiro Horowitz",
+        "Como cair em desagrado",
+        "A cauda longa",
+        "Esteja pronto para algumas surpresas",
+        "Não é só dinheiro"
+      ],
       "text": "Prefiro Horowitz — Como cair em desagrado — A cauda longa — Esteja pronto para algumas surpresas — Não é só dinheiro"
     },
     {
@@ -49,11 +56,32 @@
     },
     {
       "type": "paragraph",
-      "text": "Mais de uma década antes de Rosen, o sociólogo da ciência Robert K. Merton apresentou sua ideia do efeito Mateus, por meio do qual as pessoas tomam dos pobres para dar aos ricos.* Ele observou o desempenho de cientistas e mostrou como uma vantagem inicial segue a pessoa que a tem durante toda a vida. Considere o seguinte processo."
+      "text": "Mais de uma década antes de Rosen, o sociólogo da ciência Robert K. Merton apresentou sua ideia do efeito Mateus, por meio do qual as pessoas tomam dos pobres para dar aos ricos. Ele observou o desempenho de cientistas e mostrou como uma vantagem inicial segue a pessoa que a tem durante toda a vida. Considere o seguinte processo.",
+      "fnRefs": [
+        {
+          "offset": 178,
+          "id": "ast1b",
+          "marker": "1"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Digamos que alguém escreva um artigo acadêmico citando cinquenta pessoas que trabalharam o tema e ofereceram materiais de pesquisa para o estudo; presuma, por uma questão de simplicidade, que as cinquenta pessoas tenham mérito igual. Outro pesquisador, trabalhando exatamente o mesmo tema, citará aleatoriamente três dessas cinquenta pessoas em sua bibliografia. Merton mostrou que muitos acadêmicos citam referências sem terem lido a obra original; em vez disso, leem um artigo e extraem as próprias citações de suas fontes. Assim, um terceiro pesquisador, lendo o segundo artigo, seleciona três dos autores referidos inicialmente para suas citações. Os três autores receberão, cumulativamente, cada vez mais atenção à medida que seus nomes se tornem mais intimamente associados ao tema em questão. A diferença entre os três vencedores e os outros membros do grupo inicial é, principalmente, sorte: a princípio, eles foram escolhidos não por terem habilidades superiores, mas simplesmente pelo modo como seus nomes apareciam na bibliografia anterior. Graças às suas reputações, os acadêmicos bem-sucedidos continuarão a escrever artigos e seu trabalho será facilmente aceito para publicação. Sucesso acadêmico é parcialmente (mas significativamente) uma loteria.**"
+      "text": "Digamos que alguém escreva um artigo acadêmico citando cinquenta pessoas que trabalharam o tema e ofereceram materiais de pesquisa para o estudo; presuma, por uma questão de simplicidade, que as cinquenta pessoas tenham mérito igual. Outro pesquisador, trabalhando exatamente o mesmo tema, citará aleatoriamente três dessas cinquenta pessoas em sua bibliografia. Merton mostrou que muitos acadêmicos citam referências sem terem lido a obra original; em vez disso, leem um artigo e extraem as próprias citações de suas fontes. Assim, um terceiro pesquisador, lendo o segundo artigo, seleciona três dos autores referidos inicialmente para suas citações. Os três autores receberão, cumulativamente, cada vez mais atenção à medida que seus nomes se tornem mais intimamente associados ao tema em questão. A diferença entre os três vencedores e os outros membros do grupo inicial é, principalmente, sorte: a princípio, eles foram escolhidos não por terem habilidades superiores, mas simplesmente pelo modo como seus nomes apareciam na bibliografia anterior. Graças às suas reputações, os acadêmicos bem-sucedidos continuarão a escrever artigos e seu trabalho será facilmente aceito para publicação. Sucesso acadêmico é parcialmente (mas significativamente) uma loteria.",
+      "spans": [
+        {
+          "start": 637,
+          "end": 641,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 1263,
+          "id": "ast2b",
+          "marker": "2"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -65,11 +93,35 @@
     },
     {
       "type": "paragraph",
-      "text": "Na sociologia, efeitos Mateus ostentam o nome menos literário de “vantagem cumulativa”. Essa teoria pode ser facilmente aplicada a empresas, homens de negócio, atores, escritores e qualquer outra pessoa que se beneficie de sucessos passados. Se você for publicado no The New Yorker porque a cor do timbre em seu papel atraiu a atenção do editor, que estava sonhando com margaridas, a recompensa resultante pode segui-lo por toda a vida. Mais significativamente, ela seguirá outras pessoas por toda a vida. O fracasso também é cumulativo; perdedores provavelmente também perderão no futuro, mesmo que não consideremos o mecanismo de desmoralização que pode exacerbar a situação e causar fracassos adicionais."
+      "text": "Na sociologia, efeitos Mateus ostentam o nome menos literário de “vantagem cumulativa”. Essa teoria pode ser facilmente aplicada a empresas, homens de negócio, atores, escritores e qualquer outra pessoa que se beneficie de sucessos passados. Se você for publicado no The New Yorker porque a cor do timbre em seu papel atraiu a atenção do editor, que estava sonhando com margaridas, a recompensa resultante pode segui-lo por toda a vida. Mais significativamente, ela seguirá outras pessoas por toda a vida. O fracasso também é cumulativo; perdedores provavelmente também perderão no futuro, mesmo que não consideremos o mecanismo de desmoralização que pode exacerbar a situação e causar fracassos adicionais.",
+      "spans": [
+        {
+          "start": 267,
+          "end": 281,
+          "mark": "italic"
+        },
+        {
+          "start": 474,
+          "end": 488,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Observe que a arte, por causa da dependência do boca-a-boca, é extremamente sujeita a efeitos de vantagem cumulativa. Mencionei processos aglomerativos no Capítulo 1, e como os jornalistas ajudam a perpetuar aglomerações. Nossas opiniões sobre mérito artístico são resultado do contágio arbitrário em um nível ainda mais alto do que nossas ideias políticas. Uma pessoa escreve uma crítica de um livro; outra pessoa lê a crítica e escreve um comentário que usa os mesmos argumentos. Em pouco tempo, temos centenas de críticas que, na verdade, resumem em seus conteúdos não mais do que duas ou três críticas, porque as interseções são muito grandes. Para um exemplo curioso, leia Fire the Bastards!, cujo autor, Jack Green, analisa sistematicamente as críticas do romance The Recognitions, de William Gaddis. Green demonstra claramente como críticos literários se ancoram em outras críticas e revela uma influência mútua poderosa, mesmo na construção das frases. Esse fenômeno é reminiscente do arrebanhamento de analistas financeiros que discuti no Capítulo 10."
+      "text": "Observe que a arte, por causa da dependência do boca-a-boca, é extremamente sujeita a efeitos de vantagem cumulativa. Mencionei processos aglomerativos no Capítulo 1, e como os jornalistas ajudam a perpetuar aglomerações. Nossas opiniões sobre mérito artístico são resultado do contágio arbitrário em um nível ainda mais alto do que nossas ideias políticas. Uma pessoa escreve uma crítica de um livro; outra pessoa lê a crítica e escreve um comentário que usa os mesmos argumentos. Em pouco tempo, temos centenas de críticas que, na verdade, resumem em seus conteúdos não mais do que duas ou três críticas, porque as interseções são muito grandes. Para um exemplo curioso, leia Fire the Bastards!, cujo autor, Jack Green, analisa sistematicamente as críticas do romance The Recognitions, de William Gaddis. Green demonstra claramente como críticos literários se ancoram em outras críticas e revela uma influência mútua poderosa, mesmo na construção das frases. Esse fenômeno é reminiscente do arrebanhamento de analistas financeiros que discuti no Capítulo 10.",
+      "spans": [
+        {
+          "start": 678,
+          "end": 696,
+          "mark": "italic"
+        },
+        {
+          "start": 770,
+          "end": 786,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -89,7 +141,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Os cientistas J. C. Willis e G. U. Yule publicaram em 1922 na Nature um artigo que foi um marco, intitulado “Some Statistics of Evolution and Geographical Distribution in Plants and Animals, and Their Significance” [Algumas estatísticas da evolução e da distribuição geográfica em plantas e animais e sua importância]. Willis e Yule observaram a presença na biologia das ditas leis de potência — versões atrativas da aleatoriedade escalável que discuti no Capítulo 3. As leis de potência (sobre as quais veremos informações mais técnicas nos próximos capítulos) haviam sido percebidas anteriormente por Vilfredo Pareto, que descobriu que elas se aplicavam à distribuição de renda. Mais tarde, Yule apresentou um modelo simples, demonstrando como as leis de potência podem ser geradas. O ponto era o seguinte: digamos que as espécies se dividam em duas em algum ritmo constante, de forma que surjam novas espécies. Quanto mais rico em espécies for um gênero, mais rico ele tenderá a se tornar, com a mesma lógica do efeito Mateus. Observe o aviso, porém: no modelo de Yule, as espécies nunca desaparecem."
+      "text": "Os cientistas J. C. Willis e G. U. Yule publicaram em 1922 na Nature um artigo que foi um marco, intitulado “Some Statistics of Evolution and Geographical Distribution in Plants and Animals, and Their Significance” [Algumas estatísticas da evolução e da distribuição geográfica em plantas e animais e sua importância]. Willis e Yule observaram a presença na biologia das ditas leis de potência — versões atrativas da aleatoriedade escalável que discuti no Capítulo 3. As leis de potência (sobre as quais veremos informações mais técnicas nos próximos capítulos) haviam sido percebidas anteriormente por Vilfredo Pareto, que descobriu que elas se aplicavam à distribuição de renda. Mais tarde, Yule apresentou um modelo simples, demonstrando como as leis de potência podem ser geradas. O ponto era o seguinte: digamos que as espécies se dividam em duas em algum ritmo constante, de forma que surjam novas espécies. Quanto mais rico em espécies for um gênero, mais rico ele tenderá a se tornar, com a mesma lógica do efeito Mateus. Observe o aviso, porém: no modelo de Yule, as espécies nunca desaparecem.",
+      "spans": [
+        {
+          "start": 62,
+          "end": 68,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -105,7 +164,14 @@
     },
     {
       "type": "paragraph",
-      "text": "O mesmo modelo pode ser usado para os contágios e as concentrações de ideias. Mas existem algumas restrições na natureza das epidemias que preciso discutir aqui. Ideias não se espalham sem algum tipo de estrutura. Lembre-se da discussão no Capítulo 4 sobre como somos preparados para fazer inferências. Assim como tendemos a generalizar algumas questões e não outras, também parecem existir “bacias de atração” que nos direcionam a certas crenças. Algumas ideias provarão ser contagiosas, mas não outras; algumas formas de superstições irão se espalhar, outras não; alguns tipos de crenças religiosas predominarão, mas não outros. O antropólogo, cientista cognitivo e filósofo Dan Sperber propôs a seguinte ideia sobre a epidemologia das representações. O que as pessoas chamam de “memes”, ideias que se espalham e competem entre si utilizando pessoas como portadores, não são verdadeiramente como genes. Ideias espalham-se porque, infelizmente, têm como portadores agentes autosservientes que estão interessados nelas e que também têm interesse em distorcê-las no processo de replicação. Você não faz um bolo simplesmente para replicar uma receita — você tenta fazer seu próprio bolo, usando ideias de outras pessoas para melhorá-lo. Nós, humanos, não somos fotocopiadoras. Portanto, categorias mentais contagiosas devem ser aquelas nas quais estamos preparados para acreditar, talvez até programados para acreditar. Para que seja contagiosa, uma categoria mental precisa concordar com nossa natureza."
+      "text": "O mesmo modelo pode ser usado para os contágios e as concentrações de ideias. Mas existem algumas restrições na natureza das epidemias que preciso discutir aqui. Ideias não se espalham sem algum tipo de estrutura. Lembre-se da discussão no Capítulo 4 sobre como somos preparados para fazer inferências. Assim como tendemos a generalizar algumas questões e não outras, também parecem existir “bacias de atração” que nos direcionam a certas crenças. Algumas ideias provarão ser contagiosas, mas não outras; algumas formas de superstições irão se espalhar, outras não; alguns tipos de crenças religiosas predominarão, mas não outros. O antropólogo, cientista cognitivo e filósofo Dan Sperber propôs a seguinte ideia sobre a epidemologia das representações. O que as pessoas chamam de “memes”, ideias que se espalham e competem entre si utilizando pessoas como portadores, não são verdadeiramente como genes. Ideias espalham-se porque, infelizmente, têm como portadores agentes autosservientes que estão interessados nelas e que também têm interesse em distorcê-las no processo de replicação. Você não faz um bolo simplesmente para replicar uma receita — você tenta fazer seu próprio bolo, usando ideias de outras pessoas para melhorá-lo. Nós, humanos, não somos fotocopiadoras. Portanto, categorias mentais contagiosas devem ser aquelas nas quais estamos preparados para acreditar, talvez até programados para acreditar. Para que seja contagiosa, uma categoria mental precisa concordar com nossa natureza.",
+      "spans": [
+        {
+          "start": 1168,
+          "end": 1171,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "heading",
@@ -129,7 +195,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Quando eu era criança, existiam teorias sobre a luta de classes e sobre embates entre indivíduos inocentes e corporações monstruosas e poderosas capazes de engolir o mundo. Qualquer um com fome intelectual era alimentado com essas teorias, que foram herdadas da crença marxista de que as ferramentas da exploração eram autossustentáveis, de que os poderosos ficariam cada vez mais poderosos, aumentando a injustiça do sistema. Mas bastava olhar em volta para que se visse que os grandes monstros corporativos morriam como moscas. Pegue uma amostra do tipo seção transversal (noss section) das corporações dominantes em qualquer momento determinado; muitas delas terão encerrado as atividades algumas décadas depois, enquanto firmas sobre as quais ninguém ouviu falar terão surgido no cenário a partir de alguma garagem na Califórnia ou de algum dormitório universitário."
+      "text": "Quando eu era criança, existiam teorias sobre a luta de classes e sobre embates entre indivíduos inocentes e corporações monstruosas e poderosas capazes de engolir o mundo. Qualquer um com fome intelectual era alimentado com essas teorias, que foram herdadas da crença marxista de que as ferramentas da exploração eram autossustentáveis, de que os poderosos ficariam cada vez mais poderosos, aumentando a injustiça do sistema. Mas bastava olhar em volta para que se visse que os grandes monstros corporativos morriam como moscas. Pegue uma amostra do tipo seção transversal (noss section) das corporações dominantes em qualquer momento determinado; muitas delas terão encerrado as atividades algumas décadas depois, enquanto firmas sobre as quais ninguém ouviu falar terão surgido no cenário a partir de alguma garagem na Califórnia ou de algum dormitório universitário.",
+      "spans": [
+        {
+          "start": 575,
+          "end": 587,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -145,7 +218,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Mas quando as pessoas discutem o acaso (o que fazem raramente), em geral, olham para a própria sorte. A sorte dos outros conta muito. Outra corporação pode ter sorte graças a um produto de enorme sucesso e tomar o lugar dos vencedores atuais. O capitalismo é, entre outras coisas, a revitalização do mundo graças à oportunidade de se ter sorte. A sorte é o grande equalizador, porque quase todos podem ser beneficiados por ela. Os governos socialistas protegiam seus monstros e, fazendo isso, matavam novatos em potencial antes mesmo que nascessem."
+      "text": "Mas quando as pessoas discutem o acaso (o que fazem raramente), em geral, olham para a própria sorte. A sorte dos outros conta muito. Outra corporação pode ter sorte graças a um produto de enorme sucesso e tomar o lugar dos vencedores atuais. O capitalismo é, entre outras coisas, a revitalização do mundo graças à oportunidade de se ter sorte. A sorte é o grande equalizador, porque quase todos podem ser beneficiados por ela. Os governos socialistas protegiam seus monstros e, fazendo isso, matavam novatos em potencial antes mesmo que nascessem.",
+      "spans": [
+        {
+          "start": 110,
+          "end": 120,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -185,7 +265,19 @@
     },
     {
       "type": "paragraph",
-      "text": "O que Anderson viu foi que a Web causa algo além da concentração. A Web possibilita a formação de um reservatório de protoGoogles que esperam em segundo plano. Ela também promove o Google inverso, ou seja, permite que pessoas com uma especialidade técnica encontrem um público pequeno e estável."
+      "text": "O que Anderson viu foi que a Web causa algo além da concentração. A Web possibilita a formação de um reservatório de protoGoogles que esperam em segundo plano. Ela também promove o Google inverso, ou seja, permite que pessoas com uma especialidade técnica encontrem um público pequeno e estável.",
+      "spans": [
+        {
+          "start": 44,
+          "end": 48,
+          "mark": "italic"
+        },
+        {
+          "start": 181,
+          "end": 195,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -197,7 +289,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Portanto, como autor deste pequeno livro, você pode ficar sentado onde estiver, esperar, tornar-se disponível em mecanismos de busca e talvez ser beneficiado por uma epidemia ocasional. Na verdade, a qualidade dos leitores vem aumentando notavelmente nos últimos anos graças à disponibilidade de livros mais sofisticados. Esse é um ambiente fértil para a diversidade.***"
+      "text": "Portanto, como autor deste pequeno livro, você pode ficar sentado onde estiver, esperar, tornar-se disponível em mecanismos de busca e talvez ser beneficiado por uma epidemia ocasional. Na verdade, a qualidade dos leitores vem aumentando notavelmente nos últimos anos graças à disponibilidade de livros mais sofisticados. Esse é um ambiente fértil para a diversidade.",
+      "fnRefs": [
+        {
+          "offset": 367,
+          "id": "ast3b",
+          "marker": "3"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -209,7 +308,19 @@
     },
     {
       "type": "paragraph",
-      "text": "A contribuição da cauda longa ainda não é numérica — está confinada à Web e ao comércio on-line de pequena escala. Mas pense como a cauda longa poderia afetar o futuro da cultura, da informação e da vida política. Ela poderia nos libertar dos partidos políticos dominantes, do sistema acadêmico, dos aglomerados da imprensa — tudo que estiver atualmente nas mãos de autoridades ossificadas, presunçosas e autosservientes. A cauda longa ajudará a fomentar a diversidade cognitiva. Um dos pontos altos de 2006 foi ter encontrado em minha caixa de correio o rascunho de um livro chamado Cognitive Diversity: How Our Individual Differences Produce Collective Benefits, de Scott Page. Page examina os efeitos da diversidade cognitiva na solução de problemas e mostra como a variabilidade em visões e métodos age como um mecanismo para a experimentação. Ela funciona como a evolução. Subvertendo as grandes estruturas, também nos livramos do modo único platonificado de se fazer as coisas — no final, o empirista prático isento de teorias deveria prevalecer."
+      "text": "A contribuição da cauda longa ainda não é numérica — está confinada à Web e ao comércio on-line de pequena escala. Mas pense como a cauda longa poderia afetar o futuro da cultura, da informação e da vida política. Ela poderia nos libertar dos partidos políticos dominantes, do sistema acadêmico, dos aglomerados da imprensa — tudo que estiver atualmente nas mãos de autoridades ossificadas, presunçosas e autosservientes. A cauda longa ajudará a fomentar a diversidade cognitiva. Um dos pontos altos de 2006 foi ter encontrado em minha caixa de correio o rascunho de um livro chamado Cognitive Diversity: How Our Individual Differences Produce Collective Benefits, de Scott Page. Page examina os efeitos da diversidade cognitiva na solução de problemas e mostra como a variabilidade em visões e métodos age como um mecanismo para a experimentação. Ela funciona como a evolução. Subvertendo as grandes estruturas, também nos livramos do modo único platonificado de se fazer as coisas — no final, o empirista prático isento de teorias deveria prevalecer.",
+      "spans": [
+        {
+          "start": 584,
+          "end": 663,
+          "mark": "italic"
+        },
+        {
+          "start": 936,
+          "end": 946,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -229,7 +340,14 @@
     },
     {
       "type": "paragraph",
-      "text": "Um efeito parecido está ocorrendo na vida econômica. Falei sobre globalização no Capítulo 3; ela está aqui, mas não é totalmente para o bem: cria uma fragilidade entrelaçada enquanto reduz a volatilidade e transmite a aparência de estabilidade. Em outras palavras, cria Cisnes Negros devastadores. Até agora, nunca vivemos sob a ameaça de um colapso global. As instituições financeiras vêm se fundindo em um número menor de bancos muito grandes. Agora quase todos os bancos são inter-relacionados. Assim, a ecologia financeira está inchando em bancos gigantescos, incestuosos e burocráticos (frequentemente gaussianizados em suas avaliações de risco) — quando um cair, todos cairão.**** A maior concentração entre bancos parece ter o efeito de tornar as crises financeiras menos prováveis, mas quando acontecem são de escala mais global e atingem-nos com muita força. Passamos de uma ecologia diversificada de bancos pequenos, com políticas de empréstimos variadas, para um esquema mais homogêneo de firmas parecidas entre si. É verdade que agora temos menos fracassos, mas quando ocorrem... tremo só de pensar. Vou colocar isso de outra forma: teremos menos crises, mas elas serão mais graves. Quanto mais raro o evento, menos sabemos sobre sua probabilidade. Isso significa que sabemos cada vez menos a respeito da possibilidade de uma crise."
+      "text": "Um efeito parecido está ocorrendo na vida econômica. Falei sobre globalização no Capítulo 3; ela está aqui, mas não é totalmente para o bem: cria uma fragilidade entrelaçada enquanto reduz a volatilidade e transmite a aparência de estabilidade. Em outras palavras, cria Cisnes Negros devastadores. Até agora, nunca vivemos sob a ameaça de um colapso global. As instituições financeiras vêm se fundindo em um número menor de bancos muito grandes. Agora quase todos os bancos são inter-relacionados. Assim, a ecologia financeira está inchando em bancos gigantescos, incestuosos e burocráticos (frequentemente gaussianizados em suas avaliações de risco) — quando um cair, todos cairão. A maior concentração entre bancos parece ter o efeito de tornar as crises financeiras menos prováveis, mas quando acontecem são de escala mais global e atingem-nos com muita força. Passamos de uma ecologia diversificada de bancos pequenos, com políticas de empréstimos variadas, para um esquema mais homogêneo de firmas parecidas entre si. É verdade que agora temos menos fracassos, mas quando ocorrem... tremo só de pensar. Vou colocar isso de outra forma: teremos menos crises, mas elas serão mais graves. Quanto mais raro o evento, menos sabemos sobre sua probabilidade. Isso significa que sabemos cada vez menos a respeito da possibilidade de uma crise.",
+      "fnRefs": [
+        {
+          "offset": 682,
+          "id": "ast4b",
+          "marker": "4"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -245,11 +363,30 @@
     },
     {
       "type": "paragraph",
-      "text": "Existe, inevitavelmente, uma tensão crescente entre a sociedade, repleta de concentrações, e a ideia clássica de aurea mediocritas, a média dourada, de forma que é concebível que sejam feitos esforços para reverter essa concentração. Vivemos em uma sociedade de uma pessoa, um voto, onde impostos progressivos foram aprovados precisamente para enfraquecer os vencedores. E, realmente, as regras da sociedade podem ser reescritas com facilidade por aqueles na base da pirâmide para evitar que a concentração faça mal a eles. Mas não é necessário votar para isso — a religião pode suavizar o problema. Considere que em muitas sociedades, antes do cristianismo, os poderosos tinham várias esposas, evitando assim que os que estivessem na base da pirâmide tivessem acesso a úteros, condição que não é muito diferente da exclusividade reprodutiva dos machos alfa em muitas espécies. Mas o cristianismo reverteu isso, graças à regra um homem-uma mulher. Mais tarde, o islã limitou o número de esposas a apenas quatro. O judaísmo, que fora poligâmico, tornou-se monogâmico na Idade Média. Pode-se dizer que tal estratégia tenha sido bem-sucedida — a instituição do casamento rigorosamente monogâmico (sem uma concubina oficial, como no período greco-romano), mesmo quando praticado “à francesa”, proporciona a estabilidade social, já que não existem grupos de homens irados e privados sexualmente na base da pirâmide fomentando uma revolução apenas para que tenham a oportunidade de se acasalar."
+      "text": "Existe, inevitavelmente, uma tensão crescente entre a sociedade, repleta de concentrações, e a ideia clássica de aurea mediocritas, a média dourada, de forma que é concebível que sejam feitos esforços para reverter essa concentração. Vivemos em uma sociedade de uma pessoa, um voto, onde impostos progressivos foram aprovados precisamente para enfraquecer os vencedores. E, realmente, as regras da sociedade podem ser reescritas com facilidade por aqueles na base da pirâmide para evitar que a concentração faça mal a eles. Mas não é necessário votar para isso — a religião pode suavizar o problema. Considere que em muitas sociedades, antes do cristianismo, os poderosos tinham várias esposas, evitando assim que os que estivessem na base da pirâmide tivessem acesso a úteros, condição que não é muito diferente da exclusividade reprodutiva dos machos alfa em muitas espécies. Mas o cristianismo reverteu isso, graças à regra um homem-uma mulher. Mais tarde, o islã limitou o número de esposas a apenas quatro. O judaísmo, que fora poligâmico, tornou-se monogâmico na Idade Média. Pode-se dizer que tal estratégia tenha sido bem-sucedida — a instituição do casamento rigorosamente monogâmico (sem uma concubina oficial, como no período greco-romano), mesmo quando praticado “à francesa”, proporciona a estabilidade social, já que não existem grupos de homens irados e privados sexualmente na base da pirâmide fomentando uma revolução apenas para que tenham a oportunidade de se acasalar.",
+      "spans": [
+        {
+          "start": 113,
+          "end": 130,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
-      "text": "Mas considero a ênfase na desigualdade econômica, à custa de outros tipos de desigualdade, extremamente incômoda. Justiça não é exclusivamente uma questão econômica; ela torna-se cada vez menos isso quando estamos satisfazendo nossas necessidades materiais básicas. O que importa é a hierarquia social! Os superastros sempre estarão lá. Os soviéticos podem ter achatado a estrutura econômica, mas encorajaram o próprio tipo de übermensch. O que é precariamente compreendido, ou negado (devido às implicações desconcertantes), é a ausência de um papel para a média na produção intelectual. A participação desproporcional dos muito poucos na influência intelectual é ainda mais desconcertante do que a distribuição desigual de riqueza — desconcertante porque, diferentemente da disparidade de renda, não pode ser eliminada por nenhuma política social. O comunismo conseguiu ocultar ou comprimir discrepâncias econômicas, mas não conseguiu eliminar o sistema do superastro na vida intelectual."
+      "text": "Mas considero a ênfase na desigualdade econômica, à custa de outros tipos de desigualdade, extremamente incômoda. Justiça não é exclusivamente uma questão econômica; ela torna-se cada vez menos isso quando estamos satisfazendo nossas necessidades materiais básicas. O que importa é a hierarquia social! Os superastros sempre estarão lá. Os soviéticos podem ter achatado a estrutura econômica, mas encorajaram o próprio tipo de übermensch. O que é precariamente compreendido, ou negado (devido às implicações desconcertantes), é a ausência de um papel para a média na produção intelectual. A participação desproporcional dos muito poucos na influência intelectual é ainda mais desconcertante do que a distribuição desigual de riqueza — desconcertante porque, diferentemente da disparidade de renda, não pode ser eliminada por nenhuma política social. O comunismo conseguiu ocultar ou comprimir discrepâncias econômicas, mas não conseguiu eliminar o sistema do superastro na vida intelectual.",
+      "spans": [
+        {
+          "start": 427,
+          "end": 437,
+          "mark": "italic"
+        },
+        {
+          "start": 558,
+          "end": 563,
+          "mark": "italic"
+        }
+      ]
     },
     {
       "type": "paragraph",
@@ -257,27 +394,68 @@
     },
     {
       "type": "paragraph",
-      "text": "Não sei como remediar isso (exceto por meio de crenças religiosas). É possível obter seguro contra o sucesso desmoralizante de seus colegas? Será que o Prêmio Nobel deveria ser abolido? Deve-se admitir que o Prêmio Nobel de economia não foi bom para a sociedade nem para o conhecimento, mas mesmo aqueles recompensados por contribuições reais na medicina e na física excluem rapidamente outros de nossa consciência e roubam sua longevidade. O Extremistão está aqui para ficar, então temos que viver com ele e precisamos encontrar os truques que o tornam mais palatável."
+      "text": "Não sei como remediar isso (exceto por meio de crenças religiosas). É possível obter seguro contra o sucesso desmoralizante de seus colegas? Será que o Prêmio Nobel deveria ser abolido? Deve-se admitir que o Prêmio Nobel de economia não foi bom para a sociedade nem para o conhecimento, mas mesmo aqueles recompensados por contribuições reais na medicina e na física excluem rapidamente outros de nossa consciência e roubam sua longevidade. O Extremistão está aqui para ficar, então temos que viver com ele e precisamos encontrar os truques que o tornam mais palatável.",
+      "spans": [
+        {
+          "start": 337,
+          "end": 342,
+          "mark": "italic"
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "ast1b",
+      "marker": "1",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "As leis escaláveis já foram discutidas nas Escrituras: “Porque a todo o que tem dar-se-lhe-á, e terá em abundância; mas ao que não tem, até aquilo que tem ser-lhe-á tirado.” (Mateus 25:29)"
+        }
+      ]
     },
     {
-      "type": "heading",
-      "text": "Notas do capítulo"
+      "id": "ast2b",
+      "marker": "2",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Boa parte da percepção da importância da precocidade na carreira de pesquisadores pode ser devida à falta de compreensão do papel perverso desse efeito, especialmente quando reforçado pela parcialidade. Muitos exemplos contrários, mesmo em campos como a matemática, que se supõe que seja puramente um “jogo de jovens”, ilustram a falácia da idade: simplesmente, é necessário ser bem-sucedido cedo — na verdade, muito cedo."
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "* As leis escaláveis já foram discutidas nas Escrituras: “Porque a todo o que tem dar-se-lhe-á, e terá em abundância; mas ao que não tem, até aquilo que tem ser-lhe-á tirado.” (Mateus 25:29)"
+      "id": "ast3b",
+      "marker": "3",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "O caráter prático da Web também está fazendo com que críticos de livros passem a ser mais responsáveis. Enquanto escritores eram indefesos e vulneráveis às arbitrariedades de críticas literárias, que podem distorcer suas mensagens e, graças ao viés confirmatório, expor pequenos pontos fracos irrelevantes no texto, eles agora têm uma posição muito mais forte. Em vez da carta lamentosa ao editor, eles podem simplesmente postar sua crítica a uma crítica na Web. Se forem atacados ad hominem, podem responder ad hominem e atacar diretamente a credibilidade do crítico, assegurando-se de que suas declarações apareçam rápido em uma busca na internet ou na Wikipedia, a enciclopédia prática.",
+          "spans": [
+            {
+              "start": 481,
+              "end": 491,
+              "mark": "italic"
+            },
+            {
+              "start": 509,
+              "end": 519,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
     },
     {
-      "type": "paragraph",
-      "text": "** Boa parte da percepção da importância da precocidade na carreira de pesquisadores pode ser devida à falta de compreensão do papel perverso desse efeito, especialmente quando reforçado pela parcialidade. Muitos exemplos contrários, mesmo em campos como a matemática, que se supõe que seja puramente um “jogo de jovens”, ilustram a falácia da idade: simplesmente, é necessário ser bem-sucedido cedo — na verdade, muito cedo."
-    },
-    {
-      "type": "paragraph",
-      "text": "*** O caráter prático da Web também está fazendo com que críticos de livros passem a ser mais responsáveis. Enquanto escritores eram indefesos e vulneráveis às arbitrariedades de críticas literárias, que podem distorcer suas mensagens e, graças ao viés confirmatório, expor pequenos pontos fracos irrelevantes no texto, eles agora têm uma posição muito mais forte. Em vez da carta lamentosa ao editor, eles podem simplesmente postar sua crítica a uma crítica na Web. Se forem atacados ad hominem, podem responder ad hominem e atacar diretamente a credibilidade do crítico, assegurando-se de que suas declarações apareçam rápido em uma busca na internet ou na Wikipedia, a enciclopédia prática."
-    },
-    {
-      "type": "paragraph",
-      "text": "**** Como se já não tivéssemos problemas suficientes, os bancos são agora mais vulneráveis ao Cisne Negro e à falácia lúdica do que jamais foram, com “cientistas” em suas equipes cuidando das exposições. A gigantesca firma J. P. Morgan colocou o mundo inteiro em risco introduzindo, nos anos 1990, o RiskMetrics, um método fajuto direcionado a gerenciar os riscos das pessoas, causando o uso generalizado da falácia lúdica e colocando Dr. Johns no poder, no lugar dos Tonys Gorduchos céticos. (Um método relacionado, “Value-at-Risk”, que se baseia na medida quantitativa de riscos, está se espalhando.) Da mesma forma, a instituição Fanny Mae, financiada pelo governo, quando olho para seus riscos, parece estar sentada em um barril de dinamite, vulnerável ao menor soluço. Mas não se preocupe: sua grande equipe de cientistas considerou tais eventos “improváveis”."
+      "id": "ast4b",
+      "marker": "4",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Como se já não tivéssemos problemas suficientes, os bancos são agora mais vulneráveis ao Cisne Negro e à falácia lúdica do que jamais foram, com “cientistas” em suas equipes cuidando das exposições. A gigantesca firma J. P. Morgan colocou o mundo inteiro em risco introduzindo, nos anos 1990, o RiskMetrics, um método fajuto direcionado a gerenciar os riscos das pessoas, causando o uso generalizado da falácia lúdica e colocando Dr. Johns no poder, no lugar dos Tonys Gorduchos céticos. (Um método relacionado, “Value-at-Risk”, que se baseia na medida quantitativa de riscos, está se espalhando.) Da mesma forma, a instituição Fanny Mae, financiada pelo governo, quando olho para seus riscos, parece estar sentada em um barril de dinamite, vulnerável ao menor soluço. Mas não se preocupe: sua grande equipe de cientistas considerou tais eventos “improváveis”."
+        }
+      ]
     }
   ]
 }
