@@ -481,20 +481,45 @@
 .ann-visual img {
   width: 100%;
   height: auto;
-  aspect-ratio: 400 / 220;
+  max-height: 220px;
   object-fit: cover;
   border-radius: 12px;
-  background: #F2F0E8;
+  background: var(--surface-subtle);
   display: block;
 }
-html[data-theme="dark"] .ann-visual img {
-  filter: brightness(0.88) contrast(1.04);
+.ann-visual.is-portrait {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.ann-visual.is-portrait img {
+  width: auto;
+  max-width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+}
+.ann-visual.is-chart img {
+  object-fit: contain;
+  max-height: 240px;
+  background: #111513;
+}
+html[data-theme="dark"] .ann-visual.is-photo img,
+html[data-theme="dark"] .ann-visual.is-portrait img {
+  filter: brightness(0.92) contrast(1.03);
 }
 .ann-visual figcaption {
   font-size: 12px;
   color: var(--muted);
   margin-top: 6px;
   line-height: 1.45;
+  width: 100%;
+}
+.ann-visual.is-portrait figcaption { text-align: center; }
+.ann-credit {
+  display: block;
+  font-size: 11px;
+  opacity: 0.75;
+  margin-top: 2px;
 }
 .hl-ai-box {
   background: var(--surface-subtle);

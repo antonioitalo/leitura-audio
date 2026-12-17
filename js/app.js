@@ -483,6 +483,14 @@ const CONCEPT_STATUS_LABELS = {
   known: 'Conhecido',
 };
 
+function renderConceptVisual(visual, fallbackAlt) {
+  if (!visual?.src) return '';
+  const kindCls = visual.kind === 'portrait' ? 'is-portrait' : visual.kind === 'chart' ? 'is-chart' : 'is-photo';
+  const caption = visual.caption ? e(visual.caption) : '';
+  const credit = visual.credit ? `<span class="ann-credit">${e(visual.credit)}</span>` : '';
+  return `<figure class="ann-visual ${kindCls}"><img src="${e(visual.src)}" alt="${e(visual.caption || fallbackAlt)}" loading="lazy">${caption || credit ? `<figcaption>${caption}${credit}</figcaption>` : ''}</figure>`;
+}
+
 function showAnnotationSheet(annId) {
   const ann = reader.getAnnotationById(annId);
   if (!ann) return;
@@ -492,9 +500,7 @@ function showAnnotationSheet(annId) {
   const isCard = Boolean(rec?.isCard);
   const catLabel = ANN_CATEGORY_LABELS[ann.category] || 'Conceito';
   const statusLabel = CONCEPT_STATUS_LABELS[status] || 'Novo';
-  const visualHtml = ann.visual?.src
-    ? `<figure class="ann-visual"><img src="${e(ann.visual.src)}" alt="${e(ann.visual.caption || ann.title)}" loading="lazy">${ann.visual.caption ? `<figcaption>${e(ann.visual.caption)}</figcaption>` : ''}</figure>`
-    : '';
+  const visualHtml = renderConceptVisual(ann.visual, ann.title);
   const contextHtml = ann.bookContext
     ? `<div class="hl-ai-box"><h4>Neste livro</h4><p>${e(ann.bookContext)}</p></div>`
     : '';
@@ -529,9 +535,7 @@ function showConceptDetailSheet(conceptId) {
   const isCard = Boolean(rec?.isCard);
   const catLabel = ANN_CATEGORY_LABELS[con.category] || 'Conceito';
   const statusLabel = CONCEPT_STATUS_LABELS[status] || 'Novo';
-  const visualHtml = con.visual?.src
-    ? `<figure class="ann-visual"><img src="${e(con.visual.src)}" alt="${e(con.visual.caption || con.title)}" loading="lazy">${con.visual.caption ? `<figcaption>${e(con.visual.caption)}</figcaption>` : ''}</figure>`
-    : '';
+  const visualHtml = renderConceptVisual(con.visual, con.title);
 
   showModal(con.title, `
     <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px">

@@ -12,9 +12,10 @@
       "general": "Cadeia montanhosa e região costeira histórica do Mediterrâneo oriental, no Levante. Durante séculos abrigou comunidades cristãs maronitas, greco-ortodoxas, drusas e muçulmanas ligadas ao comércio marítimo, antes da criação do Estado moderno do Líbano após a queda do Império Otomano.",
       "cardFront": "O que é o Monte Líbano na geografia histórica do Levante?",
       "visual": {
-        "src": "./assets/visuals/cisne-negro/levante-mapa.svg",
-        "caption": "Costa do Levante, Monte Líbano, Amioun, Beirute e a proximidade com Chipre.",
-        "kind": "diagram"
+        "src": "./assets/visuals/cisne-negro/monte-libano.webp",
+        "caption": "Cordilheira e vales do Monte Líbano, no Mediterrâneo oriental.",
+        "credit": "Wikimedia Commons",
+        "kind": "photo"
       }
     },
     {
@@ -39,7 +40,12 @@
       ],
       "general": "Conflito armado ocorrido entre 1975 e 1990 no Líbano, envolvendo milícias sectárias cristãs e muçulmanas, a OLP e intervenções da Síria e de Israel. Deixou cerca de 120 mil mortos, destruiu o centro cosmopolita de Beirute e impulsionou forte emigração.",
       "cardFront": "O que foi a Guerra Civil Libanesa?",
-      "visual": null
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/guerra-civil-libanesa.webp",
+        "caption": "Linha Verde dividindo Beirute durante a guerra civil, em 1982.",
+        "credit": "Wikimedia Commons",
+        "kind": "photo"
+      }
     },
     {
       "id": "terceto-da-opacidade",
@@ -50,11 +56,7 @@
       ],
       "general": "Três distorções cognitivas que nos impedem de entender como eventos históricos acontecem: ilusão da compreensão, distorção retrospectiva e supervalorização de fatos combinada com platonificação.",
       "cardFront": "Quais são os três males do terceto da opacidade?",
-      "visual": {
-        "src": "./assets/visuals/cisne-negro/terceto-opacidade.svg",
-        "caption": "Os três pilares do terceto e o contraste entre processos forward e backward.",
-        "kind": "diagram"
-      }
+      "visual": null
     },
     {
       "id": "pensamento-quimerico",
@@ -78,7 +80,12 @@
       ],
       "general": "Historiador francês do século XX, referência em história medieval e titular de cátedra no Collège de France, instituição fundada em Paris em 1530. Ficou conhecido por estudar mentalidades e rupturas culturais profundas.",
       "cardFront": "Quem foi Georges Duby na historiografia?",
-      "visual": null
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/georges-duby.webp",
+        "caption": "Georges Duby fotografado pelo Studio Harcourt, em 1967.",
+        "credit": "Wikimedia Commons",
+        "kind": "portrait"
+      }
     },
     {
       "id": "funes-o-memorioso",
@@ -89,7 +96,12 @@
       ],
       "general": "Conto de Jorge Luis Borges publicado em Ficções, em 1944, sobre um jovem incapaz de esquecer qualquer percepção mínima. Por lembrar de tudo em detalhe bruto, não consegue abstrair nem generalizar.",
       "cardFront": "Qual é a ideia central do conto Funes, o Memorioso de Borges?",
-      "visual": null
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/funes-o-memorioso.webp",
+        "caption": "Jorge Luis Borges em retrato de Grete Stern, em 1951.",
+        "credit": "Domínio público · Wikimedia Commons",
+        "kind": "portrait"
+      }
     },
     {
       "id": "diario-de-berlim",
@@ -101,7 +113,12 @@
       ],
       "general": "Relato escrito em tempo real pelo jornalista americano William Shirer enquanto cobria a ascensão do nazismo em Berlim para a rádio CBS entre 1934 e 1941, sem o filtro do desfecho da Segunda Guerra.",
       "cardFront": "Por que o Diário de Berlim de William Shirer é valioso como fonte histórica?",
-      "visual": null
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/diario-de-berlim.webp",
+        "caption": "O jornalista e historiador William L. Shirer, em 1954.",
+        "credit": "Domínio público · Wikimedia Commons",
+        "kind": "portrait"
+      }
     },
     {
       "id": "crash-1987",
@@ -114,9 +131,10 @@
       "general": "Segunda-Feira Negra de Wall Street, quando o índice Dow Jones caiu 22,6% em um único pregão, a maior queda percentual diária da história moderna, sem uma notícia detonadora proporcional.",
       "cardFront": "O que foi o Crash de 19 de outubro de 1987?",
       "visual": {
-        "src": "./assets/visuals/cisne-negro/crash-1987-cauda-longa.svg",
-        "caption": "Na curva de sino, uma queda acima de 20 desvios-padrão tem probabilidade quase nula.",
-        "kind": "diagram"
+        "src": "./assets/visuals/cisne-negro/crash-1987.webp",
+        "caption": "Fechamentos diários reais do índice Dow Jones em outubro de 1987.",
+        "credit": "Série histórica DJIA",
+        "kind": "chart"
       }
     },
     {
@@ -129,7 +147,12 @@
       ],
       "general": "Vitória obtida com perdas tão severas que equivale na prática a uma derrota. O nome vem do rei Pirro do Epiro, que venceu os romanos em 279 a.C. ao custo de quase todo o seu exército.",
       "cardFront": "O que significa a expressão vitória pírrica?",
-      "visual": null
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/vitoria-pirrica.webp",
+        "caption": "Busto romano em mármore de Pirro do Epiro (Museu Arqueológico de Nápoles).",
+        "credit": "Wikimedia Commons",
+        "kind": "portrait"
+      }
     },
     {
       "id": "dobra-platonica",
@@ -162,7 +185,12 @@
       ],
       "general": "Termo francês popularizado por Charles Baudelaire e Walter Benjamin para o observador urbano ocioso que caminha sem pressa pelas ruas e cafés observando a vida moderna.",
       "cardFront": "O que significa a palavra francesa flâneur?",
-      "visual": null
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/flaneur.webp",
+        "caption": "Rua de Paris em dia chuvoso (Gustave Caillebotte, 1877), retrato clássico dos flâneurs parisienses.",
+        "credit": "Domínio público · Art Institute of Chicago",
+        "kind": "photo"
+      }
     },
     {
       "id": "pierre-bourdieu",
@@ -173,7 +201,12 @@
       ],
       "general": "Sociólogo francês de grande influência no século XX, autor de A Distinção, obra que analisa como gostos culturais, linguagem e consumo operam como marcadores de classe e capital simbólico.",
       "cardFront": "Qual é a contribuição central do sociólogo Pierre Bourdieu em A Distinção?",
-      "visual": null
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/pierre-bourdieu.webp",
+        "caption": "O sociólogo francês Pierre Bourdieu.",
+        "credit": "Wikimedia Commons",
+        "kind": "portrait"
+      }
     }
   ]
 }
