@@ -1,5 +1,6 @@
+logs/
+*.tmp.json
+__pycache__/
+*.pyc
 .DS_Store
-node_modules/
-.env*
-!.env.example
-test-results/
+Thumbs.db

@@ -1,20 +1,20 @@
 importScripts('js/background-downloads-sw.js');
-const SHELL_CACHE = 'folio-shell-v77';
+const SHELL_CACHE = 'leitura-shell-v1';
 const MEDIA_CACHE = 'folio-media-v1';
+const DATA_CACHE = 'leitura-data-v1';
 const ROOT = new URL(self.registration.scope);
 const SHELL = [
-  './', 'index.html', 'app.html', 'audio-test.html', 'js/audio-test.js', 'css/app.css', 'css/landing.css', 'css/dark.css', 'js/theme.js',
-  'js/app.js', 'js/lrc.js', 'js/transcripts.js', 'js/read-along.js', 'css/read-along.css', 'js/portrait.js', 'js/book-sheet.js', 'js/player.js', 'js/plex.js', 'js/db.js', 'js/downloads.js',
-  'js/librivox.js', 'js/librivox-catalog.js', 'js/sample-migration.js', 'js/install.js', 'js/utils.js', 'js/plex-progress.js', 'js/servers.js', 'js/server-http.js', 'js/audiobookshelf.js', 'js/jellyfin.js', 'js/background-downloads-sw.js', 'manifest.webmanifest',
+  './', 'index.html', 'css/app.css', 'css/dark.css', 'css/study.css', 'js/theme.js',
+  'js/app.js', 'js/notebooklm-catalog.js', 'js/gist-sync.js', 'js/study.js',
+  'js/portrait.js', 'js/book-sheet.js', 'js/player.js', 'js/db.js', 'js/downloads.js',
+  'js/utils.js', 'js/servers.js', 'js/background-downloads-sw.js', 'manifest.webmanifest',
   'assets/icon.svg', 'assets/icon-192.png', 'assets/icon-512.png', 'assets/icon-maskable.png',
-  'assets/cover-walden.svg', 'assets/cover-sea.svg', 'assets/cover-pride.svg',
 ];
 const SHELL_URLS = new Set(SHELL.map(path => new URL(path, ROOT).href));
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(SHELL_CACHE);
-    // A missing optional icon must not prevent audio downloads or installation.
     await Promise.allSettled(SHELL.map(async path => {
       const url = new URL(path, ROOT);
       const response = await fetch(new Request(url, { cache: 'reload' }));
@@ -29,7 +29,9 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     for (const name of await caches.keys()) {
-      if (name.startsWith('folio-shell-') && name !== SHELL_CACHE) await caches.delete(name);
+      if ((name.startsWith('folio-shell-') || name.startsWith('leitura-shell-')) && name !== SHELL_CACHE) {
+        await caches.delete(name);
+      }
     }
     await self.clients.claim();
     for (const client of await self.clients.matchAll({ type: 'window' })) client.postMessage({ type: 'OFFLINE_READY' });
@@ -44,22 +46,18 @@ self.addEventListener('message', event => {
 async function offlineMedia(request) {
   const cache = await caches.open(MEDIA_CACHE);
   const response = await cache.match(request.url);
-  if (!response) return new Response('This file is not downloaded. Connect to your server and download the book first.', { status: 404 });
+  if (!response) return new Response('Arquivo não baixado. Baixe o livro antes de ouvir offline.', { status: 404 });
   const headers = new Headers(response.headers);
   headers.set('Accept-Ranges', 'bytes');
   const range = request.headers.get('Range');
   if (!range) return request.method === 'HEAD' ? new Response(null, { status: 200, headers }) : response;
-  // Blob slicing lets the browser serve a chapter without allocating a whole
-  // multi-gigabyte audiobook as an ArrayBuffer in the service worker.
   const blob = await response.blob();
   const size = blob.size;
   const match = /^bytes=(\d*)-(\d*)$/i.exec(range.trim());
-  let start;
-  let end;
+  let start, end;
   if (match && (match[1] || match[2])) {
     if (!match[1]) {
-      const suffix = Number(match[2]);
-      start = Math.max(0, size - suffix);
+      start = Math.max(0, size - Number(match[2]));
       end = size - 1;
     } else {
       start = Number(match[1]);
@@ -80,25 +78,41 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (url.origin !== ROOT.origin || !url.pathname.startsWith(ROOT.pathname)) return;
-  // Plex credentials and authenticated requests never enter the shell cache.
-  if ([...url.searchParams.keys()].some(key => /token|authorization|api_?key/i.test(key)) || request.headers.has('Authorization')) return;
+  if (request.headers.has('Authorization')) return;
   const path = url.pathname.slice(ROOT.pathname.length);
+
   if ((request.method === 'GET' || request.method === 'HEAD') && (path.startsWith('offline-audio/') || path.startsWith('offline-art/'))) {
     event.respondWith(offlineMedia(request));
     return;
   }
   if (request.method !== 'GET') return;
+
+  // Network-first for dynamic catalog and chapter study JSON
+  if (path.startsWith('data/') || path.startsWith('chapters/') || path.startsWith('assets/covers/')) {
+    event.respondWith((async () => {
+      const cache = await caches.open(DATA_CACHE);
+      try {
+        const res = await fetch(request);
+        if (res.ok) await cache.put(request, res.clone());
+        return res;
+      } catch {
+        return (await cache.match(request)) || new Response('Offline', { status: 503 });
+      }
+    })());
+    return;
+  }
+
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
       try {
         const response = await fetch(request);
         if (response.ok) return response;
       } catch {}
-      const file = path === 'audio-test.html' ? 'audio-test.html' : path === '' || path === 'index.html' ? 'index.html' : 'app.html';
-      return await caches.match(new URL(file, ROOT)) || new Response('Open Folio once while online to prepare it for offline use.', { status: 503 });
+      return (await caches.match(new URL('index.html', ROOT))) || new Response('Abra online uma vez para preparar o modo offline.', { status: 503 });
     })());
     return;
   }
+
   const cleanURL = new URL(url);
   cleanURL.search = '';
   cleanURL.hash = '';

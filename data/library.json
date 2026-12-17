@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-17T13:15:00Z",
+  "gistId": "517544045209b1e8f85026e9d1723665",
+  "gistFile": "leitura-progress.json",
+  "books": [
+    {
+      "id": "cisne-negro",
+      "notebookId": "01c164a3-6461-4f1c-b59d-31720cdc3be1",
+      "title": "A Lógica do Cisne Negro",
+      "subtitle": "O impacto do altamente improvável",
+      "author": "Nassim Nicholas Taleb",
+      "year": 2007,
+      "language": "pt-BR",
+      "genres": [
+        "Epistemologia",
+        "Risco",
+        "Filosofia"
+      ],
+      "summary": "Imersão capítulo a capítulo na obra de Nassim Nicholas Taleb, com audiobooks comentados de 40 minutos, pré-ativação, quiz de aplicação e cartões de revisão espaçada.",
+      "cover": "./assets/covers/cisne-negro.svg",
+      "accent": "#183f32",
+      "remnotePath": "Livros / A Lógica do Cisne Negro",
+      "chapters": [
+        {
+          "number": 0,
+          "code": "prologo",
+          "part": "Prólogo",
+          "title": "Sobre a plumagem dos pássaros",
+          "status": "skipped"
+        },
+        {
+          "number": 1,
+          "code": "cap-01",
+          "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+          "title": "O aprendizado de um cético empírico",
+          "status": "ready",
+          "duration": 2295,
+          "audioUrl": "./audio/cisne-negro/cap-01.m4a",
+          "studyUrl": "./chapters/cisne-negro/cap-01.json",
+          "audioArtifactId": "7ad950ac-b451-4616-ad41-a092030d42b5",
+          "quizArtifactId": "d894f535-e1c5-4ff0-a36d-ebce0ed4330e",
+          "coreConcepts": [
+            "Terceto da opacidade",
+            "Plausibilidade retrospectiva",
+            "História em saltos",
+            "Platonificação e maldição do aprendizado",
+            "Ceticismo empírico"
+          ]
+        },
+        {
+          "number": 2,
+          "code": "cap-02",
+          "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+          "title": "O Cisne Negro de Yevgenia",
+          "status": "pending"
+        },
+        {
+          "number": 3,
+          "code": "cap-03",
+          "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+          "title": "O especulador e a prostituta",
+          "status": "pending"
+        },
+        {
+          "number": 4,
+          "code": "cap-04",
+          "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+          "title": "Mil e um dias, ou como não ser um trouxa",
+          "status": "pending"
+        },
+        {
+          "number": 5,
+          "code": "cap-05",
+          "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+          "title": "Confirmação coisa nenhuma!",
+          "status": "pending"
+        },
+        {
+          "number": 6,
+          "code": "cap-06",
+          "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+          "title": "A falácia narrativa",
+          "status": "pending"
+        },
+        {
+          "number": 7,
+          "code": "cap-07",
+          "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+          "title": "Vivendo na antecâmara da esperança",
+          "status": "pending"
+        },
+        {
+          "number": 8,
+          "code": "cap-08",
+          "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+          "title": "A sorte infalível de Giacomo Casanova: O problema da evidência silenciosa",
+          "status": "pending"
+        },
+        {
+          "number": 9,
+          "code": "cap-09",
+          "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+          "title": "A falácia lúdica ou a incerteza do nerd",
+          "status": "pending"
+        },
+        {
+          "number": 10,
+          "code": "cap-10",
+          "part": "Parte II: Nós Simplesmente Não Podemos Prever",
+          "title": "O escândalo da predição",
+          "status": "pending"
+        },
+        {
+          "number": 11,
+          "code": "cap-11",
+          "part": "Parte II: Nós Simplesmente Não Podemos Prever",
+          "title": "Como procurar titica de passarinho",
+          "status": "pending"
+        },
+        {
+          "number": 12,
+          "code": "cap-12",
+          "part": "Parte II: Nós Simplesmente Não Podemos Prever",
+          "title": "Epistemocracia, um sonho",
+          "status": "pending"
+        },
+        {
+          "number": 13,
+          "code": "cap-13",
+          "part": "Parte II: Nós Simplesmente Não Podemos Prever",
+          "title": "Apelles, o pintor, ou o que você faz se não souber prever?",
+          "status": "pending"
+        },
+        {
+          "number": 14,
+          "code": "cap-14",
+          "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
+          "title": "Do Mediocristão ao Extremistão, e de volta ao Mediocristão",
+          "status": "pending"
+        },
+        {
+          "number": 15,
+          "code": "cap-15",
+          "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
+          "title": "A curva na forma de sino, a grande fraude intelectual",
+          "status": "pending"
+        },
+        {
+          "number": 16,
+          "code": "cap-16",
+          "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
+          "title": "A estética da aleatoriedade",
+          "status": "pending"
+        },
+        {
+          "number": 17,
+          "code": "cap-17",
+          "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
+          "title": "Os loucos de Locke, ou curvas na forma de sino nos lugares errados",
+          "status": "pending"
+        },
+        {
+          "number": 18,
+          "code": "cap-18",
+          "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
+          "title": "A incerteza do impostor",
+          "status": "pending"
+        },
+        {
+          "number": 19,
+          "code": "cap-19",
+          "part": "Parte IV: Fim",
+          "title": "Meio a meio, ou como ficar quite com o Cisne Negro",
+          "status": "pending"
+        },
+        {
+          "number": 20,
+          "code": "epilogo",
+          "part": "Parte IV: Fim",
+          "title": "Os Cisnes Brancos de Yevgenia",
+          "status": "pending"
+        }
+      ]
+    }
+  ]
+}

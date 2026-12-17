@@ -1,91 +1,80 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#183f32">
-  <meta name="description" content="A quieter home for your audiobooks. Listen to your Plex, Audiobookshelf, Jellyfin, or Emby library with Folio, an installable audiobook player with offline listening, chapters, bookmarks, and more.">
-  <title>Folio — Make room for a good story.</title>
+  <meta name="description" content="Biblioteca pessoal de audiobooks comentados com estudo ativo e escuta offline.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Biblioteca · Leitura</title>
+  <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./assets/icon.svg?v=audio-1" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/icon-192.png?v=audio-1">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./css/landing.css">
-  <script src="./js/install.js" defer></script>
+  <script src="./js/theme.js"></script>
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="stylesheet" href="./css/dark.css">
+  <link rel="stylesheet" href="./css/study.css">
+  <script type="module" src="./js/app.js"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="./index.html" aria-label="Folio home"><img class="folio-mark" src="./assets/icon.svg?v=audio-1" alt="" aria-hidden="true" width="36" height="36">folio<span class="wordmark-dot">.</span></a>
-    <nav aria-label="Main navigation"><a href="#install">Install</a><a href="#faq">Questions</a></nav>
-    <a class="button button-small button-outline header-cta" href="./app.html">Open player <span aria-hidden="true">↗</span></a>
-  </header>
-
-  <main id="main">
-    <section class="hero section-width">
-      <div class="hero-copy">
-        <h1>A little more<br>lost in the <em>story.</em></h1>
-        <p class="hero-description">Your audiobooks from Plex, Audiobookshelf, Jellyfin, or Emby. Listen offline, or try the free audiobook shelf.</p>
-        <div class="hero-actions"><a class="button button-primary" href="./app.html">Open Folio <span aria-hidden="true">↗</span></a><a class="text-link" href="#install">Install on your phone <span aria-hidden="true">↓</span></a></div>
+  <a class="skip-link" href="#content">Ir para biblioteca</a>
+  <div class="sidebar-shade" data-act="menu"></div>
+  <aside class="sidebar" aria-label="Navegação principal">
+    <a class="brand" href="#library"><img class="folio-mark" src="./assets/icon.svg?v=audio-1" alt="" aria-hidden="true" width="36" height="36">leitura<span class="brand-dot">.</span></a>
+    <nav>
+      <button class="nav-item active" data-view="library"><span data-icon="library"></span>Biblioteca</button>
+      <button class="nav-item" data-view="study"><span data-icon="study"></span>Estudo</button>
+      <button class="nav-item" data-view="downloads"><span data-icon="download"></span>Downloads<span class="count" id="download-count">0</span></button>
+      <button class="nav-item" data-view="bookmarks"><span data-icon="bookmark"></span>Marcadores</button>
+      <button class="nav-item" data-view="history"><span data-icon="history"></span>Histórico</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-item" data-view="settings"><span data-icon="settings"></span>Ajustes</button>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar">
+      <div class="app-topline">
+        <button class="app-wordmark" data-view="library" aria-label="Leitura"><img class="folio-mark" src="./assets/icon.svg?v=audio-1" alt="" aria-hidden="true" width="36" height="36">leitura<span>.</span></button>
+        <span id="network-label" class="network-label"><span class="status-dot"></span>Online</span>
       </div>
-
-      <div class="hero-art" aria-label="An illustration of the Folio audiobook library and player">
-        <div class="app-preview">
-          <div class="preview-windowbar"><b>9:41</b><span class="phone-island"></span><span class="phone-signal" aria-hidden="true">▮▮▮ ▰</span></div>
-          <div class="phone-app-header"><span><img class="folio-mark" src="./assets/icon.svg?v=audio-1" alt="" aria-hidden="true" width="36" height="36">folio.</span><span class="phone-connected"><i></i> Online</span></div>
-          <div class="phone-search"><span aria-hidden="true">⌕</span> Search your library</div>
-          <div class="preview-content"><div class="preview-main"><div class="preview-heading"><div><h2>Library</h2><small>YOUR STORIES, RIGHT HERE.</small></div></div><div class="preview-current"><img src="./assets/cover-walden.svg" alt="Walden cover" width="56" height="56"><div><span class="preview-label">CONTINUE LISTENING</span><h3>Walden</h3><span class="preview-bookname">Henry David Thoreau</span><div class="preview-progress"><i></i></div><small>68% listened · 2h 14m left</small><span class="preview-listen"><span>▶</span> Continue</span></div></div><div class="preview-shelf-heading"><b>All books</b><span>4 books</span></div><div class="preview-books"><div><img src="./assets/cover-sea.svg" alt="Moby-Dick cover" width="106" height="106"><b>Moby-Dick</b><span>Herman Melville</span></div><div><img src="./assets/cover-pride.svg" alt="Pride and Prejudice cover" width="106" height="106"><b>Pride and Prejudice</b><span>Jane Austen</span></div></div></div></div>
-          <div class="preview-player"><img src="./assets/cover-walden.svg" alt="" width="25" height="25"><div><b>Walden</b><span>Henry David Thoreau</span></div><span class="preview-player-play">Ⅱ</span><span class="preview-player-skip">↷</span></div>
-          <div class="preview-bottom-tabs"><span class="active"><b>▦</b>Library</span><span><b>↓</b>Downloads</span><span><b>♡</b>Read later</span><span><b>•••</b>Settings</span></div>
-        </div>
+      <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Livros, autores, capítulos" aria-label="Buscar"></label>
+      <span id="view-label" class="desktop-view-label">Biblioteca</span>
+    </header>
+    <main id="content" tabindex="-1"><p class="loading">Carregando biblioteca...</p></main>
+  </div>
+  <section class="mini-player" id="mini-player" aria-label="Player de áudio" hidden>
+    <button class="mini-book" data-act="now-playing"><img id="mini-cover" alt=""><span><strong id="mini-title"></strong><small id="mini-author"></small></span></button>
+    <div class="mini-center">
+      <div class="transport">
+        <button class="icon-button" data-act="back" aria-label="Voltar 15 segundos"><span data-icon="back"></span></button>
+        <button class="play-button" data-act="toggle" aria-label="Reproduzir" id="mini-play"><span data-icon="play"></span></button>
+        <button class="icon-button" data-act="forward" aria-label="Avançar 30 segundos"><span data-icon="forward"></span></button>
       </div>
-    </section>
-
-
-    <section class="install-section" id="install">
-      <div class="section-width install-layout">
-        <div class="install-intro">
-          <h2>Install Folio.</h2>
-          <p>Add it to your home screen. Free, with no subscription.</p>
-        </div>
-        <div class="install-guide">
-          <div class="install-tabs" role="tablist" aria-label="Installation device">
-            <button type="button" id="tab-ios" role="tab" aria-selected="true" aria-controls="panel-ios" data-platform="ios">iPhone / iPad</button>
-            <button type="button" id="tab-android" role="tab" aria-selected="false" aria-controls="panel-android" tabindex="-1" data-platform="android">Android</button>
-            <button type="button" id="tab-desktop" role="tab" aria-selected="false" aria-controls="panel-desktop" tabindex="-1" data-platform="desktop">Desktop</button>
-          </div>
-          <div class="install-panel" id="panel-ios" role="tabpanel" aria-labelledby="tab-ios">
-            <ol>
-              <li><span>1</span><div><strong>Open the <a href="./app.html">player</a> in Safari.</strong></div></li>
-              <li><span>2</span><div><strong>Tap Share → Add to Home Screen.</strong><p>Turn on “Open as Web App” if offered, then tap Add.</p></div></li>
-            </ol>
-          </div>
-          <div class="install-panel" id="panel-android" role="tabpanel" aria-labelledby="tab-android" hidden>
-            <ol>
-              <li><span>1</span><div><strong>Open the <a href="./app.html">player</a> in Chrome.</strong></div></li>
-              <li><span>2</span><div><strong>Choose “Install app” in the browser menu.</strong><p>It may be called “Add to Home screen.” Follow the prompt.</p></div></li>
-            </ol>
-          </div>
-          <div class="install-panel" id="panel-desktop" role="tabpanel" aria-labelledby="tab-desktop" hidden>
-            <ol>
-              <li><span>1</span><div><strong>Open the <a href="./app.html">player</a> in your browser.</strong></div></li>
-              <li><span>2</span><div><strong>Install from Chrome or Edge’s address bar.</strong><p>On a Mac, use Safari’s File → Add to Dock. You can also keep listening in your browser.</p></div></li>
-            </ol>
-          </div>
-        </div>
+      <div class="scrubber">
+        <span id="mini-time">0:00</span>
+        <input id="mini-seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Posição do capítulo">
+        <span id="mini-duration">0:00</span>
       </div>
-    </section>
-
-    <section class="faq-section section-width section-space" id="faq">
-      <div><h2>Questions?</h2></div>
-      <div class="faq-list">
-        <details><summary>Do I need a server?<span aria-hidden="true">+</span></summary><p>Try the free LibriVox audiobooks without an account. For your own library, connect Plex, Audiobookshelf, Jellyfin, or Emby. Your server needs HTTPS and must allow browser access (CORS).</p></details>
-        <details><summary>How do offline downloads work?<span aria-hidden="true">+</span></summary><p>Download a book and wait for every track to finish before going offline. On iPhone and iPad, keep Folio open until it finishes. Background downloads work in supported browsers. Downloads stay on this device; clearing website data or low storage can remove them.</p></details>
-        <details><summary>Where is my data stored?<span aria-hidden="true">+</span></summary><p>Your connection details, bookmarks, settings, and downloads stay in your browser. Folio connects directly to your server to play books and sync listening progress.</p></details>
-      </div>
-    </section>
-  </main>
-  <footer class="site-footer section-width"><a class="wordmark" href="./index.html"><img class="folio-mark" src="./assets/icon.svg?v=audio-1" alt="" aria-hidden="true" width="36" height="36">folio<span class="wordmark-dot">.</span></a><a href="https://github.com/PeterEFrancis/audiobook-player">GitHub <span aria-hidden="true">↗</span></a></footer>
-  <!-- Keep older cached install scripts working during an update. -->
-  <span id="install-button" hidden></span><span id="install-message" hidden></span>
+    </div>
+    <div class="mini-extras">
+      <button class="text-button" data-act="speed" id="mini-speed">1×</button>
+      <button class="icon-button" data-act="open-current-study" aria-label="Estudo do capítulo"><span data-icon="study"></span></button>
+      <button class="icon-button" data-act="add-bookmark" aria-label="Salvar marcador"><span data-icon="bookmark"></span></button>
+      <button class="icon-button" data-act="now-playing" aria-label="Expandir player"><span data-icon="expand"></span></button>
+    </div>
+  </section>
+  <nav class="bottom-tabs" aria-label="Navegação">
+    <button class="active" data-view="library"><span data-icon="library"></span><span>Biblioteca</span></button>
+    <button data-view="study"><span data-icon="study"></span><span>Estudo</span></button>
+    <button data-view="downloads"><span data-icon="download"></span><span>Downloads</span></button>
+    <button data-view="settings"><span data-icon="settings"></span><span>Ajustes</span></button>
+  </nav>
+  <dialog id="modal" class="modal"><div id="modal-content"></div></dialog>
+  <dialog id="portrait-guard" class="portrait-guard" aria-labelledby="portrait-title"><img src="./assets/icon.svg?v=audio-1" alt="" width="56" height="56"><h2 id="portrait-title">Gire o celular na vertical</h2></dialog>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+  <noscript><p>Ative o JavaScript para reproduzir seus audiobooks.</p></noscript>
 </body>
 </html>
