@@ -66,7 +66,7 @@ jobs:
           npm install --no-audit --no-fund
           npx cap add android
 
-      - name: Configure S20 FE icon, dark status bar, audio and back navigation
+      - name: Configure S20 FE icon, dark status bar, haptics, audio and back navigation
         run: |
           RES="/tmp/leitura-apk/android/app/src/main/res"
           for d in mipmap-mdpi mipmap-hdpi mipmap-xhdpi mipmap-xxhdpi mipmap-xxxhdpi; do
@@ -82,21 +82,99 @@ jobs:
           </resources>
           EOF
 
+          MANIFEST="/tmp/leitura-apk/android/app/src/main/AndroidManifest.xml"
+          if ! grep -q "android.permission.VIBRATE" "$MANIFEST"; then
+            sed -i 's|<uses-permission android:name="android.permission.INTERNET" />|<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.VIBRATE" />|' "$MANIFEST"
+          fi
+
           MAIN_JAVA="/tmp/leitura-apk/android/app/src/main/java/io/github/antonioitalo/leitura/MainActivity.java"
           cat > "$MAIN_JAVA" << 'EOF'
           package io.github.antonioitalo.leitura;
 
           import android.graphics.Color;
+          import android.os.Build;
           import android.os.Bundle;
+          import android.view.HapticFeedbackConstants;
           import android.view.Window;
+          import android.webkit.JavascriptInterface;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import androidx.activity.OnBackPressedCallback;
           import androidx.core.view.WindowCompat;
           import androidx.core.view.WindowInsetsControllerCompat;
           import com.getcapacitor.BridgeActivity;
+          import java.lang.ref.WeakReference;
 
           public class MainActivity extends BridgeActivity {
+              private static final class AndroidHaptics {
+                  private final WeakReference<WebView> webViewRef;
+
+                  AndroidHaptics(WebView webView) {
+                      this.webViewRef = new WeakReference<>(webView);
+                  }
+
+                  private void perform(final int feedbackConstant) {
+                      final WebView wv = webViewRef.get();
+                      if (wv == null) return;
+                      wv.post(() -> wv.performHapticFeedback(
+                          feedbackConstant,
+                          HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING
+                      ));
+                  }
+
+                  @JavascriptInterface
+                  public void tap() {
+                      int code = Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP
+                          ? HapticFeedbackConstants.CLOCK_TICK
+                          : HapticFeedbackConstants.KEYBOARD_TAP;
+                      perform(code);
+                  }
+
+                  @JavascriptInterface
+                  public void select() {
+                      int code = Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
+                          ? HapticFeedbackConstants.CONTEXT_CLICK
+                          : HapticFeedbackConstants.KEYBOARD_TAP;
+                      perform(code);
+                  }
+
+                  @JavascriptInterface
+                  public void success() {
+                      int code = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                          ? HapticFeedbackConstants.CONFIRM
+                          : (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M
+                              ? HapticFeedbackConstants.CONTEXT_CLICK
+                              : HapticFeedbackConstants.KEYBOARD_TAP);
+                      perform(code);
+                  }
+
+                  @JavascriptInterface
+                  public void softWarn() {
+                      int code = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                          ? HapticFeedbackConstants.REJECT
+                          : HapticFeedbackConstants.KEYBOARD_TAP;
+                      perform(code);
+                  }
+
+                  @JavascriptInterface
+                  public void boundary() {
+                      perform(HapticFeedbackConstants.KEYBOARD_TAP);
+                  }
+
+                  @JavascriptInterface
+                  public void trigger(String kind) {
+                      if (kind == null) return;
+                      switch (kind) {
+                          case "tap": tap(); break;
+                          case "select": select(); break;
+                          case "success": success(); break;
+                          case "softWarn": softWarn(); break;
+                          case "boundary": boundary(); break;
+                          default: tap(); break;
+                      }
+                  }
+              }
+
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
@@ -115,6 +193,8 @@ jobs:
                       ws.setMediaPlaybackRequiresUserGesture(false);
                       ws.setDomStorageEnabled(true);
                       ws.setDatabaseEnabled(true);
+                      webView.setHapticFeedbackEnabled(true);
+                      webView.addJavascriptInterface(new AndroidHaptics(webView), "AndroidHaptics");
                   }
                   getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
                       @Override

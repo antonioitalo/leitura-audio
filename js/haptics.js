@@ -1,18 +1,42 @@
-// Tactile haptic feedback engine tuned for Samsung Galaxy S20 FE linear motor (Web Vibration API)
+// Tactile haptic feedback engine tuned for Samsung Galaxy S20 FE linear motor.
+// Prefers native AndroidHaptics (@JavascriptInterface -> View.performHapticFeedback) inside
+// the Capacitor APK, falling back to Web Vibration API in mobile Chrome/PWA.
 // Respects user setting (settings.haptics !== false) and prefers-reduced-motion.
 
 let enabled = true;
 
-function canVibrate() {
+function isAllowed() {
   if (!enabled) return false;
-  if (typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return false;
-  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) return false;
+  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches) {
+    return false;
+  }
   return true;
 }
 
-function pulse(pattern) {
-  if (!canVibrate()) return;
-  try { navigator.vibrate(pattern); } catch {}
+function getNativeBridge() {
+  if (typeof window === 'undefined') return null;
+  const bridge = window.AndroidHaptics;
+  if (!bridge) return null;
+  if (typeof bridge.trigger === 'function' || typeof bridge.tap === 'function') return bridge;
+  return null;
+}
+
+function fire(kind, webPattern) {
+  if (!isAllowed()) return;
+  const native = getNativeBridge();
+  if (native) {
+    try {
+      if (typeof native[kind] === 'function') {
+        native[kind]();
+      } else if (typeof native.trigger === 'function') {
+        native.trigger(kind);
+      }
+      return;
+    } catch {}
+  }
+  if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+    try { navigator.vibrate(webPattern); } catch {}
+  }
 }
 
 export const haptics = {
@@ -22,24 +46,27 @@ export const haptics = {
   isEnabled() {
     return enabled;
   },
-  // Ultra-crisp 8ms tick for tab switch, pill toggle, theme swatch, or font step
+  isNative() {
+    return Boolean(getNativeBridge());
+  },
+  // Ultra-crisp tick (CLOCK_TICK / 8ms) for tab switch, pill toggle, theme swatch, or switch
   tap() {
-    pulse(8);
+    fire('tap', 8);
   },
-  // Clean 12ms confirmation for tapping a concept, footnote, or saving a highlight/bookmark
+  // Clean detent (CONTEXT_CLICK / 12ms) for tapping a concept, footnote, or saving a highlight/bookmark
   select() {
-    pulse(12);
+    fire('select', 12);
   },
-  // Rewarding double micro-pulse for right answer, "Lembrei", card saved, or chapter completed
+  // Rewarding positive pulse (CONFIRM / double micro-pulse) for right answer, "Lembrei", card saved, or chapter completed
   success() {
-    pulse([12, 42, 18]);
+    fire('success', [12, 42, 18]);
   },
-  // Gentle tactile nudge for wrong answer or "Rever"
+  // Gentle negative nudge (REJECT / soft nudge) for wrong answer or "Rever"
   softWarn() {
-    pulse([20, 32, 12]);
+    fire('softWarn', [20, 32, 12]);
   },
-  // Soft resistance tick for reaching start/end of a carousel or chapter
+  // Tactile resistance tick (KEYBOARD_TAP / boundary pulse) for reaching start/end of a carousel
   boundary() {
-    pulse([9, 32, 9]);
+    fire('boundary', [9, 32, 9]);
   },
 };

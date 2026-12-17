@@ -2,6 +2,7 @@ import { escapeHTML as e } from './utils.js';
 import { fetchChapterText, fetchChapterAnnotations, peekCachedJson, chapterShortLabel } from './notebooklm-catalog.js';
 import { computePosition, flip, shift, offset } from './vendor/floating-ui-dom.mjs';
 import { haptics } from './haptics.js';
+import { soundscape } from './soundscape.js';
 
 const THEME_BAR = {
   paper: '#F7F6F2',
@@ -1106,6 +1107,7 @@ export class BookReader {
         ev.stopPropagation();
         clearTimeout(this.tapTimer);
         haptics.select();
+        soundscape.conceptOpen();
         this.onFootnoteTap?.(fnBtn.dataset.fnId);
         return;
       }
@@ -1115,6 +1117,7 @@ export class BookReader {
         const w = this._extractWordAtPoint(ev.clientX, ev.clientY);
         if (w && w.length >= 2) {
           this._hideSelectionBar();
+          soundscape.conceptOpen();
           this.onDefineWord?.(w);
           return;
         }
@@ -1127,6 +1130,7 @@ export class BookReader {
       if (mark?.dataset.hlId) {
         clearTimeout(this.tapTimer);
         haptics.select();
+        soundscape.conceptOpen();
         this.onHighlightTap?.(mark.dataset.hlId);
         return;
       }
@@ -1134,6 +1138,7 @@ export class BookReader {
       if (term?.dataset.termId && this.prefs.guides) {
         clearTimeout(this.tapTimer);
         haptics.select();
+        soundscape.conceptOpen();
         this.onAnnotationTap?.(term.dataset.termId);
         return;
       }
@@ -1149,6 +1154,8 @@ export class BookReader {
         if (word && word.length >= 2) {
           try { window.getSelection?.()?.removeAllRanges(); } catch {}
           this._hideSelectionBar();
+          haptics.select();
+          soundscape.conceptOpen();
           this.onDefineWord?.(word);
         }
         return;

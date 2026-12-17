@@ -1,0 +1,90 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-13",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-13:a01",
+      "conceptId": "bertrand-russell",
+      "blockIndex": 2,
+      "anchor": "Bertrand Russell",
+      "bookContext": "Taleb concorda com Russell que a busca por certeza é um vício intelectual, mas discorda que a filosofia consiga treinar humanos comuns a suspender julgamentos no cotidiano."
+    },
+    {
+      "id": "cisne-negro:cap-13:a02",
+      "conceptId": "sexto-empirico",
+      "blockIndex": 19,
+      "anchor": "Sextus Empiricus",
+      "bookContext": "É nos escritos desse filósofo e médico cético que Taleb busca a anedota de Apelles, ilustrando como resultados brilhantes podem surgir de tentativas fracassadas e acidentes positivos."
+    },
+    {
+      "id": "cisne-negro:cap-13:a03",
+      "conceptId": "apeles",
+      "blockIndex": 19,
+      "anchor": "Apelles",
+      "bookContext": "Personagem do título do capítulo: após falhar em pintar a espuma da boca de um cavalo, arremessou a esponja contra a tela e obteve por acidente o efeito perfeito."
+    },
+    {
+      "id": "cisne-negro:cap-13:a04",
+      "conceptId": "richard-dawkins",
+      "blockIndex": 20,
+      "anchor": "Richard Dawkins",
+      "bookContext": "Taleb evoca O Relojoeiro Cego para ilustrar a evolução por tentativa e erro sem plano central, acrescentando que a história também avança por saltos aleatórios grandes."
+    },
+    {
+      "id": "cisne-negro:cap-13:a05",
+      "conceptId": "fluctuat-nec-mergitur",
+      "blockIndex": 24,
+      "anchor": "fluctuat nec mergitur",
+      "bookContext": "Taleb aplica o lema latino de Paris para distinguir carreiras e sistemas com volatilidade visível porém saudáveis daqueles aparentemente calmos que escondem risco explosivo."
+    },
+    {
+      "id": "cisne-negro:cap-13:a06",
+      "conceptId": "estrategia-barbell",
+      "blockIndex": 26,
+      "anchor": "estratégia barbell",
+      "bookContext": "Proposta prática central do livro: evitar o falso risco moderado combinando proteção extrema de 85 a 90 por cento dos recursos com apostas altamente convexas nos 10 a 15 por cento restantes."
+    },
+    {
+      "id": "cisne-negro:cap-13:a07",
+      "conceptId": "william-goldman",
+      "blockIndex": 28,
+      "anchor": "William Goldman",
+      "bookContext": "A célebre frase do roteirista sobre Hollywood, 'Ninguém sabe nada', serve de exemplo de setor onde admitir a ignorância permite explorar sucessos imprevisíveis."
+    },
+    {
+      "id": "cisne-negro:cap-13:a08",
+      "conceptId": "cisne-negro-positivo",
+      "blockIndex": 32,
+      "anchor": "Cisnes Negros positivos",
+      "bookContext": "Taleb contrasta ramos em que o inesperado traz ganhos ilimitados com perdas pequenas (cinema, pesquisa, capital de risco) com setores em que surpresas só trazem ruína (empréstimos bancários)."
+    },
+    {
+      "id": "cisne-negro:cap-13:a09",
+      "conceptId": "yogi-berra",
+      "blockIndex": 37,
+      "anchor": "Yogi Berra",
+      "bookContext": "Taleb chama o ícone do beisebol de grande filósofo da incerteza e usa seus aforismos bem-humorados para resumir os limites de tentar convencer previsores profissionais."
+    },
+    {
+      "id": "cisne-negro:cap-13:a10",
+      "conceptId": "aposta-de-pascal",
+      "blockIndex": 47,
+      "anchor": "aposta de Pascal",
+      "bookContext": "Descartando o lado teológico, Taleb adota a estrutura lógica da aposta como princípio mestre da incerteza: decida pelas consequências conhecíveis, não por probabilidades incomputáveis."
+    },
+    {
+      "id": "cisne-negro:cap-13:a11",
+      "conceptId": "blaise-pascal",
+      "blockIndex": 47,
+      "anchor": "Blaise Pascal",
+      "bookContext": "Elogiado por Taleb como um matemático verdadeiramente pensante, cujo raciocínio sobre payoffs assimétricos vira do avesso a obsessão moderna por calcular probabilidades exatas."
+    },
+    {
+      "id": "cisne-negro:cap-13:a12",
+      "conceptId": "experimentacao-estocastica",
+      "blockIndex": 51,
+      "anchor": "experimentação estocástica",
+      "bookContext": "Explica por que mercados livres e sistemas abertos inovam sem prever o futuro: inúmeros agentes tentam, erram e coletivamente tropeçam em grandes descobertas."
+    }
+  ]
+}

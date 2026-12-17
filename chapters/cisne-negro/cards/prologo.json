@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "prologo",
+  "number": 0,
+  "title": "Sobre a plumagem dos pássaros",
+  "part": "Prólogo",
+  "starterConcepts": [
+    "cisne-negro",
+    "curva-de-sino",
+    "linha-maginot",
+    "platao",
+    "umberto-eco",
+    "antibiblioteca"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:prologo:p1",
+      "type": "passage",
+      "section": "Sobre a plumagem dos pássaros",
+      "blockIndex": 4,
+      "quote": "Paro agora para resumir o terceto: raridade, impacto extremo e previsibilidade retrospectiva (mas não prospectiva).",
+      "context": "Definição condensada do Cisne Negro que sustenta toda a arquitetura conceitual do livro."
+    },
+    {
+      "id": "cisne-negro:prologo:p2",
+      "type": "passage",
+      "section": "O que você não sabe",
+      "blockIndex": 10,
+      "quote": "A lógica do Cisne Negro torna o que você não sabe mais relevante do que aquilo que você sabe.",
+      "context": "Inverte a intuição comum sobre conhecimento: o perigo e a oportunidade residem nos pontos cegos fora das expectativas."
+    },
+    {
+      "id": "cisne-negro:prologo:p3",
+      "type": "passage",
+      "section": "Experts e ternos vazios",
+      "blockIndex": 19,
+      "quote": "Como os Cisnes Negros são imprevisíveis, precisamos nos ajustar à sua existência (em vez de, inocentemente, tentar prevê-los).",
+      "context": "Postura prática central de Taleb: substituir previsões ilusórias por exposição inteligente e proteção contra choques."
+    },
+    {
+      "id": "cisne-negro:prologo:p4",
+      "type": "passage",
+      "section": "Aprendendo a aprender",
+      "blockIndex": 23,
+      "quote": "Nós não aprendemos espontaneamente que não aprendemos que não aprendemos. O problema está na estrutura de nossas mentes: não aprendemos leis, mas fatos, somente fatos.",
+      "context": "Explica por que reagimos a cada crise criando regras específicas demais para o passado em vez de assimilar a regra geral da imprevisibilidade."
+    },
+    {
+      "id": "cisne-negro:prologo:p5",
+      "type": "passage",
+      "section": "Um novo tipo de ingratidão",
+      "blockIndex": 32,
+      "quote": "Glorificamos aqueles que deixam os nomes nos livros de história à custa de colaboradores sobre quem os livros ficam em silêncio.",
+      "context": "Síntese da assimetria de reconhecimento: quem evita desastres permanece invisível, enquanto quem reage sob holofotes recebe glória."
+    },
+    {
+      "id": "cisne-negro:prologo:p6",
+      "type": "passage",
+      "section": "Platão e o nerd",
+      "blockIndex": 41,
+      "quote": "A dobra platônica é a fronteira explosiva onde a mente platônica entra em contato com a realidade confusa, onde o vão entre o que sabe e o que acha que sabe torna-se perigosamente amplo. É aqui que o Cisne Negro é gerado.",
+      "context": "Localiza a origem dos grandes choques na distância entre modelos teóricos elegantes e o mundo real."
+    }
+  ]
+}

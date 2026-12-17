@@ -56,18 +56,18 @@
           "visualSummary": [
             {
               "src": "./assets/visuals/cisne-negro/summary/cap-01-01.webp",
-              "title": "Parte 1: O Terceto da Opacidade",
-              "caption": "Monte Líbano e os três pilares que escondem a fragilidade do mundo."
+              "title": "Terceto da opacidade",
+              "caption": "Ilusão de compreensão, retrospectiva e supervalorização da informação."
             },
             {
               "src": "./assets/visuals/cisne-negro/summary/cap-01-02.webp",
-              "title": "Parte 2: A História em Saltos",
-              "caption": "Diário de Berlim, viver forward vs. explicar backward, Crash de 1987 e Dobra Platônica."
+              "title": "História em saltos",
+              "caption": "Diário de Berlim, viver para frente, Crash de 1987 e dobra platônica."
             },
             {
               "src": "./assets/visuals/cisne-negro/summary/cap-01-03.webp",
-              "title": "Parte 3: O Cético Empírico",
-              "caption": "Motorista vs. elite, maldição do aprendizado, dormir 12 horas e observar fatos."
+              "title": "Cético empírico",
+              "caption": "Motorista e elite, maldição do aprendizado e observação dos fatos."
             }
           ]
         },
@@ -76,40 +76,95 @@
           "code": "cap-02",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "O Cisne Negro de Yevgenia",
-          "status": "pending",
+          "status": "ready",
           "textUrl": "./chapters/cisne-negro/text/cap-02.json",
           "wordCount": 872,
-          "readingMinutes": 4
+          "readingMinutes": 4,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/cisne-negro/summary/cap-02-01.webp",
+              "title": "Cisne Negro de Yevgenia",
+              "caption": "O sucesso improvável e o papel do acaso."
+            }
+          ],
+          "duration": 701,
+          "audioUrl": "./audio/cisne-negro/cap-02.m4a",
+          "audioArtifactId": "0e1323a1-e38e-4604-9e73-67a3378492bf"
         },
         {
           "number": 3,
           "code": "cap-03",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "O especulador e a prostituta",
-          "status": "pending",
+          "status": "ready",
           "textUrl": "./chapters/cisne-negro/text/cap-03.json",
           "wordCount": 4617,
-          "readingMinutes": 21
+          "readingMinutes": 21,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/cisne-negro/summary/cap-03-01.webp",
+              "title": "Mediocristão e Extremistão",
+              "caption": "Dois mundos de aleatoriedade."
+            },
+            {
+              "src": "./assets/visuals/cisne-negro/summary/cap-03-02.webp",
+              "title": "Escalabilidade",
+              "caption": "Por que profissões escaláveis concentram os resultados."
+            }
+          ],
+          "duration": 1256,
+          "audioUrl": "./audio/cisne-negro/cap-03.m4a",
+          "audioArtifactId": "2828e624-3e4d-4bda-a62c-248ff6ccaca4"
         },
         {
           "number": 4,
           "code": "cap-04",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "Mil e um dias, ou como não ser um trouxa",
-          "status": "pending",
+          "status": "ready",
           "textUrl": "./chapters/cisne-negro/text/cap-04.json",
           "wordCount": 4539,
-          "readingMinutes": 21
+          "readingMinutes": 21,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/cisne-negro/summary/cap-04-01.webp",
+              "title": "O peru e a indução",
+              "caption": "Mil dias de paz e o dia 1.001."
+            },
+            {
+              "src": "./assets/visuals/cisne-negro/summary/cap-04-02.webp",
+              "title": "Parte 2",
+              "caption": "Continuação do capítulo."
+            }
+          ],
+          "duration": 1206,
+          "audioUrl": "./audio/cisne-negro/cap-04.m4a",
+          "audioArtifactId": "1907601f-92d9-4f06-a4ec-ee3259870ec2"
         },
         {
           "number": 5,
           "code": "cap-05",
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "Confirmação coisa nenhuma!",
-          "status": "pending",
+          "status": "ready",
           "textUrl": "./chapters/cisne-negro/text/cap-05.json",
           "wordCount": 4307,
-          "readingMinutes": 20
+          "readingMinutes": 20,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/cisne-negro/summary/cap-05-01.webp",
+              "title": "Confirmação",
+              "caption": "Parte 1 do capítulo."
+            },
+            {
+              "src": "./assets/visuals/cisne-negro/summary/cap-05-02.webp",
+              "title": "Confirmação",
+              "caption": "Parte 2 do capítulo."
+            }
+          ],
+          "duration": 1094,
+          "audioUrl": "./audio/cisne-negro/cap-05.m4a",
+          "audioArtifactId": "3a8a4f13-3ada-4d69-9386-68946a8fd2be"
         },
         {
           "number": 6,

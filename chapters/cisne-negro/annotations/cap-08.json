@@ -1,0 +1,111 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-08",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-08:a01",
+      "conceptId": "evidencia-silenciosa",
+      "blockIndex": 1,
+      "anchor": "evidência silenciosa",
+      "bookContext": "Tema central do capítulo: a história oculta os derrotados e os mortos, fazendo o passado parecer muito mais estável e previsível do que foi."
+    },
+    {
+      "id": "cisne-negro:cap-08:a02",
+      "conceptId": "cicero",
+      "blockIndex": 3,
+      "anchor": "Marcus Tullius Cicero",
+      "bookContext": "Taleb resgata a anedota preservada por Cícero em De Natura Deorum como a formulação mais antiga e clara do viés de sobrevivência."
+    },
+    {
+      "id": "cisne-negro:cap-08:a03",
+      "conceptId": "diagoras-de-melos",
+      "blockIndex": 3,
+      "anchor": "Diágoras",
+      "bookContext": "Sua pergunta sobre os retratos dos náufragos que rezaram e mesmo assim se afogaram inaugura a crítica às amostras distorcidas."
+    },
+    {
+      "id": "cisne-negro:cap-08:a04",
+      "conceptId": "michel-de-montaigne",
+      "blockIndex": 6,
+      "anchor": "Michel de Montaigne",
+      "bookContext": "Taleb destaca Montaigne como seu maior herói intelectual justamente por retomar o insight de Diágoras contra superstições e falsas certezas."
+    },
+    {
+      "id": "cisne-negro:cap-08:a05",
+      "conceptId": "francis-bacon",
+      "blockIndex": 6,
+      "anchor": "Francis Bacon",
+      "bookContext": "Taleb admira o espírito cético e empírico de Bacon ao citar Diágoras no Novum Organum, embora critique sua inclinação a buscar confirmações."
+    },
+    {
+      "id": "cisne-negro:cap-08:a06",
+      "conceptId": "fenicios",
+      "blockIndex": 16,
+      "anchor": "fenícios",
+      "bookContext": "Foram injustamente rotulados de povo sem literatura apenas porque seus textos em papiro perecível não sobreviveram ao tempo."
+    },
+    {
+      "id": "cisne-negro:cap-08:a07",
+      "conceptId": "honore-de-balzac",
+      "blockIndex": 18,
+      "anchor": "Honoré de Balzac",
+      "bookContext": "Taleb usa o grande romancista francês para ilustrar como o cânone literário esconde milhares de manuscritos talentosos que nunca chegaram às estantes."
+    },
+    {
+      "id": "cisne-negro:cap-08:a08",
+      "conceptId": "ilusoes-perdidas",
+      "blockIndex": 21,
+      "anchor": "Ilusões perdidas",
+      "bookContext": "No romance de Balzac, a imagem dos rouxinóis encalhados nas livrarias antecipa o conceito de cemitério dos fracassos no mercado editorial."
+    },
+    {
+      "id": "cisne-negro:cap-08:a09",
+      "conceptId": "vies-de-sobrevivencia",
+      "blockIndex": 28,
+      "anchor": "cemitério de fracassados",
+      "bookContext": "Livros sobre milionários estudam apenas os sobreviventes, ignorando a multidão de fracassados que tinha exatamente os mesmos traços de coragem e otimismo."
+    },
+    {
+      "id": "cisne-negro:cap-08:a10",
+      "conceptId": "gulag",
+      "blockIndex": 32,
+      "anchor": "Gulag",
+      "bookContext": "O exemplo da máfia russa supostamente fortalecida pela Gulag ilustra o viés perverso: o processo letal mata os mais fracos e deixa a ilusão de que fortaleceu os sobreviventes."
+    },
+    {
+      "id": "cisne-negro:cap-08:a11",
+      "conceptId": "ilusao-do-corpo-de-nadador",
+      "blockIndex": 47,
+      "anchor": "“corpo de nadador”",
+      "bookContext": "Taleb confessa ter caído na armadilha de confundir fator de seleção com resultado: nadadores profissionais têm aquele físico por genética, não apenas pelo treino na piscina."
+    },
+    {
+      "id": "cisne-negro:cap-08:a12",
+      "conceptId": "frederic-bastiat",
+      "blockIndex": 52,
+      "anchor": "Frédéric Bastiat",
+      "bookContext": "Seu ensaio sobre o que se vê e o que não se vê embasa a crítica de Taleb a políticas públicas e filantropias midiáticas que ocultam custos invisíveis."
+    },
+    {
+      "id": "cisne-negro:cap-08:a13",
+      "conceptId": "giacomo-casanova",
+      "blockIndex": 66,
+      "anchor": "Giacomo Casanova",
+      "bookContext": "O aventureiro veneziano simboliza a ilusão de invulnerabilidade do sobrevivente: por escapar de vários riscos, acreditava possuir uma estrela protetora especial."
+    },
+    {
+      "id": "cisne-negro:cap-08:a14",
+      "conceptId": "flambeur",
+      "blockIndex": 68,
+      "anchor": "flambeur",
+      "bookContext": "Termo francês usado por Taleb para retratar o especulador extravagante que parece sempre dar a volta por cima, até o dia em que desaparece em silêncio."
+    },
+    {
+      "id": "cisne-negro:cap-08:a15",
+      "conceptId": "principio-antropico",
+      "blockIndex": 87,
+      "anchor": "argumento antrópico cosmológico",
+      "bookContext": "Taleb generaliza o viés de Casanova à própria existência humana: estarmos vivos para observar o universo já condiciona a amostra que analisamos."
+    }
+  ]
+}

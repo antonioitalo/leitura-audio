@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-04",
+  "number": 4,
+  "title": "Mil e um dias, ou como não ser um trouxa",
+  "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+  "starterConcepts": [
+    "peru-da-inducao",
+    "bertrand-russell",
+    "david-hume",
+    "sextus-empiricus",
+    "al-ghazali",
+    "ltcm"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-04:p1",
+      "type": "passage",
+      "section": "Como aprender com o peru",
+      "blockIndex": 9,
+      "quote": "Imagine um peru que é alimentado diariamente. Cada refeição servida reforçará a crença do pássaro de que a regra geral da vida é ser alimentado diariamente por membros amigáveis da raça humana que “zelam por seu melhor interesse”, como diria um político. Na tarde da quarta-feira que antecede o Dia de Ação de Graças, algo inesperado acontecerá ao peru. Ele estará sujeito a uma revisão de suas crenças.",
+      "context": "Parábola central do livro sobre a fragilidade de extrapolar padrões passados para o futuro."
+    },
+    {
+      "id": "cisne-negro:cap-04:p2",
+      "type": "passage",
+      "section": "Como aprender com o peru",
+      "blockIndex": 12,
+      "quote": "Sua confiança aumentou à medida que o número de alimentações amigáveis cresceu, e o peru sentiu-se cada vez mais seguro, apesar de sua morte ser cada vez mais iminente. Considere que a sensação de segurança tenha atingido o ponto máximo quando o risco estava no ponto mais alto!",
+      "context": "O paradoxo mais perigoso da indução: a experiência acumulada pode ter valor negativo quando mascara um risco crescente."
+    },
+    {
+      "id": "cisne-negro:cap-04:p3",
+      "type": "passage",
+      "section": "Figura 1: Mil e um dias de história",
+      "blockIndex": 17,
+      "quote": "Confundir uma observação inocente do passado com algo definitivo ou representativo do futuro é a única causa de nossa incapacidade de compreender o Cisne Negro.",
+      "context": "Diagnóstico direto da cegueira indutiva que leva investidores e governos a projetar calmarias passadas indefinidamente."
+    },
+    {
+      "id": "cisne-negro:cap-04:p4",
+      "type": "passage",
+      "section": "O Cisne Negro está relacionado ao conhecimento",
+      "blockIndex": 26,
+      "quote": "Do ponto de vista do peru, não ser alimentado no milésimo primeiro dia é um Cisne Negro. Para o açougueiro, não, já que a ocorrência não é inesperada. Assim, pode-se ver que o Cisne Negro é um problema dos trouxas. Em outras palavras, ele ocorre relativamente às suas expectativas.",
+      "context": "Mostra o caráter epistêmico do Cisne Negro: um mesmo evento pode ser catástrofe inesperada para uns e rotina prevista para outros."
+    },
+    {
+      "id": "cisne-negro:cap-04:p5",
+      "type": "passage",
+      "section": "O Cisne Negro está relacionado ao conhecimento",
+      "blockIndex": 27,
+      "quote": "De modo geral, Cisnes Negros positivos levam tempo para apresentar seus efeitos, enquanto os negativos acontecem muito rapidamente — é muito mais fácil e muito mais rápido destruir que construir.",
+      "context": "Assimetria temporal entre ganhos graduais e ruínas súbitas, ilustrada pela destruição em horas da casa da família Taleb no Líbano."
+    },
+    {
+      "id": "cisne-negro:cap-04:p6",
+      "type": "passage",
+      "section": "Não quero ser um peru",
+      "blockIndex": 48,
+      "quote": "Hume era radicalmente cético no departamento filosófico, mas abandonou tais ideias quando o assunto era a vida cotidiana, já que não conseguia lidar com elas. Estou fazendo aqui justo o contrário: sou cético em questões que possuem implicações na vida cotidiana. De certo modo, tudo que me importa é tomar uma decisão sem ser o peru.",
+      "context": "Define o empirismo cético prático de Taleb em oposição ao ceticismo puramente acadêmico."
+    }
+  ]
+}

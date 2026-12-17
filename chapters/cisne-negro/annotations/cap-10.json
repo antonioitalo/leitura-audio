@@ -1,0 +1,111 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-10",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-10:a01",
+      "conceptId": "sydney-opera-house",
+      "blockIndex": 4,
+      "anchor": "Sydney Opera House",
+      "bookContext": "Taleb abre o capítulo transformando o cartão-postal australiano em monumento à arrogância epistêmica: prevista para 1963 a 7 milhões de dólares australianos, a obra atrasou mais de dez anos e custou 104 milhões."
+    },
+    {
+      "id": "cisne-negro:cap-10:a02",
+      "conceptId": "arrogancia-epistemica",
+      "blockIndex": 9,
+      "anchor": "arrogância epistêmica",
+      "bookContext": "Conceito central da Parte II: a tendência sistemática de superestimar o que sabemos e comprimir a margem de incerteza, demonstrada no teste de calibragem de Albert e Raiffa."
+    },
+    {
+      "id": "cisne-negro:cap-10:a03",
+      "conceptId": "aristoteles-onassis",
+      "blockIndex": 36,
+      "anchor": "Aristóteles Onassis",
+      "bookContext": "Taleb usa o estilo de gestão minimalista do magnata grego, apoiado em um único bloco de anotações, para questionar se o excesso de dados diários realmente melhora decisões."
+    },
+    {
+      "id": "cisne-negro:cap-10:a04",
+      "conceptId": "perseveranca-da-crenca",
+      "blockIndex": 40,
+      "anchor": "perseverança da crença",
+      "bookContext": "No experimento da foto borrada do hidrante, quem recebe mais etapas intermediárias formula hipóteses precoces e custa mais a abandoná-las mesmo quando a imagem fica nítida."
+    },
+    {
+      "id": "cisne-negro:cap-10:a05",
+      "conceptId": "problema-do-especialista",
+      "blockIndex": 48,
+      "anchor": "problema do especialista",
+      "bookContext": "Taleb sintetiza as pesquisas de Meehl, Dawes e Shanteau para separar áreas onde especialistas realmente acertam (coisas estáticas) daquelas em que erram como leigos (futuro socioeconômico)."
+    },
+    {
+      "id": "cisne-negro:cap-10:a06",
+      "conceptId": "techne-e-episteme",
+      "blockIndex": 49,
+      "anchor": "techne e episteme",
+      "bookContext": "A distinção grega entre saber fazer (prática técnica) e saber teórico ajuda Taleb a separar neurocirurgiões e encanadores competentes de previsores econômicos presunçosos."
+    },
+    {
+      "id": "cisne-negro:cap-10:a07",
+      "conceptId": "robert-trivers",
+      "blockIndex": 55,
+      "anchor": "Robert Trivers",
+      "bookContext": "Taleb recorre à teoria da autoenganação de Trivers para explicar por que o excesso de confiança ajuda em combates ancestrais, mas descalibra nossas estimativas em guerras e mercados modernos."
+    },
+    {
+      "id": "cisne-negro:cap-10:a08",
+      "conceptId": "philip-tetlock",
+      "blockIndex": 70,
+      "anchor": "Philip Tetlock",
+      "bookContext": "Com cerca de 27 mil previsões de quase 300 especialistas, o estudo de Tetlock fornece a prova empírica de que fama e doutorado não vencem leigos e cataloga as desculpas do 'quase certo'."
+    },
+    {
+      "id": "cisne-negro:cap-10:a09",
+      "conceptId": "porco-espinho-e-raposa",
+      "blockIndex": 82,
+      "anchor": "O porco-espinho e a raposa",
+      "bookContext": "Taleb adota a tipologia de Isaiah Berlin testada por Tetlock para alertar que previsores famosos tendem a ser porcos-espinhos presos a uma única grande tese, enquanto raposas se adaptam melhor à incerteza."
+    },
+    {
+      "id": "cisne-negro:cap-10:a10",
+      "conceptId": "critica-de-lucas",
+      "blockIndex": 91,
+      "anchor": "crítica de Lucas",
+      "bookContext": "Taleb antecipa a defesa clássica de que previsões econômicas falham porque alteram o comportamento dos agentes, mas responde que a causa real do fracasso é a complexidade muito maior do mundo."
+    },
+    {
+      "id": "cisne-negro:cap-10:a11",
+      "conceptId": "entrar-em-tuneis",
+      "blockIndex": 95,
+      "anchor": "entrar em túneis",
+      "bookContext": "Explica por que projetos como livros, obras e guerras quase sempre atrasam e estouram o orçamento: focamos apenas nas etapas internas do plano e ignoramos choques externos."
+    },
+    {
+      "id": "cisne-negro:cap-10:a12",
+      "conceptId": "reificacao",
+      "blockIndex": 106,
+      "anchor": "reificada",
+      "bookContext": "Taleb observa que arrastar células em uma planilha do Excel transforma uma suposição vaga de vendas em um número aparentemente sólido, quase físico, que passa a governar decisões."
+    },
+    {
+      "id": "cisne-negro:cap-10:a13",
+      "conceptId": "ancoragem",
+      "blockIndex": 108,
+      "anchor": "ancoragem",
+      "bookContext": "Mostra como qualquer projeção impressa em planilha ou apresentação funciona como ponto de referência psicológico que aprisiona nosso julgamento diante do vazio da incerteza."
+    },
+    {
+      "id": "cisne-negro:cap-10:a14",
+      "conceptId": "daniel-kahneman",
+      "blockIndex": 108,
+      "anchor": "Danny Kahneman",
+      "bookContext": "Citado junto a Amos Tversky como um dos pais da psicologia da incerteza, cujo experimento da roda da fortuna comprovou que números aleatórios distorcem estimativas racionais."
+    },
+    {
+      "id": "cisne-negro:cap-10:a15",
+      "conceptId": "a-quiromante",
+      "blockIndex": 141,
+      "anchor": "A Quiromante, de Caravaggio",
+      "bookContext": "Taleb encerra o capítulo com a ironia visual da pintura: enquanto o cliente ouve fascinado a leitura do futuro, a vidente desliza discretamente o anel de seu dedo."
+    }
+  ]
+}

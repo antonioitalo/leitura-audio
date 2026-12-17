@@ -1,0 +1,97 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-03",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-03:a01",
+      "conceptId": "extremistao",
+      "blockIndex": 1,
+      "anchor": "Extremistão",
+      "bookContext": "Taleb introduz a província das atividades escaláveis onde um único evento ou vencedor pode dominar todo o agregado, gerando Cisnes Negros como o de Yevgenia."
+    },
+    {
+      "id": "cisne-negro:cap-03:a02",
+      "conceptId": "mediocristao",
+      "blockIndex": 1,
+      "anchor": "Mediocristão",
+      "bookContext": "Contraponto comportado ao Extremistão: o reino das grandezas físicas e profissões sujeitas à gravidade, onde nenhuma observação isolada altera o total."
+    },
+    {
+      "id": "cisne-negro:cap-03:a03",
+      "conceptId": "ivan-o-terrivel",
+      "blockIndex": 3,
+      "anchor": "Ivan, o Terrível",
+      "bookContext": "Invocado com humor ácido contra conselheiros bem-intencionados que pregam equilíbrio e moderação em um mundo governado por eventos extremos."
+    },
+    {
+      "id": "cisne-negro:cap-03:a04",
+      "conceptId": "problema-da-inducao",
+      "blockIndex": 4,
+      "anchor": "problema da indução",
+      "bookContext": "Taleb liga a escolha prática entre profissões escaláveis e não escaláveis ao grande dilema filosófico de inferir regras futuras a partir de dados passados."
+    },
+    {
+      "id": "cisne-negro:cap-03:a05",
+      "conceptId": "quant",
+      "blockIndex": 7,
+      "anchor": "quants",
+      "bookContext": "Ilustra a escalabilidade extrema das profissões de ideias: o mesmo cálculo e telefonema permitem negociar cem cotas ou um milhão sem esforço proporcional."
+    },
+    {
+      "id": "cisne-negro:cap-03:a06",
+      "conceptId": "la-scala",
+      "blockIndex": 16,
+      "anchor": "La Scala de Milão",
+      "bookContext": "Representa a elite musical que, antes da gravação sonora, não conseguia exportar sua voz para roubar a plateia de cantores locais de cidades pequenas."
+    },
+    {
+      "id": "cisne-negro:cap-03:a07",
+      "conceptId": "vladimir-horowitz",
+      "blockIndex": 17,
+      "anchor": "Vladimir Horowitz",
+      "bookContext": "Mesmo morto, suas gravações competem diretamente com pianistas vivos igualmente talentosos, ilustrando a injustiça estrutural trazida pela tecnologia de reprodução."
+    },
+    {
+      "id": "cisne-negro:cap-03:a08",
+      "conceptId": "sergei-rachmaninoff",
+      "blockIndex": 17,
+      "anchor": "Rachmaninoff",
+      "bookContext": "Seus Prelúdios na interpretação gravada de Horowitz exemplificam como a música erudita migrou do mercado local para uma concentração global de poucos nomes."
+    },
+    {
+      "id": "cisne-negro:cap-03:a09",
+      "conceptId": "vencedor-leva-tudo",
+      "blockIndex": 19,
+      "anchor": "o vencedor leva tudo",
+      "bookContext": "Taleb rastreia a origem dessa dinâmica desde o DNA, o alfabeto e a imprensa até a mídia moderna, onde poucos nomes capturam quase toda a atenção e renda."
+    },
+    {
+      "id": "cisne-negro:cap-03:a10",
+      "conceptId": "johann-wolfgang-von-goethe",
+      "blockIndex": 25,
+      "anchor": "Goethe",
+      "bookContext": "Sua célebre viagem à Itália aparece como emblema da alta cultura europeia que Taleb contrasta com a cultura americana de tentativa, erro e ideias escaláveis."
+    },
+    {
+      "id": "cisne-negro:cap-03:a11",
+      "conceptId": "aleatoriedade-mandelbrotiana",
+      "blockIndex": 54,
+      "anchor": "aleatoriedade mandelbrotiana",
+      "bookContext": "Nome que Taleb dá aos Cisnes Cinzentos: eventos extremos e escaláveis que, diferentemente dos Cisnes Negros puros, podem ser parcialmente compreendidos pela matemática fractal."
+    },
+    {
+      "id": "cisne-negro:cap-03:a12",
+      "conceptId": "lei-de-potencia",
+      "blockIndex": 54,
+      "anchor": "leis de potência",
+      "bookContext": "Família matemática associada ao Extremistão e a Pareto-Zipf, na qual eventos gigantescos ocorrem com frequência muito superior à admitida pela curva normal."
+    },
+    {
+      "id": "cisne-negro:cap-03:a13",
+      "conceptId": "carl-friedrich-gauss",
+      "blockIndex": 74,
+      "anchor": "C. F. Gauss",
+      "bookContext": "O matemático alemão cujo nome batizou a curva de sino gaussiana, adequada ao Mediocristão, mas desastrosa quando aplicada aos saltos do Extremistão."
+    }
+  ]
+}

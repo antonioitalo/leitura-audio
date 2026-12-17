@@ -1,0 +1,111 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-16",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-16:a01",
+      "conceptId": "benoit-mandelbrot",
+      "blockIndex": 2,
+      "anchor": "Benoît Mandelbrot",
+      "bookContext": "Mentor intelectual de Taleb e figura central do capítulo: o único matemático que, aos seus olhos, ligou geometria irregular e aleatoriedade selvagem sem trair a realidade."
+    },
+    {
+      "id": "cisne-negro:cap-16:a02",
+      "conceptId": "henri-bergson",
+      "blockIndex": 4,
+      "anchor": "Henri Bergson",
+      "bookContext": "O exemplar antigo de Matière et mémoire colhido na biblioteca de Mandelbrot evoca a afinidade literária e o refinamento filosófico que unem os dois pensadores."
+    },
+    {
+      "id": "cisne-negro:cap-16:a03",
+      "conceptId": "bildungsphilister",
+      "blockIndex": 8,
+      "anchor": "bildungsphilisters",
+      "bookContext": "Termo usado por Taleb para desprezar burocratas do saber e especialistas estreitos, em contraste com eruditos curiosos como seu pai e Mandelbrot."
+    },
+    {
+      "id": "cisne-negro:cap-16:a04",
+      "conceptId": "fernand-braudel",
+      "blockIndex": 9,
+      "anchor": "Fernand Braudel",
+      "bookContext": "A surpresa de Taleb ao descobrir que Mandelbrot colaborara com o grande historiador sem jamais se gabar ilustra o desapego do matemático por medalhas de prestígio."
+    },
+    {
+      "id": "cisne-negro:cap-16:a05",
+      "conceptId": "euclides",
+      "blockIndex": 14,
+      "anchor": "Euclides de Alexandria",
+      "bookContext": "Taleb contrasta a geometria escolar de linhas retas e círculos puros com a rugosidade real de montanhas, árvores e costas marítimas."
+    },
+    {
+      "id": "cisne-negro:cap-16:a06",
+      "conceptId": "galileu-galilei",
+      "blockIndex": 15,
+      "anchor": "Galileu",
+      "bookContext": "Mesmo um gênio iconoclasta caiu na armadilha platônica ao declarar que o livro da natureza está escrito em triângulos e círculos."
+    },
+    {
+      "id": "cisne-negro:cap-16:a07",
+      "conceptId": "geometria-fractal",
+      "blockIndex": 22,
+      "anchor": "Fractalidade",
+      "bookContext": "Conceito que une estética natural e risco extremo: padrões que se repetem em diferentes escalas substituem a suavidade artificial do Mediocristão."
+    },
+    {
+      "id": "cisne-negro:cap-16:a08",
+      "conceptId": "conjunto-de-mandelbrot",
+      "blockIndex": 23,
+      "anchor": "conjunto de Mandelbrot",
+      "bookContext": "Prova visual de que uma regra recursiva minúscula gera complexidade infinita sem jamais se reduzir a formas geométricas lisas."
+    },
+    {
+      "id": "cisne-negro:cap-16:a09",
+      "conceptId": "margaritas-ante-porcos",
+      "blockIndex": 46,
+      "anchor": "margaritas ante porcos",
+      "bookContext": "Resumo sarcástico de Taleb para a rejeição das ideias financeiras de Mandelbrot pelos economistas acadêmicos a partir da década de 1960."
+    },
+    {
+      "id": "cisne-negro:cap-16:a10",
+      "conceptId": "invariancia-de-escala",
+      "blockIndex": 47,
+      "anchor": "invariância escalar",
+      "bookContext": "Propriedade central do Extremistão: mudar o nível de observação não suaviza as proporções nem reduz a desigualdade entre os extremos."
+    },
+    {
+      "id": "cisne-negro:cap-16:a11",
+      "conceptId": "problema-de-mascaramento",
+      "blockIndex": 91,
+      "anchor": "problema de mascaramento",
+      "bookContext": "Alerta prático de Taleb: dados históricos de processos fractais quase sempre fazem o expoente parecer mais alto e o mundo mais calmo do que realmente são."
+    },
+    {
+      "id": "cisne-negro:cap-16:a12",
+      "conceptId": "regresso-estatistico",
+      "blockIndex": 104,
+      "anchor": "circularidade da estatística",
+      "bookContext": "Paradoxo metodológico decisivo: você precisa de dados para descobrir a distribuição, mas precisa conhecer a distribuição para saber se tem dados suficientes."
+    },
+    {
+      "id": "cisne-negro:cap-16:a13",
+      "conceptId": "autoafinidade",
+      "blockIndex": 117,
+      "anchor": "autoafinidade",
+      "bookContext": "Termo preferido por Taleb em vez de autossimilaridade estrita, pois indica semelhança de família entre escalas sem prometer precisão mecânica enganosa."
+    },
+    {
+      "id": "cisne-negro:cap-16:a14",
+      "conceptId": "cisne-cinzento",
+      "blockIndex": 121,
+      "anchor": "cisne cinzento",
+      "bookContext": "Síntese da Parte III: a geometria fractal não prevê todos os Cisnes Negros, mas domestica parte deles ao tornar eventos extremos concebíveis."
+    },
+    {
+      "id": "cisne-negro:cap-16:a15",
+      "conceptId": "hasard-e-fortuit",
+      "blockIndex": 122,
+      "anchor": "hasard e fortuit",
+      "bookContext": "Distinção resgatada por Mandelbrot e Schützenberger para separar o acaso calculável dos dados da surpresa radical e não quantificável do Cisne Negro."
+    }
+  ]
+}

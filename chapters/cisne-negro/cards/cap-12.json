@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-12",
+  "number": 12,
+  "title": "Epistemocracia, um sonho",
+  "part": "Parte II: Nós Simplesmente Não Podemos Prever",
+  "starterConcepts": [
+    "epistemocracia",
+    "michel-de-montaigne",
+    "cegueira-ao-futuro",
+    "previsao-afetiva",
+    "processo-forward-backward",
+    "epilogismo"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-12:p1",
+      "type": "passage",
+      "section": "Epistemocracia",
+      "blockIndex": 11,
+      "quote": "Para mim, utopia é uma epistemocracia, uma sociedade na qual qualquer pessoa em postos elevados é um epistemocrata, e onde epistemocratas conseguem ser eleitos. Seria uma sociedade governada tendo por base a consciência da ignorância, não do conhecimento.",
+      "context": "Definição do ideal político e intelectual de Taleb, inspirado na humildade antidogmática de Michel de Montaigne."
+    },
+    {
+      "id": "cisne-negro:cap-12:p2",
+      "type": "passage",
+      "section": "Epistemocracia",
+      "blockIndex": 14,
+      "quote": "A assimetria do Cisne Negro permite que se tenha confiança em relação ao que está errado, e não quanto ao que se acredita estar certo.",
+      "context": "Explicação de como o ceticismo empírico popperiano pode ser firme ao refutar falsidades sem cair na arrogância de proclamar certezas definitivas."
+    },
+    {
+      "id": "cisne-negro:cap-12:p3",
+      "type": "passage",
+      "section": "O passado do passado e o futuro do passado",
+      "blockIndex": 20,
+      "quote": "Rimos dos outros e não percebemos que alguém terá as mesmas justificativas para rir de nós algum dia não muito remoto.",
+      "context": "Retrato da cegueira ao futuro: nossa incapacidade de enxergar as convicções de hoje com o distanciamento que aplicamos às gerações anteriores."
+    },
+    {
+      "id": "cisne-negro:cap-12:p4",
+      "type": "passage",
+      "section": "O derretimento do cubo de gelo",
+      "blockIndex": 39,
+      "quote": "De certo modo, as limitações que nos impedem de desfritar um ovo também nos impedem de aplicar engenharia reversa na história.",
+      "context": "Metáfora central da assimetria entre processos forward e backward: reconstruir as causas exatas de um evento histórico é tão inviável quanto refazer um cubo de gelo a partir de uma poça."
+    },
+    {
+      "id": "cisne-negro:cap-12:p5",
+      "type": "passage",
+      "section": "Mais uma vez, informação incompleta",
+      "blockIndex": 48,
+      "quote": "Aleatoriedade, no final das contas, é apenas desconhecimento. O mundo é opaco e as aparências enganam.",
+      "context": "Resposta prática de Taleb à disputa filosófica entre caos determinístico e acaso puro: para quem decide sob incerteza, ambos produzem a mesma opacidade."
+    },
+    {
+      "id": "cisne-negro:cap-12:p6",
+      "type": "passage",
+      "section": "O que eles chamam de conhecimento",
+      "blockIndex": 52,
+      "quote": "Podemos obter confirmação negativa da história, o que tem um valor incalculável, mas obtemos com ela muitas ilusões de conhecimento.",
+      "context": "Síntese do epilogismo: ler história serve para eliminar ilusões e apreciar relatos, não para extrair leis causais rígidas sobre o futuro."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-04",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-04:a01",
+      "conceptId": "bertrand-russell",
+      "blockIndex": 8,
+      "anchor": "Bertrand Russell",
+      "bookContext": "Taleb adapta a famosa galinha indutivista de Russell para o peru de Ação de Graças, transformando um paradoxo lógico em metáfora central do risco financeiro e histórico."
+    },
+    {
+      "id": "cisne-negro:cap-04:a02",
+      "conceptId": "problema-da-inducao",
+      "blockIndex": 8,
+      "anchor": "Problema de Indução",
+      "bookContext": "Apresentado como o nome técnico do Cisne Negro: a impossibilidade lógica de garantir regras universais sobre o futuro apenas observando repetições do passado."
+    },
+    {
+      "id": "cisne-negro:cap-04:a03",
+      "conceptId": "peru-da-inducao",
+      "blockIndex": 9,
+      "anchor": "peru",
+      "bookContext": "Alimentado por mil dias seguidos, o peru atinge confiança máxima exatamente na véspera do abate, ilustrando como dados passados podem ter valor negativo."
+    },
+    {
+      "id": "cisne-negro:cap-04:a04",
+      "conceptId": "ex-post",
+      "blockIndex": 17,
+      "anchor": "ex post",
+      "bookContext": "Taleb critica a reação tardia do mercado após o crash de 1987: passamos a temer a catástrofe específica que acabou de ocorrer, sempre olhando pelo retrovisor."
+    },
+    {
+      "id": "cisne-negro:cap-04:a05",
+      "conceptId": "rms-titanic",
+      "blockIndex": 19,
+      "anchor": "RMS Titanic",
+      "bookContext": "A declaração confiante do capitão E. J. Smith em 1907, cinco anos antes do naufrágio, serve como prova irônica de que ausência passada de acidentes não garante segurança."
+    },
+    {
+      "id": "cisne-negro:cap-04:a06",
+      "conceptId": "ltcm",
+      "blockIndex": 24,
+      "anchor": "Long-Term Capital Management (LTCM)",
+      "bookContext": "Exemplo emblemático de como modelos baseados na curva de sino e laureados com o Nobel podem transformar instituições financeiras inteiras no peru de Ação de Graças."
+    },
+    {
+      "id": "cisne-negro:cap-04:a07",
+      "conceptId": "david-hume",
+      "blockIndex": 30,
+      "anchor": "Hume",
+      "bookContext": "Taleb retrata o filósofo escocês como um cético jovial e lúcido que celebrizou o problema da indução, mas abandona seu ceticismo radical quando sai do gabinete para a vida prática."
+    },
+    {
+      "id": "cisne-negro:cap-04:a08",
+      "conceptId": "sextus-empiricus",
+      "blockIndex": 34,
+      "anchor": "Sextus Empiricus",
+      "bookContext": "Herói intelectual de Taleb: médico e filósofo da Antiguidade que formulou o problema da indução 15 séculos antes de Hume e inspirou o nome de sua firma, Empirica."
+    },
+    {
+      "id": "cisne-negro:cap-04:a09",
+      "conceptId": "ceticismo-pirronico",
+      "blockIndex": 35,
+      "anchor": "céticos pirrônicos",
+      "bookContext": "Escola antiga preservada por Sextus que combatia dogmas teóricos e usava a suspensão do juízo como antídoto intelectual contra certezas ilusórias."
+    },
+    {
+      "id": "cisne-negro:cap-04:a10",
+      "conceptId": "al-ghazali",
+      "blockIndex": 40,
+      "anchor": "Al-Ghazali",
+      "bookContext": "Taleb destaca o ataque feroz de Algazel aos acadêmicos dogmáticos do século XI como o terceiro grande marco histórico na crítica à causalidade e à indução."
+    },
+    {
+      "id": "cisne-negro:cap-04:a11",
+      "conceptId": "averroes",
+      "blockIndex": 41,
+      "anchor": "Averroës",
+      "bookContext": "Oposto a Algazel no célebre debate medieval: seu racionalismo aristotélico moldou o pensamento ocidental e a escolástica via Tomás de Aquino."
+    },
+    {
+      "id": "cisne-negro:cap-04:a12",
+      "conceptId": "fideismo",
+      "blockIndex": 43,
+      "anchor": "fideísmo",
+      "bookContext": "Mostra um desdobramento histórico surpreendente do ceticismo: diante dos limites da razão e da indução, vários pensadores buscaram refúgio na fé."
+    },
+    {
+      "id": "cisne-negro:cap-04:a13",
+      "conceptId": "pierre-bayle",
+      "blockIndex": 43,
+      "anchor": "Pierre Bayle",
+      "bookContext": "Erudito exilado na Holanda cuja obra serviu de ponte entre os céticos pirrônicos da Antiguidade e a filosofia de David Hume no século XVIII."
+    },
+    {
+      "id": "cisne-negro:cap-04:a14",
+      "conceptId": "pierre-daniel-huet",
+      "blockIndex": 44,
+      "anchor": "Pierre-Daniel Huet",
+      "bookContext": "Bispo francês e leitor voraz citado por Taleb como exemplo de que a erudição genuína gera humildade epistêmica e vacina contra o platonismo."
+    }
+  ]
+}

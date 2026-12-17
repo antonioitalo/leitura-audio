@@ -1,0 +1,90 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-12",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-12:a01",
+      "conceptId": "epistemocracia",
+      "blockIndex": 2,
+      "anchor": "epistemocracia",
+      "bookContext": "A utopia particular de Taleb: uma comunidade cujas leis e lideranças partem da humildade epistêmica e da consciência permanente da própria falibilidade."
+    },
+    {
+      "id": "cisne-negro:cap-12:a02",
+      "conceptId": "michel-de-montaigne",
+      "blockIndex": 5,
+      "anchor": "Michel Eyquem de Montaigne",
+      "bookContext": "Modelo máximo do epistemocrata moderno para Taleb: ex-magistrado e homem prático que se retirou para escrever ensaios tentativos e antidogmáticos sobre a fragilidade do saber humano."
+    },
+    {
+      "id": "cisne-negro:cap-12:a03",
+      "conceptId": "ceticismo-pirronico",
+      "blockIndex": 9,
+      "anchor": "variedade pirrônica",
+      "bookContext": "Taleb filia Montaigne à tradição cética antiga que prefere suspender julgamentos definitivos a se prender a dogmas filosóficos rígidos."
+    },
+    {
+      "id": "cisne-negro:cap-12:a04",
+      "conceptId": "karl-popper",
+      "blockIndex": 14,
+      "anchor": "Karl Popper",
+      "bookContext": "Retomado aqui para defender a assimetria do ceticismo empírico: podemos ter alta confiança ao refutar o que está errado, sem precisar afirmar certezas definitivas sobre o que está certo."
+    },
+    {
+      "id": "cisne-negro:cap-12:a05",
+      "conceptId": "cegueira-ao-futuro",
+      "blockIndex": 22,
+      "anchor": "cegueira ao futuro",
+      "bookContext": "Termo cunhado por Taleb para a incapacidade recursiva de imaginar que gerações futuras rirão de nossas certezas atuais assim como rimos das convicções de séculos passados."
+    },
+    {
+      "id": "cisne-negro:cap-12:a06",
+      "conceptId": "previsao-afetiva",
+      "blockIndex": 27,
+      "anchor": "previsão afetiva",
+      "bookContext": "Citada a partir de Dan Gilbert e Daniel Kahneman para mostrar que superestimamos o efeito duradouro tanto de ganhos quanto de perdas e quase nunca aprendemos com erros emocionais anteriores."
+    },
+    {
+      "id": "cisne-negro:cap-12:a07",
+      "conceptId": "heleno-de-troia",
+      "blockIndex": 31,
+      "anchor": "Heleno",
+      "bookContext": "O vidente troiano capaz de profetizar o passado serve de metáfora para a tese surpreendente do capítulo: reconstruir o passado com precisão é ainda mais difícil do que imaginamos."
+    },
+    {
+      "id": "cisne-negro:cap-12:a08",
+      "conceptId": "processo-forward-backward",
+      "blockIndex": 38,
+      "anchor": "processo backward",
+      "bookContext": "No experimento do cubo de gelo derretido, prever a poça a partir do cubo (forward) é fácil, mas reconstruir o formato exato do cubo a partir da poça (backward) é praticamente impossível."
+    },
+    {
+      "id": "cisne-negro:cap-12:a09",
+      "conceptId": "caos-deterministico",
+      "blockIndex": 43,
+      "anchor": "caos determinístico",
+      "bookContext": "Taleb desmonta o debate acadêmico entre acaso verdadeiro e caos determinístico: se não é possível fazer engenharia reversa da equação geradora, na prática ambos equivalem a informação incompleta."
+    },
+    {
+      "id": "cisne-negro:cap-12:a10",
+      "conceptId": "epilogismo",
+      "blockIndex": 53,
+      "anchor": "epilogismo",
+      "bookContext": "A postura histórica que Taleb recomenda, herdada dos médicos empíricos antigos: ler relatos e observar costumes como guia prático sem fabricar teorias causais grandiosas."
+    },
+    {
+      "id": "cisne-negro:cap-12:a11",
+      "conceptId": "herodoto",
+      "blockIndex": 54,
+      "anchor": "Herodotus",
+      "bookContext": "Taleb aponta na abertura das Histórias o impulso inaugural da historiografia de atribuir causas limpas às guerras, inaugurando o flerte da disciplina com a falácia narrativa."
+    },
+    {
+      "id": "cisne-negro:cap-12:a12",
+      "conceptId": "ibn-khaldun",
+      "blockIndex": 56,
+      "anchor": "Ibn Khaldoun",
+      "bookContext": "Citado ao lado de Marx e Hegel como representante dos grandes teóricos que tentam extrair leis gerais da história, aumentando o risco de ilusões de conhecimento."
+    }
+  ]
+}

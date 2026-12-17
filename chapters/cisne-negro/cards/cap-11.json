@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-11",
+  "number": 11,
+  "title": "Como procurar titica de passarinho",
+  "part": "Parte II: Nós Simplesmente Não Podemos Prever",
+  "starterConcepts": [
+    "serendipidade",
+    "radiacao-cosmica-de-fundo",
+    "karl-popper",
+    "henri-poincare",
+    "problema-dos-tres-corpos",
+    "friedrich-hayek"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-11:p1",
+      "type": "passage",
+      "section": "Descobertas inadvertidas",
+      "blockIndex": 10,
+      "quote": "O modelo clássico de descoberta é o seguinte: você procura o que sabe (por exemplo, um novo caminho até a Índia) e encontra algo que não sabia que estava lá (a América).",
+      "context": "Resumo da lógica da serendipidade: grandes avanços surgem como desvios imprevistos de buscas que tinham outro objetivo."
+    },
+    {
+      "id": "cisne-negro:cap-11:p2",
+      "type": "passage",
+      "section": "Uma solução à espera de um problema",
+      "blockIndex": 24,
+      "quote": "Nós construímos brinquedos. Alguns desses brinquedos mudam o mundo.",
+      "context": "Síntese de como ferramentas como o computador, a internet e o laser nasceram sem previsão das aplicações que depois transformariam a sociedade."
+    },
+    {
+      "id": "cisne-negro:cap-11:p3",
+      "type": "passage",
+      "section": "Como prever suas previsões!",
+      "blockIndex": 41,
+      "quote": "Resumirei aqui meu argumento: fazer previsões exige conhecimento sobre tecnologias que serão descobertas no futuro. Mas tal conhecimento iria permitir quase automaticamente que começássemos a desenvolver essas tecnologias imediatamente. Portanto, não sabemos o que saberemos.",
+      "context": "Núcleo lógico do ataque de Karl Popper ao historicismo: prever uma inovação futura já equivale a possuir parte essencial dessa inovação no presente."
+    },
+    {
+      "id": "cisne-negro:cap-11:p4",
+      "type": "passage",
+      "section": "O problema dos três corpos",
+      "blockIndex": 56,
+      "quote": "A questão é que todo o objetivo de Poincaré é sobre os limites que as não linearidades impõem às previsões; eles não são um convite ao uso de técnicas matemáticas para a elaboração de previsões ampliadas. A matemática pode exibir os seus próprios limites muito claramente.",
+      "context": "Taleb lembra que a teoria do caos e as não linearidades provam até onde o cálculo consegue ir, em vez de oferecer uma bola de cristal sofisticada."
+    },
+    {
+      "id": "cisne-negro:cap-11:p5",
+      "type": "passage",
+      "section": "Eles ainda ignoram Hayek",
+      "blockIndex": 71,
+      "quote": "Para Hayek, uma previsão verdadeira é feita organicamente por um sistema, não por decreto. Uma única instituição, por exemplo, o planejador central, não pode agregar conhecimento; faltarão muitas peças importantes de informação.",
+      "context": "Crítica ao cientismo e ao planejamento central: o conhecimento social relevante está disperso e em grande parte é tácito, impossível de reunir em um único gabinete."
+    },
+    {
+      "id": "cisne-negro:cap-11:p6",
+      "type": "passage",
+      "section": "O verde-azul da esmeralda",
+      "blockIndex": 97,
+      "quote": "Bem, os problemas em se fazer projeções a partir do passado podem ser ainda piores do que já aprendemos, porque os mesmos dados passados podem confirmar uma teoria e seu contrário exato!",
+      "context": "Ligação entre o problema do peru e a charada da indução de Nelson Goodman: séries históricas idênticas admitem infinitas curvas futuras incompatíveis."
+    }
+  ]
+}

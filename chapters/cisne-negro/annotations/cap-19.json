@@ -1,0 +1,48 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-19",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-19:a01",
+      "conceptId": "bildungsphilister",
+      "blockIndex": 2,
+      "anchor": "bildungsphilisters",
+      "bookContext": "Taleb retoma o termo para definir seu ceticismo seletivo: duvida justamente onde os eruditos convencionais e conformistas aceitam dogmas sem questionar."
+    },
+    {
+      "id": "cisne-negro:cap-19:a02",
+      "conceptId": "apeles",
+      "blockIndex": 3,
+      "anchor": "Apelles",
+      "bookContext": "O pintor grego que conseguiu retratar a espuma do cavalo por acidente ao arremessar a esponja simboliza a abertura produtiva aos Cisnes Negros positivos."
+    },
+    {
+      "id": "cisne-negro:cap-19:a03",
+      "conceptId": "estrategia-barbell",
+      "blockIndex": 7,
+      "anchor": "exposição a Cisnes Negros positivos",
+      "bookContext": "Regra prática central do capítulo meio a meio: ser hiperconservador onde a ruína é possível e hiperagressivo onde a perda é limitada e o ganho inesperado é ilimitado."
+    },
+    {
+      "id": "cisne-negro:cap-19:a04",
+      "conceptId": "friedrich-nietzsche",
+      "blockIndex": 11,
+      "anchor": "Nietzsche",
+      "bookContext": "A ambivalência bem-humorada de Taleb resume seu próprio esteticismo: rejeita a filosofia do super-homem, mas admira a força estilística da prosa nietzschiana."
+    },
+    {
+      "id": "cisne-negro:cap-19:a05",
+      "conceptId": "estoicismo",
+      "blockIndex": 16,
+      "anchor": "estóico",
+      "bookContext": "A postura de não correr atrás de trens nem de hierarquias impostas por terceiros encarna o ideal estoico de controlar a própria conduta diante do acaso."
+    },
+    {
+      "id": "cisne-negro:cap-19:a06",
+      "conceptId": "esopo",
+      "blockIndex": 17,
+      "anchor": "fábula de Esopo",
+      "bookContext": "Taleb inverte a raposa e as uvas: mais poderoso do que desdenhar o que não se alcançou é renunciar de antemão, por escolha própria, a um jogo que não lhe interessa."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-09",
+  "number": 9,
+  "title": "A falácia lúdica ou a incerteza do nerd",
+  "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+  "starterConcepts": [
+    "falacia-ludica",
+    "frank-knight",
+    "incerteza-knightiana",
+    "cama-de-procrustes",
+    "esprit-de-lescalier",
+    "entrar-em-tuneis"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-09:p1",
+      "type": "passage",
+      "section": "John de fora do Brooklyn",
+      "blockIndex": 16,
+      "quote": "É muito mais provável que suas premissas sobre a honestidade da moeda estejam erradas do que a moeda dar 99 caras em 99 jogadas.",
+      "context": "A resposta de Tony Gorducho ao enigma da moeda expõe a diferença entre inteligência acadêmica presa às premissas e senso prático voltado para a realidade."
+    },
+    {
+      "id": "cisne-negro:cap-09:p2",
+      "type": "passage",
+      "section": "John de fora do Brooklyn",
+      "blockIndex": 22,
+      "quote": "Apesar de o problema ser muito geral, uma de suas ilusões nefastas é o que chamo de falácia lúdica — os atributos da incerteza que encaramos na vida real têm pouca ligação com as incertezas esterilizadas que encontramos em exames e jogos.",
+      "context": "Definição oficial da falácia lúdica: tratar o mundo aberto como se obedecesse às regras fechadas de dados, moedas e mesas de cassino."
+    },
+    {
+      "id": "cisne-negro:cap-09:p3",
+      "type": "passage",
+      "section": "A incerteza do nerd",
+      "blockIndex": 34,
+      "quote": "Na vida real, não se conhecem as probabilidades; é necessário descobri-las, e as fontes de incerteza não são definidas.",
+      "context": "Contrasta os riscos calculáveis de laboratório com a opacidade real de mercados, guerras e decisões humanas."
+    },
+    {
+      "id": "cisne-negro:cap-09:p4",
+      "type": "passage",
+      "section": "Apostando com os dados errados",
+      "blockIndex": 48,
+      "quote": "O cassino gastou centenas de milhares de dólares em teoria de jogos e em vigilância de alta tecnologia enquanto a maior parte dos riscos vinha de fora de seus modelos.",
+      "context": "Prova empírica contra a falácia lúdica: até dentro de um cassino de Las Vegas, as perdas gigantescas vieram de um tigre, de dinamite e de burocracia tributária, não das mesas de jogo."
+    },
+    {
+      "id": "cisne-negro:cap-09:p5",
+      "type": "passage",
+      "section": "O superficial vem à tona",
+      "blockIndex": 56,
+      "quote": "Aleatoriedade e incerteza são abstrações. Respeitamos o que aconteceu, ignorando o que poderia ter acontecido.",
+      "context": "Síntese de toda a Parte I do livro: nossa mente privilegia o visível, o concreto e o narrado à custa das alternativas invisíveis."
+    },
+    {
+      "id": "cisne-negro:cap-09:p6",
+      "type": "passage",
+      "section": "Distância dos primatas",
+      "blockIndex": 60,
+      "quote": "O “foco” faz de você um trouxa; ele resulta em problemas de previsão, como veremos na próxima seção. Previsão, não narração, é o verdadeiro teste de nossa compreensão do mundo.",
+      "context": "Ponte para a Parte II: focar demais nos riscos previstos estreita a visão e expõe o decisor aos Cisnes Negros; o critério real do conhecimento é prever, não explicar o passado."
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-07",
+  "number": 7,
+  "title": "Vivendo na antecâmara da esperança",
+  "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+  "starterConcepts": [
+    "nao-linearidade",
+    "felicidade-hedonica",
+    "dino-buzzati",
+    "o-deserto-dos-tartaros",
+    "michel-de-montaigne",
+    "estrategia-sangrar-ou-explodir"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-07:p1",
+      "type": "passage",
+      "section": "Crueldade dos iguais",
+      "blockIndex": 12,
+      "quote": "Muitas pessoas trabalham toda a vida com a impressão de que estão fazendo algo certo, mas que pode não apresentar resultados sólidos durante muito tempo. Elas precisam ter a capacidade de adiar continuamente a gratificação para sobreviver a uma dieta contínua de crueldade dos iguais sem que sejam desmoralizadas.",
+      "context": "Retrata o custo social e psicológico de carreiras no Extremistão, onde anos de progresso invisível parecem fracasso aos olhos de parentes e colegas."
+    },
+    {
+      "id": "cisne-negro:cap-07:p2",
+      "type": "passage",
+      "section": "Não linearidades",
+      "blockIndex": 22,
+      "quote": "Essas relações não lineares são abundantes na vida. Relações lineares são verdadeiramente a exceção; só nos concentramos nelas nas salas de aula e em livros-texto porque são fáceis de entender.",
+      "context": "Crítica à ilusão escolar da proporcionalidade constante: na ciência, nas artes e na vida real, esforços acumulados costumam render em saltos súbitos."
+    },
+    {
+      "id": "cisne-negro:cap-07:p3",
+      "type": "passage",
+      "section": "Natureza humana, felicidade e recompensas irregulares",
+      "blockIndex": 35,
+      "quote": "Na verdade, a felicidade depende muito mais do número de instâncias de sentimentos positivos, chamados pelos psicólogos de “influência positiva”, do que da intensidade deles quando ocorrem.",
+      "context": "Explica o déficit hedônico de quem busca um único grande triunfo: o sistema emocional humano prefere ganhos modestos e frequentes."
+    },
+    {
+      "id": "cisne-negro:cap-07:p4",
+      "type": "passage",
+      "section": "A doce armadilha da expectativa",
+      "blockIndex": 53,
+      "quote": "Apresentei o Cisne Negro como o outlier, o evento importante que não se espera que aconteça. Mas considere o oposto: o evento inesperado que você deseja demais que aconteça.",
+      "context": "A alegoria de Giovanni Drogo em O Deserto dos Tártaros mostra o outro lado da assimetria: sacrificar décadas inteiras à espera de um grande momento improvável."
+    },
+    {
+      "id": "cisne-negro:cap-07:p5",
+      "type": "passage",
+      "section": "Sangrar ou explodir",
+      "blockIndex": 71,
+      "quote": "Em algumas estratégias e situações na vida, você aposta dólares para ganhar uma sucessão de centavos enquanto aparenta estar ganhando o tempo todo. Em outras, você arrisca uma sucessão de centavos para ganhar dólares.",
+      "context": "Síntese das duas posturas diante do Cisne Negro: a do peru, que acumula pequenos ganhos até a explosão final, e a do peru ao contrário, que sangra pouco para lucrar na ruptura."
+    },
+    {
+      "id": "cisne-negro:cap-07:p6",
+      "type": "passage",
+      "section": "Sangrar ou explodir",
+      "blockIndex": 73,
+      "quote": "É realmente uma característica do Extremistão que as coisas aparentem ser menos arriscadas a curto prazo do que de fato são.",
+      "context": "Alerta contra métricas de desempenho de horizonte curto: estratégias frágeis parecem estáveis e brilhantes justamente enquanto escondem riscos catastróficos."
+    }
+  ]
+}

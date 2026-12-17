@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-14",
+  "number": 14,
+  "title": "Do Mediocristão ao Extremistão, e de volta ao Mediocristão",
+  "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
+  "starterConcepts": [
+    "efeito-mateus",
+    "ligacao-preferencial",
+    "lei-de-potencia",
+    "vilfredo-pareto",
+    "cauda-longa",
+    "teoria-das-redes"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-14:p1",
+      "type": "passage",
+      "section": "O mundo é injusto",
+      "blockIndex": 7,
+      "quote": "Uma pessoa pode se posicionar um pouco à frente das outras por motivos completamente aleatórios; porque gostamos de imitar uns aos outros, seremos atraídos por ela.",
+      "context": "Crítica ao modelo de superestrelas baseado apenas em mérito: um empurrão inicial puramente aleatório, somado ao contágio social, basta para gerar resultados em que o vencedor leva tudo."
+    },
+    {
+      "id": "cisne-negro:cap-14:p2",
+      "type": "passage",
+      "section": "O efeito Mateus",
+      "blockIndex": 14,
+      "quote": "O fracasso também é cumulativo; perdedores provavelmente também perderão no futuro, mesmo que não consideremos o mecanismo de desmoralização que pode exacerbar a situação e causar fracassos adicionais.",
+      "context": "A vantagem cumulativa opera nos dois sentidos: quem começa atrás tende a ser excluído do ciclo de atenção, citações e oportunidades."
+    },
+    {
+      "id": "cisne-negro:cap-14:p3",
+      "type": "passage",
+      "section": "Ninguém está seguro no Extremistão",
+      "blockIndex": 26,
+      "quote": "Agora, um perdedor pode permanecer sempre um perdedor, mas um vencedor poderia ser deposto por alguém novo que surja do nada. Ninguém está seguro.",
+      "context": "Limitação dos modelos simples de ligação preferencial: além de concentrar vitórias, o Extremistão também permite rupturas abruptas que derrubam líderes consolidados."
+    },
+    {
+      "id": "cisne-negro:cap-14:p4",
+      "type": "passage",
+      "section": "Um francês do Brooklyn",
+      "blockIndex": 34,
+      "quote": "O capitalismo é, entre outras coisas, a revitalização do mundo graças à oportunidade de se ter sorte. A sorte é o grande equalizador, porque quase todos podem ser beneficiados por ela.",
+      "context": "Visão paradoxal da aleatoriedade: ao permitir que novatos desalojem gigantes estabelecidos, o acaso impede a perpetuação das antigas elites corporativas."
+    },
+    {
+      "id": "cisne-negro:cap-14:p5",
+      "type": "passage",
+      "section": "A cauda longa",
+      "blockIndex": 51,
+      "quote": "Resumindo, a cauda longa é um subproduto do Extremistão, que o torna de certo modo menos injusto: o mundo não passa a ser menos injusto para os caras pequenos, mas torna-se extremamente injusto para os grandes.",
+      "context": "A internet cria um reservatório permanente de desafiantes e nichos que mantém os líderes sob ameaça constante de substituição."
+    },
+    {
+      "id": "cisne-negro:cap-14:p6",
+      "type": "passage",
+      "section": "Globalização ingênua",
+      "blockIndex": 55,
+      "quote": "A maior concentração entre bancos parece ter o efeito de tornar as crises financeiras menos prováveis, mas quando acontecem são de escala mais global e atingem-nos com muita força.",
+      "context": "Diagnóstico da fragilidade sistêmica moderna: reduzir crises pequenas por meio de megabancos interligados fabrica crises globais muito mais destrutivas."
+    }
+  ]
+}

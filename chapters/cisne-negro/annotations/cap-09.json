@@ -1,0 +1,104 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-09",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-09:a01",
+      "conceptId": "falacia-ludica",
+      "blockIndex": 22,
+      "anchor": "falácia lúdica",
+      "bookContext": "Conceito central do capítulo, ilustrado pelo contraste entre Dr. John e Tony Gorducho: confundir o acaso limpo dos jogos de cassino com a incerteza selvagem da vida real."
+    },
+    {
+      "id": "cisne-negro:cap-09:a02",
+      "conceptId": "lago-como",
+      "blockIndex": 25,
+      "anchor": "lago Como",
+      "bookContext": "O convite para um almoço com vista para uma réplica artificial do lago italiano em Las Vegas serve de ironia visual para a realidade esterilizada dos cassinos."
+    },
+    {
+      "id": "cisne-negro:cap-09:a03",
+      "conceptId": "desconhecido-desconhecido",
+      "blockIndex": 30,
+      "anchor": "desconhecido desconhecido",
+      "bookContext": "Taleb elogia os estrategistas militares presentes no simpósio por reconhecerem os riscos que sequer constam no catálogo de hipóteses conhecidas."
+    },
+    {
+      "id": "cisne-negro:cap-09:a04",
+      "conceptId": "frank-knight",
+      "blockIndex": 34,
+      "anchor": "Frank Knight",
+      "bookContext": "Taleb reconhece o mérito do economista em discutir a incerteza não calculável, mas critica a ideia de que riscos perfeitamente computáveis existam fora de laboratórios."
+    },
+    {
+      "id": "cisne-negro:cap-09:a05",
+      "conceptId": "incerteza-knightiana",
+      "blockIndex": 34,
+      "anchor": "incerteza knightiana",
+      "bookContext": "Separa o risco mensurável, típico de jogos com regras fixas, da incerteza real em que as próprias probabilidades são desconhecidas."
+    },
+    {
+      "id": "cisne-negro:cap-09:a06",
+      "conceptId": "mapa-e-territorio",
+      "blockIndex": 36,
+      "anchor": "confundir o mapa com o território",
+      "bookContext": "Critica o ensino universitário de probabilidade que substitui o mundo real por modelos gaussianos fechados e previsíveis."
+    },
+    {
+      "id": "cisne-negro:cap-09:a07",
+      "conceptId": "simon-foucher",
+      "blockIndex": 37,
+      "anchor": "Simon Foucher",
+      "bookContext": "Taleb resgata este pensador cético do século XVII para defender a probabilidade como arte de dosar a dúvida, em oposição ao dogmatismo calculista."
+    },
+    {
+      "id": "cisne-negro:cap-09:a08",
+      "conceptId": "dobra-platonica",
+      "blockIndex": 39,
+      "anchor": "dobra platônica",
+      "bookContext": "A grande reviravolta do capítulo: mesmo o cassino, aparentemente um modelo fechado, sofreu suas piores perdas fora da dobra, com um tigre, um atentado e um funcionário negligente."
+    },
+    {
+      "id": "cisne-negro:cap-09:a09",
+      "conceptId": "friedrich-nietzsche",
+      "blockIndex": 52,
+      "anchor": "Nietzsche",
+      "bookContext": "Taleb cita o filósofo alemão para criticar a divisão rígida e medíocre do conhecimento em departamentos acadêmicos estéreis."
+    },
+    {
+      "id": "cisne-negro:cap-09:a10",
+      "conceptId": "bildungsphilister",
+      "blockIndex": 52,
+      "anchor": "bildungsphilisters",
+      "bookContext": "Expressão resgatada de Nietzsche para designar intelectuais burocráticos que confundem erudição formal e obediência a caixinhas com pensamento verdadeiro."
+    },
+    {
+      "id": "cisne-negro:cap-09:a11",
+      "conceptId": "cama-de-procrustes",
+      "blockIndex": 52,
+      "anchor": "cama de Procrustes",
+      "bookContext": "Metáfora mitológica usada por Taleb contra disciplinas artificiais que amputam a realidade complexa para fazê-la caber em molduras acadêmicas."
+    },
+    {
+      "id": "cisne-negro:cap-09:a12",
+      "conceptId": "esprit-de-lescalier",
+      "blockIndex": 53,
+      "anchor": "l’esprit de l’escalier",
+      "bookContext": "Só no dia seguinte ao desafio de Yossi Vardi em Munique, Taleb encontrou a síntese de toda a Parte I: o superficial e o platônico sempre vêm à tona naturalmente."
+    },
+    {
+      "id": "cisne-negro:cap-09:a13",
+      "conceptId": "apolineo-e-dionisiaco",
+      "blockIndex": 58,
+      "anchor": "apolônico comparado ao dionísico",
+      "bookContext": "Citado entre os grandes contrastes históricos que tentam distinguir formas elevadas de humanidade, antes de Taleb propor seu próprio critério: desnarrar."
+    },
+    {
+      "id": "cisne-negro:cap-09:a14",
+      "conceptId": "entrar-em-tuneis",
+      "blockIndex": 59,
+      "anchor": "“entrar em túneis”",
+      "bookContext": "Fechamento da Parte I: focar apenas nas fontes bem definidas de incerteza cega o observador para os Cisnes Negros vindos de fora do modelo."
+    }
+  ]
+}

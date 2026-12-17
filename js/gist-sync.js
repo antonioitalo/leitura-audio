@@ -19,6 +19,7 @@ export const SYNCED_PREF_KEYS = [
   'darkMode',
   'speed',
   'haptics',
+  'uiSounds',
   'smartRewind',
   'rewindSeconds',
 ];

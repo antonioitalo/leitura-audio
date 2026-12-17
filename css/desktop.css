@@ -108,9 +108,9 @@
 }
 .summary-panzoom img {
   display: block;
-  width: auto;
+  width: 100%;
   max-width: 100%;
-  max-height: 48dvh;
+  max-height: 52dvh;
   height: auto;
   object-fit: contain;
   user-select: none;
@@ -606,18 +606,20 @@
     padding: 20px 24px 24px;
   }
   .modal.summary-modal {
-    width: min(880px, calc(100vw - 48px));
+    width: min(920px, calc(100vw - 48px));
     max-width: none;
-    max-height: min(90vh, 780px);
+    max-height: min(90vh, 760px);
   }
   .modal.summary-modal .summary-carousel {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) 290px;
+    grid-template-columns: minmax(0, 1fr) 280px;
     gap: 22px;
     align-items: stretch;
   }
   .modal.summary-modal .summary-stage {
-    height: min(72vh, 640px);
+    aspect-ratio: 1 / 1;
+    max-height: min(74vh, 620px);
+    margin: 0 auto;
   }
   .modal.summary-modal .summary-panzoom {
     height: 100%;

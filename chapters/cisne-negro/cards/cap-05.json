@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-05",
+  "number": 5,
+  "title": "Confirmação coisa nenhuma!",
+  "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+  "starterConcepts": [
+    "ausencia-de-evidencia",
+    "especificidade-de-dominio",
+    "karl-popper",
+    "falsificabilidade",
+    "vies-de-confirmacao",
+    "paradoxo-do-corvo"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-05:p1",
+      "type": "passage",
+      "section": "Nem todos os boogles são zoogles",
+      "blockIndex": 12,
+      "quote": "Reagimos a uma informação não por seu mérito lógico e sim tendo por base a estrutura pela qual é envolvida, e como é registrada em nosso sistema socioemocional. Problemas lógicos abordados de uma maneira na sala de aula podem ser tratados de modo diferente na vida cotidiana.",
+      "context": "Define a especificidade de domínio: nossa razão não funciona como um processador lógico neutro e universal."
+    },
+    {
+      "id": "cisne-negro:cap-05:p2",
+      "type": "passage",
+      "section": "Nem todos os boogles são zoogles",
+      "blockIndex": 17,
+      "quote": "Um acrônimo usado na literatura médica é NED, que significa Nenhuma Evidência de Doença. Não existe tal coisa como END, Evidência de Nenhuma Doença.",
+      "context": "Distinção cirúrgica contra a falácia de ida-e-volta: um exame limpo não prova ausência absoluta de risco ou enfermidade."
+    },
+    {
+      "id": "cisne-negro:cap-05:p3",
+      "type": "passage",
+      "section": "Empirismo negativo",
+      "blockIndex": 27,
+      "quote": "Podemos chegar mais perto da verdade através de instâncias negativas, não por verificação! É enganoso construir uma regra geral a partir de fatos observados.",
+      "context": "Princípio do empirismo negativo: o conhecimento progride mais pela eliminação de falsidades do que pelo acúmulo de confirmações."
+    },
+    {
+      "id": "cisne-negro:cap-05:p4",
+      "type": "passage",
+      "section": "Empirismo negativo",
+      "blockIndex": 28,
+      "quote": "É verdade que mil dias não podem provar que você está certo, mas um dia pode provar que está errado.",
+      "context": "Fórmula aforística da assimetria lógica entre confirmação frágil e refutação decisiva."
+    },
+    {
+      "id": "cisne-negro:cap-05:p5",
+      "type": "passage",
+      "section": "Empirismo negativo",
+      "blockIndex": 31,
+      "quote": "Mas o caso continua sendo que você sabe o que está errado com muito mais certeza do que o que sabe que está certo. Todas as peças de informação não são de igual importância.",
+      "context": "Mesmo com testes imperfeitos, a refutação carrega peso epistêmico muito maior do que observações confirmatórias."
+    },
+    {
+      "id": "cisne-negro:cap-05:p6",
+      "type": "passage",
+      "section": "Contando até três",
+      "blockIndex": 37,
+      "quote": "Similarmente, o especulador George Soros, ao fazer uma aposta financeira, fica procurando por instâncias que provariam que a teoria inicial estivesse errada. Isso, talvez, seja a verdadeira autoconfiança: a capacidade de olhar para o mundo sem a necessidade de encontrar sinais que afaguem o próprio ego.",
+      "context": "Traduz o método de Popper em postura psicológica e operacional diante da incerteza."
+    }
+  ]
+}

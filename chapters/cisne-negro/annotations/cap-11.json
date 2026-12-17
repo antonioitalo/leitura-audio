@@ -1,0 +1,111 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-11",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-11:a01",
+      "conceptId": "moratoria-russa-1998",
+      "blockIndex": 6,
+      "anchor": "moratória russa de 1998",
+      "bookContext": "Taleb abre o capítulo com o choque financeiro de agosto de 1998, que demoliu em um mês o recém-redigido plano de cinco anos de um banco europeu e custou o emprego de todos os cinco gerentes."
+    },
+    {
+      "id": "cisne-negro:cap-11:a02",
+      "conceptId": "serendipidade",
+      "blockIndex": 11,
+      "anchor": "serendipidade",
+      "bookContext": "Nota editorial: o livro grafou Hugh Walpole, mas o termo foi cunhado por Horace Walpole em 1754. Taleb mostra que grandes invenções nascem de achados imprevistos, não de roteiros rígidos."
+    },
+    {
+      "id": "cisne-negro:cap-11:a03",
+      "conceptId": "alexander-fleming",
+      "blockIndex": 15,
+      "anchor": "Alexander Fleming",
+      "bookContext": "A descoberta acidental da penicilina ao limpar placas contaminadas ilustra duplamente a tese de Taleb: o achado foi fortuito e sua importância levou anos para ser reconhecida."
+    },
+    {
+      "id": "cisne-negro:cap-11:a04",
+      "conceptId": "radiacao-cosmica-de-fundo",
+      "blockIndex": 16,
+      "anchor": "radiação cósmica de fundo em micro-ondas",
+      "bookContext": "Origem do título do capítulo: ao investigar um chiado persistente atribuído a excrementos de pombos na antena da Bell Labs, dois engenheiros encontraram a prova do Big Bang."
+    },
+    {
+      "id": "cisne-negro:cap-11:a05",
+      "conceptId": "arno-penzias",
+      "blockIndex": 17,
+      "anchor": "Penzias",
+      "bookContext": "Taleb ironiza o discurso institucional que retratou Penzias como visionário renascentista quando, na prática, ele e Robert Wilson estavam limpando sujeira de pássaros da antena."
+    },
+    {
+      "id": "cisne-negro:cap-11:a06",
+      "conceptId": "louis-pasteur",
+      "blockIndex": 27,
+      "anchor": "Louis Pasteur",
+      "bookContext": "Seu aforismo de que a sorte favorece os preparados resume como empresas de pesquisa e cientistas podem colher Cisnes Negros positivos mantendo-se expostos à experimentação."
+    },
+    {
+      "id": "cisne-negro:cap-11:a07",
+      "conceptId": "karl-popper",
+      "blockIndex": 30,
+      "anchor": "Karl Raimund Popper",
+      "bookContext": "Taleb resgata o argumento menos citado de Popper contra o historicismo: não podemos prever a história porque isso exigiria prever hoje as tecnologias que só serão inventadas no futuro."
+    },
+    {
+      "id": "cisne-negro:cap-11:a08",
+      "conceptId": "henri-poincare",
+      "blockIndex": 45,
+      "anchor": "Henri Poincaré",
+      "bookContext": "Taleb elege Poincaré como seu filósofo francês favorito por ter usado a própria matemática para provar os limites estruturais da previsibilidade em sistemas dinâmicos."
+    },
+    {
+      "id": "cisne-negro:cap-11:a09",
+      "conceptId": "problema-dos-tres-corpos",
+      "blockIndex": 58,
+      "anchor": "problema de três corpos",
+      "bookContext": "Mostra que basta adicionar um pequeno cometa entre dois planetas para que minúsculas imprecisões iniciais explodam com o tempo, tornando impossível prever trajetórias a longo prazo."
+    },
+    {
+      "id": "cisne-negro:cap-11:a10",
+      "conceptId": "edward-lorenz",
+      "blockIndex": 66,
+      "anchor": "Edward Lorenz",
+      "bookContext": "Em mais um caso de serendipidade, Lorenz redescobriu nos anos 1960 os limites previstos por Poincaré ao notar que um pequeno arredondamento numérico alterava toda uma simulação climática."
+    },
+    {
+      "id": "cisne-negro:cap-11:a11",
+      "conceptId": "efeito-borboleta",
+      "blockIndex": 66,
+      "anchor": "efeito borboleta",
+      "bookContext": "Taleb enfatiza que a imagem popular do caos não serve para melhorar previsões, mas para demonstrar por que sistemas dinâmicos complexos escapam ao cálculo de longo prazo."
+    },
+    {
+      "id": "cisne-negro:cap-11:a12",
+      "conceptId": "friedrich-hayek",
+      "blockIndex": 69,
+      "anchor": "Friedrich Hayek",
+      "bookContext": "Taleb celebra o discurso do Nobel de 1974 de Hayek, A Pretensão do Conhecimento, como o grande ataque ao planejamento central e ao cientismo nas ciências sociais."
+    },
+    {
+      "id": "cisne-negro:cap-11:a13",
+      "conceptId": "ignaz-semmelweis",
+      "blockIndex": 84,
+      "anchor": "Ignaz Semmelweis",
+      "bookContext": "Exemplo contundente da cegueira platônica: médicos rejeitaram a lavagem das mãos proposta por Semmelweis porque não se encaixava nas teorias vigentes, ignorando a queda real nas mortes."
+    },
+    {
+      "id": "cisne-negro:cap-11:a14",
+      "conceptId": "paul-samuelson",
+      "blockIndex": 91,
+      "anchor": "Paul Samuelson",
+      "bookContext": "Taleb critica Samuelson por transformar a economia em exercício de otimização matemática sob racionalidade rígida, chamando essa busca por precisão artificial de inveja da física."
+    },
+    {
+      "id": "cisne-negro:cap-11:a15",
+      "conceptId": "charada-da-inducao",
+      "blockIndex": 100,
+      "anchor": "charada da indução",
+      "bookContext": "Com o exemplo da esmeralda verde-azul de Nelson Goodman, Taleb reforça o problema do peru: os mesmos dados passados podem confirmar projeções futuras radicalmente opostas."
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "epilogo",
+  "annotations": [
+    {
+      "id": "cisne-negro:epilogo:a01",
+      "conceptId": "yevgenia-krasnova",
+      "blockIndex": 0,
+      "anchor": "Yevgenia Krasnova",
+      "bookContext": "A romancista fictícia de Taleb retorna no epílogo para fechar o arco do livro: depois de um sucesso inesperado, seu segundo livro, dado como triunfo certo, fracassa nas vendas."
+    },
+    {
+      "id": "cisne-negro:epilogo:a02",
+      "conceptId": "provenca",
+      "blockIndex": 1,
+      "anchor": "Provence",
+      "bookContext": "A villa em Carpentras que o editor de Yevgenia comprou contando com o sucesso garantido do segundo livro simboliza o excesso de confiança após um único triunfo no Extremistão."
+    },
+    {
+      "id": "cisne-negro:epilogo:a03",
+      "conceptId": "georges-simenon",
+      "blockIndex": 1,
+      "anchor": "Georges Simenon",
+      "bookContext": "Seus romances atmosféricos de vidas comuns oferecem a Yevgenia o consolo de descobrir charme na tranquilidade discreta longe do estrelato."
+    },
+    {
+      "id": "cisne-negro:epilogo:a04",
+      "conceptId": "graham-greene",
+      "blockIndex": 1,
+      "anchor": "Graham Greene",
+      "bookContext": "Ao lado de Simenon, representa uma literatura melancólica de personagens imperfeitos e discretos que ajuda Yevgenia a aceitar a passagem do sucesso."
+    }
+  ]
+}

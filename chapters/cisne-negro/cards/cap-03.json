@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-03",
+  "number": 3,
+  "title": "O especulador e a prostituta",
+  "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+  "starterConcepts": [
+    "mediocristao",
+    "extremistao",
+    "vencedor-leva-tudo",
+    "aleatoriedade-mandelbrotiana",
+    "lei-de-potencia",
+    "carl-friedrich-gauss"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-03:p1",
+      "type": "passage",
+      "section": "Cuidado com o escalável",
+      "blockIndex": 13,
+      "quote": "Uma categoria de profissões é movida pela mediocridade, o médio e o comum. Nela, o medíocre é coletivamente consequencial. A outra possui ou gigantes ou anões — mais exatamente, um número muito pequeno de gigantes e um número enorme de anões.",
+      "context": "Contraste entre profissões limitadas pelo tempo presencial e carreiras escaláveis dominadas por extremos."
+    },
+    {
+      "id": "cisne-negro:cap-03:p2",
+      "type": "passage",
+      "section": "O advento da escalabilidade",
+      "blockIndex": 21,
+      "quote": "O que chamamos de “talento” costuma vir do sucesso, não o contrário. Muito empirismo foi aplicado ao assunto, mais notavelmente por Art De Vany, um pensador perceptivo e original que de forma coerente estudou a incerteza intensa no cinema. Ele demonstrou que, infelizmente, muito do que atribuímos a talento são atribuições retrospectivas.",
+      "context": "Em mercados sujeitos a contágio social, o êxito aleatório costuma ser confundido depois com genialidade intrínseca."
+    },
+    {
+      "id": "cisne-negro:cap-03:p3",
+      "type": "passage",
+      "section": "Viagens no Mediocristão",
+      "blockIndex": 31,
+      "quote": "Quando a amostra é grande, nenhum exemplar isolado alterará de modo significativo o agregado ou o total. A maior observação permanecerá notável, mas consequentemente insignificante para o resultado final.",
+      "context": "Lei suprema do Mediocristão, válida para variáveis físicas como peso, altura e consumo calórico."
+    },
+    {
+      "id": "cisne-negro:cap-03:p4",
+      "type": "passage",
+      "section": "O estranho país do Extremistão",
+      "blockIndex": 38,
+      "quote": "No Extremistão, as desigualdades são tantas que uma única observação pode exercer um impacto desproporcional sobre o agregado ou sobre o total.",
+      "context": "Lei central do Extremistão, aplicável a riqueza, vendas de livros, mercados financeiros e eventos históricos."
+    },
+    {
+      "id": "cisne-negro:cap-03:p5",
+      "type": "passage",
+      "section": "O Extremistão e o conhecimento",
+      "blockIndex": 45,
+      "quote": "O que se pode saber por meio de dados no Mediocristão aumenta muito rápido com a oferta de informações. Mas no Extremistão o conhecimento cresce vagarosa e erraticamente com a adição de dados, alguns deles extremos, possivelmente em um ritmo desconhecido.",
+      "context": "Consequência epistemológica da divisão: amostras pequenas funcionam bem no Mediocristão, mas enganam no Extremistão."
+    },
+    {
+      "id": "cisne-negro:cap-03:p6",
+      "type": "passage",
+      "section": "A tirania do acidente",
+      "blockIndex": 51,
+      "quote": "Outra forma de se explicar a distinção geral é a seguinte: o Mediocristão é onde devemos suportar a tirania do coletivo, do rotineiro, do óbvio e do previsto; o Extremistão é onde estamos sujeitos à tirania do singular, do acidental, do não visto e do imprevisto.",
+      "context": "Fórmula memorável que opõe o acúmulo previsível da rotina aos saltos abruptos dos fenômenos escaláveis."
+    }
+  ]
+}

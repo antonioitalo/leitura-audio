@@ -12,6 +12,7 @@ import { BookReader, renderRichText } from './reader.js';
 import { lookupWord } from './dictionary.js';
 import { ReadingTelemetry, formatStudyTime, computeStreak, last7DaysActivity, todayKey } from './telemetry.js';
 import { haptics } from './haptics.js';
+import { soundscape } from './soundscape.js';
 import { PredictivePreloader } from './preloader.js';
 import Panzoom from './vendor/panzoom.mjs';
 import { tinykeys } from './vendor/tinykeys.mjs';
@@ -132,6 +133,7 @@ let reviewLoadVersion = 0;
 
 const workerReady = prepareWorker();
 const player = new Player({ plex: mediaAPI, downloads, getServer, artworkURL: cover, settings });
+soundscape.setAudioPlayingCheck(() => Boolean(player.playing || (player.audio && !player.audio.paused && !player.audio.ended)));
 
 let summaryModalState = null;
 let summaryPanzoom = null;
@@ -758,6 +760,7 @@ function bindSummaryPanzoom() {
   }, { passive: false });
   el.addEventListener('dblclick', () => {
     haptics.tap();
+    soundscape.tap();
     if (pz.getScale() > 1.15) pz.reset({ animate: true });
     else pz.zoom(2.1, { animate: true });
   });
@@ -792,6 +795,7 @@ function updateSummaryModalInPlace(newIdx) {
   const { slides, title } = summaryModalState;
   const idx = Math.max(0, Math.min(slides.length - 1, Number(newIdx) || 0));
   if (idx === summaryModalState.idx) return;
+  soundscape.pageTurn();
   summaryModalState.idx = idx;
   const slide = slides[idx];
 
@@ -864,6 +868,7 @@ function showVisualSummaryModal(slides, startIdx = 0, title = 'Mapas mentais', {
       </div>
     </div>
   `, 'summary-modal', { pushHistory });
+  soundscape.pageTurn();
   bindSummaryPanzoom();
   preloader.warmSummaryLookahead(slides, idx);
 }
@@ -1147,6 +1152,9 @@ function renderSettings() {
       <label class="setting-line">Vibração tátil
         <input type="checkbox" role="switch" data-setting="haptics" ${settings.haptics !== false ? 'checked' : ''}>
       </label>
+      <label class="setting-line">Sons da interface
+        <input type="checkbox" role="switch" data-setting="uiSounds" ${settings.uiSounds !== false ? 'checked' : ''}>
+      </label>
       <div class="app-settings-actions">
         <button class="button secondary" data-act="refresh-catalog">${I('refresh')} Atualizar</button>
         <button class="button outline" data-act="check-update">Versão</button>
@@ -1245,6 +1253,7 @@ function render() {
 
 function navigate(target) {
   haptics.tap();
+  soundscape.tap();
   const prevView = view;
   const hadOverlay = reader.isOpen || modal.open || ['modal', 'reader'].includes(history.state?.layer);
   if (reader.isOpen) { telemetry.onReaderClose(); reader.close(); }
@@ -1314,6 +1323,7 @@ async function openReaderView(bookId, chapterCode, { pushHistory = true, blockIn
   const replacingOverlay = modal.open || ['modal', 'reader'].includes(history.state?.layer);
   if (modal.open) { modalReturn = null; modal.close(); }
   await reader.open(book, chapterCode, { blockIndex });
+  soundscape.pageTurn();
   telemetry.onReaderOpen();
   reader.refreshAudioIndicator(player.playing && player.book?.id === book.id);
   if (pushHistory) {
@@ -1418,7 +1428,6 @@ async function showDetail(id, tab = 'chapters') {
       ${readCh ? `<button class="button secondary" data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(readCh.code)}">${I('book-open')} Ler</button>` : '<span></span>'}
       <button class="icon-button ${dlActive ? 'is-accent' : ''}" data-act="${dlAction}" data-id="${e(id)}" aria-label="${e(dlLabel)}" title="${e(dlLabel)}">${I('download')}</button>
     </div>
-    ${(book.chapters || []).some(c => c.visualSummary?.length) ? `<div style="margin-bottom:14px"><button class="button outline" style="width:100%" data-act="open-book-summary" data-id="${e(id)}">${I('layers')} Resumos visuais</button></div>` : ''}
     ${book.summary ? `<p class="detail-summary" data-act="toggle-summary">${e(book.summary)}</p>` : ''}
     ${book.genres?.length ? `<div class="chips">${book.genres.map(g => `<span class="chip">${e(g)}</span>`).join('')}</div>` : ''}
     <div class="detail-tabs">
@@ -1590,6 +1599,7 @@ async function saveSettings({ sync = true } = {}) {
   await db.put('settings', settings);
   Object.assign(player.settings, settings);
   haptics.setEnabled(settings.haptics !== false);
+  soundscape.setEnabled(settings.uiSounds !== false);
   window.FolioTheme?.apply(settings.darkMode === true);
   if (sync) gistSync.savePreferences(settings);
 }
@@ -1896,10 +1906,12 @@ $('#reader').addEventListener('click', async event => {
       render();
     } else if (act === 'appearance') {
       haptics.tap();
+      soundscape.tap();
       if (reader._isDesktopMode()) reader.toggleAppearancePopover();
       else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: true });
     } else if (act === 'fullscreen') {
       haptics.tap();
+      soundscape.tap();
       await reader.toggleFullscreen();
     } else if (act === 'audio') {
       const b = reader.book;
@@ -1917,6 +1929,7 @@ $('#reader').addEventListener('click', async event => {
       openReviewFor(reader.book.id, reader.chapter.code);
     } else if (act === 'chapters') {
       haptics.tap();
+      soundscape.tap();
       if (reader._isDesktopMode()) {
         reader.toggleChaptersDrawer();
       } else {
@@ -1941,7 +1954,7 @@ $('#reader').addEventListener('click', async event => {
     } else if (act === 'done') {
       const done = !gistSync.isChapterCompleted(reader.book.id, reader.chapter.code);
       gistSync.setChapterCompleted(reader.book.id, reader.chapter.code, done);
-      if (done) { reader.markAllChapterConceptsPassed(); haptics.success(); } else { haptics.tap(); }
+      if (done) { reader.markAllChapterConceptsPassed(); haptics.success(); soundscape.chapterDone(); } else { haptics.tap(); soundscape.tap(); }
       reader.refreshDoneButton();
       toast(done ? 'Capítulo concluído.' : 'Marcado como pendente.');
     } else if (act === 'next') {
@@ -1951,16 +1964,17 @@ $('#reader').addEventListener('click', async event => {
       await openReaderView(reader.book.id, btn.dataset.chapter, { pushHistory: false });
     } else if (act === 'hl-define') {
       haptics.tap();
+      soundscape.conceptOpen();
       const word = reader.pendingSelection?.quote;
       try { window.getSelection?.()?.removeAllRanges(); } catch {}
       reader._hideSelectionBar();
       if (word) void showDictionarySheet(word);
     } else if (act === 'hl-save') {
       const saved = reader.savePendingHighlight({ isCard: false });
-      if (saved) { haptics.select(); toast('Grifo salvo.'); }
+      if (saved) { haptics.select(); soundscape.highlight(); toast('Grifo salvo.'); }
     } else if (act === 'hl-card') {
       const saved = reader.savePendingHighlight({ isCard: true });
-      if (saved) { haptics.success(); toast('Card criado na revisão.'); }
+      if (saved) { haptics.success(); soundscape.highlight(); toast('Card criado na revisão.'); }
     }
   } catch (err) {
     toast(err.message || 'Erro no leitor.', true);
@@ -1983,7 +1997,7 @@ document.addEventListener('click', async event => {
       case 'play-book': target.disabled = true; await playBook(id); break;
       case 'play-chapter': await playBook(id, { index: Number(index), position: Number(position) }); break;
       case 'detail': await showDetail(id); break;
-      case 'detail-tab': await showDetail(detailBook, value); break;
+      case 'detail-tab': haptics.tap(); soundscape.tap(); await showDetail(detailBook, value); break;
       case 'open-reader': await openReaderView(bookId, chapter); break;
       case 'open-reader-block': await openReaderView(bookId, chapter, { blockIndex: Number(block) }); break;
       case 'open-current-reader': {
@@ -1992,11 +2006,11 @@ document.addEventListener('click', async event => {
         if (b && ch) await openReaderView(b.id, ch);
         break;
       }
-      case 'reader-font': haptics.tap(); settings.readerFontSize = Number(value); await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
-      case 'reader-theme': haptics.tap(); settings.readerTheme = value; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
-      case 'reader-spacing': haptics.tap(); settings.readerLineHeight = Number(value); await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
-      case 'reader-width': haptics.tap(); settings.readerWidth = value; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); break;
-      case 'reader-guides': haptics.tap(); settings.readerGuides = value === '1'; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
+      case 'reader-font': haptics.tap(); soundscape.tap(); settings.readerFontSize = Number(value); await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
+      case 'reader-theme': haptics.tap(); soundscape.tap(); settings.readerTheme = value; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
+      case 'reader-spacing': haptics.tap(); soundscape.tap(); settings.readerLineHeight = Number(value); await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
+      case 'reader-width': haptics.tap(); soundscape.tap(); settings.readerWidth = value; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); break;
+      case 'reader-guides': haptics.tap(); soundscape.tap(); settings.readerGuides = value === '1'; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
       case 'toggle': haptics.tap(); await player.toggle(); break;
       case 'back': haptics.tap(); await player.skip(-15); break;
       case 'forward': haptics.tap(); await player.skip(30); break;
@@ -2010,12 +2024,6 @@ document.addEventListener('click', async event => {
         settings.speed = spd;
         await saveSettings();
         showSpeed();
-        break;
-      }
-      case 'open-book-summary': {
-        const b = books.find(x => x.id === id);
-        const allSlides = (b?.chapters || []).flatMap(c => (c.visualSummary || []).map(s => ({ ...s, caption: `${chapterShortLabel(c)} · ${s.caption || s.title}` })));
-        showVisualSummaryModal(allSlides, 0, b?.title || 'Mapas mentais');
         break;
       }
       case 'zoom-img': {
@@ -2074,7 +2082,7 @@ document.addEventListener('click', async event => {
         closeModalClean();
         toast('Arquivos offline removidos.');
         break;
-      case 'filter': filter = value; render(); break;
+      case 'filter': haptics.tap(); soundscape.tap(); filter = value; render(); break;
       case 'persist': toast((await downloads.requestPersistence()) ? 'Cache protegido.' : 'Gerenciado pelo navegador.'); downloadStorageAt = 0; render(); break;
       case 'export': await exportBackup(); toast('Backup exportado.'); break;
       case 'import': $('#backup-file').click(); break;
@@ -2100,6 +2108,8 @@ document.addEventListener('click', async event => {
         break;
       }
       case 'review-clear-filter':
+        haptics.tap();
+        soundscape.tap();
         reviewState.filterBookId = null;
         reviewState.filterChapterCode = null;
         reviewState.index = 0;
@@ -2108,6 +2118,8 @@ document.addEventListener('click', async event => {
         drawReviewView();
         break;
       case 'review-mode':
+        haptics.tap();
+        soundscape.tap();
         reviewState.mode = value === 'all' ? 'all' : 'due';
         reviewState.index = 0;
         reviewState.revealed = false;
@@ -2116,6 +2128,7 @@ document.addEventListener('click', async event => {
         break;
       case 'review-reveal':
         haptics.tap();
+        soundscape.cardFlip();
         reviewState.revealed = true;
         drawReviewView();
         break;
@@ -2124,13 +2137,11 @@ document.addEventListener('click', async event => {
         reviewState.picked = value;
         reviewState.revealed = true;
         drawReviewView();
-        if (content.querySelector('.rc-explain.is-miss')) haptics.softWarn();
-        else haptics.success();
+        if (content.querySelector('.rc-explain.is-miss')) { haptics.softWarn(); soundscape.softMiss(); }
+        else { haptics.success(); soundscape.correct(); }
         break;
       case 'review-grade': {
         const remembered = value === '1';
-        if (remembered) haptics.success();
-        else haptics.softWarn();
         const saved = gistSync.getFsrsMap()[cardId] || null;
         const next = gradeCard(saved, remembered);
         gistSync.saveFsrsCard(cardId, next);
@@ -2140,16 +2151,27 @@ document.addEventListener('click', async event => {
         reviewState.picked = null;
         if (reviewState.mode === 'all') reviewState.index++;
         else reviewState.index = 0;
+        const now = new Date();
+        const fsrsMap = gistSync.getFsrsMap();
+        const queueDone = reviewState.mode === 'due'
+          && !assembleReviewCards().some(c => isCardDue(fsrsMap[c.id], now));
+        if (queueDone) { haptics.success(); soundscape.chapterDone(); }
+        else if (remembered) { haptics.success(); soundscape.correct(); }
+        else { haptics.softWarn(); soundscape.softMiss(); }
         drawReviewView();
         break;
       }
       case 'review-restart':
+        haptics.tap();
+        soundscape.tap();
         reviewState.index = 0;
         reviewState.revealed = false;
         reviewState.picked = null;
         drawReviewView();
         break;
       case 'review-step': {
+        haptics.tap();
+        soundscape.cardFlip();
         const cards = assembleReviewCards();
         const delta = Number(value) || 0;
         reviewState.index = Math.max(0, Math.min(cards.length - 1, reviewState.index + delta));
@@ -2158,11 +2180,12 @@ document.addEventListener('click', async event => {
         drawReviewView();
         break;
       }
-      case 'open-hl-sheet': showHighlightSheet(id); break;
-      case 'open-concept-sheet': showConceptDetailSheet(id); break;
-      case 'concept-filter': conceptFilter = value; renderConcepts(); break;
+      case 'open-hl-sheet': haptics.select(); soundscape.conceptOpen(); showHighlightSheet(id); break;
+      case 'open-concept-sheet': haptics.select(); soundscape.conceptOpen(); showConceptDetailSheet(id); break;
+      case 'concept-filter': haptics.tap(); soundscape.tap(); conceptFilter = value; renderConcepts(); break;
       case 'save-concept-card': {
         haptics.success();
+        soundscape.correct();
         gistSync.saveConceptState(id, {
           status: 'learning',
           isCard: true,
@@ -2177,6 +2200,7 @@ document.addEventListener('click', async event => {
       }
       case 'mark-concept-known': {
         haptics.tap();
+        soundscape.tap();
         gistSync.saveConceptState(id, {
           status: 'known',
           isCard: false,
@@ -2206,6 +2230,8 @@ document.addEventListener('click', async event => {
         const h = gistSync.state.highlights?.[id];
         const sug = h?.ai?.suggestedCard;
         if (!h || !sug?.front || !sug?.back) break;
+        haptics.success();
+        soundscape.correct();
         gistSync.applyHighlightCard(id, { front: sug.front, back: sug.back, detail: h.quote });
         if (reader.isOpen) reader.refreshBlock(h.blockIndex);
         closeModalClean();
@@ -2256,6 +2282,8 @@ document.addEventListener('submit', async event => {
       await db.put('bookmarks', b);
       gistSync.saveBookmark(b);
       bookmarks = await db.all('bookmarks');
+      haptics.select();
+      soundscape.highlight();
       closeModalClean();
       render();
       toast('Marcador salvo.');
@@ -2316,6 +2344,10 @@ document.addEventListener('change', async event => {
       settings[el.dataset.setting] = el.type === 'checkbox' ? el.checked : Number(el.value);
       await saveSettings();
       await updateWakeLock();
+      if (el.type === 'checkbox') {
+        haptics.tap();
+        soundscape.tap();
+      }
     }
     if (el.id === 'volume') {
       settings.volume = Number(el.value);
@@ -2512,7 +2544,7 @@ window.addEventListener('hashchange', () => {
 });
 
 // Player events
-player.addEventListener('change', () => { updatePlayer(); void updateWakeLock(); });
+player.addEventListener('change', () => { if (player.playing) soundscape.suspend(); updatePlayer(); void updateWakeLock(); });
 player.addEventListener('listendelta', event => { telemetry.addListenSeconds(event.detail?.seconds || 0); });
 player.addEventListener('error', event => toast(event.detail.message, true));
 player.addEventListener('progress', event => {
@@ -2562,7 +2594,10 @@ downloads.addEventListener('change', event => {
 window.addEventListener('online', () => networkState({ sync: true }));
 window.addEventListener('offline', () => networkState({ sync: false }));
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && reader.isOpen) reader.flushBeforeSwitch();
+  if (document.hidden) {
+    soundscape.suspend();
+    if (reader.isOpen) reader.flushBeforeSwitch();
+  }
 });
 window.addEventListener('pagehide', () => {
   if (reader.isOpen) reader.flushBeforeSwitch();
@@ -2583,9 +2618,10 @@ async function reloadState() {
   progress = new Map(savedProgress.map(p => [p.id, p]));
   bookmarks = savedBookmarks;
   historyList = savedHistory;
-  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, haptics: true, readerFontSize: 18.5, readerLineHeight: 1.72, readerWidth: 'standard', readerGuides: true, ...savedSettings };
+  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, haptics: true, uiSounds: true, readerFontSize: 18.5, readerLineHeight: 1.72, readerWidth: 'standard', readerGuides: true, ...savedSettings };
   Object.assign(player.settings, settings);
   haptics.setEnabled(settings.haptics !== false);
+  soundscape.setEnabled(settings.uiSounds !== false);
   window.FolioTheme?.apply(settings.darkMode === true);
   downloadRecords = new Map(savedDownloads.map(d => [d.id, d]));
 }

@@ -1,0 +1,38 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-19",
+  "number": 19,
+  "title": "Meio a meio, ou como ficar quite com o Cisne Negro",
+  "part": "Parte IV: Fim",
+  "starterConcepts": [
+    "estrategia-barbell",
+    "estoicismo",
+    "apeles"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-19:p1",
+      "type": "passage",
+      "section": "Meio a meio",
+      "blockIndex": 7,
+      "quote": "sou muito agressivo quando posso obter exposição a Cisnes Negros positivos — quando o fracasso seria de pouca importância — e muito conservador quando estou sob a ameaça de um Cisne Negro negativo.",
+      "context": "Síntese operacional do livro inteiro: combinar extrema cautela contra perdas catastróficas com exposição ousada a acidentes positivos de baixo custo."
+    },
+    {
+      "id": "cisne-negro:cap-19:p2",
+      "type": "passage",
+      "section": "Quando perder um trem não dói",
+      "blockIndex": 14,
+      "quote": "Perder um trem só é doloroso se você correr para pegá-lo! Da mesma forma, não estar de acordo com a ideia de sucesso que as pessoas esperam de você só é doloroso se for isso que estiver procurando.",
+      "context": "Ética estoica de autonomia pessoal: definir o próprio critério de jogo neutraliza boa parte da vulnerabilidade emocional diante do acaso."
+    },
+    {
+      "id": "cisne-negro:cap-19:p3",
+      "type": "passage",
+      "section": "Fim",
+      "blockIndex": 23,
+      "quote": "Não seja como o ingrato que ganhou um castelo de presente e preocupou-se com o mofo no banheiro. Pare de olhar os dentes do cavalo que ganhou de presente — lembre-se de que você é um Cisne Negro.",
+      "context": "Desfecho metafísico do livro: a improbabilidade astronômica da própria existência coloca em perspectiva os pequenos aborrecimentos cotidianos."
+    }
+  ]
+}

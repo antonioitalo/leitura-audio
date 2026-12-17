@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-06",
+  "number": 6,
+  "title": "A falácia narrativa",
+  "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+  "starterConcepts": [
+    "falacia-narrativa",
+    "complexidade-de-kolmogorov",
+    "palimpsesto",
+    "daniel-kahneman",
+    "amos-tversky",
+    "sistema-1-e-sistema-2"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-06:p1",
+      "type": "passage",
+      "section": "Sobre as causas da minha rejeição a causas",
+      "blockIndex": 7,
+      "quote": "A falácia narrativa aborda nossa capacidade limitada de olhar para sequências de fatos sem costurar uma explicação nelas, ou, equivalentemente, forçar uma ligação lógica, uma flecha de relacionamento, sobre elas.",
+      "context": "Definição central da falácia narrativa: transformar coincidências e ruído em cadeias causais sedutoras que criam falsa impressão de entendimento."
+    },
+    {
+      "id": "cisne-negro:cap-06:p2",
+      "type": "passage",
+      "section": "A regra de Andrey Nikolayevich",
+      "blockIndex": 36,
+      "quote": "Quanto mais aleatória a informação, maior é a dimensionalidade, e, portanto, é mais difícil resumi-la. Quanto mais você resumir, mais ordem é atribuída e menor será a aleatoriedade. Portanto, a mesma condição que nos faz simplificar nos força a pensar que o mundo é menos aleatório do que realmente é.",
+      "context": "Liga a falácia narrativa à teoria da informação de Kolmogorov: resumir reduz dimensões, e o que fica de fora da compressão é justamente o Cisne Negro."
+    },
+    {
+      "id": "cisne-negro:cap-06:p3",
+      "type": "passage",
+      "section": "Recordações de coisas não exatamente passadas",
+      "blockIndex": 47,
+      "quote": "A memória é mais como uma máquina de revisão dinâmica que serve a si própria: você lembra da última vez que recordou o evento e, sem perceber, muda a história a cada recordação posterior.",
+      "context": "Explica o mecanismo do palimpsesto mental: reescrevemos nossas lembranças à luz do desfecho conhecido, apagando a incerteza original."
+    },
+    {
+      "id": "cisne-negro:cap-06:p4",
+      "type": "passage",
+      "section": "Cegueira ao Cisne Negro",
+      "blockIndex": 91,
+      "quote": "A resposta é que existem duas variedades de eventos raros: a) os Cisnes Negros narrados, aqueles que estão presentes no discurso corrente e sobre os quais você provavelmente ouvirá a respeito na televisão, e b) aqueles sobre os quais ninguém fala, pois fogem dos modelos — aqueles que você sentiria vergonha de discutir em público porque não parecem plausíveis.",
+      "context": "Resolve o paradoxo da percepção do risco: superestimamos eventos raros vívidos e midiáticos enquanto subestimamos catástrofes abstratas fora do roteiro."
+    },
+    {
+      "id": "cisne-negro:cap-06:p5",
+      "type": "passage",
+      "section": "Os atalhos",
+      "blockIndex": 114,
+      "quote": "A maior parte de nossos erros de raciocínio acontece quando usamos o Sistema 1, mas, na verdade, achamos que estamos usando o Sistema 2.",
+      "context": "A opacidade do pensamento intuitivo faz confundir reações emocionais rápidas e automáticas com análise lógica deliberada."
+    },
+    {
+      "id": "cisne-negro:cap-06:p6",
+      "type": "passage",
+      "section": "Como evitar a falácia narrativa",
+      "blockIndex": 126,
+      "quote": "A maneira de se evitar os males da falácia narrativa é preferir a experimentação a contar histórias, a experiência à história e o conhecimento clínico às teorias.",
+      "context": "Antídoto prático proposto por Taleb ao final do capítulo: submeter hipóteses a testes empíricos e registros de previsões em vez de consumir explicações retrospectivas."
+    }
+  ]
+}

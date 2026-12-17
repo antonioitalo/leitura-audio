@@ -1,0 +1,111 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-15",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-15:a01",
+      "conceptId": "carl-friedrich-gauss",
+      "blockIndex": 4,
+      "anchor": "Carl Friedrich Gauss",
+      "bookContext": "Seu rosto estampado na última nota de 10 marcos alemães ao lado da curva de sino dispara a ironia de abertura do capítulo, embora Taleb lembre que o próprio Gauss trabalhava em matemática teórica e não em promessas sobre mercados."
+    },
+    {
+      "id": "cisne-negro:cap-15:a02",
+      "conceptId": "curva-gaussiana",
+      "blockIndex": 4,
+      "anchor": "curva na forma de sino gaussiana",
+      "bookContext": "Alvo central do capítulo: adequada para grandezas físicas limitadas do Mediocristão, mas desastrosa quando aplicada a variáveis sociais, financeiras e históricas."
+    },
+    {
+      "id": "cisne-negro:cap-15:a03",
+      "conceptId": "hiperinflacao-weimar",
+      "blockIndex": 6,
+      "anchor": "reichsmark",
+      "bookContext": "A desvalorização extrema da moeda alemã nos anos 1920, de 4 para 4 trilhões por dólar, serve como refutação histórica imediata da curva de sino impressa na cédula alemã."
+    },
+    {
+      "id": "cisne-negro:cap-15:a04",
+      "conceptId": "gugol",
+      "blockIndex": 22,
+      "anchor": "gugol",
+      "bookContext": "Ilustra a velocidade vertiginosa com que as probabilidades desabam na curva gaussiana, tornando desvios grandes praticamente inexistentes no Mediocristão."
+    },
+    {
+      "id": "cisne-negro:cap-15:a05",
+      "conceptId": "regra-80-20",
+      "blockIndex": 65,
+      "anchor": "regra 80/20",
+      "bookContext": "Apresentada como assinatura intuitiva das leis de potência, que pode ser reescrita como 50/01 porque a própria elite dos 20 por cento também é altamente desigual."
+    },
+    {
+      "id": "cisne-negro:cap-15:a06",
+      "conceptId": "lei-dos-grandes-numeros",
+      "blockIndex": 87,
+      "anchor": "lei dos grandes números",
+      "bookContext": "Explica por que xícaras de café não pulam sozinhas e cassinos vencem no longo prazo: no Mediocristão, somar muitas observações independentes elimina a incerteza."
+    },
+    {
+      "id": "cisne-negro:cap-15:a07",
+      "conceptId": "desvio-padrao",
+      "blockIndex": 89,
+      "anchor": "desvio padrão",
+      "bookContext": "Taleb desmonta a veneração por sigma e variância: fora da família gaussiana, o desvio padrão muda de amostra para amostra e nada informa sobre riscos extremos."
+    },
+    {
+      "id": "cisne-negro:cap-15:a08",
+      "conceptId": "g-h-hardy",
+      "blockIndex": 99,
+      "anchor": "G. H. Hardy",
+      "bookContext": "Citado para defender matemáticos puros como Gauss: eles sabiam que construíam formas abstratas, ao contrário dos estatísticos sociais que tentam forçar a realidade dentro da curva."
+    },
+    {
+      "id": "cisne-negro:cap-15:a09",
+      "conceptId": "abraham-de-moivre",
+      "blockIndex": 101,
+      "anchor": "Abraham de Moivre",
+      "bookContext": "Taleb restitui a autoria original da curva na forma de sino a esse matemático ligado a jogos de azar, ressaltando a raiz lúdica do modelo gaussiano."
+    },
+    {
+      "id": "cisne-negro:cap-15:a10",
+      "conceptId": "adolphe-quetelet",
+      "blockIndex": 102,
+      "anchor": "Adolphe Quételet",
+      "bookContext": "Apontado por Taleb como um dos pensadores mais destrutivos da história intelectual por transpor a curva de erros astronômicos para medidas humanas e sociais."
+    },
+    {
+      "id": "cisne-negro:cap-15:a11",
+      "conceptId": "homem-medio",
+      "blockIndex": 102,
+      "anchor": "l’homme moyen",
+      "bookContext": "A invenção normativa de Quételet transformou o mediano em ideal de normalidade e tratou desvios da média como erros ou anomalias."
+    },
+    {
+      "id": "cisne-negro:cap-15:a12",
+      "conceptId": "augustin-cournot",
+      "blockIndex": 110,
+      "anchor": "Augustin Cournot",
+      "bookContext": "Elogiado por resistir cedo ao entusiasmo de Quételet e apontar que um ser humano médio em todos os atributos simultaneamente seria um monstro inexistente."
+    },
+    {
+      "id": "cisne-negro:cap-15:a13",
+      "conceptId": "henri-poincare",
+      "blockIndex": 117,
+      "anchor": "Poincaré",
+      "bookContext": "Taleb cita sua famosa piada sobre físicos e matemáticos usando a gaussiana por acreditarem na autoridade um do outro, sem jamais checar se ela vale na prática."
+    },
+    {
+      "id": "cisne-negro:cap-15:a14",
+      "conceptId": "francis-galton",
+      "blockIndex": 123,
+      "anchor": "Sir Francis Galton",
+      "bookContext": "Retratado como um cavalheiro cientista apaixonado por medições cujo entusiasmo pela curva normal ajudou a difundir seu uso muito além da biologia."
+    },
+    {
+      "id": "cisne-negro:cap-15:a15",
+      "conceptId": "quincunx",
+      "blockIndex": 125,
+      "anchor": "quincunx",
+      "bookContext": "A máquina de pinos de Galton serve a Taleb para deduzir a curva gaussiana do zero e expor suas duas premissas frágeis: lances independentes e ausência de saltos."
+    }
+  ]
+}

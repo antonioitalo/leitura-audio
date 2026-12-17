@@ -1,0 +1,104 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-07",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-07:a01",
+      "conceptId": "harold-bloom",
+      "blockIndex": 9,
+      "anchor": "Harold Bloom",
+      "bookContext": "Taleb menciona o famoso crítico literário com ironia para contrastar o cânone acadêmico oficial com criadores que apostam a vida em projetos incertos."
+    },
+    {
+      "id": "cisne-negro:cap-07:a02",
+      "conceptId": "crueldade-dos-iguais",
+      "blockIndex": 12,
+      "anchor": "crueldade dos iguais",
+      "bookContext": "Descreve a pressão social humilhante sofrida por pesquisadores, artistas e caçadores de Cisnes Negros positivos enquanto passam anos sem resultados visíveis."
+    },
+    {
+      "id": "cisne-negro:cap-07:a03",
+      "conceptId": "nao-linearidade",
+      "blockIndex": 21,
+      "anchor": "Relações não lineares",
+      "bookContext": "Taleb contrasta o aprendizado e as recompensas reais, que dão saltos bruscos, com a expectativa linear cultivada em salas de aula e pelo sistema emocional."
+    },
+    {
+      "id": "cisne-negro:cap-07:a04",
+      "conceptId": "david-hume",
+      "blockIndex": 27,
+      "anchor": "Hume",
+      "bookContext": "Mesmo um gigante filosófico como Hume adoeceu diante de uma crítica injusta à sua obra, mostrando que nenhum criador é imune à busca por reconhecimento."
+    },
+    {
+      "id": "cisne-negro:cap-07:a05",
+      "conceptId": "william-baumol",
+      "blockIndex": 32,
+      "anchor": "William Baumol",
+      "bookContext": "Taleb cita a expressão do economista sobre o toque de loucura necessário para que empreendedores assumam apostas cuja recompensa média favorece investidores e intermediários."
+    },
+    {
+      "id": "cisne-negro:cap-07:a06",
+      "conceptId": "felicidade-hedonica",
+      "blockIndex": 34,
+      "anchor": "felicidade hedônica",
+      "bookContext": "Explica por que nossa psicologia prefere pequenos ganhos frequentes a um grande prêmio concentrado, o que nos torna mal adaptados às profissões do Extremistão."
+    },
+    {
+      "id": "cisne-negro:cap-07:a07",
+      "conceptId": "michel-de-montaigne",
+      "blockIndex": 42,
+      "anchor": "Montaigne",
+      "bookContext": "A famosa frase de Montaigne sobre sua amizade serve de modelo para a devoção incondicional da personagem Yevgenia Krasnova ao seu livro favorito."
+    },
+    {
+      "id": "cisne-negro:cap-07:a08",
+      "conceptId": "etienne-de-la-boetie",
+      "blockIndex": 42,
+      "anchor": "Etienne de la Boétie",
+      "bookContext": "O amigo inseparável de Montaigne ilustra o vínculo singular que não precisa de explicações analíticas, ecoando a crítica de Taleb ao excesso de racionalização."
+    },
+    {
+      "id": "cisne-negro:cap-07:a09",
+      "conceptId": "dino-buzzati",
+      "blockIndex": 43,
+      "anchor": "Dino Buzzati",
+      "bookContext": "Autor do romance central do capítulo, usado por Taleb como alegoria para quem passa a vida aguardando um grande evento improvável."
+    },
+    {
+      "id": "cisne-negro:cap-07:a10",
+      "conceptId": "o-deserto-dos-tartaros",
+      "blockIndex": 43,
+      "anchor": "Il deserto dei tartari",
+      "bookContext": "A espera de 35 anos do tenente Giovanni Drogo na fortaleza Bastiani encarna a antecâmara da esperança e a assimetria das profissões de recompensa rara."
+    },
+    {
+      "id": "cisne-negro:cap-07:a11",
+      "conceptId": "raison-detre",
+      "blockIndex": 53,
+      "anchor": "raison d’être",
+      "bookContext": "Taleb aplica a expressão à obsessão de Drogo pelo ataque dos tártaros, mostrando como a espera pelo Cisne Negro positivo se torna o próprio sentido de existir."
+    },
+    {
+      "id": "cisne-negro:cap-07:a12",
+      "conceptId": "veneza",
+      "blockIndex": 61,
+      "anchor": "Veneza",
+      "bookContext": "Cenário no Hotel Danieli onde Yevgenia conhece Nero Tulip, alter ego ficcional de Taleb que encarna a estratégia financeira assimétrica de esperar grandes rupturas."
+    },
+    {
+      "id": "cisne-negro:cap-07:a13",
+      "conceptId": "estrategia-sangrar-ou-explodir",
+      "blockIndex": 76,
+      "anchor": "“sangrar”",
+      "bookContext": "Resume a postura de Nero Tulip no mercado: aceitar pequenas perdas previsíveis e contínuas para capturar lucros gigantescos em raras crises, sem jamais quebrar."
+    },
+    {
+      "id": "cisne-negro:cap-07:a14",
+      "conceptId": "crash-1987",
+      "blockIndex": 79,
+      "anchor": "quebra da Bolsa de Valores de 1987",
+      "bookContext": "Marca a consagração intelectual de Nero Tulip: um único evento extremo compensou anos de pequenas perdas diárias e validou sua postura de peru ao contrário."
+    }
+  ]
+}

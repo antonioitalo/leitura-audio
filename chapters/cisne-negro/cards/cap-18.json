@@ -1,0 +1,40 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-18",
+  "number": 18,
+  "title": "A incerteza do impostor",
+  "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
+  "starterConcepts": [
+    "principio-da-incerteza",
+    "werner-heisenberg",
+    "dependencia-de-dominio",
+    "karl-popper",
+    "ludwig-wittgenstein"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-18:p1",
+      "type": "passage",
+      "section": "Encontre o impostor",
+      "blockIndex": 8,
+      "quote": "quando você ouvir “especialistas” apresentando os problemas da incerteza em termos de partículas subatômicas, é bem provável que o especialista seja um impostor.",
+      "context": "Teste prático contra a incerteza comoditizada: invocar física quântica distrai da incerteza histórica, política e econômica que realmente ameaça nossas vidas."
+    },
+    {
+      "id": "cisne-negro:cap-18:p2",
+      "type": "passage",
+      "section": "Quantos Wittgensteins podem dançar na cabeça de um alfinete?",
+      "blockIndex": 19,
+      "quote": "Eles duvidam dos próprios sentidos, mas não duvidam nem por um segundo das compras automáticas que fazem no mercado de ações. Essa dependência de domínio do ceticismo não é nada diferente da dos médicos",
+      "context": "A compartimentalização mental faz filósofos profissionais questionarem a existência do mundo em sala, mas aceitarem sem crítica modelos financeiros duvidosos."
+    },
+    {
+      "id": "cisne-negro:cap-18:p3",
+      "type": "passage",
+      "section": "Onde está Popper quando você precisa dele?",
+      "blockIndex": 22,
+      "quote": "meu pensamento é enraizado na crença de que não se pode partir de livros para problemas, e sim o contrário, de problemas para livros.",
+      "context": "Regra de higiene intelectual compartilhada com Karl Popper: o pensamento crítico morre quando se fecha em debates escolares desconectados da experiência prática."
+    }
+  ]
+}

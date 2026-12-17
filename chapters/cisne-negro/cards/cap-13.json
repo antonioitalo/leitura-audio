@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-13",
+  "number": 13,
+  "title": "Apelles, o pintor, ou o que você faz se não souber prever?",
+  "part": "Parte II: Nós Simplesmente Não Podemos Prever",
+  "starterConcepts": [
+    "apeles",
+    "estrategia-barbell",
+    "cisne-negro-positivo",
+    "aposta-de-pascal",
+    "blaise-pascal",
+    "experimentacao-estocastica"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-13:p1",
+      "type": "passage",
+      "section": "Seja tolo nos lugares certos",
+      "blockIndex": 12,
+      "quote": "Saiba categorizar crenças não de acordo com a plausibilidade delas, e sim pelo dano que podem causar.",
+      "context": "Regra prática de sobrevivência: aceite errar em palpites triviais do dia a dia, mas nunca dependa de previsões frágeis em decisões de grande impacto."
+    },
+    {
+      "id": "cisne-negro:cap-13:p2",
+      "type": "passage",
+      "section": "Esteja preparado",
+      "blockIndex": 14,
+      "quote": "Saber que não pode fazer previsões não significa que não seja possível se beneficiar com a imprevisibilidade.",
+      "context": "Virada propositiva do Capítulo 13: a ignorância sobre o futuro deixa de ser paralisante quando estruturamos exposição favorável ao acaso."
+    },
+    {
+      "id": "cisne-negro:cap-13:p3",
+      "type": "passage",
+      "section": "A estratégia barbell",
+      "blockIndex": 26,
+      "quote": "Em vez de correr um risco moderado, você tem alto risco de um lado e nenhum risco do outro. A média será um risco moderado, mas constitui uma exposição saudável ao Cisne Negro.",
+      "context": "Lógica da combinação convexa (barbell): proteger 85 a 90 por cento dos recursos contra ruína e arriscar pouco em apostas de ganho ilimitado."
+    },
+    {
+      "id": "cisne-negro:cap-13:p4",
+      "type": "passage",
+      "section": "Ninguém sabe nada",
+      "blockIndex": 40,
+      "quote": "Lembre que Cisnes Negros positivos têm um primeiro passo necessário: você precisa ser exposto a eles.",
+      "context": "Por que Taleb recomenda morar em grandes cidades, aceitar convites inesperados e ir a festas: aumentar a superfície de contato com a serendipidade."
+    },
+    {
+      "id": "cisne-negro:cap-13:p5",
+      "type": "passage",
+      "section": "A grande assimetria",
+      "blockIndex": 46,
+      "quote": "Na verdade, a noção de resultados assimétricos é a ideia central deste livro: nunca conhecerei o desconhecido pois, por definição, ele é desconhecido. No entanto, sempre posso tentar adivinhar como ele irá me afetar, e devo basear minhas decisões em torno disso.",
+      "context": "Formulação definitiva da tese prática do livro: não precisamos prever o evento raro se controlarmos previamente como ele nos atinge."
+    },
+    {
+      "id": "cisne-negro:cap-13:p6",
+      "type": "passage",
+      "section": "A grande assimetria",
+      "blockIndex": 49,
+      "quote": "A ideia de que para que se tome uma decisão seja necessário se concentrar nas consequências (que se pode saber) em vez de na probabilidade (que não se pode saber) é a ideia central da incerteza.",
+      "context": "Lição não teológica da aposta de Pascal: o impacto de um evento extremo é muito mais fácil de estimar do que sua probabilidade exata."
+    }
+  ]
+}

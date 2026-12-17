@@ -1,0 +1,104 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "prologo",
+  "annotations": [
+    {
+      "id": "cisne-negro:prologo:a01",
+      "conceptId": "cisne-negro",
+      "blockIndex": 2,
+      "anchor": "Cisne Negro",
+      "bookContext": "Aqui Taleb define o eixo central da obra: eventos raros fora das expectativas comuns, de impacto extremo e que só parecem previsíveis quando explicados depois do ocorrido."
+    },
+    {
+      "id": "cisne-negro:prologo:a02",
+      "conceptId": "crash-1987",
+      "blockIndex": 5,
+      "anchor": "quebra do mercado de ações de 1987",
+      "bookContext": "Taleb inclui o crash de 1987 ao lado de guerras e da internet para mostrar que quase todos os marcos decisivos da história moderna seguem a dinâmica do Cisne Negro."
+    },
+    {
+      "id": "cisne-negro:prologo:a03",
+      "conceptId": "linha-maginot",
+      "blockIndex": 22,
+      "anchor": "Linha Maginot",
+      "bookContext": "Serve de exemplo clássico de como aprendemos lições específicas demais do passado, preparando defesas perfeitas contra a última crise enquanto ficamos expostos à próxima."
+    },
+    {
+      "id": "cisne-negro:prologo:a04",
+      "conceptId": "poetes-maudits",
+      "blockIndex": 27,
+      "anchor": "poètes maudits",
+      "bookContext": "Taleb evoca os poetas malditos, reconhecidos apenas após a morte, para contrastá-los com uma injustiça ainda maior: o herói silencioso que evita catástrofes e nunca é notado."
+    },
+    {
+      "id": "cisne-negro:prologo:a05",
+      "conceptId": "arthur-rimbaud",
+      "blockIndex": 27,
+      "anchor": "Arthur Rimbaud",
+      "bookContext": "Citado como emblema do criador desprezado em vida e canonizado tarde demais pelas escolas, sem jamais usufruir do reconhecimento que sua obra conquistou."
+    },
+    {
+      "id": "cisne-negro:prologo:a06",
+      "conceptId": "vox-clamantis-in-deserto",
+      "blockIndex": 29,
+      "anchor": "Vox clamantis in deserto",
+      "bookContext": "Resume o destino solitário do legislador hipotético que mandasse trancar cabines de avião em 10 de setembro de 2001: por evitar o desastre, pareceria um alarmista inútil."
+    },
+    {
+      "id": "cisne-negro:prologo:a07",
+      "conceptId": "curva-de-sino",
+      "blockIndex": 36,
+      "anchor": "curva na forma de sino",
+      "bookContext": "Taleb batiza esse modelo estatístico de Grande Fraude Intelectual por ignorar desvios extremos e induzir falsa confiança em finanças e ciências sociais."
+    },
+    {
+      "id": "cisne-negro:prologo:a08",
+      "conceptId": "platao",
+      "blockIndex": 39,
+      "anchor": "Platão",
+      "bookContext": "Para Taleb, o nome do filósofo grego batiza a obsessão humana por formas puras, mapas elegantes e utopias limpas em detrimento da realidade confusa."
+    },
+    {
+      "id": "cisne-negro:prologo:a09",
+      "conceptId": "dobra-platonica",
+      "blockIndex": 41,
+      "anchor": "dobra platônica",
+      "bookContext": "Primeira definição formal do conceito: a fronteira explosiva em que nossos modelos teóricos elegantes colidem com a complexidade real e geram Cisnes Negros."
+    },
+    {
+      "id": "cisne-negro:prologo:a10",
+      "conceptId": "luchino-visconti",
+      "blockIndex": 43,
+      "anchor": "Luchino Visconti",
+      "bookContext": "Taleb admira o rigor estético de Visconti com joias reais em cena como metáfora da autenticidade de um ensaio original, sem reciclagem acadêmica."
+    },
+    {
+      "id": "cisne-negro:prologo:a11",
+      "conceptId": "ludwig-wittgenstein",
+      "blockIndex": 45,
+      "anchor": "Wittgenstein",
+      "bookContext": "Usado como alvo irônico contra o ceticismo estéril e os jogos puramente verbais da filosofia acadêmica, irrelevantes para quem decide sob incerteza real."
+    },
+    {
+      "id": "cisne-negro:prologo:a12",
+      "conceptId": "empirismo-ingenuo",
+      "blockIndex": 51,
+      "anchor": "empirismo ingênuo",
+      "bookContext": "Taleb avisa desde o Prólogo que não pretende provar sua tese empilhando anedotas favoráveis, prática que desmontará em detalhes no Capítulo 5."
+    },
+    {
+      "id": "cisne-negro:prologo:a13",
+      "conceptId": "antibiblioteca",
+      "blockIndex": 54,
+      "anchor": "Antibiblioteca",
+      "bookContext": "O título da Parte I introduz a imagem dos livros não lidos como ferramenta de pesquisa que nos lembra o tamanho imenso daquilo que ainda ignoramos."
+    },
+    {
+      "id": "cisne-negro:prologo:a14",
+      "conceptId": "umberto-eco",
+      "blockIndex": 54,
+      "anchor": "Umberto Eco",
+      "bookContext": "A biblioteca de 30 mil volumes de Eco inspira a metáfora da Parte I: o verdadeiro erudito valoriza o que ainda não leu muito mais do que o pouco que já domina."
+    }
+  ]
+}

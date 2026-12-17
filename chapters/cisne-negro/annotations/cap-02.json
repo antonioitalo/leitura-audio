@@ -1,0 +1,48 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-02",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-02:a01",
+      "conceptId": "yevgenia-krasnova",
+      "blockIndex": 1,
+      "anchor": "Yevgenia Nikolayevna Krasnova",
+      "bookContext": "Personagem fictícia criada por Taleb para encarnar um Cisne Negro positivo no mercado editorial: rejeitada por quebrar gêneros, depois celebrada como inevitável."
+    },
+    {
+      "id": "cisne-negro:cap-02:a02",
+      "conceptId": "prevaricacao",
+      "blockIndex": 1,
+      "anchor": "prevaricações",
+      "bookContext": "Taleb usa o termo para criticar os enfeites artificiais e cenas fabricadas da não ficção jornalística contemporânea, que sacrificam a sinceridade em favor da fórmula."
+    },
+    {
+      "id": "cisne-negro:cap-02:a03",
+      "conceptId": "the-new-yorker",
+      "blockIndex": 4,
+      "anchor": "The New Yorker",
+      "bookContext": "Na oficina de redação, imitar edições antigas da revista simboliza o erro de buscar inovação copiando o molde consagrado do passado."
+    },
+    {
+      "id": "cisne-negro:cap-02:a04",
+      "conceptId": "milan-kundera",
+      "blockIndex": 8,
+      "anchor": "Kundera",
+      "bookContext": "Taleb satiriza críticos literários que, após o sucesso de Yevgenia, inventam linhagens inevitáveis ligando-a a Kundera, autor que ela nem sequer leu."
+    },
+    {
+      "id": "cisne-negro:cap-02:a05",
+      "conceptId": "gregory-bateson",
+      "blockIndex": 8,
+      "anchor": "Gregory Bateson",
+      "bookContext": "Outro exemplo da distorção retrospectiva acadêmica: estudiosos enxergam a influência óbvia de Bateson em uma obra cuja autora nunca ouviu falar dele."
+    },
+    {
+      "id": "cisne-negro:cap-02:a06",
+      "conceptId": "cisne-negro",
+      "blockIndex": 9,
+      "anchor": "Cisne Negro",
+      "bookContext": "A frase final fecha a parábola: sucessos culturais explosivos podem ser Cisnes Negros positivos, imprevisíveis antes e cheios de explicações prontas depois."
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-17",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-17:a01",
+      "conceptId": "crash-1987",
+      "blockIndex": 9,
+      "anchor": "quebra do mercado de ações de 1987",
+      "bookContext": "Retomado como prova empírica de mais de vinte desvios padrões que deveria ter sepultado a curva gaussiana em Wall Street, mas não impediu sua sobrevivência institucional."
+    },
+    {
+      "id": "cisne-negro:cap-17:a02",
+      "conceptId": "harry-markowitz",
+      "blockIndex": 14,
+      "anchor": "Harry Markowitz",
+      "bookContext": "Laureado com o Nobel de economia após o crash de 1987 por modelos gaussianos de otimização de carteiras que Taleb critica como elegantes no papel e frágeis na realidade."
+    },
+    {
+      "id": "cisne-negro:cap-17:a03",
+      "conceptId": "moderna-teoria-de-carteiras",
+      "blockIndex": 14,
+      "anchor": "Moderna Teoria de Administração de Carteiras",
+      "bookContext": "Principal exemplo de pseudociência legitimada pelo Prêmio Nobel: reduziu risco financeiro a variância gaussiana e dominou cursos de MBA no mundo inteiro."
+    },
+    {
+      "id": "cisne-negro:cap-17:a04",
+      "conceptId": "claude-bernard",
+      "blockIndex": 16,
+      "anchor": "Claude Bernard",
+      "bookContext": "O lema empírico do fisiologista francês serve de contraste moral e científico à pressa da economia neoclássica em produzir teorias formais sem lastro empírico."
+    },
+    {
+      "id": "cisne-negro:cap-17:a05",
+      "conceptId": "myron-scholes",
+      "blockIndex": 19,
+      "anchor": "Myron Scholes",
+      "bookContext": "Premiado em 1997 pela fórmula de precificação de opções em molde gaussiano e sócio do fundo LTCM, que colapsou no ano seguinte sob um evento fora de seus modelos."
+    },
+    {
+      "id": "cisne-negro:cap-17:a06",
+      "conceptId": "robert-c-merton",
+      "blockIndex": 19,
+      "anchor": "Robert C. Merton",
+      "bookContext": "Filho do sociólogo Robert K. Merton, personifica neste capítulo a economia neoclássica platonificada que deriva teoremas rigorosos a partir de premissas gaussianas irreais."
+    },
+    {
+      "id": "cisne-negro:cap-17:a07",
+      "conceptId": "edward-thorp",
+      "blockIndex": 19,
+      "anchor": "Ed Thorp",
+      "bookContext": "Citado por Taleb como precursor prático da fórmula de opções que já a utilizava sem depender das restrições irreais da curva gaussiana."
+    },
+    {
+      "id": "cisne-negro:cap-17:a08",
+      "conceptId": "colapso-ltcm",
+      "blockIndex": 29,
+      "anchor": "Long-Term Capital Management",
+      "bookContext": "Clímax empírico do capítulo: o fundo gerido por laureados com o Nobel alavancou apostas gigantescas confiando em modelos gaussianos e quase derrubou o sistema financeiro em 1998."
+    },
+    {
+      "id": "cisne-negro:cap-17:a09",
+      "conceptId": "louis-bachelier",
+      "blockIndex": 32,
+      "anchor": "Louis Bachelier",
+      "bookContext": "Lembrado como pioneiro esquecido da matemática financeira e da precificação de opções, cujas ideias precederam em décadas a fórmula coroada pelo Nobel."
+    },
+    {
+      "id": "cisne-negro:cap-17:a10",
+      "conceptId": "john-locke",
+      "blockIndex": 35,
+      "anchor": "Locke",
+      "bookContext": "Sua definição de louco como alguém que raciocina corretamente a partir de premissas errôneas dá título ao capítulo e resume a crítica de Taleb à economia formal."
+    },
+    {
+      "id": "cisne-negro:cap-17:a11",
+      "conceptId": "paul-samuelson",
+      "blockIndex": 39,
+      "anchor": "Paul Samuelson",
+      "bookContext": "Orientador de Robert C. Merton, é apontado como líder da matematização formal da economia que substituiu a incerteza real de Keynes por modelos fechados de equilíbrio."
+    },
+    {
+      "id": "cisne-negro:cap-17:a12",
+      "conceptId": "dobra-platonica",
+      "blockIndex": 47,
+      "anchor": "dobra platônica",
+      "bookContext": "Na Tabela 4, a linha que separa o empirismo cético da escola platônica passa exatamente por olhar o que vive fora desse limite em vez de ficar preso dentro dele."
+    }
+  ]
+}

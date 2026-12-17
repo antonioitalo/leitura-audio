@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-16",
+  "number": 16,
+  "title": "A estética da aleatoriedade",
+  "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
+  "starterConcepts": [
+    "benoit-mandelbrot",
+    "geometria-fractal",
+    "invariancia-de-escala",
+    "problema-de-mascaramento",
+    "regresso-estatistico",
+    "cisne-cinzento"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-16:p1",
+      "type": "passage",
+      "section": "A geometria da natureza",
+      "blockIndex": 14,
+      "quote": "Montanhas não são triângulos nem pirâmides; árvores não são círculos; linhas retas não são quase nunca vistas em lugar algum. A Mãe Natureza não teve aulas de geometria no ensino médio nem leu os livros de Euclides de Alexandria.",
+      "context": "Abertura visual contra o platonismo geométrico: a natureza opera com formas irregulares e fractais, não com sólidos escolares perfeitos."
+    },
+    {
+      "id": "cisne-negro:cap-16:p2",
+      "type": "passage",
+      "section": "Fractalidade",
+      "blockIndex": 22,
+      "quote": "Fractalidade é a repetição de padrões geométricos em escalas diferentes, revelando versões cada vez menores de si mesmas. Partes pequenas lembram, até certo grau, o todo.",
+      "context": "Definição clara do princípio que conecta veios de folhas, costas marítimas, obras artísticas e distribuições de riqueza no Extremistão."
+    },
+    {
+      "id": "cisne-negro:cap-16:p3",
+      "type": "passage",
+      "section": "Pérolas aos porcos",
+      "blockIndex": 48,
+      "quote": "Eles não resolvem o problema do Cisne Negro nem transformam todos os Cisnes Negros em eventos previsíveis, mas reduzem significativamente o problema do Cisne Negro fazendo com que tais eventos grandes sejam concebíveis.",
+      "context": "Papel realista dos fractais no pensamento de Taleb: não oferecem bola de cristal, mas impedem a cegueira diante de rupturas gigantescas."
+    },
+    {
+      "id": "cisne-negro:cap-16:p4",
+      "type": "passage",
+      "section": "Cuidado com a precisão",
+      "blockIndex": 91,
+      "quote": "qualquer expoente que eu tente medir será provavelmente superestimado (lembre que um expoente mais alto implica em um papel menor para os desvios grandes) — o que você vê tende a ser menos parecido com um Cisne Negro do que o que você não vê.",
+      "context": "Definição do problema de mascaramento: séries passadas quase sempre subestimam a violência real das caudas em processos fractais."
+    },
+    {
+      "id": "cisne-negro:cap-16:p5",
+      "type": "passage",
+      "section": "Da representação à realidade",
+      "blockIndex": 104,
+      "quote": "Portanto, precisamos que os dados nos digam qual é a distribuição de probabilidade, e de uma distribuição de probabilidade para dizer-nos que volume de dados é necessário. Isso causa um grave argumento de regresso.",
+      "context": "A circularidade da estatística destrói a ilusão de que basta coletar mais dados históricos para saber com certeza qual lei governa o mundo."
+    },
+    {
+      "id": "cisne-negro:cap-16:p6",
+      "type": "passage",
+      "section": "Onde está o Cisne Negro?",
+      "blockIndex": 121,
+      "quote": "Um cisne cinzento diz respeito a eventos extremos modeláveis, um cisne negro diz respeito a desconhecidos desconhecidos.",
+      "context": "Linha divisória entre a obra de Mandelbrot e a de Taleb: os fractais domesticam cisnes cinzentos, mas sempre restará um território de incerteza radical."
+    }
+  ]
+}

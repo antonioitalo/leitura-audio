@@ -1,0 +1,90 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-14",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-14:a01",
+      "conceptId": "sherwin-rosen",
+      "blockIndex": 5,
+      "anchor": "Sherwin Rosen",
+      "bookContext": "Taleb parte do modelo de superestrelas de Rosen para mostrar como mercados escaláveis concentram ganhos gigantescos em quem fica apenas um pouco à frente, mas critica a ausência da sorte nessa explicação."
+    },
+    {
+      "id": "cisne-negro:cap-14:a02",
+      "conceptId": "robert-k-merton",
+      "blockIndex": 10,
+      "anchor": "Robert K. Merton",
+      "bookContext": "Pai do economista Robert C. Merton, o sociólogo é elogiado por Taleb por mostrar que citações acadêmicas e prestígio científico acumulam vantagens iniciais muitas vezes nascidas do acaso."
+    },
+    {
+      "id": "cisne-negro:cap-14:a03",
+      "conceptId": "efeito-mateus",
+      "blockIndex": 10,
+      "anchor": "efeito Mateus",
+      "bookContext": "Explica como pequenas vantagens iniciais se retroalimentam na ciência, na literatura e nos negócios, fazendo ricos ficarem mais ricos e famosos mais famosos."
+    },
+    {
+      "id": "cisne-negro:cap-14:a04",
+      "conceptId": "pierre-bourdieu",
+      "blockIndex": 16,
+      "anchor": "Pierre Bourdieu",
+      "bookContext": "Retomado do Capítulo 1, o sociólogo francês é lembrado aqui por apontar a ligação entre globalização cultural, mídia de massa e concentração extrema de sucesso."
+    },
+    {
+      "id": "cisne-negro:cap-14:a05",
+      "conceptId": "ligacao-preferencial",
+      "blockIndex": 17,
+      "anchor": "ligação preferencial",
+      "bookContext": "Mecanismo matemático mais geral por trás da vantagem cumulativa, capaz de explicar desde o crescimento de metrópoles até a expansão do inglês como língua franca."
+    },
+    {
+      "id": "cisne-negro:cap-14:a06",
+      "conceptId": "vilfredo-pareto",
+      "blockIndex": 20,
+      "anchor": "Vilfredo Pareto",
+      "bookContext": "Precursor das distribuições do Extremistão ao observar, antes de Willis e Yule, que a distribuição de renda obedece a leis de potência altamente concentradas."
+    },
+    {
+      "id": "cisne-negro:cap-14:a07",
+      "conceptId": "lei-de-potencia",
+      "blockIndex": 20,
+      "anchor": "leis de potência",
+      "bookContext": "Primeira ponte técnica do capítulo para os Capítulos 15 e 16: a forma matemática da aleatoriedade escalável em biologia, renda, cidades e linguagem."
+    },
+    {
+      "id": "cisne-negro:cap-14:a08",
+      "conceptId": "lei-de-zipf",
+      "blockIndex": 21,
+      "anchor": "lei de Zipf",
+      "bookContext": "Taleb a apresenta como mais uma manifestação da ligação preferencial: poucas palavras dominam o uso diário e poucas cidades atraem a maior parte dos recém-chegados."
+    },
+    {
+      "id": "cisne-negro:cap-14:a09",
+      "conceptId": "dan-sperber",
+      "blockIndex": 24,
+      "anchor": "Dan Sperber",
+      "bookContext": "Serve de contraponto à metáfora simples dos memes: ideias não se copiam passivamente como genes, mas são distorcidas por mentes humanas predispostas a certas categorias."
+    },
+    {
+      "id": "cisne-negro:cap-14:a10",
+      "conceptId": "cauda-longa",
+      "blockIndex": 41,
+      "anchor": "cauda longa",
+      "bookContext": "Taleb interpreta a tese de Chris Anderson como uma cauda dupla: a internet concentra gigantes no topo, mas mantém um reservatório de pequenos nichos prontos para destroná-los."
+    },
+    {
+      "id": "cisne-negro:cap-14:a11",
+      "conceptId": "teoria-das-redes",
+      "blockIndex": 56,
+      "anchor": "teoria das redes",
+      "bookContext": "Mostra por que redes altamente concentradas resistem a danos aleatórios comuns, mas ficam extremamente vulneráveis a colapsos catastróficos quando um nó central falha."
+    },
+    {
+      "id": "cisne-negro:cap-14:a12",
+      "conceptId": "aurea-mediocritas",
+      "blockIndex": 59,
+      "anchor": "aurea mediocritas",
+      "bookContext": "Taleb contrapõe o ideal clássico de moderação e equilíbrio social às forças de concentração do Extremistão, que políticas redistributivas e normas como a monogamia tentam conter."
+    }
+  ]
+}

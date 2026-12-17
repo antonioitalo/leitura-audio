@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-15",
+  "number": 15,
+  "title": "A curva na forma de sino, a grande fraude intelectual",
+  "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
+  "starterConcepts": [
+    "curva-gaussiana",
+    "carl-friedrich-gauss",
+    "adolphe-quetelet",
+    "homem-medio",
+    "desvio-padrao",
+    "francis-galton"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-15:p1",
+      "type": "passage",
+      "section": "O aumento da diminuição",
+      "blockIndex": 9,
+      "quote": "Se você precisa ter uma única peça de informação, aqui está ela: o aumento dramático na velocidade do declínio das probabilidades à medida que nos afastamos do centro, ou da média.",
+      "context": "Essência matemática da curva gaussiana: quanto maior o desvio em relação à média, mais rapidamente sua probabilidade despenca rumo a zero."
+    },
+    {
+      "id": "cisne-negro:cap-15:p2",
+      "type": "passage",
+      "section": "O que deve ser lembrado",
+      "blockIndex": 58,
+      "quote": "Lembre-se disso: as variações das curvas na forma de sino gaussianas enfrentam um vento contrário que faz com que as probabilidades caiam cada vez mais rápido à medida que você se afasta da média, enquanto variações “escaláveis”, ou mandelbrotianas, não têm tal restrição.",
+      "context": "Contraste direto entre o regime de caudas finas do Mediocristão e o regime escalável das leis de potência no Extremistão."
+    },
+    {
+      "id": "cisne-negro:cap-15:p3",
+      "type": "passage",
+      "section": "Grama e árvores",
+      "blockIndex": 72,
+      "quote": "Já enfatizei que existem duas variedades de aleatoriedade, qualitativamente diferentes, como ar e água. Uma não se importa com extremos; a outra é gravemente impactada por eles.",
+      "context": "Taleb rejeita a desculpa de usar a gaussiana como aproximação prática: misturar os dois regimes é cometer um erro de categoria, não de precisão."
+    },
+    {
+      "id": "cisne-negro:cap-15:p4",
+      "type": "passage",
+      "section": "Amor por certezas",
+      "blockIndex": 90,
+      "quote": "Desvios padrões não existem fora da curva gaussiana, ou, se existem, não têm importância e tampouco explicam muita coisa.",
+      "context": "Crítica frontal ao jargão de risco tradicional: fora do Mediocristão, medidas como sigma, variância e correlação criam falsa sensação de controle."
+    },
+    {
+      "id": "cisne-negro:cap-15:p5",
+      "type": "passage",
+      "section": "Poincaré rumo ao salvamento",
+      "blockIndex": 118,
+      "quote": "os físicos tendiam a usar a curva gaussiana porque pensavam que os matemáticos acreditavam que ela era uma necessidade matemática — e que os matemáticos a utilizavam porque acreditavam que os físicos a consideravam um fato empírico.",
+      "context": "Ironia de Poincaré sobre a autoridade circular que consolidou a distribuição normal sem validação empírica fora de seus domínios legítimos."
+    },
+    {
+      "id": "cisne-negro:cap-15:p6",
+      "type": "passage",
+      "section": "A ubiquidade da gaussiana",
+      "blockIndex": 169,
+      "quote": "Essa ubiquidade da curva na forma de sino gaussiana não é uma propriedade do mundo e sim um problema em nossas mentes, que brota da maneira pela qual o vemos.",
+      "context": "Conclusão epistemológica do capítulo: vemos curvas normais por toda parte porque queremos ferramentas simples e certezas confortáveis, não porque a realidade siga esse formato."
+    }
+  ]
+}

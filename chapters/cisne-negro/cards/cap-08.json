@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-08",
+  "number": 8,
+  "title": "A sorte infalível de Giacomo Casanova: O problema da evidência silenciosa",
+  "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+  "starterConcepts": [
+    "evidencia-silenciosa",
+    "cicero",
+    "vies-de-sobrevivencia",
+    "ilusao-do-corpo-de-nadador",
+    "frederic-bastiat",
+    "giacomo-casanova"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-08:p1",
+      "type": "passage",
+      "section": "A história dos adoradores afogados",
+      "blockIndex": 3,
+      "quote": "Mostraram a um certo Diágoras, que não acreditava nos deuses, tábuas ilustradas com os retratos de alguns adoradores que rezaram e sobreviveram a um naufrágio posterior. A implicação era que rezar protegeria você de afogamentos. Diágoras perguntou: “Onde estavam os retratos dos que rezaram e depois se afogaram?”",
+      "context": "A parábola clássica preservada por Cícero que sintetiza o problema da evidência silenciosa: os derrotados não deixam testemunho visível."
+    },
+    {
+      "id": "cisne-negro:cap-08:p2",
+      "type": "passage",
+      "section": "A história dos adoradores afogados",
+      "blockIndex": 12,
+      "quote": "A evidência silenciosa é o que os eventos usam para ocultar a própria aleatoriedade, especialmente o tipo de aleatoriedade do Cisne Negro.",
+      "context": "Mostra por que a história parece mais calma e ordenada do que realmente é: o cemitério de fracassos e extinções permanece fora do nosso campo de visão."
+    },
+    {
+      "id": "cisne-negro:cap-08:p3",
+      "type": "passage",
+      "section": "Como ficar milionário em dez passos",
+      "blockIndex": 28,
+      "quote": "O cemitério de fracassados estará repleto de pessoas que compartilhavam das mesmas características: coragem, otimismo, corriam riscos et cetera. Justamente como a população de milionários.",
+      "context": "Desmonta a literatura de negócios sobre traços de sucesso: sem observar os fracassados com os mesmos atributos, atribuímos à habilidade o que pertence à sorte."
+    },
+    {
+      "id": "cisne-negro:cap-08:p4",
+      "type": "passage",
+      "section": "Viés perverso",
+      "blockIndex": 37,
+      "quote": "Existe uma característica perversa no viés: quanto maior seu impacto, melhor ele consegue se esconder. Devido à invisibilidade dos ratos mortos, quanto mais letais forem os riscos, menos visíveis eles serão, já que é provável que os gravemente vitimizados sejam eliminados da evidência.",
+      "context": "Explica o efeito do laboratório de ratos e da Gulag: processos destrutivos filtram os mais fracos e dão a falsa impressão de fortalecer os sobreviventes."
+    },
+    {
+      "id": "cisne-negro:cap-08:p5",
+      "type": "passage",
+      "section": "A proteção de teflon de Giacomo Casanova",
+      "blockIndex": 72,
+      "quote": "Esse viés faz com que o sobrevivente seja uma testemunha desqualificada do processo.",
+      "context": "Síntese do efeito Casanova: ter sobrevivido a riscos passados distorce a percepção do perigo real e cria a ilusão de invulnerabilidade."
+    },
+    {
+      "id": "cisne-negro:cap-08:p6",
+      "type": "passage",
+      "section": "Sou um Cisne Negro: O viés antrópico",
+      "blockIndex": 95,
+      "quote": "O argumento do ponto de referência é o seguinte: não calcule probabilidades a partir do ponto de vista do jogador vencedor (ou do Casanova sortudo, ou da cidade de Nova York, que sempre se recupera, ou da cidade invencível de Cartago), e sim do ponto de vista de todos aqueles que começaram no grupo observado.",
+      "context": "Regra estatística fundamental para neutralizar o viés de sobrevivência: avaliar chances a partir da população inicial, não do vencedor selecionado no final."
+    }
+  ]
+}

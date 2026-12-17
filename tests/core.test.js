@@ -294,7 +294,7 @@ test('Catalog, 21 editorial chapters, Pessoa concepts, maps, drills, visual summ
   const books = catalogToFolioBooks(catalog);
   assert.equal(books.length, 1);
   assert.equal(books[0].chapters.length, 21);
-  assert.equal(books[0].tracks.length, 1);
+  assert.equal(books[0].tracks.length, catalog.books[0].chapters.filter(c => c.audioUrl).length);
   assert.equal(chapterLabel({ code: 'prologo', number: 0, title: 'Aves' }), 'Prólogo: Aves');
 
   for (const ch of books[0].chapters) {

@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-17",
+  "number": 17,
+  "title": "Os loucos de Locke, ou curvas na forma de sino nos lugares errados",
+  "part": "Parte III: Os Cisnes Cinzentos do Extremistão",
+  "starterConcepts": [
+    "colapso-ltcm",
+    "moderna-teoria-de-carteiras",
+    "john-locke",
+    "harry-markowitz",
+    "myron-scholes",
+    "robert-c-merton"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-17:p1",
+      "type": "passage",
+      "section": "Apenas cinquenta anos",
+      "blockIndex": 5,
+      "quote": "Nos últimos cinquenta anos, os dez dias mais extremos nos mercados financeiros representam metade dos retornos. Dez dias em cinquenta anos. Enquanto isso, estamos atolados em futilidades.",
+      "context": "Evidência empírica fulminante de que os mercados financeiros pertencem ao Extremistão e não podem ser analisados descartando saltos como exceções."
+    },
+    {
+      "id": "cisne-negro:cap-17:p2",
+      "type": "passage",
+      "section": "Qualquer um pode ser presidente",
+      "blockIndex": 15,
+      "quote": "Repetirei o seguinte até ficar rouco: o que determina o destino de uma teoria na ciência social é o contágio, não sua validade.",
+      "context": "Explica como a Moderna Teoria de Carteiras dominou universidades e bancos após o selo do Nobel, apesar de falhar empiricamente."
+    },
+    {
+      "id": "cisne-negro:cap-17:p3",
+      "type": "passage",
+      "section": "Confirmação",
+      "blockIndex": 25,
+      "quote": "basta uma única observação para se rejeitar a curva gaussiana, mas milhões de observações não confirmarão plenamente a validade de sua aplicação.",
+      "context": "Assimetria popperiana aplicada à estatística: períodos calmos não provam que o mundo é gaussiano, mas um único salto extremo refuta essa premissa."
+    },
+    {
+      "id": "cisne-negro:cap-17:p4",
+      "type": "passage",
+      "section": "Foi apenas um Cisne Negro",
+      "blockIndex": 30,
+      "quote": "Como os modelos dela excluíam a possibilidade de grandes desvios, eles se permitiram correr um risco monstruoso.",
+      "context": "A lição central do colapso da LTCM em 1998: modelos gaussianos não apenas erram previsões, mas incentivam alavancagens fatais."
+    },
+    {
+      "id": "cisne-negro:cap-17:p5",
+      "type": "passage",
+      "section": "Como provar coisas",
+      "blockIndex": 35,
+      "quote": "Um acadêmico que aplica tal metodologia é parecido com a definição de louco feita por Locke: alguém que “raciocina corretamente a partir de premissas errôneas”.",
+      "context": "Síntese do título do capítulo: perfeição matemática interna não salva um modelo construído sobre premissas irreais sobre o comportamento humano e financeiro."
+    },
+    {
+      "id": "cisne-negro:cap-17:p6",
+      "type": "passage",
+      "section": "Como provar coisas",
+      "blockIndex": 42,
+      "quote": "Prefiro estar certo de modo geral do que precisamente errado. Elegância em teorias indica, com frequência, platonismo e fraqueza — é um convite para a busca da elegância pela própria elegância.",
+      "context": "Credo metodológico do empirismo cético: priorizar premissas realistas e robustez prática acima da sofisticação algébrica."
+    }
+  ]
+}

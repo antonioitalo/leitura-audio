@@ -1,0 +1,62 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-18",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-18:a01",
+      "conceptId": "movimento-browniano",
+      "blockIndex": 4,
+      "anchor": "movimento browniano",
+      "bookContext": "Listado por Taleb entre os exemplos de protoaleatoriedade da falácia lúdica, por produzir ruído domesticado que se cancela na média."
+    },
+    {
+      "id": "cisne-negro:cap-18:a02",
+      "conceptId": "werner-heisenberg",
+      "blockIndex": 7,
+      "anchor": "Werner Heisenberg",
+      "bookContext": "Sua descoberta na física quântica é frequentemente invocada fora de contexto por economistas e conferencistas para fingir profundidade ao falar de incerteza."
+    },
+    {
+      "id": "cisne-negro:cap-18:a03",
+      "conceptId": "principio-da-incerteza",
+      "blockIndex": 7,
+      "anchor": "princípio da incerteza",
+      "bookContext": "Taleb argumenta que a incerteza quântica é irrelevante para decisões humanas porque flutuações subatômicas se anulam na média, ao contrário de guerras e crises financeiras."
+    },
+    {
+      "id": "cisne-negro:cap-18:a04",
+      "conceptId": "amioun",
+      "blockIndex": 9,
+      "anchor": "Amioun",
+      "bookContext": "Sua aldeia ancestral no norte do Líbano, ameaçada pela guerra de 2006, exemplifica a incerteza concreta e histórica que torna risível a obsessão acadêmica por partículas subatômicas."
+    },
+    {
+      "id": "cisne-negro:cap-18:a05",
+      "conceptId": "ludwig-wittgenstein",
+      "blockIndex": 18,
+      "anchor": "Wittgenstein",
+      "bookContext": "Citado com ironia na cena do colóquio universitário como nome vago e prestigioso que filósofos profissionais invocam em debates desconectados de riscos reais."
+    },
+    {
+      "id": "cisne-negro:cap-18:a06",
+      "conceptId": "dependencia-de-dominio",
+      "blockIndex": 19,
+      "anchor": "dependência de domínio",
+      "bookContext": "Explica o paradoxo dos filósofos que duvidam da própria percepção em seminários, mas entregam suas economias sem questionar a fundos de ações baseados em modelos frágeis."
+    },
+    {
+      "id": "cisne-negro:cap-18:a07",
+      "conceptId": "daniel-dennett",
+      "blockIndex": 22,
+      "anchor": "Daniel Dennett",
+      "bookContext": "Sua piada sobre acadêmicos funcionarem como ferramentas de biblioteca feitas para gerar outra biblioteca resume a crítica de Taleb ao filosofar autorreferente."
+    },
+    {
+      "id": "cisne-negro:cap-18:a08",
+      "conceptId": "karl-popper",
+      "blockIndex": 23,
+      "anchor": "Karl Popper",
+      "bookContext": "Um dos raros pensadores elogiados sem reserva neste capítulo por defender que a filosofia genuína nasce da pressão de problemas concretos fora dos livros."
+    }
+  ]
+}

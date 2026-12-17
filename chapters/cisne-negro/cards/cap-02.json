@@ -1,0 +1,39 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-02",
+  "number": 2,
+  "title": "O Cisne Negro de Yevgenia",
+  "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+  "starterConcepts": [
+    "yevgenia-krasnova",
+    "the-new-yorker",
+    "milan-kundera",
+    "gregory-bateson"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-02:p1",
+      "type": "passage",
+      "section": "O Cisne Negro de Yevgenia",
+      "blockIndex": 4,
+      "quote": "Os escritores que conheceu estavam aprendendo a melhorar incorporando o que era considerado sucesso: todos tentavam imitar histórias que tinham aparecido em edições antigas do The New Yorker — sem perceber que boa parte do que é novo, por definição, não pode ser moldado a partir de edições antigas do The New Yorker.",
+      "context": "Critica o conformismo de mercado: o que realmente rompe padrões não pode ser fabricado copiando fórmulas consagradas."
+    },
+    {
+      "id": "cisne-negro:cap-02:p2",
+      "type": "passage",
+      "section": "O Cisne Negro de Yevgenia",
+      "blockIndex": 6,
+      "quote": "Yevgenia levou cinco anos para ser promovida da categoria de “egocêntrica injustificada, teimosa e de difícil trato” para a de “perseverante, determinada, esforçada e de uma independência feroz”.",
+      "context": "Mostra como os mesmos traços de personalidade são rebatizados como virtudes assim que o resultado externo muda."
+    },
+    {
+      "id": "cisne-negro:cap-02:p3",
+      "type": "passage",
+      "section": "O Cisne Negro de Yevgenia",
+      "blockIndex": 7,
+      "quote": "Nas salas de aula, acadêmicos da literatura discutem as diversas pistas que indicavam a inevitabilidade do novo estilo. A distinção entre ficção e não ficção é considerada arcaica demais para suportar os desafios da sociedade moderna. Era evidente que precisávamos remediar a fragmentação entre arte e ciência. Depois do fato, o talento dela era óbvio.",
+      "context": "Retrato ácido da distorção retrospectiva: após o êxito inesperado, especialistas reescrevem a história como inevitável."
+    }
+  ]
+}

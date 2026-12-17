@@ -1,5 +1,5 @@
 importScripts('js/background-downloads-sw.js');
-const SHELL_CACHE = 'leitura-shell-v17';
+const SHELL_CACHE = 'leitura-shell-v18';
 const MEDIA_CACHE = 'folio-media-v1';
 const DATA_CACHE = 'leitura-data-v3';
 const OFFLINE_CACHE = 'leitura-offline-v1';
@@ -11,7 +11,7 @@ const SHELL = [
   'js/review.js', 'js/vendor/ts-fsrs.mjs', 'js/vendor/panzoom.mjs', 'js/vendor/tinykeys.mjs',
   'js/vendor/floating-ui-dom.mjs', 'js/vendor/floating-ui-core.mjs',
   'js/vendor/floating-ui-utils.mjs', 'js/vendor/floating-ui-utils-dom.mjs',
-  'js/reader.js', 'js/dictionary.js', 'js/telemetry.js', 'js/haptics.js', 'js/preloader.js',
+  'js/reader.js', 'js/dictionary.js', 'js/telemetry.js', 'js/haptics.js', 'js/soundscape.js', 'js/preloader.js',
   'js/portrait.js', 'js/book-sheet.js',
   'js/player.js', 'js/db.js', 'js/downloads.js', 'js/utils.js',
   'js/servers.js', 'js/background-downloads-sw.js',

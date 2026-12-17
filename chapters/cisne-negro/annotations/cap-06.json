@@ -1,0 +1,111 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-06",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-06:a01",
+      "conceptId": "falacia-narrativa",
+      "blockIndex": 5,
+      "anchor": "falácia narrativa",
+      "bookContext": "Taleb introduz o conceito a partir do professor italiano que elogiava o livro sobre o acaso, mas logo atribuiu a visão de Taleb a uma causa cultural arrumada."
+    },
+    {
+      "id": "cisne-negro:cap-06:a02",
+      "conceptId": "racionalizacao-post-hoc",
+      "blockIndex": 14,
+      "anchor": "Racionalização post hoc",
+      "bookContext": "O experimento das meias-calças idênticas ilustra como o cérebro inventa justificativas plausíveis depois da escolha, sem perceber a fabricação."
+    },
+    {
+      "id": "cisne-negro:cap-06:a03",
+      "conceptId": "andrey-kolmogorov",
+      "blockIndex": 35,
+      "anchor": "Andrey Nikolayevich Kolmogorov",
+      "bookContext": "Taleb recorre ao matemático russo para mostrar que narrar não é apenas um vício psicológico, mas um problema de compressão de informação."
+    },
+    {
+      "id": "cisne-negro:cap-06:a04",
+      "conceptId": "complexidade-de-kolmogorov",
+      "blockIndex": 35,
+      "anchor": "complexidade de Kolmogorov",
+      "bookContext": "Quanto mais aleatória uma sequência, menor sua compressibilidade; ao forçar resumos narrativos, expulsamos justamente o Cisne Negro."
+    },
+    {
+      "id": "cisne-negro:cap-06:a05",
+      "conceptId": "em-forster",
+      "blockIndex": 42,
+      "anchor": "E. M. Forster",
+      "bookContext": "A célebre diferença entre sucessão de fatos e trama criada por Forster serve a Taleb para demonstrar como uma causa inventada torna a história mais leve e sedutora."
+    },
+    {
+      "id": "cisne-negro:cap-06:a06",
+      "conceptId": "charles-baudelaire",
+      "blockIndex": 47,
+      "anchor": "Charles Baudelaire",
+      "bookContext": "Taleb elogia a intuição do poeta francês ao descrever a memória humana não como arquivo fixo, mas como superfície constantemente reescrita."
+    },
+    {
+      "id": "cisne-negro:cap-06:a07",
+      "conceptId": "palimpsesto",
+      "blockIndex": 47,
+      "anchor": "palimpsesto",
+      "bookContext": "A metáfora explica como reeditamos lembranças à luz de fatos posteriores, reforçando a ilusão de que o passado sempre fez sentido."
+    },
+    {
+      "id": "cisne-negro:cap-06:a08",
+      "conceptId": "willard-quine",
+      "blockIndex": 55,
+      "anchor": "W. V. Quine",
+      "bookContext": "Taleb usa o argumento lógico de Quine para lembrar que um mesmo conjunto de dados admite várias teorias coerentes entre si, embora apenas uma seja verdadeira."
+    },
+    {
+      "id": "cisne-negro:cap-06:a09",
+      "conceptId": "heuristica-da-disponibilidade",
+      "blockIndex": 80,
+      "anchor": "disponibilidade mental",
+      "bookContext": "No experimento da enchente causada por terremoto na Califórnia, adicionar uma causa vívida infla a probabilidade julgada mesmo violando a lógica."
+    },
+    {
+      "id": "cisne-negro:cap-06:a10",
+      "conceptId": "hyman-minsky",
+      "blockIndex": 97,
+      "anchor": "Hyman Minsky",
+      "bookContext": "A teoria dos ciclos de complacência de Minsky reforça o ponto de Taleb: períodos calmos apagam da memória o risco de crises raras."
+    },
+    {
+      "id": "cisne-negro:cap-06:a11",
+      "conceptId": "guerra-civil-libanesa",
+      "blockIndex": 103,
+      "anchor": "guerra civil prosseguia ferozmente no Líbano",
+      "bookContext": "Em meio a bombardeios a poucos quilômetros, moradores de Beirute choravam por um único bebê preso num poço na Itália, provando o poder do sensacional sobre a estatística."
+    },
+    {
+      "id": "cisne-negro:cap-06:a12",
+      "conceptId": "daniel-kahneman",
+      "blockIndex": 111,
+      "anchor": "Daniel Kahneman",
+      "bookContext": "Taleb celebra a tradição experimental liderada por Kahneman por mapear vieses cognitivos com rigor empírico em vez de teorizações abstratas."
+    },
+    {
+      "id": "cisne-negro:cap-06:a13",
+      "conceptId": "amos-tversky",
+      "blockIndex": 111,
+      "anchor": "Amos Tversky",
+      "bookContext": "Coautor dos experimentos sobre probabilidade e enquadramento citados no capítulo, como o teste da enchente com meteorologistas."
+    },
+    {
+      "id": "cisne-negro:cap-06:a14",
+      "conceptId": "sistema-1-e-sistema-2",
+      "blockIndex": 111,
+      "anchor": "“Sistema 1” e “Sistema 2”",
+      "bookContext": "Taleb adota o modelo dual para mostrar que a maior parte da cegueira ao Cisne Negro nasce de usar o Sistema 1 automático acreditando estar usando o Sistema 2."
+    },
+    {
+      "id": "cisne-negro:cap-06:a15",
+      "conceptId": "heuristica",
+      "blockIndex": 112,
+      "anchor": "heurística",
+      "bookContext": "Atalhos mentais rápidos são úteis no cotidiano, mas enganam gravemente quando lidamos com raridade e eventos extremos."
+    }
+  ]
+}

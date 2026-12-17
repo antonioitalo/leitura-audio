@@ -1,0 +1,30 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "epilogo",
+  "number": 20,
+  "title": "Os Cisnes Brancos de Yevgenia",
+  "part": "Parte IV: Fim",
+  "starterConcepts": [
+    "yevgenia-krasnova",
+    "georges-simenon",
+    "graham-greene"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:epilogo:p1",
+      "type": "passage",
+      "section": "Os Cisnes Brancos de Yevgenia",
+      "blockIndex": 1,
+      "quote": "Estava certo de que tinha boas chances com o livro tão aguardado de Yevgenia, e não conseguia entender por que todos diziam que era uma obra-prima mas ninguém o comprava.",
+      "context": "Ironia final sobre o Extremistão editorial: qualidade reconhecida e fama anterior não garantem a repetição de um sucesso inesperado."
+    },
+    {
+      "id": "cisne-negro:epilogo:p2",
+      "type": "passage",
+      "section": "Os Cisnes Brancos de Yevgenia",
+      "blockIndex": 2,
+      "quote": "Portanto, o segundo livro de Yevgenia também foi um Cisne Negro.",
+      "context": "Fechamento circular da obra: tanto a consagração improvável do primeiro livro quanto o fracasso inesperado do segundo desafiam a previsão linear."
+    }
+  ]
+}

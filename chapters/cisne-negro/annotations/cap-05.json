@@ -1,0 +1,104 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-05",
+  "annotations": [
+    {
+      "id": "cisne-negro:cap-05:a01",
+      "conceptId": "falacia-ida-e-volta",
+      "blockIndex": 3,
+      "anchor": "falácia de ida-e-volta",
+      "bookContext": "Erro lógico que abre o capítulo: trocar afirmações assimétricas como não há evidência de Cisnes Negros por há evidência de que não existem Cisnes Negros."
+    },
+    {
+      "id": "cisne-negro:cap-05:a02",
+      "conceptId": "john-stuart-mill",
+      "blockIndex": 8,
+      "anchor": "John Stuart Mill",
+      "bookContext": "Sua frase espirituosa sobre conservadores ilustra com precisão a confusão cotidiana entre duas direções condicionais completamente diferentes."
+    },
+    {
+      "id": "cisne-negro:cap-05:a03",
+      "conceptId": "especificidade-de-dominio",
+      "blockIndex": 12,
+      "anchor": "especificidade de domínio",
+      "bookContext": "Explica por que pessoas brilhantes acertam lógica abstrata na prova mas cometem erros elementares ao enfrentar situações sociais ou médicas no mundo real."
+    },
+    {
+      "id": "cisne-negro:cap-05:a04",
+      "conceptId": "daniel-kahneman",
+      "blockIndex": 13,
+      "anchor": "Danny Kahneman",
+      "bookContext": "Citado pelo experimento de 1971 que provou que até professores de estatística esquecem o tamanho da amostra quando o problema sai do formato de livro-texto."
+    },
+    {
+      "id": "cisne-negro:cap-05:a05",
+      "conceptId": "amos-tversky",
+      "blockIndex": 13,
+      "anchor": "Amos Tversky",
+      "bookContext": "Coautor com Kahneman do experimento dos dois hospitais, demonstrando que o conhecimento estatístico acadêmico raramente se transfere de forma automática para a rua."
+    },
+    {
+      "id": "cisne-negro:cap-05:a06",
+      "conceptId": "ausencia-de-evidencia",
+      "blockIndex": 18,
+      "anchor": "ausência de evidência",
+      "bookContext": "Taleb usa o desprezo médico pelo leite materno e pelas fibras nos anos 1960 para mostrar o preço real de confundir não ver prova de benefício com provar que não há benefício."
+    },
+    {
+      "id": "cisne-negro:cap-05:a07",
+      "conceptId": "empirismo-ingenuo",
+      "blockIndex": 22,
+      "anchor": "empirismo ingênuo",
+      "bookContext": "Aprofunda o conceito apresentado no Prólogo: colecionar casos passados que corroboram nossa tese não constitui prova, pois confirmações existem para quase tudo."
+    },
+    {
+      "id": "cisne-negro:cap-05:a08",
+      "conceptId": "karl-popper",
+      "blockIndex": 29,
+      "anchor": "Karl Raimund Popper",
+      "bookContext": "Referência maior de Taleb entre os filósofos modernos, cujo retrato fica em seu estúdio por traduzir o semiceticismo unilateral em método prático de decisão."
+    },
+    {
+      "id": "cisne-negro:cap-05:a09",
+      "conceptId": "falsificabilidade",
+      "blockIndex": 30,
+      "anchor": "falsificação",
+      "bookContext": "Critério popperiano adotado por Taleb como antídoto ao empirismo ingênuo: mil cisnes brancos não provam a regra, mas um único cisne negro prova o erro."
+    },
+    {
+      "id": "cisne-negro:cap-05:a10",
+      "conceptId": "charles-sanders-peirce",
+      "blockIndex": 30,
+      "anchor": "Charles Sanders Peirce",
+      "bookContext": "Reconhecido por Taleb como precursor solitário e genial da assimetria falsificacionista antes mesmo de Popper, valorizado apenas postumamente."
+    },
+    {
+      "id": "cisne-negro:cap-05:a11",
+      "conceptId": "vies-de-confirmacao",
+      "blockIndex": 34,
+      "anchor": "viés confirmatório",
+      "bookContext": "Nome dado pela psicologia cognitiva ao impulso automático de buscar apenas os livros já lidos da biblioteca de Umberto Eco, ignorando instâncias que refutam nossas hipóteses."
+    },
+    {
+      "id": "cisne-negro:cap-05:a12",
+      "conceptId": "peter-wason",
+      "blockIndex": 35,
+      "anchor": "P. C. Wason",
+      "bookContext": "Criador do experimento da sequência 2, 4, 6, que comprovou em laboratório como preferimos testar exemplos que confirmam nossa regra em vez de tentar refutá-la."
+    },
+    {
+      "id": "cisne-negro:cap-05:a13",
+      "conceptId": "george-soros",
+      "blockIndex": 37,
+      "anchor": "George Soros",
+      "bookContext": "Citado ao lado dos grandes mestres de xadrez como rara exceção prática: ao abrir uma posição no mercado, busca ativamente sinais de que sua tese está errada."
+    },
+    {
+      "id": "cisne-negro:cap-05:a14",
+      "conceptId": "paradoxo-do-corvo",
+      "blockIndex": 41,
+      "anchor": "paradoxo do corvo de Hempel",
+      "bookContext": "Taleb e Bruno Dupire brincam com um Mini Cooper vermelho em Londres para ridicularizar a lógica da confirmação: todo objeto não branco e não cisne confirmaria que todos os cisnes são brancos."
+    }
+  ]
+}

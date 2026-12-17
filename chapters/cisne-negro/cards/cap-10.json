@@ -1,0 +1,65 @@
+{
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-10",
+  "number": 10,
+  "title": "O escândalo da predição",
+  "part": "Parte II: Nós Simplesmente Não Podemos Prever",
+  "starterConcepts": [
+    "sydney-opera-house",
+    "arrogancia-epistemica",
+    "problema-do-especialista",
+    "philip-tetlock",
+    "entrar-em-tuneis",
+    "ancoragem"
+  ],
+  "cards": [
+    {
+      "id": "cisne-negro:cap-10:p1",
+      "type": "passage",
+      "section": "Sobre a imprecisão da contagem de amantes de Catarina",
+      "blockIndex": 21,
+      "quote": "A arrogância epistêmica tem um efeito duplo: superestimamos o que sabemos e subestimamos a incerteza por meio da compressão da faixa de estados incertos possíveis (ou seja, reduzindo o espaço do desconhecido).",
+      "context": "Definição precisa do viés medido nos testes de calibragem de 98 por cento de confiança, nos quais a taxa real de erro chega a 45 por cento."
+    },
+    {
+      "id": "cisne-negro:cap-10:p2",
+      "type": "passage",
+      "section": "Informação é ruim para o conhecimento",
+      "blockIndex": 40,
+      "quote": "O problema é que as ideias são pegajosas: quando criamos uma teoria, não é provável que mudemos de ideia — assim, aqueles que retardam o desenvolvimento de teorias saem-se melhor.",
+      "context": "Lição do experimento da foto borrada do hidrante: excesso de informação ruidosa gera hipóteses precoces que resistem a provas posteriores."
+    },
+    {
+      "id": "cisne-negro:cap-10:p3",
+      "type": "passage",
+      "section": "O que se move e o que não se move",
+      "blockIndex": 53,
+      "quote": "Simplesmente, coisas que se movem e, portanto, requerem conhecimento não costumam ter especialistas, enquanto coisas que não se movem parecem ter alguns especialistas.",
+      "context": "Critério prático de Taleb para separar domínios com competência verificável (cirurgia, astronomia) de áreas dominadas por incerteza socioeconômica (economia, bolsa)."
+    },
+    {
+      "id": "cisne-negro:cap-10:p4",
+      "type": "passage",
+      "section": "Eventos são estranhos",
+      "blockIndex": 64,
+      "quote": "O que importa não é com que frequência você está certo e sim o tamanho de seus erros cumulativos.",
+      "context": "No Extremistão, acertar dezenas de previsões ordinárias não compensa errar uma única grande virada de juros ou crise de mercado."
+    },
+    {
+      "id": "cisne-negro:cap-10:p5",
+      "type": "passage",
+      "section": "Fora isso, estava certo",
+      "blockIndex": 95,
+      "quote": "Planos fracassam por causa do que chamamos de “entrar em túneis”, a negligência de fontes de incerteza alheias ao próprio plano.",
+      "context": "Explica por que projetos como a Sydney Opera House quase sempre estouram prazo e custo: os planejadores olham apenas para dentro do cronograma."
+    },
+    {
+      "id": "cisne-negro:cap-10:p6",
+      "type": "passage",
+      "section": "Não atravesse um rio se ele tiver (em média) um metro e vinte de profundidade",
+      "blockIndex": 125,
+      "quote": "Não atravesse um rio se ele tiver, em média, um metro e vinte de profundidade.",
+      "context": "Aforismo contra projeções pontuais sem margem de erro: em decisões sob incerteza, a variabilidade e o pior cenário importam muito mais do que a média."
+    }
+  ]
+}
