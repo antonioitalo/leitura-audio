@@ -142,17 +142,47 @@ test('Reader: renderRichText composes spans, footnotes, annotations, and highlig
   const html = renderRichText(raw, {
     spans: [{ start: 2, end: 9, mark: 'italic' }],
     fnRefs: [{ offset: 9, id: 'ast1b', marker: '1' }],
-    annotations: [{ id: 'a1', anchor: 'elísio' }],
+    annotations: [{ id: 'a1', conceptId: 'elisio', anchor: 'elísio' }],
     highlights: [{ id: 'hl:1', quote: 'flâneur', isCard: true, ai: { explanation: 'Ok' }, aiSeen: false }],
+    getConceptState: cid => (cid === 'elisio' ? 'learning' : 'new'),
   });
   assert.doesNotMatch(html, /<script>/);
   assert.match(html, /&lt;script&gt;/);
   assert.match(html, /<mark class="reader-hl is-card has-new-ai" data-hl-id="hl:1"><em>flâneur<\/em><\/mark>/);
   assert.match(html, /<button type="button" class="reader-fn" data-fn-id="ast1b" aria-label="Nota 1">1<\/button>/);
-  assert.match(html, /<span class="reader-term" data-term-id="a1">elísio<\/span>/);
+  assert.match(html, /<span class="reader-term is-learning" data-term-id="a1">elísio<\/span>/);
+
+  const htmlNew = renderRichText('Sobre Monte Líbano hoje.', {
+    annotations: [{ id: 'a2', conceptId: 'monte-libano', anchor: 'Monte Líbano' }],
+    getConceptState: () => 'new',
+  });
+  assert.match(htmlNew, /<span class="reader-term is-new" data-term-id="a2">Monte Líbano<\/span>/);
 
   const simple = renderBlockWithHighlights('A "frase" aqui', [{ id: 'h2', quote: '"frase"', isCard: false }]);
   assert.match(simple, /<mark class="reader-hl" data-hl-id="h2">&quot;frase&quot;<\/mark>/);
+});
+
+test('GistSync: LingQ concept states (new -> learning | passive known) and cross-book merge', () => {
+  store.clear();
+  const sync = new GistSync();
+  assert.equal(sync.getConceptState('monte-libano'), 'new');
+
+  sync.saveConceptState('monte-libano', { status: 'learning', isCard: true, bookId: 'cisne-negro' });
+  assert.equal(sync.getConceptState('monte-libano'), 'learning');
+
+  // Passive pass over ['monte-libano', 'elisio'] promotes only untouched 'elisio' to implicit known
+  sync.markConceptsPassed(['monte-libano', 'elisio'], 'cisne-negro');
+  assert.equal(sync.getConceptState('monte-libano'), 'learning');
+  assert.equal(sync.getConceptState('elisio'), 'known');
+  assert.equal(sync.getConceptRecord('elisio').source, 'implicit');
+
+  // Merge remote adding another book keeps union of books
+  sync._mergeRemote({
+    concepts: {
+      'monte-libano': { id: 'monte-libano', status: 'learning', isCard: true, books: ['antifragil'], updatedAt: '2026-12-17T12:00:00Z' },
+    },
+  });
+  assert.deepEqual(sync.getConceptRecord('monte-libano').books.sort(), ['antifragil', 'cisne-negro']);
 });
 
 test('Catalog, 21 editorial chapters, Cap 01 annotations, visuals, and cards are valid', () => {
@@ -181,18 +211,27 @@ test('Catalog, 21 editorial chapters, Cap 01 annotations, visuals, and cards are
   assert.ok(cap1Text.blocks.some(b => b.type === 'list-item'), 'Expected structured list-item blocks');
   assert.ok(cap1Text.blocks.some(b => b.spans?.length > 0), 'Expected preserved italic spans');
 
-  // Verify Cap 01 annotations + local SVG visuals
+  // Verify global concepts DB + Cap 01 contextual links + local SVG visuals
+  const conceptsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concepts.json'), 'utf8'));
+  const conceptById = new Map(conceptsJson.concepts.map(c => [c.id, c]));
+  assert.ok(conceptById.size >= 10);
+  for (const con of conceptsJson.concepts) {
+    assert.doesNotMatch(JSON.stringify(con), /[—–]/, `Em-dash in concept ${con.id}`);
+    assert.doesNotMatch(con.cardFront, /[()]/, `Parentheses in cardFront ${con.id}`);
+    if (con.visual?.src) {
+      const visPath = path.join(ROOT, con.visual.src.replace(/^\.\//, ''));
+      assert.ok(fs.existsSync(visPath), `Missing visual asset: ${visPath}`);
+    }
+  }
+
   assert.ok(cap1.annotationsUrl);
   const annJson = JSON.parse(fs.readFileSync(path.join(ROOT, cap1.annotationsUrl.replace(/^\.\//, '')), 'utf8'));
   assert.ok(annJson.annotations.length >= 10);
   for (const ann of annJson.annotations) {
     assert.doesNotMatch(JSON.stringify(ann), /[—–]/, `Em-dash in annotation ${ann.id}`);
+    assert.ok(conceptById.has(ann.conceptId), `Missing conceptId ${ann.conceptId} in data/concepts.json`);
     const blockText = cap1Text.blocks[ann.blockIndex]?.text || '';
     assert.ok(blockText.toLowerCase().includes(ann.anchor.toLowerCase()), `Anchor not in block ${ann.blockIndex}: ${ann.anchor}`);
-    if (ann.visual?.src) {
-      const visPath = path.join(ROOT, ann.visual.src.replace(/^\.\//, ''));
-      assert.ok(fs.existsSync(visPath), `Missing visual asset: ${visPath}`);
-    }
   }
 
   // Verify Cap 01 cards

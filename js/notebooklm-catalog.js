@@ -66,6 +66,10 @@ export async function fetchLibraryCatalog() {
   return fetchJsonCached('./data/library.json');
 }
 
+export async function fetchConceptsCatalog() {
+  return fetchJsonCached('./data/concepts.json');
+}
+
 export async function fetchChapterCards(cardsUrl) {
   if (!cardsUrl) return null;
   return fetchJsonCached(cardsUrl);
@@ -84,7 +88,7 @@ export async function fetchChapterAnnotations(annotationsUrl) {
 export async function cacheBookExtras(book, { signal } = {}) {
   if (!('caches' in globalThis) || !book) return;
   const cache = await caches.open(DATA_CACHE);
-  const urls = new Set();
+  const urls = new Set([new URL('./data/concepts.json', ROOT).href]);
   for (const ch of book.chapters || []) {
     if (ch.cardsUrl) urls.add(new URL(ch.cardsUrl, ROOT).href);
     if (ch.textUrl) urls.add(new URL(ch.textUrl, ROOT).href);
@@ -96,11 +100,12 @@ export async function cacheBookExtras(book, { signal } = {}) {
       const res = await fetch(url, { cache: 'no-cache', signal });
       if (res.ok) {
         await cache.put(url, res.clone());
-        if (url.includes('/annotations/')) {
+        if (url.includes('/annotations/') || url.endsWith('/concepts.json')) {
           const data = await res.json().catch(() => null);
-          for (const ann of data?.annotations || []) {
-            if (ann?.visual?.src) {
-              const vUrl = new URL(ann.visual.src, ROOT).href;
+          const list = data?.annotations || data?.concepts || [];
+          for (const item of list) {
+            if (item?.visual?.src) {
+              const vUrl = new URL(item.visual.src, ROOT).href;
               const vRes = await fetch(vUrl, { cache: 'no-cache', signal }).catch(() => null);
               if (vRes?.ok) await cache.put(vUrl, vRes);
             }

@@ -30,7 +30,7 @@ function findRanges(text, items, getPhrase) {
   return nonOverlapping;
 }
 
-export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = [], annotations = [] } = {}) {
+export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = [], annotations = [], getConceptState = null } = {}) {
   const text = String(rawText || '');
   if (!text) return '';
 
@@ -91,7 +91,10 @@ export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = 
     } else {
       const ann = annRanges.find(r => r.start <= a && r.end >= b);
       if (ann) {
-        chunk = `<span class="reader-term" data-term-id="${e(ann.item.id)}">${chunk}</span>`;
+        const cid = ann.item.conceptId || ann.item.id;
+        const st = getConceptState ? getConceptState(cid) : 'new';
+        const stateCls = st === 'known' ? 'is-known' : st === 'learning' ? 'is-learning' : 'is-new';
+        chunk = `<span class="reader-term ${stateCls}" data-term-id="${e(ann.item.id)}">${chunk}</span>`;
       }
     }
     out += chunk;
@@ -105,12 +108,13 @@ export function renderBlockWithHighlights(rawText, highlights = []) {
 }
 
 export class BookReader {
-  constructor({ rootEl, icon, gistSync, getSettings, saveSettings, onHighlightTap, onAnnotationTap, onFootnoteTap }) {
+  constructor({ rootEl, icon, gistSync, getSettings, saveSettings, getConceptMap, onHighlightTap, onAnnotationTap, onFootnoteTap }) {
     this.root = rootEl;
     this.icon = icon;
     this.gistSync = gistSync;
     this.getSettings = getSettings;
     this.saveSettings = saveSettings;
+    this.getConceptMap = getConceptMap || (() => new Map());
     this.onHighlightTap = onHighlightTap;
     this.onAnnotationTap = onAnnotationTap;
     this.onFootnoteTap = onFootnoteTap;
@@ -123,6 +127,7 @@ export class BookReader {
     this.annCache = new Map();
     this.openVersion = 0;
     this.lastScrollTop = 0;
+    this.maxReadBlock = 0;
     this.saveTimer = null;
     this.selTimer = null;
     this.scrollEl = null;
@@ -196,14 +201,93 @@ export class BookReader {
       }
     }
     this.textData = this.cache.get(cacheKey);
-    this.annotations = this.annCache.get(cacheKey) || [];
+    this.annotations = this._resolveChapterAnnotations(this.annCache.get(cacheKey) || []);
+    this.maxReadBlock = 0;
     this.renderArticle();
     this._restoreScroll();
   }
 
+  _resolveChapterAnnotations(rawChapterAnns) {
+    const conceptMap = this.getConceptMap();
+    const resolved = [];
+    const seenConcepts = new Set();
+
+    for (const raw of (rawChapterAnns || [])) {
+      const globalCon = raw.conceptId ? conceptMap.get(raw.conceptId) : null;
+      const cid = raw.conceptId || raw.id;
+      seenConcepts.add(cid);
+      resolved.push({
+        id: raw.id,
+        conceptId: cid,
+        blockIndex: raw.blockIndex,
+        anchor: raw.anchor,
+        title: globalCon?.title || raw.title || raw.anchor,
+        category: globalCon?.category || raw.category || 'conceito',
+        general: globalCon?.general || raw.body || '',
+        bookContext: raw.bookContext || raw.note || '',
+        cardFront: globalCon?.cardFront || '',
+        visual: raw.visual || globalCon?.visual || null,
+      });
+    }
+
+    // Cross-book LingQ recognition: detect known/learning/global concepts in any chapter automatically (1st occurrence)
+    const blocks = this.textData?.blocks || [];
+    for (const con of conceptMap.values()) {
+      if (seenConcepts.has(con.id)) continue;
+      const aliases = (con.aliases || [con.title]).filter(a => a && a.length >= 4);
+      let found = false;
+      for (let idx = 0; idx < blocks.length && !found; idx++) {
+        const b = blocks[idx];
+        if (!b || !['paragraph', 'list-item', 'quote'].includes(b.type)) continue;
+        const lower = (b.text || '').toLowerCase();
+        for (const alias of aliases) {
+          const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          const re = new RegExp(`(?<![A-Za-zÀ-ÿ0-9])${escaped}(?![A-Za-zÀ-ÿ0-9])`, 'i');
+          const m = re.exec(b.text || '');
+          if (m && lower.includes(alias.toLowerCase())) {
+            seenConcepts.add(con.id);
+            resolved.push({
+              id: `auto:${con.id}:${idx}`,
+              conceptId: con.id,
+              blockIndex: idx,
+              anchor: m[0],
+              title: con.title,
+              category: con.category || 'conceito',
+              general: con.general || '',
+              bookContext: '',
+              cardFront: con.cardFront || '',
+              visual: con.visual || null,
+            });
+            found = true;
+            break;
+          }
+        }
+      }
+    }
+    return resolved;
+  }
+
+  markAllChapterConceptsPassed() {
+    if (!this.book || !this.annotations?.length) return 0;
+    const ids = this.annotations.map(a => a.conceptId || a.id);
+    return this.gistSync.markConceptsPassed(ids, this.book.id);
+  }
+
+  _flushPassedConcepts() {
+    if (!this.book || !this.annotations?.length || this.maxReadBlock <= 0) return;
+    // LingQ rule: concepts the reader scrolled past without saving as cards are implicitly known
+    const passed = this.annotations
+      .filter(a => Number(a.blockIndex) < this.maxReadBlock)
+      .map(a => a.conceptId || a.id);
+    if (passed.length) this.gistSync.markConceptsPassed(passed, this.book.id);
+  }
+
   close() {
     if (!this.isOpen) return;
-    if (this.loaded) this._persistNow();
+    if (this.loaded) {
+      this._flushPassedConcepts();
+      this._persistNow();
+    }
     this.isOpen = false;
     this.loaded = false;
     this.pendingJumpBlock = null;
@@ -278,6 +362,7 @@ export class BookReader {
       fnRefs: block.fnRefs,
       highlights: hls,
       annotations: anns,
+      getConceptState: cid => this.gistSync.getConceptState(cid),
     });
   }
 
@@ -454,6 +539,7 @@ export class BookReader {
         fnRefs: b.fnRefs,
         highlights: hlMap.get(idx) || [],
         annotations: annMap.get(idx) || [],
+        getConceptState: cid => this.gistSync.getConceptState(cid),
       });
       if (b.type === 'heading') return `<h2 data-block="${idx}">${inner}</h2>`;
       if (b.type === 'quote') return `<blockquote data-block="${idx}">${inner}</blockquote>`;
@@ -567,6 +653,7 @@ export class BookReader {
     clearTimeout(this.saveTimer);
     const ratio = this._updateProgressUI();
     const blockIndex = this._currentBlockIndex();
+    if (blockIndex > this.maxReadBlock) this.maxReadBlock = blockIndex;
     this.gistSync.saveReaderPosition(this.book.id, this.chapter.code, { ratio, blockIndex });
   }
 

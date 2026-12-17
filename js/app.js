@@ -5,7 +5,7 @@ import { Player } from './player.js';
 import { bindBookSheet } from './book-sheet.js';
 import { bindPortraitMode } from './portrait.js';
 import { escapeHTML as e, clock, duration, bytes, sumDuration, playbackChapter } from './utils.js';
-import { CATALOG_SERVER, fetchLibraryCatalog, catalogToFolioBooks, fetchChapterCards, cacheBookExtras, removeBookExtras, chapterShortLabel } from './notebooklm-catalog.js';
+import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFolioBooks, fetchChapterCards, cacheBookExtras, removeBookExtras, chapterShortLabel } from './notebooklm-catalog.js';
 import { GistSync } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, formatCardsForRemNote } from './review.js';
 import { BookReader, renderRichText } from './reader.js';
@@ -53,6 +53,7 @@ const labels = {
   library: 'Biblioteca',
   review: 'Revisão',
   downloads: 'Downloads',
+  concepts: 'Conceitos',
   highlights: 'Grifos',
   bookmarks: 'Marcadores',
   history: 'Histórico',
@@ -95,6 +96,8 @@ const downloads = new DownloadManager({ getServer, plex: mediaAPI, transcripts: 
 const gistSync = new GistSync();
 
 let books = [];
+let conceptMap = new Map();
+let conceptFilter = 'all';
 let progress = new Map();
 let downloadRecords = new Map();
 let bookmarks = [];
@@ -120,6 +123,7 @@ const reader = new BookReader({
   gistSync,
   getSettings: () => settings,
   saveSettings: () => saveSettings(),
+  getConceptMap: () => conceptMap,
   onHighlightTap: hlId => showHighlightSheet(hlId),
   onAnnotationTap: annId => showAnnotationSheet(annId),
   onFootnoteTap: fnId => showFootnoteSheet(fnId),
@@ -372,6 +376,29 @@ function assembleReviewCards() {
       });
     }
   }
+
+  // Concept cards saved via LingQ flow (general explanation reused across books)
+  if (!reviewState.filterChapterCode) {
+    for (const rec of gistSync.listConceptRecords()) {
+      if (!rec.isCard) continue;
+      if (reviewState.filterBookId && !(rec.books || []).includes(reviewState.filterBookId)) continue;
+      const con = conceptMap.get(rec.id);
+      if (!con) continue;
+      list.push({
+        id: `concept:${con.id}`,
+        type: 'remnote',
+        bookId: (rec.books || [])[0] || '',
+        bookTitle: 'Conceitos',
+        chapterCode: '',
+        chapterNumber: 0,
+        section: ANN_CATEGORY_LABELS[con.category] || 'Conceito',
+        blockIndex: null,
+        front: con.cardFront || `O que significa ${con.title}?`,
+        back: con.general,
+        detail: '',
+      });
+    }
+  }
   return list;
 }
 
@@ -450,22 +477,120 @@ function showFootnoteSheet(fnId) {
   showModal(label, body, '', { pushHistory: true });
 }
 
+const CONCEPT_STATUS_LABELS = {
+  new: 'Novo',
+  learning: 'Aprendendo',
+  known: 'Conhecido',
+};
+
 function showAnnotationSheet(annId) {
   const ann = reader.getAnnotationById(annId);
   if (!ann) return;
-  const catLabel = ANN_CATEGORY_LABELS[ann.category] || 'Nota';
+  const cid = ann.conceptId || ann.id;
+  const rec = gistSync.getConceptRecord(cid);
+  const status = rec?.status || 'new';
+  const isCard = Boolean(rec?.isCard);
+  const catLabel = ANN_CATEGORY_LABELS[ann.category] || 'Conceito';
+  const statusLabel = CONCEPT_STATUS_LABELS[status] || 'Novo';
   const visualHtml = ann.visual?.src
     ? `<figure class="ann-visual"><img src="${e(ann.visual.src)}" alt="${e(ann.visual.caption || ann.title)}" loading="lazy">${ann.visual.caption ? `<figcaption>${e(ann.visual.caption)}</figcaption>` : ''}</figure>`
     : '';
+  const contextHtml = ann.bookContext
+    ? `<div class="hl-ai-box"><h4>Neste livro</h4><p>${e(ann.bookContext)}</p></div>`
+    : '';
+
+  const actionsHtml = isCard
+    ? `
+      <button class="button secondary" data-act="mark-concept-known" data-id="${e(cid)}" data-block="${ann.blockIndex}">${I('check')} Já dominei</button>
+      <button class="button outline" data-act="remove-concept-card" data-id="${e(cid)}" data-block="${ann.blockIndex}">Remover card</button>
+    `
+    : `
+      <button class="button" data-act="save-concept-card" data-id="${e(cid)}" data-block="${ann.blockIndex}">${I('review')} Salvar como card</button>
+      ${status !== 'known' ? `<button class="button outline" data-act="mark-concept-known" data-id="${e(cid)}" data-block="${ann.blockIndex}">${I('check')} Já sei</button>` : ''}
+    `;
+
   showModal(ann.title, `
-    <span class="ann-cat">${e(catLabel)}</span>
-    <p class="ann-body">${e(ann.body)}</p>
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px">
+      <span class="ann-cat" style="margin:0">${e(catLabel)}</span>
+      <span class="chip">${e(statusLabel)}</span>
+    </div>
+    <p class="ann-body">${e(ann.general)}</p>
     ${visualHtml}
-    ${ann.note ? `<p class="ann-note">${e(ann.note)}</p>` : ''}
+    ${contextHtml}
+    <div class="modal-actions">${actionsHtml}</div>
+  `, '', { pushHistory: true });
+}
+
+function showConceptDetailSheet(conceptId) {
+  const con = conceptMap.get(conceptId);
+  if (!con) return;
+  const rec = gistSync.getConceptRecord(conceptId);
+  const status = rec?.status || 'new';
+  const isCard = Boolean(rec?.isCard);
+  const catLabel = ANN_CATEGORY_LABELS[con.category] || 'Conceito';
+  const statusLabel = CONCEPT_STATUS_LABELS[status] || 'Novo';
+  const visualHtml = con.visual?.src
+    ? `<figure class="ann-visual"><img src="${e(con.visual.src)}" alt="${e(con.visual.caption || con.title)}" loading="lazy">${con.visual.caption ? `<figcaption>${e(con.visual.caption)}</figcaption>` : ''}</figure>`
+    : '';
+
+  showModal(con.title, `
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px">
+      <span class="ann-cat" style="margin:0">${e(catLabel)}</span>
+      <span class="chip">${e(statusLabel)}</span>
+    </div>
+    <p class="ann-body">${e(con.general)}</p>
+    ${visualHtml}
     <div class="modal-actions">
-      <button class="button secondary" data-act="create-ann-card" data-id="${e(ann.id)}">${I('review')} Criar card</button>
+      ${isCard
+        ? `<button class="button secondary" data-act="mark-concept-known" data-id="${e(con.id)}">${I('check')} Já dominei</button><button class="button outline" data-act="remove-concept-card" data-id="${e(con.id)}">Remover card</button>`
+        : `<button class="button" data-act="save-concept-card" data-id="${e(con.id)}">${I('review')} Salvar como card</button>${status !== 'known' ? `<button class="button outline" data-act="mark-concept-known" data-id="${e(con.id)}">${I('check')} Já sei</button>` : ''}`
+      }
     </div>
   `, '', { pushHistory: true });
+}
+
+function renderConcepts() {
+  const all = [...conceptMap.values()].map(con => {
+    const rec = gistSync.getConceptRecord(con.id);
+    return { ...con, status: rec?.status || 'new', isCard: Boolean(rec?.isCard), source: rec?.source || '' };
+  });
+  const counts = {
+    all: all.length,
+    learning: all.filter(c => c.status === 'learning').length,
+    known: all.filter(c => c.status === 'known').length,
+  };
+  const visible = all.filter(c => {
+    if (conceptFilter === 'learning' && c.status !== 'learning') return false;
+    if (conceptFilter === 'known' && c.status !== 'known') return false;
+    if (query) {
+      const hay = `${c.title} ${c.general} ${(c.aliases || []).join(' ')}`.toLowerCase();
+      if (!hay.includes(query.toLowerCase())) return false;
+    }
+    return true;
+  });
+
+  content.innerHTML =
+    heading('Conceitos', `${counts.known + counts.learning}/${counts.all}`) +
+    `<div class="shelf-toolbar">
+      <div class="filters" role="group" aria-label="Filtro">
+        ${[['all', `Todos (${counts.all})`], ['learning', `Aprendendo (${counts.learning})`], ['known', `Conhecidos (${counts.known})`]].map(([id, lbl]) =>
+          `<button data-act="concept-filter" data-value="${id}" class="${conceptFilter === id ? 'active' : ''}" aria-pressed="${conceptFilter === id}">${lbl}</button>`
+        ).join('')}
+      </div>
+    </div>` +
+    (visible.length
+      ? visible.map(c => `
+        <article class="hl-card">
+          <button style="text-align:left;width:100%;padding:0" data-act="open-concept-sheet" data-id="${e(c.id)}">
+            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:17px">${e(c.title)}</h3>
+            <p style="margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted)">${e(c.general)}</p>
+          </button>
+          <div class="hl-footer">
+            <span>${e(ANN_CATEGORY_LABELS[c.category] || 'Conceito')} · ${e(CONCEPT_STATUS_LABELS[c.status])}${c.isCard ? ' · Card' : ''}</span>
+          </div>
+        </article>
+      `).join('')
+      : empty('Sem conceitos', 'Conforme você lê os capítulos, os conceitos aprendidos e conhecidos aparecem aqui.', 'review'));
 }
 
 function showHighlightSheet(hlId) {
@@ -651,9 +776,11 @@ function renderSettings() {
   const connected = gistSync.isConfigured();
   const lastSync = gistSync.lastSyncAt ? new Date(gistSync.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
   const hlCount = gistSync.listHighlights().length;
+  const knownCount = gistSync.listConceptRecords().length;
 
   content.innerHTML = heading('Ajustes') + `
     <div class="more-menu">
+      <button class="more-item" data-view="concepts"><span class="more-item-icon">${I('review')}</span><strong>Conceitos${knownCount ? ` (${knownCount})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
       <button class="more-item" data-view="highlights"><span class="more-item-icon">${I('highlighter')}</span><strong>Grifos${hlCount ? ` (${hlCount})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
       <button class="more-item" data-view="bookmarks"><span class="more-item-icon">${I('bookmark')}</span><strong>Marcadores</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
       <button class="more-item" data-view="history"><span class="more-item-icon">${I('history')}</span><strong>Histórico</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
@@ -711,7 +838,7 @@ function renderSettings() {
 }
 
 function syncSearchBar() {
-  const searchable = ['library', 'downloads', 'highlights', 'bookmarks'].includes(view);
+  const searchable = ['library', 'downloads', 'concepts', 'highlights', 'bookmarks'].includes(view);
   if (!searchable) searchOpen = false;
   $('#topbar-main').hidden = searchOpen;
   $('#search-wrap').hidden = !searchOpen;
@@ -724,7 +851,7 @@ function render() {
   syncSearchBar();
 
   document.querySelectorAll('.bottom-tabs [data-view]').forEach(el => {
-    const tab = ['highlights', 'bookmarks', 'history'].includes(view) ? 'settings' : view;
+    const tab = ['concepts', 'highlights', 'bookmarks', 'history'].includes(view) ? 'settings' : view;
     const active = el.dataset.view === tab;
     el.classList.toggle('active', active);
     el.setAttribute('aria-current', active ? 'page' : 'false');
@@ -733,6 +860,7 @@ function render() {
   if (view === 'library') renderShelf();
   else if (view === 'review') void renderReviewPage();
   else if (view === 'downloads') renderDownloads().catch(err => toast(err.message, true));
+  else if (view === 'concepts') renderConcepts();
   else if (view === 'highlights') renderHighlights();
   else if (view === 'bookmarks') renderBookmarks();
   else if (view === 'history') renderHistory().catch(err => toast(err.message, true));
@@ -1218,7 +1346,13 @@ function networkState({ sync = true } = {}) {
 }
 
 async function syncFromCatalog({ quiet = false } = {}) {
-  const catalog = await fetchLibraryCatalog();
+  const [catalog, conceptsData] = await Promise.all([
+    fetchLibraryCatalog(),
+    fetchConceptsCatalog().catch(() => null),
+  ]);
+  if (conceptsData?.concepts) {
+    conceptMap = new Map(conceptsData.concepts.map(c => [c.id, c]));
+  }
   gistSync.applyDefaults({ gistId: catalog.gistId, gistFile: catalog.gistFile });
   const incoming = catalogToFolioBooks(catalog);
   for (const b of incoming) await db.put('books', b);
@@ -1269,6 +1403,7 @@ $('#reader').addEventListener('click', async event => {
     } else if (act === 'done') {
       const done = !gistSync.isChapterCompleted(reader.book.id, reader.chapter.code);
       gistSync.setChapterCompleted(reader.book.id, reader.chapter.code, done);
+      if (done) reader.markAllChapterConceptsPassed();
       reader.refreshDoneButton();
       toast(done ? 'Capítulo concluído.' : 'Marcado como pendente.');
     } else if (act === 'next') {
@@ -1419,26 +1554,45 @@ document.addEventListener('click', async event => {
         break;
       }
       case 'open-hl-sheet': showHighlightSheet(id); break;
-      case 'create-ann-card': {
-        const ann = reader.getAnnotationById(id);
-        if (!ann || !reader.book || !reader.chapter) break;
-        gistSync.saveHighlight({
-          id: `ann:${ann.id}`,
-          bookId: reader.book.id,
-          bookTitle: reader.book.title,
-          chapterCode: reader.chapter.code,
-          chapterNumber: reader.chapter.number,
-          section: ann.title,
-          blockIndex: ann.blockIndex,
-          quote: ann.anchor,
+      case 'open-concept-sheet': showConceptDetailSheet(id); break;
+      case 'concept-filter': conceptFilter = value; renderConcepts(); break;
+      case 'save-concept-card': {
+        gistSync.saveConceptState(id, {
+          status: 'learning',
           isCard: true,
-          cardFront: `O que significa ${ann.title} no contexto do capítulo?`,
-          cardBack: ann.body,
-          cardDetail: ann.note || '',
+          source: 'explicit',
+          bookId: reader.book?.id || '',
         });
-        reader.refreshBlock(ann.blockIndex);
+        if (reader.isOpen && block != null) reader.refreshBlock(Number(block));
         closeModalClean();
-        toast('Card adicionado à revisão.');
+        if (view === 'concepts' || view === 'review') render();
+        toast('Conceito salvo como card.');
+        break;
+      }
+      case 'mark-concept-known': {
+        gistSync.saveConceptState(id, {
+          status: 'known',
+          isCard: false,
+          source: 'explicit',
+          bookId: reader.book?.id || '',
+        });
+        if (reader.isOpen && block != null) reader.refreshBlock(Number(block));
+        closeModalClean();
+        if (view === 'concepts' || view === 'review') render();
+        toast('Marcado como conhecido.');
+        break;
+      }
+      case 'remove-concept-card': {
+        gistSync.saveConceptState(id, {
+          status: 'known',
+          isCard: false,
+          source: 'explicit',
+          bookId: reader.book?.id || '',
+        });
+        if (reader.isOpen && block != null) reader.refreshBlock(Number(block));
+        closeModalClean();
+        if (view === 'concepts' || view === 'review') render();
+        toast('Card removido da revisão.');
         break;
       }
       case 'apply-hl-ai-card': {

@@ -3,13 +3,14 @@ const STATE_KEY = 'leitura.study.state.v1';
 const DIRTY_KEY = 'leitura.sync.dirty.v1';
 
 const defaultState = () => ({
-  version: 3,
+  version: 4,
   updatedAt: '',
   books: {},
   positions: {},
   readerPositions: {},
   fsrs: {},
   highlights: {},
+  concepts: {},
 });
 
 function safeSetItem(key, value) {
@@ -293,16 +294,89 @@ export class GistSync {
     this.scheduleSync(800);
   }
 
+  // LingQ-style Concept Knowledge Base (new -> learning | known)
+  getConceptRecord(conceptId) {
+    return this.state.concepts?.[conceptId] || null;
+  }
+
+  getConceptState(conceptId) {
+    return this.state.concepts?.[conceptId]?.status || 'new';
+  }
+
+  listConceptRecords() {
+    return Object.values(this.state.concepts || {}).filter(Boolean);
+  }
+
+  saveConceptState(conceptId, { status = 'learning', isCard = false, source = 'explicit', bookId = '' } = {}) {
+    if (!conceptId) return null;
+    const now = new Date().toISOString();
+    this.state.concepts ||= {};
+    const existing = this.state.concepts[conceptId];
+    const books = new Set(existing?.books || []);
+    if (bookId) books.add(bookId);
+    this.state.concepts[conceptId] = {
+      id: conceptId,
+      status: status === 'known' ? 'known' : 'learning',
+      isCard: Boolean(isCard),
+      source,
+      books: [...books],
+      createdAt: existing?.createdAt || now,
+      updatedAt: now,
+    };
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this.scheduleSync(800);
+    return this.state.concepts[conceptId];
+  }
+
+  markConceptsPassed(conceptIds = [], bookId = '') {
+    if (!conceptIds.length) return 0;
+    const now = new Date().toISOString();
+    this.state.concepts ||= {};
+    let changed = 0;
+    for (const cid of conceptIds) {
+      if (!cid) continue;
+      const existing = this.state.concepts[cid];
+      if (existing) {
+        if (bookId && !(existing.books || []).includes(bookId)) {
+          existing.books = [...(existing.books || []), bookId];
+          existing.updatedAt = now;
+          changed++;
+        }
+        continue;
+      }
+      this.state.concepts[cid] = {
+        id: cid,
+        status: 'known',
+        isCard: false,
+        source: 'implicit',
+        books: bookId ? [bookId] : [],
+        createdAt: now,
+        updatedAt: now,
+      };
+      changed++;
+    }
+    if (changed > 0) {
+      this.state.updatedAt = now;
+      this._saveState();
+      this._markDirty();
+      this.scheduleSync(1500);
+    }
+    return changed;
+  }
+
   _mergeRemote(remote) {
     if (!remote || typeof remote !== 'object') return;
     const merged = {
-      version: 3,
+      version: 4,
       updatedAt: this.state.updatedAt || remote.updatedAt || new Date().toISOString(),
       books: {},
       positions: { ...(this.state.positions || {}) },
       readerPositions: JSON.parse(JSON.stringify(this.state.readerPositions || {})),
       fsrs: { ...(this.state.fsrs || {}) },
       highlights: { ...(this.state.highlights || {}) },
+      concepts: { ...(this.state.concepts || {}) },
     };
 
     const allBookIds = new Set([...Object.keys(this.state.books || {}), ...Object.keys(remote.books || {})]);
@@ -365,6 +439,19 @@ export class GistSync {
       else if (lHl?.ai) base.ai = lHl.ai;
       base.aiSeen = Boolean(lHl.aiSeen || rHl.aiSeen);
       merged.highlights[hlId] = base;
+    }
+
+    for (const [cid, rCon] of Object.entries(remote.concepts || {})) {
+      const lCon = merged.concepts[cid];
+      if (!lCon) {
+        merged.concepts[cid] = rCon;
+        continue;
+      }
+      const rt = Date.parse(rCon?.updatedAt || rCon?.createdAt || '') || 0;
+      const lt = Date.parse(lCon?.updatedAt || lCon?.createdAt || '') || 0;
+      const base = rt > lt ? { ...lCon, ...rCon } : { ...rCon, ...lCon };
+      base.books = [...new Set([...(lCon.books || []), ...(rCon.books || [])])];
+      merged.concepts[cid] = base;
     }
 
     this.state = merged;

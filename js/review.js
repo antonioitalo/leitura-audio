@@ -113,7 +113,7 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
   const card = pool[index];
   const saved = fsrsMap[card.id] || null;
   const intervals = previewIntervals(saved);
-  const chTag = chapterShortLabel({ code: card.chapterCode, number: card.chapterNumber });
+  const chTag = card.chapterCode ? chapterShortLabel({ code: card.chapterCode, number: card.chapterNumber }) : '';
   const meta = [card.bookTitle, chTag, card.section].filter(Boolean).join(' · ');
   const isPassage = card.type === 'passage';
 

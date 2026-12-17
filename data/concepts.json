@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "concepts": [
+    {
+      "id": "monte-libano",
+      "title": "Monte Líbano",
+      "category": "historico",
+      "aliases": [
+        "Monte Líbano",
+        "Syria Libanensis"
+      ],
+      "general": "Cadeia montanhosa e região costeira histórica do Mediterrâneo oriental, no Levante. Durante séculos abrigou comunidades cristãs maronitas, greco-ortodoxas, drusas e muçulmanas ligadas ao comércio marítimo, antes da criação do Estado moderno do Líbano após a queda do Império Otomano.",
+      "cardFront": "O que é o Monte Líbano na geografia histórica do Levante?",
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/levante-mapa.svg",
+        "caption": "Costa do Levante, Monte Líbano, Amioun, Beirute e a proximidade com Chipre.",
+        "kind": "diagram"
+      }
+    },
+    {
+      "id": "elisio",
+      "title": "Elísio",
+      "category": "vocabulario",
+      "aliases": [
+        "elísio",
+        "Campos Elísios"
+      ],
+      "general": "Adjetivo derivado dos Campos Elísios da mitologia grega, o paraíso destinado às almas virtuosas. Usa-se para descrever algo idílico, sereno ou paradisíaco demais para a realidade comum.",
+      "cardFront": "O que significa o adjetivo elísio?",
+      "visual": null
+    },
+    {
+      "id": "guerra-civil-libanesa",
+      "title": "Guerra Civil Libanesa",
+      "category": "historico",
+      "aliases": [
+        "guerra civil feroz",
+        "guerra no Líbano"
+      ],
+      "general": "Conflito armado ocorrido entre 1975 e 1990 no Líbano, envolvendo milícias sectárias cristãs e muçulmanas, a OLP e intervenções da Síria e de Israel. Deixou cerca de 120 mil mortos, destruiu o centro cosmopolita de Beirute e impulsionou forte emigração.",
+      "cardFront": "O que foi a Guerra Civil Libanesa?",
+      "visual": null
+    },
+    {
+      "id": "terceto-da-opacidade",
+      "title": "Terceto da Opacidade",
+      "category": "conceito",
+      "aliases": [
+        "terceto da opacidade"
+      ],
+      "general": "Três distorções cognitivas que nos impedem de entender como eventos históricos acontecem: ilusão da compreensão, distorção retrospectiva e supervalorização de fatos combinada com platonificação.",
+      "cardFront": "Quais são os três males do terceto da opacidade?",
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/terceto-opacidade.svg",
+        "caption": "Os três pilares do terceto e o contraste entre processos forward e backward.",
+        "kind": "diagram"
+      }
+    },
+    {
+      "id": "pensamento-quimerico",
+      "title": "Pensamento quimérico",
+      "category": "vocabulario",
+      "aliases": [
+        "pensamento quimérico",
+        "quimérico"
+      ],
+      "general": "Equivalente a wishful thinking, derivado de quimera, criatura fantástica da mitologia grega. É o viés de tomar como provável ou real aquilo que apenas desejamos que aconteça.",
+      "cardFront": "O que significa pensamento quimérico?",
+      "visual": null
+    },
+    {
+      "id": "georges-duby",
+      "title": "Georges Duby",
+      "category": "referencia",
+      "aliases": [
+        "Georges Duby",
+        "Collège de France"
+      ],
+      "general": "Historiador francês do século XX, referência em história medieval e titular de cátedra no Collège de France, instituição fundada em Paris em 1530. Ficou conhecido por estudar mentalidades e rupturas culturais profundas.",
+      "cardFront": "Quem foi Georges Duby na historiografia?",
+      "visual": null
+    },
+    {
+      "id": "funes-o-memorioso",
+      "title": "Funes, o Memorioso",
+      "category": "referencia",
+      "aliases": [
+        "Funes, o Memorioso"
+      ],
+      "general": "Conto de Jorge Luis Borges publicado em Ficções, em 1944, sobre um jovem incapaz de esquecer qualquer percepção mínima. Por lembrar de tudo em detalhe bruto, não consegue abstrair nem generalizar.",
+      "cardFront": "Qual é a ideia central do conto Funes, o Memorioso de Borges?",
+      "visual": null
+    },
+    {
+      "id": "diario-de-berlim",
+      "title": "Diário de Berlim",
+      "category": "historico",
+      "aliases": [
+        "Diário de Berlim, 1934-1941",
+        "William Shirer"
+      ],
+      "general": "Relato escrito em tempo real pelo jornalista americano William Shirer enquanto cobria a ascensão do nazismo em Berlim para a rádio CBS entre 1934 e 1941, sem o filtro do desfecho da Segunda Guerra.",
+      "cardFront": "Por que o Diário de Berlim de William Shirer é valioso como fonte histórica?",
+      "visual": null
+    },
+    {
+      "id": "crash-1987",
+      "title": "Crash de 1987",
+      "category": "historico",
+      "aliases": [
+        "19 de outubro de 1987",
+        "quebra da Bolsa de 1987"
+      ],
+      "general": "Segunda-Feira Negra de Wall Street, quando o índice Dow Jones caiu 22,6% em um único pregão, a maior queda percentual diária da história moderna, sem uma notícia detonadora proporcional.",
+      "cardFront": "O que foi o Crash de 19 de outubro de 1987?",
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/crash-1987-cauda-longa.svg",
+        "caption": "Na curva de sino, uma queda acima de 20 desvios-padrão tem probabilidade quase nula.",
+        "kind": "diagram"
+      }
+    },
+    {
+      "id": "vitoria-pirrica",
+      "title": "Vitória pírrica",
+      "category": "vocabulario",
+      "aliases": [
+        "vitória pirrônica",
+        "vitória pírrica"
+      ],
+      "general": "Vitória obtida com perdas tão severas que equivale na prática a uma derrota. O nome vem do rei Pirro do Epiro, que venceu os romanos em 279 a.C. ao custo de quase todo o seu exército.",
+      "cardFront": "O que significa a expressão vitória pírrica?",
+      "visual": null
+    },
+    {
+      "id": "dobra-platonica",
+      "title": "Dobra platônica",
+      "category": "conceito",
+      "aliases": [
+        "dobra platônica"
+      ],
+      "general": "Ponto cego onde nossos modelos mentais, equações ou categorias rígidas deixam de corresponder à realidade complexa sem que percebamos a ruptura.",
+      "cardFront": "O que significa dobra platônica?",
+      "visual": null
+    },
+    {
+      "id": "quant",
+      "title": "Quant",
+      "category": "conceito",
+      "aliases": [
+        "quant"
+      ],
+      "general": "Abreviação de analista quantitativo no mercado financeiro: profissional que usa matemática avançada, estatística e programação para precificar ativos, derivativos e risco.",
+      "cardFront": "O que faz um quant no mercado financeiro?",
+      "visual": null
+    },
+    {
+      "id": "flaneur",
+      "title": "Flâneur",
+      "category": "vocabulario",
+      "aliases": [
+        "flâneur"
+      ],
+      "general": "Termo francês popularizado por Charles Baudelaire e Walter Benjamin para o observador urbano ocioso que caminha sem pressa pelas ruas e cafés observando a vida moderna.",
+      "cardFront": "O que significa a palavra francesa flâneur?",
+      "visual": null
+    },
+    {
+      "id": "pierre-bourdieu",
+      "title": "Pierre Bourdieu",
+      "category": "referencia",
+      "aliases": [
+        "Pierre Bourdieu"
+      ],
+      "general": "Sociólogo francês de grande influência no século XX, autor de A Distinção, obra que analisa como gostos culturais, linguagem e consumo operam como marcadores de classe e capital simbólico.",
+      "cardFront": "Qual é a contribuição central do sociólogo Pierre Bourdieu em A Distinção?",
+      "visual": null
+    }
+  ]
+}

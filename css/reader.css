@@ -348,17 +348,35 @@
   margin-left: 2px;
 }
 
-/* Curated Dotted-Underline Terms (Guided Reading) */
+/* LingQ-style 3-State Concept Underlines (New -> Learning -> Known) */
 .reader-term {
-  text-decoration: underline dotted;
-  text-decoration-thickness: 1.25px;
   text-underline-offset: 4px;
-  text-decoration-color: color-mix(in srgb, var(--reader-muted) 48%, transparent);
   text-decoration-skip-ink: auto;
   cursor: pointer;
 }
-.reader-view[data-reader-theme="amoled"] .reader-term {
+.reader-term.is-new {
+  text-decoration: underline solid;
+  text-decoration-thickness: 1.75px;
+  text-decoration-color: var(--reader-accent);
+}
+.reader-term.is-learning {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1.25px;
+  text-decoration-color: color-mix(in srgb, var(--reader-accent) 44%, transparent);
+}
+.reader-term.is-known {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, var(--reader-muted) 22%, transparent);
+}
+.reader-view[data-reader-theme="amoled"] .reader-term.is-new {
+  text-decoration-color: #79C791;
+}
+.reader-view[data-reader-theme="amoled"] .reader-term.is-learning {
   text-decoration-color: rgba(143, 196, 158, 0.38);
+}
+.reader-view[data-reader-theme="amoled"] .reader-term.is-known {
+  text-decoration-color: rgba(142, 153, 146, 0.22);
 }
 .reader-view[data-guides="off"] .reader-term {
   text-decoration: none;
