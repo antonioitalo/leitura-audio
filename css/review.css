@@ -135,6 +135,21 @@
   color: var(--ink);
   margin: 0;
 }
+.cloze-blank {
+  display: inline-block;
+  min-width: 72px;
+  border-bottom: 2px solid var(--accent);
+  margin: 0 3px;
+  vertical-align: baseline;
+}
+.cloze-filled {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+}
 .rc-divider {
   height: 1px;
   background: var(--line);

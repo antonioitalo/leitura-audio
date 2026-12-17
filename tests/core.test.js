@@ -13,7 +13,7 @@ globalThis.localStorage = {
 };
 
 const { GistSync } = await import('../js/gist-sync.js');
-const { gradeCard, previewIntervals, isCardDue, projectLatLon, pickConceptDrill } = await import('../js/review.js');
+const { gradeCard, previewIntervals, isCardDue, projectLatLon, pickConceptDrill, renderReviewDeck } = await import('../js/review.js');
 const { renderRichText, renderBlockWithHighlights } = await import('../js/reader.js');
 const { cleanWord } = await import('../js/dictionary.js');
 const { formatStudyTime, computeStreak, last7DaysActivity } = await import('../js/telemetry.js');
@@ -375,4 +375,28 @@ test('Vocabulary: explicit saved words become cards, can be removed, and keep ag
   assert.equal(again.cards.length, 1);
   sync.removeVocabWord('estribo');
   assert.equal(sync.getConceptRecord('vocab:estribo').isCard, false);
+});
+
+test('Review deck renders cloze drill blank before reveal and filled answer after reveal', () => {
+  const card = {
+    id: 'concept:vocab:estribo',
+    type: 'drill',
+    bookTitle: 'Vocabulário',
+    section: 'Vocabulário',
+    conceptTitle: 'Estribo',
+    drillCount: 3,
+    drill: {
+      format: 'cloze',
+      prompt: 'O cavaleiro firmou o pé no ___ antes de galopar.',
+      options: ['estribo', 'bússola', 'sextante', 'leme'],
+      answer: 0,
+      explain: 'Estribo é o suporte lateral da sela onde o cavaleiro apoia o pé.',
+    },
+  };
+  const hidden = renderReviewDeck({ cards: [card], dueCards: [card], revealed: false, icon: () => '' });
+  assert.ok(hidden.includes('cloze-blank'));
+  assert.ok(!hidden.includes('cloze-filled'));
+  const shown = renderReviewDeck({ cards: [card], dueCards: [card], revealed: true, picked: 0, icon: () => '' });
+  assert.ok(shown.includes('cloze-filled'));
+  assert.ok(shown.includes('suporte lateral'));
 });

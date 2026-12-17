@@ -12,6 +12,11 @@ const FORMAT_LABELS = {
   'person-portrait': 'Pessoa · Retrato',
   'person-deed': 'Pessoa · Feitos',
   'person-who': 'Pessoa · Biografia',
+  cloze: 'Lacuna',
+  timeline: 'Data histórica',
+  object: 'Objeto',
+  book: 'Obra',
+  place: 'Local histórico',
   scenario: 'Aplicação',
   passage: 'Trecho literal',
   qa: 'Cartão',
@@ -263,8 +268,21 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
         ${revealed && d.explain ? `<p class="rc-explain ${answeredRight === false ? 'is-miss' : ''}">${e(d.explain)}</p>` : ''}
       `;
       showRating = revealed;
+    } else if (d.format === 'cloze') {
+      if (revealed && picked !== null) answeredRight = Number(picked) === Number(d.answer);
+      const fillText = Array.isArray(d.options) && d.options[d.answer] ? d.options[d.answer] : (d.answerText || '...');
+      const promptHtml = e(d.prompt || '').replace(/_{2,}|\{\{[^}]*\}\}/g, revealed
+        ? `<span class="cloze-filled">${e(fillText)}</span>`
+        : `<span class="cloze-blank" aria-label="lacuna">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>`);
+      cardBody = `
+        <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>
+        <p class="rc-front rc-cloze">${promptHtml}</p>
+        ${Array.isArray(d.options) && d.options.length ? renderOptionsGrid(d.options, d.answer, seedStr, picked, revealed) : ''}
+        ${revealed && d.explain ? `<p class="rc-explain ${answeredRight === false ? 'is-miss' : ''}">${e(d.explain)}</p>` : ''}
+      `;
+      showRating = revealed;
     } else {
-      // scenario
+      // scenario, person-deed, person-who, timeline, object, book, place
       if (revealed && picked !== null) answeredRight = Number(picked) === Number(d.answer);
       cardBody = `
         <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>

@@ -405,17 +405,50 @@ function assembleReviewCards() {
     });
   };
 
-  // 1. User-saved concept cards (LingQ learning concepts across all books, including chapter-filtered mode)
+  const pushInlineDrills = (id, title, drills, fallbackBookTitle = 'Conceitos', bookId = '', section = 'Conceito', chapterCode = '', blockIndex = null) => {
+    if (!id || addedConcepts.has(id) || !(drills || []).length) return;
+    const cardId = `concept:${id}`;
+    const drill = pickConceptDrill({ drills }, fsrsMap[cardId]);
+    if (!drill) return;
+    addedConcepts.add(id);
+    conceptCards.push({
+      id: cardId,
+      type: 'drill',
+      conceptId: id,
+      bookId,
+      bookTitle: fallbackBookTitle,
+      chapterCode,
+      chapterNumber: 0,
+      section,
+      conceptTitle: title,
+      blockIndex,
+      drill,
+      drillCount: drills.length,
+    });
+  };
+
+  // 1. Explicitly user-saved concepts and vocabulary words (only items with isCard === true)
   for (const rec of gistSync.listConceptRecords()) {
     if (!rec.isCard) continue;
     if (reviewState.filterBookId && !(rec.books || []).includes(reviewState.filterBookId)) continue;
+    const bookId = (rec.books || [])[0] || '';
+    const bookTitle = books.find(b => b.id === bookId)?.title || (rec.kind === 'vocab' ? 'Vocabulário' : 'Conceitos');
     if (rec.kind === 'vocab') {
+      const linkedId = rec.conceptId || rec.id;
+      if (conceptMap.has(linkedId) && (conceptMap.get(linkedId).drills || []).length) {
+        pushConcept(linkedId, bookTitle, bookId);
+        continue;
+      }
+      if (rec.drills?.length) {
+        pushInlineDrills(rec.id, rec.word || rec.id, rec.drills, bookTitle, bookId, 'Vocabulário', rec.chapterCode || '');
+        continue;
+      }
       const list = rec.cards?.length ? rec.cards : [{ type: 'qa', front: rec.word, back: rec.definition || rec.word }];
       list.forEach((c, i) => conceptCards.push({
         ...c,
         type: c.type || 'qa',
         id: `${rec.id}:${i}`,
-        bookId: (rec.books || [])[0] || '',
+        bookId,
         bookTitle: 'Vocabulário',
         chapterCode: rec.chapterCode || '',
         chapterNumber: 0,
@@ -424,40 +457,27 @@ function assembleReviewCards() {
       }));
       continue;
     }
-    pushConcept(rec.id, 'Conceitos', (rec.books || [])[0] || '');
-  }
-
-  // 2. Chapter starter concepts (unless already marked known) + literal book passages
-  for (const book of books) {
-    for (const ch of (book.chapters || [])) {
-      if (reviewState.filterBookId && book.id !== reviewState.filterBookId) continue;
-      if (reviewState.filterChapterCode && ch.code !== reviewState.filterChapterCode) continue;
-      const data = cardsCache.get(`${book.id}:${ch.code}`);
-      for (const cid of (data?.starterConcepts || [])) {
-        if (gistSync.getConceptState(cid) === 'known') continue;
-        pushConcept(cid, book.title, book.id);
-      }
-      for (const c of (data?.cards || [])) {
-        passageCards.push({
-          ...c,
-          bookId: book.id,
-          bookTitle: book.title,
-          chapterCode: ch.code,
-          chapterNumber: ch.number,
-        });
-      }
+    if (conceptMap.has(rec.id) && (conceptMap.get(rec.id).drills || []).length) {
+      pushConcept(rec.id, bookTitle, bookId);
+    } else if (rec.drills?.length) {
+      pushInlineDrills(rec.id, rec.title || rec.id, rec.drills, bookTitle, bookId);
     }
   }
 
-  // 3. User highlight cards created inside the Reader
+  // 2. Explicitly user-saved highlight cards created inside the Reader
   for (const h of gistSync.listHighlights()) {
     if (!h.isCard) continue;
     if (reviewState.filterBookId && h.bookId !== reviewState.filterBookId) continue;
     if (reviewState.filterChapterCode && h.chapterCode !== reviewState.filterChapterCode) continue;
+    const bookTitle = h.bookTitle || books.find(b => b.id === h.bookId)?.title || '';
+    if (h.conceptId && conceptMap.has(h.conceptId) && (conceptMap.get(h.conceptId).drills || []).length) {
+      pushConcept(h.conceptId, bookTitle, h.bookId);
+      continue;
+    }
     const base = {
       id: h.id,
       bookId: h.bookId,
-      bookTitle: h.bookTitle || books.find(b => b.id === h.bookId)?.title || '',
+      bookTitle,
       chapterCode: h.chapterCode,
       chapterNumber: h.chapterNumber || 0,
       section: h.section || '',
@@ -1891,12 +1911,10 @@ function networkState({ sync = true } = {}) {
 }
 
 async function syncFromCatalog({ quiet = false, fresh = false } = {}) {
+  const refreshOnFresh = () => { if (!fresh) void syncFromCatalog({ quiet: true, fresh: true }).catch(() => {}); };
   const [conceptsData, catalog] = await Promise.all([
-    fetchConceptsCatalog().catch(() => null),
-    fetchLibraryCatalog({
-      forceNetwork: fresh,
-      onFresh: () => { if (!fresh) void syncFromCatalog({ quiet: true, fresh: true }).catch(() => {}); },
-    }),
+    fetchConceptsCatalog({ forceNetwork: fresh, onFresh: refreshOnFresh }).catch(() => null),
+    fetchLibraryCatalog({ forceNetwork: fresh, onFresh: refreshOnFresh }),
   ]);
   if (conceptsData?.concepts) {
     conceptMap = new Map(conceptsData.concepts.map(c => [c.id, c]));
