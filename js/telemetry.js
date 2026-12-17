@@ -1,7 +1,8 @@
 // Smart Reading & Listening Telemetry (active reading time, listening time, PPM speed, streak)
 
-const IDLE_TIMEOUT_MS = 90_000;
+const IDLE_TIMEOUT_MS = 45_000;
 const TICK_MS = 10_000;
+const REMOTE_PUSH_INTERVAL_MS = 180_000;
 
 export function todayKey(date = new Date()) {
   const y = date.getFullYear();
@@ -56,16 +57,20 @@ export function last7DaysActivity(dailyMap = {}, now = new Date()) {
 }
 
 export class ReadingTelemetry {
-  constructor({ gistSync, isReading, isListening, getReaderWords }) {
+  constructor({ gistSync, isReading, isListening, isModalOpen, getReaderWords, externalListening = false }) {
     this.gistSync = gistSync;
     this.isReading = isReading;
     this.isListening = isListening;
+    this.isModalOpen = isModalOpen;
     this.getReaderWords = getReaderWords;
+    this.externalListening = externalListening;
 
     this.lastActivityAt = Date.now();
     this.lastTickAt = Date.now();
+    this.lastRemoteSyncAt = Date.now();
     this.readSessionSec = 0;
     this.readSessionWordsStart = null;
+    this.lastObservedWords = null;
     this.timer = null;
 
     const touch = () => { this.lastActivityAt = Date.now(); };
@@ -74,8 +79,15 @@ export class ReadingTelemetry {
         document.addEventListener(ev, touch, { passive: true, capture: true })
       );
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) this.flush();
+        if (document.hidden) this.flush({ pushRemote: true });
         else { this.lastActivityAt = Date.now(); this.lastTickAt = Date.now(); }
+      });
+    }
+    if (typeof window !== 'undefined') {
+      window.addEventListener('blur', () => this.flush({ pushRemote: false }));
+      window.addEventListener('focus', () => {
+        this.lastActivityAt = Date.now();
+        this.lastTickAt = Date.now();
       });
     }
   }
@@ -90,7 +102,9 @@ export class ReadingTelemetry {
     this.lastActivityAt = Date.now();
     this.lastTickAt = Date.now();
     this.readSessionSec = 0;
-    this.readSessionWordsStart = this.getReaderWords?.() ?? null;
+    const words = this.getReaderWords?.() ?? null;
+    this.readSessionWordsStart = words;
+    this.lastObservedWords = words;
   }
 
   onReaderClose() {
@@ -98,6 +112,18 @@ export class ReadingTelemetry {
     this.flushSpeedSample();
     this.readSessionSec = 0;
     this.readSessionWordsStart = null;
+    this.lastObservedWords = null;
+    if (this.gistSync?.dirty) this.gistSync.scheduleSync(1500);
+  }
+
+  // Real wall-clock listening seconds fed directly from player.js (works even with screen locked)
+  addListenSeconds(sec) {
+    const clean = Math.max(0, Math.round(Number(sec) || 0));
+    if (clean <= 0) return;
+    const now = Date.now();
+    const shouldPush = now - this.lastRemoteSyncAt >= REMOTE_PUSH_INTERVAL_MS;
+    if (shouldPush) this.lastRemoteSyncAt = now;
+    this.gistSync.addStudyTime({ listenSec: clean }, new Date(), { deferPush: !shouldPush });
   }
 
   flushSpeedSample() {
@@ -105,14 +131,21 @@ export class ReadingTelemetry {
     const endWords = this.getReaderWords?.();
     if (endWords == null) return;
     const deltaWords = endWords - this.readSessionWordsStart;
+    if (deltaWords < 0) {
+      // User scrolled backwards: reset baseline instead of letting time pile up
+      this.readSessionSec = 0;
+      this.readSessionWordsStart = endWords;
+      this.lastObservedWords = endWords;
+      return;
+    }
     if (deltaWords < 40) return;
     const wpm = Math.round(deltaWords / (this.readSessionSec / 60));
-    // Clamp realistic human reading speed so fast scrolling never corrupts PPM
     if (wpm >= 80 && wpm <= 650) {
       this.gistSync.recordReadingSpeed(wpm, deltaWords);
     }
     this.readSessionSec = 0;
     this.readSessionWordsStart = endWords;
+    this.lastObservedWords = endWords;
   }
 
   tick() {
@@ -122,20 +155,48 @@ export class ReadingTelemetry {
     if (elapsedSec <= 0) return;
 
     const listening = Boolean(this.isListening?.());
-    const readingActive = Boolean(this.isReading?.()) && !document.hidden && (now - this.lastActivityAt <= IDLE_TIMEOUT_MS);
+    const hasFocus = typeof document === 'undefined' || typeof document.hasFocus !== 'function' ? true : document.hasFocus();
+    const modalOpen = Boolean(this.isModalOpen?.());
+    const readingActive = Boolean(this.isReading?.())
+      && !modalOpen
+      && (typeof document === 'undefined' || !document.hidden)
+      && hasFocus
+      && (now - this.lastActivityAt <= IDLE_TIMEOUT_MS);
+
+    const shouldPush = now - this.lastRemoteSyncAt >= REMOTE_PUSH_INTERVAL_MS;
 
     if (readingActive) {
+      const currentWords = this.getReaderWords?.();
+      if (currentWords != null) {
+        if (this.readSessionWordsStart == null) {
+          this.readSessionWordsStart = currentWords;
+          this.lastObservedWords = currentWords;
+        } else if (this.lastObservedWords != null && Math.abs(currentWords - this.lastObservedWords) > 250) {
+          // Large non-continuous jump (scrubbing/skimming): reset baseline so PPM stays accurate
+          this.readSessionSec = 0;
+          this.readSessionWordsStart = currentWords;
+        }
+        this.lastObservedWords = currentWords;
+      }
+
       this.readSessionSec += elapsedSec;
-      this.gistSync.addStudyTime({ readSec: elapsedSec });
+      this.gistSync.addStudyTime({ readSec: elapsedSec }, new Date(), { deferPush: !shouldPush });
+      if (shouldPush) this.lastRemoteSyncAt = now;
       if (this.readSessionSec >= 60) this.flushSpeedSample();
     }
-    if (listening) {
-      this.gistSync.addStudyTime({ listenSec: elapsedSec });
+
+    if (listening && !this.externalListening) {
+      this.gistSync.addStudyTime({ listenSec: elapsedSec }, new Date(), { deferPush: !shouldPush });
+      if (shouldPush) this.lastRemoteSyncAt = now;
     }
   }
 
-  flush() {
+  flush({ pushRemote = false } = {}) {
     this.tick();
     this.flushSpeedSample();
+    if (pushRemote && this.gistSync?.dirty) {
+      this.lastRemoteSyncAt = Date.now();
+      this.gistSync.scheduleSync(400);
+    }
   }
 }

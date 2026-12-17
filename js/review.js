@@ -258,7 +258,7 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
       cardBody = `
         <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>
         <p class="rc-prompt">${e(d.prompt)}</p>
-        <div class="drill-media ${cls}"><img src="${e(imgSrc)}" alt="Imagem do cartão"></div>
+        <div class="drill-media ${cls}"><img src="${e(imgSrc)}" alt="Imagem do cartão" data-act="zoom-img" data-src="${e(imgSrc)}" data-title="${e(card.title || fmtLabel)}"></div>
         ${renderOptionsGrid(d.options || [], d.answer, seedStr, picked, revealed)}
         ${revealed && d.explain ? `<p class="rc-explain ${answeredRight === false ? 'is-miss' : ''}">${e(d.explain)}</p>` : ''}
       `;

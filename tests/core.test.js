@@ -154,12 +154,66 @@ test('Reader: renderRichText composes spans, footnotes, annotations, and highlig
   });
   assert.doesNotMatch(html, /<script>/);
   assert.match(html, /&lt;script&gt;/);
-  assert.match(html, /<mark class="reader-hl is-card has-new-ai" data-hl-id="hl:1"><em>flâneur<\/em><\/mark>/);
+  assert.match(html, /<mark class="reader-hl is-card is-first is-last has-new-ai" data-hl-id="hl:1"><em>flâneur<\/em><\/mark>/);
   assert.match(html, /<button type="button" class="reader-fn" data-fn-id="ast1b" aria-label="Nota 1">1<\/button>/);
   assert.match(html, /<span class="reader-term is-learning" data-term-id="a1">elísio<\/span>/);
 
   const simple = renderBlockWithHighlights('A "frase" aqui', [{ id: 'h2', quote: '"frase"', isCard: false }]);
-  assert.match(simple, /<mark class="reader-hl" data-hl-id="h2">&quot;frase&quot;<\/mark>/);
+  assert.match(simple, /<mark class="reader-hl is-first is-last" data-hl-id="h2">&quot;frase&quot;<\/mark>/);
+
+  // Offset-anchored duplicate words & nested highlights render cleanly without dropping
+  const dup = 'Paz aqui e paz acolá no texto.';
+  const dupHtml = renderBlockWithHighlights(dup, [
+    { id: 'h-second', quote: 'paz', startOffset: 11, endOffset: 14, isCard: false },
+    { id: 'h-outer', quote: 'paz acolá', startOffset: 11, endOffset: 20, isCard: false },
+  ]);
+  assert.ok(dupHtml.startsWith('Paz aqui e '), 'First duplicate word must stay untouched when offset targets 2nd');
+  assert.match(dupHtml, /data-hl-id="h-second">paz<\/mark>/);
+  assert.match(dupHtml, /data-hl-id="h-outer"> acolá<\/mark>/);
+});
+
+test('GistSync v6: per-device daily G-Counter sums PC + S20 FE, explicit beats implicit, bookmarks sync, revision-safe dirty', () => {
+  store.clear();
+  const sync = new GistSync();
+  const d = new Date('2026-12-17T22:30:00');
+  sync.addStudyTime({ readSec: 600, listenSec: 300 }, d);
+  sync._mergeRemote({
+    stats: {
+      daily: {
+        '2026-12-17': {
+          readSec: 900,
+          listenSec: 400,
+          byDevice: { dev_other_s20fe: { readSec: 900, listenSec: 400, wordsRead: 0, cardsReviewed: 0 } },
+        },
+      },
+      updatedAt: '2026-12-17T23:00:00Z',
+    },
+    concepts: {
+      'monte-libano': { id: 'monte-libano', status: 'known', isCard: false, source: 'implicit', updatedAt: '2099-01-01T00:00:00Z' },
+    },
+    bookmarks: {
+      'bm:1': { id: 'bm:1', bookId: 'cisne-negro', title: 'Cap 1', note: 'Nota', createdAt: 1000, updatedAt: '2026-12-17T22:00:00Z', deleted: false },
+    },
+  });
+  assert.equal(sync.getStats().daily['2026-12-17'].readSec, 1500);
+  assert.equal(sync.getStats().daily['2026-12-17'].listenSec, 700);
+  assert.equal(sync.listBookmarks('cisne-negro').length, 1);
+
+  // Explicit concept card beats newer implicit scroll-past
+  sync.saveConceptState('monte-libano', { status: 'learning', isCard: true, source: 'explicit', bookId: 'cisne-negro' });
+  sync._mergeRemote({
+    concepts: {
+      'monte-libano': { id: 'monte-libano', status: 'known', isCard: false, source: 'implicit', updatedAt: '2099-12-31T00:00:00Z' },
+    },
+  });
+  assert.equal(sync.getConceptState('monte-libano'), 'learning');
+  assert.equal(sync.getConceptRecord('monte-libano').isCard, true);
+
+  // Mid-flight mutation stays dirty after older revision finishes pushing
+  const revBefore = sync.localRevision;
+  sync.saveBookmark({ id: 'bm:2', bookId: 'cisne-negro', title: 'Cap 1', note: 'Nova', createdAt: 2000 });
+  sync._clearDirty(revBefore);
+  assert.equal(sync.dirty, true);
 });
 
 test('GistSync: LingQ concept states (new -> learning | passive known) and cross-book merge', () => {

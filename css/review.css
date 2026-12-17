@@ -267,22 +267,26 @@
   border-left: 3px solid #D96B52;
 }
 
-/* Real physical map container with Web Mercator interactive pins */
+/* Real physical map container with exact uncropped Web Mercator interactive pins */
 .drill-map {
   position: relative;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   border-radius: 14px;
-  overflow: hidden;
+  overflow: visible;
   background: #14222B;
   user-select: none;
   -webkit-user-select: none;
 }
 .drill-map img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
-  max-height: 280px;
-  object-fit: cover;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 14px;
 }
 html[data-theme="dark"] .drill-map img {
   filter: brightness(0.84) contrast(1.06) saturate(0.92);
@@ -399,13 +403,16 @@ html[data-theme="dark"] .drill-map img {
   border-radius: 14px;
   overflow: hidden;
   background: var(--surface-subtle);
+  display: flex;
+  justify-content: center;
 }
 .drill-media img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
-  max-height: 210px;
-  object-fit: cover;
+  max-height: 240px;
+  object-fit: contain;
 }
 .drill-media.is-portrait {
   display: flex;
@@ -416,16 +423,23 @@ html[data-theme="dark"] .drill-map img {
 .drill-media.is-portrait img {
   width: auto;
   max-width: 100%;
-  max-height: 205px;
+  max-height: 225px;
   border-radius: 10px;
   object-fit: contain;
 }
 .drill-media.is-chart {
   background: #111513;
+  cursor: zoom-in;
 }
 .drill-media.is-chart img {
+  width: 100%;
   object-fit: contain;
-  max-height: 230px;
+  max-height: 260px;
+}
+@media (min-width: 900px) {
+  .drill-media img { max-height: 300px; }
+  .drill-media.is-portrait img { max-height: 270px; }
+  .drill-media.is-chart img { max-height: 330px; }
 }
 
 /* Crisp option buttons */

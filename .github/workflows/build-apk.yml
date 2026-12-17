@@ -86,15 +86,29 @@ jobs:
           cat > "$MAIN_JAVA" << 'EOF'
           package io.github.antonioitalo.leitura;
 
+          import android.graphics.Color;
           import android.os.Bundle;
+          import android.view.Window;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
+          import androidx.activity.OnBackPressedCallback;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
           import com.getcapacitor.BridgeActivity;
 
           public class MainActivity extends BridgeActivity {
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
+                  Window window = getWindow();
+                  WindowCompat.setDecorFitsSystemWindows(window, true);
+                  window.setStatusBarColor(Color.parseColor("#090B0A"));
+                  window.setNavigationBarColor(Color.parseColor("#090B0A"));
+                  WindowInsetsControllerCompat insets = WindowCompat.getInsetsController(window, window.getDecorView());
+                  if (insets != null) {
+                      insets.setAppearanceLightStatusBars(false);
+                      insets.setAppearanceLightNavigationBars(false);
+                  }
                   WebView webView = getBridge().getWebView();
                   if (webView != null) {
                       WebSettings ws = webView.getSettings();
@@ -102,16 +116,18 @@ jobs:
                       ws.setDomStorageEnabled(true);
                       ws.setDatabaseEnabled(true);
                   }
-              }
-
-              @Override
-              public void onBackPressed() {
-                  WebView webView = getBridge().getWebView();
-                  if (webView != null && webView.canGoBack()) {
-                      webView.goBack();
-                  } else {
-                      super.onBackPressed();
-                  }
+                  getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                      @Override
+                      public void handleOnBackPressed() {
+                          WebView wv = getBridge().getWebView();
+                          if (wv != null && wv.canGoBack()) {
+                              wv.goBack();
+                          } else {
+                              setEnabled(false);
+                              getOnBackPressedDispatcher().onBackPressed();
+                          }
+                      }
+                  });
               }
           }
           EOF

@@ -49,15 +49,23 @@
     <div class="mini-controls">
       <button class="icon-button" data-act="back" aria-label="Voltar 15 segundos"><span data-icon="back"></span></button>
       <button class="play-button" data-act="toggle" aria-label="Reproduzir" id="mini-play"><span data-icon="play"></span></button>
+      <button class="icon-button mini-fwd-btn" data-act="forward" aria-label="Avançar 30 segundos"><span data-icon="forward"></span></button>
     </div>
     <div class="mini-progress" aria-hidden="true"><span id="mini-progress-bar"></span></div>
   </section>
 
   <nav class="bottom-tabs" aria-label="Navegação">
+    <button type="button" class="sidebar-brand" data-view="library" aria-label="Leitura">leitura.</button>
     <button class="active" data-view="library"><span class="tab-pill" data-icon="library"></span><span>Biblioteca</span></button>
     <button data-view="review"><span class="tab-pill" data-icon="review"></span><span>Revisão</span></button>
     <button data-view="downloads"><span class="tab-pill" data-icon="download"></span><span>Downloads</span></button>
     <button data-view="profile"><span class="tab-pill" data-icon="user"></span><span>Perfil</span></button>
+    <div class="sidebar-footer">
+      <button type="button" class="sidebar-sync-btn" id="sidebar-sync-btn" data-act="sidebar-sync">
+        <span class="sidebar-sync-dot"></span>
+        <span id="sidebar-sync-label">Local</span>
+      </button>
+    </div>
   </nav>
 
   <section id="reader" class="reader-view" hidden aria-label="Leitor de texto"></section>

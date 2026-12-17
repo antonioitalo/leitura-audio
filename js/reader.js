@@ -1,5 +1,6 @@
 import { escapeHTML as e } from './utils.js';
 import { fetchChapterText, fetchChapterAnnotations, chapterShortLabel } from './notebooklm-catalog.js';
+import { computePosition, flip, shift, offset } from './vendor/floating-ui-dom.mjs';
 
 const THEME_BAR = {
   paper: '#F7F6F2',
@@ -9,17 +10,76 @@ const THEME_BAR = {
 
 const FONT_SIZES = [17, 18.5, 20, 22];
 
-function findRanges(text, items, getPhrase) {
+function normalizeSpaces(str) {
+  return String(str || '').replace(/[\u00A0\s]+/g, ' ');
+}
+
+function findNormalizedMatch(text, query) {
+  if (!query) return null;
+  let start = text.indexOf(query);
+  if (start >= 0) return { start, end: start + query.length };
   const lower = text.toLowerCase();
+  const qLower = query.toLowerCase();
+  start = lower.indexOf(qLower);
+  if (start >= 0) return { start, end: start + query.length };
+
+  // Normalized whitespace fallback (handles NBSP or double spaces in source text)
+  const normChars = [];
+  const origIdx = [];
+  let prevSpace = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    const isSp = /[\u00A0\s]/.test(ch);
+    if (isSp) {
+      if (!prevSpace) {
+        normChars.push(' ');
+        origIdx.push(i);
+      }
+      prevSpace = true;
+    } else {
+      normChars.push(ch.toLowerCase());
+      origIdx.push(i);
+      prevSpace = false;
+    }
+  }
+  const normStr = normChars.join('');
+  const normQ = normalizeSpaces(qLower).trim();
+  const hit = normStr.indexOf(normQ);
+  if (hit < 0) return null;
+  const origStart = origIdx[hit];
+  const lastNormPos = Math.min(origIdx.length - 1, hit + normQ.length - 1);
+  const origEnd = Math.min(text.length, origIdx[lastNormPos] + 1);
+  return origEnd > origStart ? { start: origStart, end: origEnd } : null;
+}
+
+function findRanges(text, items, getPhrase, { allowOverlap = false } = {}) {
   const out = [];
   for (const item of items) {
     const q = String(getPhrase(item) || '').trim();
     if (!q) continue;
-    let start = text.indexOf(q);
-    if (start < 0) start = lower.indexOf(q.toLowerCase());
-    if (start >= 0) out.push({ start, end: start + q.length, item });
+
+    // 1. Prefer exact stored character offsets when present and matching
+    if (Number.isInteger(item?.startOffset) && Number.isInteger(item?.endOffset)) {
+      const s = Math.max(0, Math.min(text.length, item.startOffset));
+      const en = Math.max(s, Math.min(text.length, item.endOffset));
+      if (en > s) {
+        const slice = normalizeSpaces(text.slice(s, en)).trim().toLowerCase();
+        const qNorm = normalizeSpaces(q).trim().toLowerCase();
+        if (slice === qNorm || slice.includes(qNorm) || qNorm.includes(slice)) {
+          out.push({ start: s, end: en, item });
+          continue;
+        }
+      }
+    }
+
+    // 2. Fallback to exact/case-insensitive/whitespace-normalized substring search
+    const match = findNormalizedMatch(text, q);
+    if (match) out.push({ start: match.start, end: match.end, item });
   }
+
   out.sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+  if (allowOverlap) return out;
+
   const nonOverlapping = [];
   let cursor = 0;
   for (const r of out) {
@@ -30,13 +90,68 @@ function findRanges(text, items, getPhrase) {
   return nonOverlapping;
 }
 
+function computeBlockSelection(range, blockEl, blockText) {
+  if (!range || !blockEl || !blockText) return null;
+  // Walk all text nodes inside blockEl, skipping interactive .reader-fn superscript buttons
+  const walker = document.createTreeWalker(
+    blockEl,
+    NodeFilter.SHOW_TEXT,
+    {
+      acceptNode(node) {
+        if (node.parentElement?.closest('.reader-fn')) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    }
+  );
+
+  let offsetCursor = 0;
+  let startOffset = null;
+  let endOffset = null;
+
+  let node;
+  while ((node = walker.nextNode())) {
+    const len = node.nodeValue?.length || 0;
+    if (startOffset === null) {
+      if (node === range.startContainer) {
+        startOffset = offsetCursor + Math.max(0, Math.min(len, range.startOffset));
+      } else if (range.intersectsNode(node)) {
+        // Selection started before this node (e.g., whitespace or element boundary)
+        startOffset = offsetCursor;
+      }
+    }
+    if (node === range.endContainer) {
+      endOffset = offsetCursor + Math.max(0, Math.min(len, range.endOffset));
+      break;
+    }
+    offsetCursor += len;
+  }
+
+  if (startOffset === null) return null;
+  if (endOffset === null) {
+    // Selection extended past this paragraph into the next block: clamp cleanly to paragraph end
+    endOffset = offsetCursor;
+  }
+
+  startOffset = Math.max(0, Math.min(blockText.length, startOffset));
+  endOffset = Math.max(startOffset, Math.min(blockText.length, endOffset));
+
+  // Trim leading/trailing whitespace on offsets so exact quote matches cleanly
+  while (startOffset < endOffset && /\s/.test(blockText[startOffset])) startOffset++;
+  while (endOffset > startOffset && /\s/.test(blockText[endOffset - 1])) endOffset--;
+
+  if (endOffset - startOffset > 600) endOffset = startOffset + 600;
+  const quote = blockText.slice(startOffset, endOffset).trim();
+  if (quote.length < 2 || !/[A-Za-zÀ-ÿ0-9]{2}/.test(quote)) return null;
+  return { startOffset, endOffset, quote };
+}
+
 export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = [], annotations = [], getConceptState = null } = {}) {
   const text = String(rawText || '');
   if (!text) return '';
 
-  const hlRanges = findRanges(text, highlights, h => h.quote);
-  const rawAnnRanges = findRanges(text, annotations, a => a.anchor);
-  // Skip annotation ranges overlapping user highlights so user marks stay visually dominant
+  // Support overlapping & nested highlights instead of silently dropping them
+  const hlRanges = findRanges(text, highlights, h => h.quote, { allowOverlap: true });
+  const rawAnnRanges = findRanges(text, annotations, a => a.anchor, { allowOverlap: false });
   const annRanges = rawAnnRanges.filter(ar => !hlRanges.some(hr => ar.start < hr.end && ar.end > hr.start));
 
   const validSpans = (spans || []).filter(s => Number.isFinite(s.start) && Number.isFinite(s.end) && s.end > s.start);
@@ -57,8 +172,8 @@ export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = 
   for (const off of fnByOffset.keys()) pts.add(off);
 
   const sorted = [...pts].sort((a, b) => a - b);
-  const emitFn = offset => {
-    const list = fnByOffset.get(offset);
+  const emitFn = off => {
+    const list = fnByOffset.get(off);
     if (!list) return '';
     return list.map(f => `<button type="button" class="reader-fn" data-fn-id="${e(f.id)}" aria-label="Nota ${e(f.marker)}">${e(f.marker)}</button>`).join('');
   };
@@ -78,13 +193,23 @@ export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = 
       else if (sp.mark === 'italic') chunk = `<em>${chunk}</em>`;
     }
 
-    const hl = hlRanges.find(r => r.start <= a && r.end >= b);
-    if (hl) {
+    const coveringHls = hlRanges.filter(r => r.start <= a && r.end >= b);
+    if (coveringHls.length) {
+      // Prefer card highlight, then shortest/most specific nested highlight, then newest
+      coveringHls.sort((x, y) =>
+        (Number(Boolean(y.item.isCard)) - Number(Boolean(x.item.isCard)))
+        || ((x.end - x.start) - (y.end - y.start))
+        || ((Date.parse(y.item.createdAt || '') || 0) - (Date.parse(x.item.createdAt || '') || 0))
+      );
+      const hl = coveringHls[0];
       const h = hl.item;
+      const isFirstSlice = hl.start === a;
       const isLastSlice = hl.end === b;
       const cls = [
         'reader-hl',
         h.isCard ? 'is-card' : '',
+        isFirstSlice ? 'is-first' : 'is-mid-left',
+        isLastSlice ? 'is-last' : 'is-mid-right',
         isLastSlice && h.ai && !h.aiSeen ? 'has-new-ai' : '',
       ].filter(Boolean).join(' ');
       chunk = `<mark class="${cls}" data-hl-id="${e(h.id)}">${chunk}</mark>`;
@@ -131,6 +256,10 @@ export class BookReader {
     this.maxReadBlock = 0;
     this.saveTimer = null;
     this.selTimer = null;
+    this.tapTimer = null;
+    this.lastTapAt = 0;
+    this.lastTapPos = { x: 0, y: 0 };
+    this.pointerInHlBar = false;
     this.scrollEl = null;
     this.isOpen = false;
     this.loaded = false;
@@ -138,9 +267,9 @@ export class BookReader {
     this.pendingSelection = null;
 
     this._onSelectionChange = () => {
-      if (!this.isOpen || !this.loaded) return;
+      if (!this.isOpen || !this.loaded || this.pointerInHlBar) return;
       clearTimeout(this.selTimer);
-      this.selTimer = setTimeout(() => this._syncSelectionBar(), 120);
+      this.selTimer = setTimeout(() => this._syncSelectionBar(), 90);
     };
     document.addEventListener('selectionchange', this._onSelectionChange);
   }
@@ -155,12 +284,17 @@ export class BookReader {
     };
   }
 
+  _isDesktopPointer() {
+    return typeof window !== 'undefined' && window.matchMedia?.('(min-width: 900px) and (pointer: fine)')?.matches;
+  }
+
   applyAppearance() {
     const p = this.prefs;
     this.root.dataset.readerTheme = p.theme;
     this.root.dataset.guides = p.guides ? 'on' : 'off';
     this.root.style.setProperty('--reader-font-size', `${p.fontSize}px`);
     this.root.style.setProperty('--reader-line-height', String(p.lineHeight));
+    document.body.dataset.readerTheme = this.isOpen ? p.theme : '';
     if (this.isOpen) {
       window.FolioTheme?.setStatusBar(THEME_BAR[p.theme] || THEME_BAR.paper);
     }
@@ -205,7 +339,11 @@ export class BookReader {
     this.annotations = this._resolveChapterAnnotations(this.annCache.get(cacheKey) || []);
     this.maxReadBlock = 0;
     this.renderArticle();
-    this._restoreScroll();
+    await this._restoreScroll();
+    // Focus scrollable reader container on Desktop so ArrowDown/PageDown/Space work immediately
+    if (this._isDesktopPointer()) {
+      try { this.scrollEl?.focus({ preventScroll: true }); } catch {}
+    }
   }
 
   _resolveChapterAnnotations(rawChapterAnns) {
@@ -232,7 +370,6 @@ export class BookReader {
       });
     }
 
-    // Cross-book LingQ recognition: detect known/learning/global concepts in any chapter automatically (1st occurrence)
     const blocks = this.textData?.blocks || [];
     for (const con of conceptMap.values()) {
       if (seenConcepts.has(con.id)) continue;
@@ -278,18 +415,26 @@ export class BookReader {
 
   _flushPassedConcepts() {
     if (!this.book || !this.annotations?.length || this.maxReadBlock <= 0) return;
-    // LingQ rule: concepts the reader scrolled past without saving as cards are implicitly known
     const passed = this.annotations
       .filter(a => Number(a.blockIndex) < this.maxReadBlock)
       .map(a => a.conceptId || a.id);
     if (passed.length) this.gistSync.markConceptsPassed(passed, this.book.id);
   }
 
+  flushBeforeSwitch() {
+    if (!this.isOpen || !this.loaded) return;
+    this._persistNow();
+    this._flushPassedConcepts();
+  }
+
   close() {
     if (!this.isOpen) return;
+    clearTimeout(this.tapTimer);
+    clearTimeout(this.selTimer);
     if (this.loaded) {
-      this._flushPassedConcepts();
+      // Persist FIRST so maxReadBlock is updated before flushing passed concepts
       this._persistNow();
+      this._flushPassedConcepts();
     }
     this.isOpen = false;
     this.loaded = false;
@@ -301,12 +446,13 @@ export class BookReader {
     this.root.hidden = true;
     this.root.classList.remove('chrome-hidden');
     document.body.classList.remove('is-reading');
+    document.body.dataset.readerTheme = '';
     window.FolioTheme?.restoreAppBar();
   }
 
   getReadWordsSoFar() {
     if (!this.isOpen || !this.loaded || !this.textData?.blocks?.length) return 0;
-    const cur = this._currentBlockIndex();
+    const cur = this._bottomVisibleBlockIndex();
     let words = 0;
     for (let i = 0; i <= Math.min(cur, this.textData.blocks.length - 1); i++) {
       const b = this.textData.blocks[i];
@@ -325,8 +471,9 @@ export class BookReader {
   }
 
   refreshAudioIndicator(isPlaying) {
-    const btn = this.root.querySelector('[data-reader-act="audio"]');
-    if (btn) btn.classList.toggle('is-playing', Boolean(isPlaying));
+    for (const btn of this.root.querySelectorAll('[data-reader-act="audio"]')) {
+      btn.classList.toggle('is-playing', Boolean(isPlaying));
+    }
   }
 
   refreshDoneButton() {
@@ -334,6 +481,14 @@ export class BookReader {
     if (!btn || !this.book || !this.chapter) return;
     const done = this.gistSync.isChapterCompleted(this.book.id, this.chapter.code);
     btn.innerHTML = `${this.icon('check')} ${done ? 'Concluído' : 'Concluir'}`;
+  }
+
+  refreshAllBlocks() {
+    if (!this.isOpen || !this.loaded || !this.textData?.blocks) return;
+    for (let i = 0; i < this.textData.blocks.length; i++) {
+      const b = this.textData.blocks[i];
+      if (b && b.type !== 'synopsis') this.refreshBlock(i);
+    }
   }
 
   _highlightsByBlock() {
@@ -384,6 +539,8 @@ export class BookReader {
   }
 
   savePendingHighlight({ isCard = false } = {}) {
+    // Flush any debounced selection update synchronously before saving
+    if (!this.pendingSelection) this._syncSelectionBar();
     const sel = this.pendingSelection;
     if (!sel || !this.book || !this.chapter) return null;
     const saved = this.gistSync.saveHighlight({
@@ -394,6 +551,8 @@ export class BookReader {
       section: sel.section,
       blockIndex: sel.blockIndex,
       quote: sel.quote,
+      startOffset: sel.startOffset,
+      endOffset: sel.endOffset,
       isCard,
     });
     this.pendingSelection = null;
@@ -404,8 +563,52 @@ export class BookReader {
   }
 
   _hideSelectionBar() {
+    clearTimeout(this.selTimer);
+    clearTimeout(this.hlBarTimer);
+    this.pointerInHlBar = false;
     const bar = this.root.querySelector('#reader-hl-bar');
-    if (bar) bar.hidden = true;
+    if (bar) {
+      bar.hidden = true;
+      bar.classList.remove('is-floating', 'is-top-dock');
+      bar.style.left = '';
+      bar.style.top = '';
+    }
+  }
+
+  _positionSelectionBar(bar, range) {
+    const rect = range.getBoundingClientRect();
+    if (!rect || (!rect.width && !rect.height)) return;
+
+    if (this._isDesktopPointer()) {
+      // Float right above/below the selected text Range via open-source @floating-ui/dom
+      bar.classList.add('is-floating');
+      bar.classList.remove('is-top-dock');
+      const virtualEl = {
+        getBoundingClientRect: () => range.getBoundingClientRect(),
+        getClientRects: () => range.getClientRects(),
+      };
+      computePosition(virtualEl, bar, {
+        strategy: 'fixed',
+        placement: 'top',
+        middleware: [
+          offset(10),
+          flip({ fallbackPlacements: ['bottom'] }),
+          shift({ padding: 14 }),
+        ],
+      }).then(({ x, y }) => {
+        if (!bar.hidden) {
+          bar.style.left = `${Math.round(x)}px`;
+          bar.style.top = `${Math.round(y)}px`;
+        }
+      }).catch(() => {});
+    } else {
+      // Mobile S20 FE: dock at top when selecting in bottom 35% so it clears Android native handles
+      bar.classList.remove('is-floating');
+      bar.style.left = '';
+      bar.style.top = '';
+      const inLowerThird = rect.bottom > window.innerHeight * 0.65;
+      bar.classList.toggle('is-top-dock', inLowerThird);
+    }
   }
 
   _syncSelectionBar() {
@@ -416,54 +619,56 @@ export class BookReader {
     const sel = window.getSelection?.();
     if (!sel || sel.isCollapsed || sel.rangeCount === 0) {
       this.pendingSelection = null;
-      bar.hidden = true;
+      this._hideSelectionBar();
       return;
     }
 
-    const anchorEl = sel.anchorNode?.nodeType === 1 ? sel.anchorNode : sel.anchorNode?.parentElement;
-    if (!anchorEl || !article.contains(anchorEl)) {
+    const range = sel.getRangeAt(0);
+    const startEl = range.startContainer?.nodeType === 1 ? range.startContainer : range.startContainer?.parentElement;
+    if (!startEl || !article.contains(startEl)) {
       this.pendingSelection = null;
-      bar.hidden = true;
+      this._hideSelectionBar();
       return;
     }
 
-    const blockEl = anchorEl.closest('[data-block]');
+    // Locate the first valid [data-block] containing or intersecting the range (handles backwards & gap drags)
+    let blockEl = startEl.closest('[data-block]');
+    if (!blockEl || blockEl.tagName === 'DETAILS') {
+      const blocks = article.querySelectorAll('[data-block]');
+      for (const cand of blocks) {
+        if (cand.tagName !== 'DETAILS' && range.intersectsNode(cand)) {
+          blockEl = cand;
+          break;
+        }
+      }
+    }
     if (!blockEl || blockEl.tagName === 'DETAILS') {
       this.pendingSelection = null;
-      bar.hidden = true;
-      return;
-    }
-
-    const quote = sel.toString().replace(/\s+/g, ' ').trim();
-    // Allow single short words (>= 2 alphanumeric chars) like "doxa" or "Roum"
-    if (quote.length < 2 || !/[A-Za-zÀ-ÿ0-9]{2}/.test(quote)) {
-      this.pendingSelection = null;
-      bar.hidden = true;
+      this._hideSelectionBar();
       return;
     }
 
     const blockIndex = Number(blockEl.dataset.block) || 0;
     const blockText = this.textData?.blocks?.[blockIndex]?.text || '';
-    const clampedQuote = quote.length > 600 ? quote.slice(0, 600).trim() : quote;
-    const finalQuote = blockText.toLowerCase().includes(clampedQuote.toLowerCase())
-      ? clampedQuote
-      : clampedQuote.split('\n')[0].trim();
-
-    if (finalQuote.length < 2) {
+    const exact = computeBlockSelection(range, blockEl, blockText);
+    if (!exact) {
       this.pendingSelection = null;
-      bar.hidden = true;
+      this._hideSelectionBar();
       return;
     }
 
     this.pendingSelection = {
       blockIndex,
       section: this._sectionForBlock(blockIndex),
-      quote: finalQuote,
+      quote: exact.quote,
+      startOffset: exact.startOffset,
+      endOffset: exact.endOffset,
     };
-    const isSingleWord = finalQuote.split(/\s+/).length === 1;
+    const isSingleWord = exact.quote.split(/\s+/).length === 1;
     const defBtn = this.root.querySelector('[data-reader-act="hl-define"]');
     if (defBtn) defBtn.hidden = !isSingleWord;
     bar.hidden = false;
+    this._positionSelectionBar(bar, range);
   }
 
   _extractWordAtPoint(clientX, clientY) {
@@ -478,6 +683,7 @@ export class BookReader {
       }
     }
     if (!range || range.startContainer?.nodeType !== 3) return '';
+    if (range.startContainer.parentElement?.closest('.reader-fn')) return '';
     const text = range.startContainer.textContent || '';
     let start = range.startOffset;
     let end = range.startOffset;
@@ -506,7 +712,7 @@ export class BookReader {
         <button class="reader-aa-btn" data-reader-act="appearance" aria-label="Aparência">Aa</button>
         ${hasAudio ? `<button class="icon-button" data-reader-act="audio" aria-label="Ouvir capítulo">${this.icon('headphones')}</button>` : ''}
       </header>
-      <div class="reader-scroll" id="reader-scroll">
+      <div class="reader-scroll" id="reader-scroll" tabindex="-1">
         <article class="reader-article" id="reader-article">${articleInnerHtml}</article>
       </div>
       <div class="reader-hl-bar" id="reader-hl-bar" hidden>
@@ -520,7 +726,7 @@ export class BookReader {
           <span class="reader-pct" id="reader-pct">0%</span>
         </div>
         <div class="reader-bottom-right">
-          ${hasAudio ? `<button class="reader-pill-btn" data-reader-act="audio">${this.icon('headphones')} Ouvir</button>` : ''}
+          ${hasAudio ? `<button class="reader-pill-btn reader-bottom-audio" data-reader-act="audio">${this.icon('headphones')} Ouvir</button>` : ''}
           ${hasCards ? `<button class="reader-pill-btn" data-reader-act="review">${this.icon('review')} Revisar</button>` : ''}
         </div>
       </footer>
@@ -531,40 +737,86 @@ export class BookReader {
     this.scrollEl?.addEventListener('scroll', () => this._onScroll(), { passive: true });
 
     const hlBar = this.root.querySelector('#reader-hl-bar');
-    hlBar?.addEventListener('pointerdown', ev => ev.preventDefault());
+    const guardBarDown = ev => {
+      ev.preventDefault();
+      this.pointerInHlBar = true;
+      if (!this.pendingSelection) this._syncSelectionBar();
+      clearTimeout(this.hlBarTimer);
+      this.hlBarTimer = setTimeout(() => { this.pointerInHlBar = false; }, 350);
+    };
+    hlBar?.addEventListener('pointerdown', guardBarDown);
+    hlBar?.addEventListener('mousedown', guardBarDown);
+    hlBar?.addEventListener('touchstart', () => {
+      this.pointerInHlBar = true;
+      if (!this.pendingSelection) this._syncSelectionBar();
+      clearTimeout(this.hlBarTimer);
+      this.hlBarTimer = setTimeout(() => { this.pointerInHlBar = false; }, 450);
+    }, { passive: true });
 
     const article = this.root.querySelector('#reader-article');
     article?.addEventListener('pointerup', () => this._onSelectionChange());
-    article?.addEventListener('dblclick', ev => {
-      if (ev.target.closest('button, a, summary, mark.reader-hl, span.reader-term')) return;
-      const selWord = window.getSelection?.()?.toString().trim() || this._extractWordAtPoint(ev.clientX, ev.clientY);
-      if (selWord && selWord.split(/\s+/).length === 1 && selWord.length >= 2) {
-        this._hideSelectionBar();
-        this.onDefineWord?.(selWord);
-      }
-    });
+
     article?.addEventListener('click', ev => {
       const fnBtn = ev.target.closest('button.reader-fn');
       if (fnBtn?.dataset.fnId) {
         ev.stopPropagation();
+        clearTimeout(this.tapTimer);
         this.onFootnoteTap?.(fnBtn.dataset.fnId);
         return;
       }
       if (ev.target.closest('button, a, summary')) return;
-      const sel = window.getSelection?.()?.toString();
-      if (sel) return;
+
+      // Alt+click on desktop triggers instant dictionary lookup without interfering with normal selection
+      if (ev.altKey && this._isDesktopPointer()) {
+        const w = this._extractWordAtPoint(ev.clientX, ev.clientY);
+        if (w && w.length >= 2) {
+          this._hideSelectionBar();
+          this.onDefineWord?.(w);
+          return;
+        }
+      }
+
+      const selText = window.getSelection?.()?.toString().trim();
+      if (selText) return;
 
       const mark = ev.target.closest('mark.reader-hl');
       if (mark?.dataset.hlId) {
+        clearTimeout(this.tapTimer);
         this.onHighlightTap?.(mark.dataset.hlId);
         return;
       }
       const term = ev.target.closest('span.reader-term');
       if (term?.dataset.termId && this.prefs.guides) {
+        clearTimeout(this.tapTimer);
         this.onAnnotationTap?.(term.dataset.termId);
         return;
       }
-      this.root.classList.toggle('chrome-hidden');
+
+      // Desktop mouse: do NOT toggle chrome on plain-text click (keeps selection clearing & focus calm)
+      if (this._isDesktopPointer() && ev.pointerType !== 'touch') return;
+
+      // Mobile touch: single-tap vs double-tap discriminator (240ms) so double-tap opens dictionary without flashing chrome
+      const now = Date.now();
+      const dist = Math.hypot(ev.clientX - this.lastTapPos.x, ev.clientY - this.lastTapPos.y);
+      if (now - this.lastTapAt < 280 && dist < 36) {
+        clearTimeout(this.tapTimer);
+        this.lastTapAt = 0;
+        const word = this._extractWordAtPoint(ev.clientX, ev.clientY);
+        if (word && word.length >= 2) {
+          try { window.getSelection?.()?.removeAllRanges(); } catch {}
+          this._hideSelectionBar();
+          this.onDefineWord?.(word);
+        }
+        return;
+      }
+      this.lastTapAt = now;
+      this.lastTapPos = { x: ev.clientX, y: ev.clientY };
+      clearTimeout(this.tapTimer);
+      this.tapTimer = setTimeout(() => {
+        if (!window.getSelection?.()?.toString().trim()) {
+          this.root.classList.toggle('chrome-hidden');
+        }
+      }, 240);
     });
   }
 
@@ -610,7 +862,7 @@ export class BookReader {
       <div class="reader-rule"></div>
       ${blocksHtml}
       <div class="reader-end">
-        ${hasSummary ? `<button class="reader-end-primary" data-reader-act="visual-summary">${this.icon('layers')} Resumo visual (${ch.visualSummary.length})</button>` : ''}
+        ${hasSummary ? `<button class="reader-end-primary" data-reader-act="visual-summary">${this.icon('layers')} Mapas mentais (${ch.visualSummary.length})</button>` : ''}
         ${hasCards ? `<button class="${hasSummary ? 'reader-end-secondary' : 'reader-end-primary'}" style="width:100%" data-reader-act="review">${this.icon('review')} Revisar capítulo</button>` : ''}
         <div class="reader-end-row">
           <button class="reader-end-secondary" data-reader-act="done">${this.icon('check')} ${done ? 'Concluído' : 'Concluir'}</button>
@@ -622,43 +874,48 @@ export class BookReader {
   }
 
   _restoreScroll() {
-    if (!this.scrollEl || !this.book || !this.chapter) return;
+    if (!this.scrollEl || !this.book || !this.chapter) return Promise.resolve();
     const jumpBlock = this.pendingJumpBlock;
     this.pendingJumpBlock = null;
     const saved = this.gistSync.getReaderPosition(this.book.id, this.chapter.code);
-    requestAnimationFrame(() => {
-      if (!this.scrollEl) return;
-      if (jumpBlock != null) {
-        const target = this.scrollEl.querySelector(`[data-block="${jumpBlock}"]`);
-        if (target) {
-          this.scrollEl.scrollTop = Math.max(0, target.offsetTop - 96);
-          this.lastScrollTop = this.scrollEl.scrollTop;
-          target.classList.add('reader-block-flash');
-          setTimeout(() => target.classList.remove('reader-block-flash'), 1800);
-          this._updateProgressUI();
-          this.loaded = true;
-          return;
+    return new Promise(resolve => {
+      requestAnimationFrame(() => {
+        if (!this.scrollEl) { resolve(); return; }
+        if (jumpBlock != null) {
+          const target = this.scrollEl.querySelector(`[data-block="${jumpBlock}"]`);
+          if (target) {
+            this.scrollEl.scrollTop = Math.max(0, target.offsetTop - 96);
+            this.lastScrollTop = this.scrollEl.scrollTop;
+            target.classList.add('reader-block-flash');
+            setTimeout(() => target.classList.remove('reader-block-flash'), 1800);
+            this._updateProgressUI();
+            this.loaded = true;
+            resolve();
+            return;
+          }
         }
-      }
-      if (saved?.blockIndex > 0) {
-        const el = this.scrollEl.querySelector(`[data-block="${saved.blockIndex}"]`);
-        if (el) {
-          this.scrollEl.scrollTop = Math.max(0, el.offsetTop - 88);
-          this.lastScrollTop = this.scrollEl.scrollTop;
-          this._updateProgressUI();
-          this.loaded = true;
-          return;
+        if (saved?.blockIndex > 0) {
+          const el = this.scrollEl.querySelector(`[data-block="${saved.blockIndex}"]`);
+          if (el) {
+            this.scrollEl.scrollTop = Math.max(0, el.offsetTop - 88);
+            this.lastScrollTop = this.scrollEl.scrollTop;
+            this._updateProgressUI();
+            this.loaded = true;
+            resolve();
+            return;
+          }
         }
-      }
-      if (saved?.ratio > 0) {
-        const max = Math.max(0, this.scrollEl.scrollHeight - this.scrollEl.clientHeight);
-        this.scrollEl.scrollTop = Math.round(max * saved.ratio);
-      } else {
-        this.scrollEl.scrollTop = 0;
-      }
-      this.lastScrollTop = this.scrollEl.scrollTop;
-      this._updateProgressUI();
-      this.loaded = true;
+        if (saved?.ratio > 0) {
+          const max = Math.max(0, this.scrollEl.scrollHeight - this.scrollEl.clientHeight);
+          this.scrollEl.scrollTop = Math.round(max * saved.ratio);
+        } else {
+          this.scrollEl.scrollTop = 0;
+        }
+        this.lastScrollTop = this.scrollEl.scrollTop;
+        this._updateProgressUI();
+        this.loaded = true;
+        resolve();
+      });
     });
   }
 
@@ -686,13 +943,27 @@ export class BookReader {
     return last;
   }
 
+  _bottomVisibleBlockIndex() {
+    if (!this.scrollEl) return 0;
+    const bottom = this.scrollEl.scrollTop + this.scrollEl.clientHeight - 48;
+    const nodes = this.scrollEl.querySelectorAll('[data-block]');
+    let last = 0;
+    for (const node of nodes) {
+      if (node.offsetTop <= bottom) last = Number(node.dataset.block) || 0;
+      else break;
+    }
+    return last;
+  }
+
   _onScroll() {
     if (!this.scrollEl || !this.loaded) return;
     const st = this.scrollEl.scrollTop;
     const delta = st - this.lastScrollTop;
-    if (st < 40) this.root.classList.remove('chrome-hidden');
-    else if (delta > 18) this.root.classList.add('chrome-hidden');
-    else if (delta < -14) this.root.classList.remove('chrome-hidden');
+    if (!this._isDesktopPointer()) {
+      if (st < 40) this.root.classList.remove('chrome-hidden');
+      else if (delta > 18) this.root.classList.add('chrome-hidden');
+      else if (delta < -14) this.root.classList.remove('chrome-hidden');
+    }
     this.lastScrollTop = st;
 
     this._updateProgressUI();

@@ -1,0 +1,13 @@
+{
+  "name": "leitura-desktop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Aplicativo nativo Windows 11 para o Leitura (Tauri v2 + WebView2)",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "tauri build --bundles nsis"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.5.0"
+  }
+}

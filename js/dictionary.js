@@ -37,8 +37,40 @@ export function cleanWord(raw) {
     .toLowerCase();
 }
 
+function normalizeDefText(text) {
+  return String(text || '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .trim();
+}
+
 function parseDicionarioAbertoXml(xmlStr) {
   if (!xmlStr) return null;
+  // Prefer native DOMParser to properly handle XML trees and decode HTML/XML entities
+  if (typeof DOMParser !== 'undefined') {
+    try {
+      const doc = new DOMParser().parseFromString(xmlStr, 'application/xml');
+      if (!doc.querySelector('parsererror')) {
+        const word = normalizeDefText(doc.querySelector('orth')?.textContent || '');
+        const senses = [];
+        for (const senseEl of doc.querySelectorAll('sense')) {
+          if (senses.length >= 4) break;
+          const defEl = senseEl.querySelector('def');
+          if (!defEl) continue;
+          const rawGram = normalizeDefText(senseEl.querySelector('gramGrp')?.textContent || '');
+          const defText = normalizeDefText(defEl.textContent || '');
+          if (!defText) continue;
+          senses.push({
+            pos: GRAM_LABELS[rawGram.toLowerCase()] || rawGram || '',
+            def: defText,
+          });
+        }
+        if (senses.length) return { word, senses, source: 'Dicionário Aberto' };
+      }
+    } catch {}
+  }
+
+  // Fallback parser for non-DOM environments (Node unit tests)
   const orthMatch = xmlStr.match(/<orth[^>]*>([\s\S]*?)<\/orth>/i);
   const word = orthMatch ? orthMatch[1].replace(/<[^>]+>/g, '').trim() : '';
   const senses = [];
@@ -50,11 +82,7 @@ function parseDicionarioAbertoXml(xmlStr) {
     const defM = block.match(/<def[^>]*>([\s\S]*?)<\/def>/i);
     if (!defM) continue;
     const rawGram = gramM ? gramM[1].replace(/<[^>]+>/g, '').trim() : '';
-    const defText = defM[1]
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/\s+/g, ' ')
-      .replace(/\s+([,.;:!?])/g, '$1')
-      .trim();
+    const defText = normalizeDefText(defM[1].replace(/<[^>]+>/g, ' '));
     if (!defText) continue;
     senses.push({
       pos: GRAM_LABELS[rawGram.toLowerCase()] || rawGram || '',
@@ -65,7 +93,7 @@ function parseDicionarioAbertoXml(xmlStr) {
   return { word, senses, source: 'Dicionário Aberto' };
 }
 
-async function fetchJson(url, timeoutMs = 6000) {
+async function fetchJson(url, timeoutMs = 3500) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
@@ -85,7 +113,6 @@ async function queryDicionarioAberto(word) {
     const parsed = parseDicionarioAbertoXml(rows[0]?.xml);
     if (parsed) return { ...parsed, word: parsed.word || word };
   }
-  // Try automatic lemma lookup (e.g. plurals/conjugations: "opacos" -> "opaco")
   const near = await fetchJson(`https://api.dicionario-aberto.net/near/${encodeURIComponent(word)}`);
   if (Array.isArray(near) && near.length) {
     const lemma = String(near[0] || '').trim().toLowerCase();
@@ -108,7 +135,6 @@ async function queryWiktionaryPt(word) {
   const extract = page?.extract || '';
   if (!extract || page?.missing !== undefined) return null;
 
-  // Extract Portuguese section lines
   const ptSection = extract.split(/=\s*Português\s*=/i)[1] || extract;
   const untilNextLang = ptSection.split(/\n=\s*[^=\n]+\s*=\n/)[0] || ptSection;
   const lines = untilNextLang
@@ -127,6 +153,9 @@ export async function lookupWord(rawWord) {
 
   const cache = loadCache();
   if (cache[key]) return cache[key];
+
+  // Fast-fail offline instead of waiting 10+ seconds on doomed network requests
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
 
   let result = await queryDicionarioAberto(key);
   if (!result) result = await queryWiktionaryPt(key);

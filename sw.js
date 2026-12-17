@@ -1,13 +1,17 @@
 importScripts('js/background-downloads-sw.js');
-const SHELL_CACHE = 'leitura-shell-v14';
+const SHELL_CACHE = 'leitura-shell-v15';
 const MEDIA_CACHE = 'folio-media-v1';
 const DATA_CACHE = 'leitura-data-v3';
+const OFFLINE_CACHE = 'leitura-offline-v1';
 const ROOT = new URL(self.registration.scope);
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css', 'css/dark.css', 'css/review.css', 'css/reader.css', 'css/desktop.css',
   'js/theme.js', 'js/app.js', 'js/notebooklm-catalog.js', 'js/gist-sync.js',
-  'js/review.js', 'js/vendor/ts-fsrs.mjs', 'js/reader.js', 'js/dictionary.js', 'js/telemetry.js',
+  'js/review.js', 'js/vendor/ts-fsrs.mjs', 'js/vendor/panzoom.mjs', 'js/vendor/tinykeys.mjs',
+  'js/vendor/floating-ui-dom.mjs', 'js/vendor/floating-ui-core.mjs',
+  'js/vendor/floating-ui-utils.mjs', 'js/vendor/floating-ui-utils-dom.mjs',
+  'js/reader.js', 'js/dictionary.js', 'js/telemetry.js',
   'js/portrait.js', 'js/book-sheet.js',
   'js/player.js', 'js/db.js', 'js/downloads.js', 'js/utils.js',
   'js/servers.js', 'js/background-downloads-sw.js',
@@ -16,7 +20,6 @@ const SHELL = [
 ];
 const SHELL_URLS = new Set(SHELL.map(path => new URL(path, ROOT).href));
 
-// Short-lived in-memory blob cache for smooth Range seeking without re-reading 37 MB from disk on every seek.
 let activeBlobUrl = '';
 let activeBlob = null;
 let activeBlobTimer = null;
@@ -37,7 +40,6 @@ self.addEventListener('install', event => {
       if (!response.ok) throw new Error(`Falha ao cachear ${path} (${response.status})`);
       await cache.put(url, response);
     }));
-    await self.skipWaiting();
   })());
 });
 
@@ -47,7 +49,9 @@ self.addEventListener('activate', event => {
       if ((name.startsWith('folio-shell-') || name.startsWith('leitura-shell-')) && name !== SHELL_CACHE) {
         await caches.delete(name);
       }
-      if (name.startsWith('leitura-data-') && name !== DATA_CACHE) await caches.delete(name);
+      if (name.startsWith('leitura-data-') && name !== DATA_CACHE) {
+        await caches.delete(name);
+      }
     }
     await self.clients.claim();
   })());
@@ -55,6 +59,11 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('message', event => {
   if (event.data?.type === 'SKIP_WAITING') self.skipWaiting();
+  if (event.data?.type === 'CLEAR_MEDIA_BLOB') {
+    activeBlobUrl = '';
+    activeBlob = null;
+    clearTimeout(activeBlobTimer);
+  }
   if (event.data?.type === 'BACKGROUND_FETCH_CAPABILITY') event.ports[0]?.postMessage({ backgroundDownloads: false });
 });
 
@@ -94,15 +103,24 @@ async function offlineMedia(request) {
   return new Response(request.method === 'HEAD' ? null : blob.slice(start, end + 1), { status: 206, headers });
 }
 
-async function networkFirstWithTimeout(request, cacheName, timeoutMs = 6000) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
+async function matchDataCaches(request) {
+  for (const name of [DATA_CACHE, OFFLINE_CACHE]) {
+    const c = await caches.open(name);
+    const hit = await c.match(request);
+    if (hit) return hit;
+  }
+  return null;
+}
+
+async function networkFirstWithTimeout(request, timeoutMs = 4000) {
+  const cached = await matchDataCaches(request);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(request, { signal: controller.signal });
     clearTimeout(timer);
     if (res.ok) {
+      const cache = await caches.open(DATA_CACHE);
       await cache.put(request, res.clone());
       return res;
     }
@@ -113,6 +131,20 @@ async function networkFirstWithTimeout(request, cacheName, timeoutMs = 6000) {
     if (cached) return cached;
     return new Response('Offline', { status: 503 });
   }
+}
+
+async function staleWhileRevalidate(request) {
+  const cached = await matchDataCaches(request);
+  const netPromise = fetch(request).then(async res => {
+    if (res.ok) {
+      const cache = await caches.open(DATA_CACHE);
+      await cache.put(request, res.clone());
+    }
+    return res;
+  }).catch(() => null);
+  if (cached) return cached;
+  const fresh = await netPromise;
+  return fresh || new Response('Offline', { status: 503 });
 }
 
 self.addEventListener('fetch', event => {
@@ -128,22 +160,32 @@ self.addEventListener('fetch', event => {
   }
   if (request.method !== 'GET') return;
 
-  if (path.startsWith('data/') || path.startsWith('chapters/') || path.startsWith('assets/covers/') || path.startsWith('assets/visuals/')) {
-    event.respondWith(networkFirstWithTimeout(request, DATA_CACHE, 6000));
+  if (path.startsWith('assets/visuals/') || path.startsWith('assets/covers/')) {
+    event.respondWith(staleWhileRevalidate(request));
+    return;
+  }
+  if (path.startsWith('data/') || path.startsWith('chapters/')) {
+    event.respondWith(networkFirstWithTimeout(request, 4000));
     return;
   }
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 2500);
       try {
-        const res = await fetch(request);
+        const res = await fetch(request, { signal: ctrl.signal });
+        clearTimeout(timer);
         if (res.ok) {
           const cache = await caches.open(SHELL_CACHE);
           await cache.put(new URL('index.html', ROOT), res.clone());
           return res;
         }
-      } catch {}
-      return (await caches.match(new URL('index.html', ROOT))) || new Response('Abra online uma vez para preparar o modo offline.', { status: 503 });
+      } catch {
+        clearTimeout(timer);
+      }
+      const cache = await caches.open(SHELL_CACHE);
+      return (await cache.match(new URL('index.html', ROOT))) || new Response('Abra online uma vez para preparar o modo offline.', { status: 503 });
     })());
     return;
   }

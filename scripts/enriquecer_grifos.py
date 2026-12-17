@@ -160,29 +160,43 @@ def main() -> int:
     if args.dry_run:
         return 0
 
-    updated = 0
+    enriched: dict[str, dict] = {}
     for h in pending:
         nb_id = notebooks[h["bookId"]]
         ctx = load_paragraph_context(h["bookId"], h.get("chapterCode", ""), int(h.get("blockIndex") or 0))
         print(f"Consultando NotebookLM para {h['id']}...")
-        h["ai"] = query_notebook_for_highlight(nb_id, h, ctx)
-        h["aiSeen"] = False
-        updated += 1
+        enriched[h["id"]] = query_notebook_for_highlight(nb_id, h, ctx)
 
-    if updated > 0:
-        state["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        payload = json.dumps({"files": {gist_file: {"content": json.dumps(state, ensure_ascii=False, indent=2)}}})
-        patch = subprocess.run(
-            ["gh", "api", "--method", "PATCH", f"gists/{gist_id}", "--input", "-"],
-            input=payload,
-            capture_output=True,
-            text=True,
-            encoding="utf-8",
-            timeout=60,
-        )
-        if patch.returncode != 0:
-            raise RuntimeError(f"Falha ao atualizar Gist: {patch.stderr.strip()}")
-        print(f"Sucesso: {updated} grifo(s) enriquecido(s) e sincronizado(s) no Gist.")
+    if enriched:
+        # Re-fetch fresh Gist state right before PATCHing so PC/S20 FE progress made during NotebookLM queries is never overwritten
+        fresh_proc = run_cmd(["gh", "api", f"gists/{gist_id}"], timeout=30)
+        if fresh_proc.returncode == 0:
+            fresh_gist = json.loads(fresh_proc.stdout)
+            fresh_file = (fresh_gist.get("files") or {}).get(gist_file)
+            if fresh_file and fresh_file.get("content"):
+                state = json.loads(fresh_file["content"].lstrip("\ufeff"))
+        fresh_hl = state.setdefault("highlights", {})
+        applied = 0
+        for hl_id, ai_payload in enriched.items():
+            target = fresh_hl.get(hl_id)
+            if isinstance(target, dict) and not target.get("deleted"):
+                target["ai"] = ai_payload
+                target["aiSeen"] = False
+                applied += 1
+        if applied > 0:
+            state["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            payload = json.dumps({"files": {gist_file: {"content": json.dumps(state, ensure_ascii=False, indent=2)}}})
+            patch = subprocess.run(
+                ["gh", "api", "--method", "PATCH", f"gists/{gist_id}", "--input", "-"],
+                input=payload,
+                capture_output=True,
+                text=True,
+                encoding="utf-8",
+                timeout=60,
+            )
+            if patch.returncode != 0:
+                raise RuntimeError(f"Falha ao atualizar Gist: {patch.stderr.strip()}")
+            print(f"Sucesso: {applied} grifo(s) enriquecido(s) e sincronizado(s) no Gist sem sobrescrever progresso recente.")
     return 0
 
 

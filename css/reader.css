@@ -46,9 +46,9 @@
   --reader-on-accent: #07130C;
   --reader-line: #1E2421;
   --reader-quote-bg: #0E1210;
-  --reader-hl-bg: rgba(217, 177, 84, 0.26);
-  --reader-hl-border: rgba(217, 177, 84, 0.58);
-  --reader-hl-card-bg: rgba(143, 196, 158, 0.28);
+  --reader-hl-bg: rgba(217, 177, 84, 0.34);
+  --reader-hl-border: rgba(232, 192, 96, 0.72);
+  --reader-hl-card-bg: rgba(143, 196, 158, 0.32);
 }
 
 .reader-progress-track {
@@ -337,6 +337,16 @@
   padding: 1px 2px;
   cursor: pointer;
 }
+.reader-hl.is-mid-left {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  padding-left: 0;
+}
+.reader-hl.is-mid-right {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  padding-right: 0;
+}
 .reader-hl.is-card {
   background: var(--reader-hl-card-bg);
   border-bottom: 1.5px solid var(--reader-accent);
@@ -412,7 +422,7 @@
 .reader-fn::after {
   content: '';
   position: absolute;
-  inset: -10px;
+  inset: -6px -10px;
 }
 
 /* Collapsible Chapter Synopsis & Structured List Items */
@@ -585,6 +595,7 @@ html[data-theme="dark"] .ann-visual.is-portrait img {
   left: 50%;
   transform: translateX(-50%);
   bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  max-width: calc(100vw - 24px);
   z-index: 76;
   display: inline-flex;
   align-items: center;
@@ -593,9 +604,33 @@ html[data-theme="dark"] .ann-visual.is-portrait img {
   border-radius: 16px;
   background: var(--reader-surface);
   border: 1px solid var(--reader-line);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+.reader-hl-bar.is-top-dock {
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  bottom: auto;
+}
+.reader-hl-bar.is-floating {
+  transform: none;
+  bottom: auto;
 }
 .reader-hl-bar[hidden] { display: none; }
+
+/* Keep bottom sheets & dialogs AMOLED-dark when reading in AMOLED theme even if app is Light */
+body[data-reader-theme="amoled"] .modal {
+  --bg: #000000;
+  --surface: #111513;
+  --surface-subtle: #1A201D;
+  --ink: #E2E7E3;
+  --muted: #93A098;
+  --accent: #8FC49E;
+  --accent-tint: #192920;
+  --on-accent: #07130C;
+  --line: #232B27;
+  --line-strong: #323D37;
+  background: #111513;
+  color: #E2E7E3;
+}
 .reader-hl-bar button {
   min-height: 44px;
   padding: 0 14px;

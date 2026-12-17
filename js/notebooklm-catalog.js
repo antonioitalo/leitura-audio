@@ -1,5 +1,6 @@
 const ROOT = new URL('../', import.meta.url);
-const DATA_CACHE = 'leitura-data-v2';
+const DATA_CACHE = 'leitura-data-v3';
+const OFFLINE_CACHE = 'leitura-offline-v1';
 
 export const CATALOG_SERVER = {
   id: 'notebooklm-catalog',
@@ -36,6 +37,18 @@ export class CatalogProvider {
   async markPlayed() {}
 }
 
+async function matchCachedJson(url) {
+  if (!('caches' in globalThis)) return null;
+  for (const name of [DATA_CACHE, OFFLINE_CACHE]) {
+    try {
+      const c = await caches.open(name);
+      const hit = await c.match(url);
+      if (hit) return hit;
+    } catch {}
+  }
+  return null;
+}
+
 async function fetchJsonCached(relPath) {
   const url = new URL(relPath, ROOT).href;
   let cache = null;
@@ -43,7 +56,7 @@ async function fetchJsonCached(relPath) {
     try { cache = await caches.open(DATA_CACHE); } catch {}
   }
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 7000);
+  const timeout = setTimeout(() => controller.abort(), 5000);
   try {
     const res = await fetch(url, { cache: 'no-cache', signal: controller.signal });
     clearTimeout(timeout);
@@ -54,10 +67,8 @@ async function fetchJsonCached(relPath) {
     return await res.json();
   } catch (err) {
     clearTimeout(timeout);
-    if (cache) {
-      const cached = await cache.match(url);
-      if (cached) return await cached.json();
-    }
+    const cached = await matchCachedJson(url);
+    if (cached) return await cached.json();
     throw err;
   }
 }
@@ -87,8 +98,12 @@ export async function fetchChapterAnnotations(annotationsUrl) {
 
 export async function cacheBookExtras(book, { signal } = {}) {
   if (!('caches' in globalThis) || !book) return;
-  const cache = await caches.open(DATA_CACHE);
-  const urls = new Set([new URL('./data/concepts.json', ROOT).href]);
+  const cache = await caches.open(OFFLINE_CACHE);
+  const urls = new Set([
+    new URL('./data/library.json', ROOT).href,
+    new URL('./data/concepts.json', ROOT).href,
+  ]);
+  if (book.cover) urls.add(new URL(book.cover, ROOT).href);
   for (const ch of book.chapters || []) {
     if (ch.cardsUrl) urls.add(new URL(ch.cardsUrl, ROOT).href);
     if (ch.textUrl) urls.add(new URL(ch.textUrl, ROOT).href);
@@ -131,11 +146,17 @@ export async function cacheBookExtras(book, { signal } = {}) {
 
 export async function removeBookExtras(book) {
   if (!('caches' in globalThis) || !book) return;
-  const cache = await caches.open(DATA_CACHE);
-  for (const ch of book.chapters || []) {
-    if (ch.cardsUrl) await cache.delete(new URL(ch.cardsUrl, ROOT).href).catch(() => {});
-    if (ch.textUrl) await cache.delete(new URL(ch.textUrl, ROOT).href).catch(() => {});
-    if (ch.annotationsUrl) await cache.delete(new URL(ch.annotationsUrl, ROOT).href).catch(() => {});
+  for (const name of [DATA_CACHE, OFFLINE_CACHE]) {
+    const cache = await caches.open(name).catch(() => null);
+    if (!cache) continue;
+    for (const ch of book.chapters || []) {
+      if (ch.cardsUrl) await cache.delete(new URL(ch.cardsUrl, ROOT).href).catch(() => {});
+      if (ch.textUrl) await cache.delete(new URL(ch.textUrl, ROOT).href).catch(() => {});
+      if (ch.annotationsUrl) await cache.delete(new URL(ch.annotationsUrl, ROOT).href).catch(() => {});
+      for (const slide of ch.visualSummary || []) {
+        if (slide?.src) await cache.delete(new URL(slide.src, ROOT).href).catch(() => {});
+      }
+    }
   }
 }
 

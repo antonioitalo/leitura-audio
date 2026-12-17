@@ -10,7 +10,13 @@ import { GistSync } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
 import { BookReader, renderRichText } from './reader.js';
 import { lookupWord } from './dictionary.js';
-import { ReadingTelemetry, formatStudyTime, computeStreak, last7DaysActivity } from './telemetry.js';
+import { ReadingTelemetry, formatStudyTime, computeStreak, last7DaysActivity, todayKey } from './telemetry.js';
+import Panzoom from './vendor/panzoom.mjs';
+import { tinykeys } from './vendor/tinykeys.mjs';
+
+function foldSearch(text) {
+  return String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
 
 // Uniform Lucide outline SVG paths (stroke-width 1.75, fill none)
 const paths = {
@@ -124,6 +130,10 @@ const workerReady = prepareWorker();
 const player = new Player({ plex: mediaAPI, downloads, getServer, artworkURL: cover, settings });
 
 let summaryModalState = null;
+let summaryPanzoom = null;
+let userRequestedUpdate = false;
+let modalBackdropDown = false;
+let lastForegroundSyncAt = 0;
 
 const reader = new BookReader({
   rootEl: $('#reader'),
@@ -142,7 +152,9 @@ const telemetry = new ReadingTelemetry({
   gistSync,
   isReading: () => reader.isOpen,
   isListening: () => player.playing,
+  isModalOpen: () => Boolean(modal.open),
   getReaderWords: () => reader.getReadWordsSoFar(),
+  externalListening: true,
 });
 telemetry.start();
 
@@ -253,8 +265,8 @@ function visibleBooks() {
     if (filter === 'progress' && (!p?.elapsed || allDone)) return false;
     if (filter === 'finished' && !allDone) return false;
     if (filter === 'unread' && (p?.elapsed || stats.doneCount > 0)) return false;
-    const haystack = `${book.title} ${book.author} ${(book.genres || []).join(' ')} ${(book.chapters || []).map(c => c.title).join(' ')}`.toLowerCase();
-    return haystack.includes(query.toLowerCase());
+    const haystack = foldSearch(`${book.title} ${book.author} ${(book.genres || []).join(' ')} ${(book.chapters || []).map(c => c.title).join(' ')}`);
+    return haystack.includes(foldSearch(query));
   });
 }
 
@@ -468,7 +480,7 @@ function drawReviewView() {
       picked: reviewState.picked,
       fsrsMap,
       mapCatalog,
-      reviewedToday: reviewState.reviewedToday,
+      reviewedToday: Number(gistSync.getStats().daily?.[todayKey()]?.cardsReviewed) || reviewState.reviewedToday,
       icon: I,
     });
 }
@@ -486,9 +498,19 @@ async function renderReviewPage() {
   drawReviewView();
 }
 
+function closeReaderView({ popHistory = false } = {}) {
+  if (!reader.isOpen) return;
+  telemetry.onReaderClose();
+  reader.close();
+  if (popHistory && history.state?.layer === 'reader') {
+    ignoreNextPop = true;
+    history.back();
+  }
+}
+
 function openReviewFor(bookId = null, chapterCode = null) {
   const hadOverlay = reader.isOpen || modal.open || ['modal', 'reader'].includes(history.state?.layer);
-  if (reader.isOpen) reader.close();
+  closeReaderView();
   if (modal.open) { modalReturn = null; modal.close(); }
   reviewState.filterBookId = bookId;
   reviewState.filterChapterCode = chapterCode;
@@ -612,8 +634,8 @@ function renderConcepts() {
     if (conceptFilter === 'learning' && c.status !== 'learning') return false;
     if (conceptFilter === 'known' && c.status !== 'known') return false;
     if (query) {
-      const hay = `${c.title} ${c.general} ${(c.aliases || []).join(' ')}`.toLowerCase();
-      if (!hay.includes(query.toLowerCase())) return false;
+      const hay = foldSearch(`${c.title} ${c.general} ${(c.aliases || []).join(' ')}`);
+      if (!hay.includes(foldSearch(query))) return false;
     }
     return true;
   });
@@ -666,25 +688,115 @@ async function showDictionarySheet(rawWord) {
   `, '', { pushHistory: false });
 }
 
-function showVisualSummaryModal(slides, startIdx = 0, title = 'Resumo visual', { pushHistory = true } = {}) {
-  if (!slides?.length) { toast('Nenhum resumo visual disponível ainda.'); return; }
+function destroySummaryPanzoom() {
+  if (summaryPanzoom) {
+    try { summaryPanzoom.destroy(); } catch {}
+    summaryPanzoom = null;
+  }
+}
+
+function bindSummaryPanzoom() {
+  destroySummaryPanzoom();
+  const el = $('#summary-panzoom');
+  const stage = $('#summary-stage');
+  if (!el || !stage) return;
+  const pz = Panzoom(el, {
+    maxScale: 3.5,
+    minScale: 1,
+    panOnlyWhenZoomed: true,
+    step: 0.4,
+  });
+  summaryPanzoom = pz;
+  const img = $('#summary-img');
+  if (img) img.addEventListener('load', () => pz.reset({ animate: false }), { once: true });
+  const updateZoomUI = () => {
+    const zoomed = pz.getScale() > 1.05;
+    el.classList.toggle('is-zoomed', zoomed);
+    const lbl = $('#summary-zoom-label');
+    if (lbl) lbl.textContent = `${Math.round(pz.getScale() * 100)}%`;
+  };
+  el.addEventListener('panzoomchange', updateZoomUI);
+  stage.addEventListener('wheel', ev => {
+    ev.preventDefault();
+    pz.zoomWithWheel(ev);
+  }, { passive: false });
+  el.addEventListener('dblclick', () => {
+    if (pz.getScale() > 1.15) pz.reset({ animate: true });
+    else pz.zoom(2.1, { animate: true });
+  });
+}
+
+function updateSummaryModalInPlace(newIdx) {
+  if (!summaryModalState) return;
+  const { slides, title } = summaryModalState;
+  const idx = Math.max(0, Math.min(slides.length - 1, Number(newIdx) || 0));
+  if (idx === summaryModalState.idx) return;
+  summaryModalState.idx = idx;
+  const slide = slides[idx];
+
+  const headerTitle = $('#modal-content .modal-header h2');
+  if (headerTitle) headerTitle.textContent = slides.length > 1 ? `${title} · ${idx + 1}/${slides.length}` : title;
+  const img = $('#summary-img');
+  if (img) { img.src = slide.src; img.alt = slide.title || title; }
+  const partTitle = $('#summary-part-title');
+  if (partTitle) partTitle.textContent = slide.title || '';
+  const cap = $('#summary-caption');
+  if (cap) { cap.textContent = slide.caption || ''; cap.hidden = !slide.caption; }
+  const prevBtn = $('[data-act="summary-step"][data-value="-1"]');
+  const nextBtn = $('[data-act="summary-step"][data-value="1"]');
+  if (prevBtn) prevBtn.disabled = idx <= 0;
+  if (nextBtn) nextBtn.disabled = idx >= slides.length - 1;
+  document.querySelectorAll('.summary-part-pill, .summary-dot').forEach(btn => {
+    btn.classList.toggle('active', Number(btn.dataset.index) === idx);
+  });
+  summaryPanzoom?.reset({ animate: false });
+}
+
+function showVisualSummaryModal(slides, startIdx = 0, title = 'Mapas mentais', { pushHistory = true } = {}) {
+  if (!slides?.length) { toast('Nenhum mapa mental disponível ainda.'); return; }
   const idx = Math.max(0, Math.min(slides.length - 1, Number(startIdx) || 0));
+  if (modal.open && modal.classList.contains('summary-modal') && summaryModalState && summaryModalState.slides === slides) {
+    updateSummaryModalInPlace(idx);
+    return;
+  }
   summaryModalState = { slides, idx, title };
   const slide = slides[idx];
+  const partsHtml = slides.length > 1
+    ? `<div class="summary-parts">${slides.map((s, i) => `<button type="button" class="summary-part-pill ${i === idx ? 'active' : ''}" data-act="summary-goto" data-index="${i}">Parte ${i + 1}</button>`).join('')}</div>`
+    : '';
   const dotsHtml = slides.length > 1
-    ? `<div class="summary-dots">${slides.map((_, i) => `<button type="button" class="summary-dot ${i === idx ? 'active' : ''}" data-act="summary-goto" data-index="${i}" aria-label="Slide ${i + 1}"></button>`).join('')}</div>`
+    ? `<div class="summary-dots">${slides.map((_, i) => `<button type="button" class="summary-dot ${i === idx ? 'active' : ''}" data-act="summary-goto" data-index="${i}" aria-label="Mapa ${i + 1}"></button>`).join('')}</div>`
     : '<span></span>';
-  showModal(`${title} · ${idx + 1}/${slides.length}`, `
+  const headingTxt = slides.length > 1 ? `${title} · ${idx + 1}/${slides.length}` : title;
+  showModal(headingTxt, `
     <div class="summary-carousel">
-      <div class="summary-slide-frame"><img src="${e(slide.src)}" alt="${e(slide.title || title)}"></div>
-      ${slide.caption ? `<p class="summary-caption">${e(slide.caption)}</p>` : ''}
-      <div class="summary-controls">
-        <button type="button" class="button outline" data-act="summary-step" data-value="-1" ${idx <= 0 ? 'disabled' : ''}>${I('chevron-left')} Anterior</button>
-        ${dotsHtml}
-        <button type="button" class="button" data-act="summary-step" data-value="1" ${idx >= slides.length - 1 ? 'disabled' : ''}>Próximo ${I('chevron-right')}</button>
+      <div class="summary-stage" id="summary-stage">
+        <div class="summary-zoom-bar">
+          <button type="button" class="summary-zoom-btn" data-act="summary-zoom" data-value="in" aria-label="Aumentar zoom">+</button>
+          <button type="button" class="summary-zoom-btn" data-act="summary-zoom" data-value="reset" id="summary-zoom-label">100%</button>
+          <button type="button" class="summary-zoom-btn" data-act="summary-zoom" data-value="out" aria-label="Reduzir zoom">−</button>
+        </div>
+        <div class="summary-panzoom" id="summary-panzoom">
+          <img id="summary-img" src="${e(slide.src)}" alt="${e(slide.title || title)}">
+        </div>
+      </div>
+      <div class="summary-meta">
+        <div>
+          <h3 class="summary-part-title" id="summary-part-title">${e(slide.title || '')}</h3>
+          <p class="summary-caption" id="summary-caption" ${slide.caption ? '' : 'hidden'}>${e(slide.caption || '')}</p>
+          ${partsHtml}
+        </div>
+        ${slides.length > 1 ? `
+          <div class="summary-controls">
+            <button type="button" class="button outline" data-act="summary-step" data-value="-1" ${idx <= 0 ? 'disabled' : ''}>${I('chevron-left')} Anterior</button>
+            ${dotsHtml}
+            <button type="button" class="button" data-act="summary-step" data-value="1" ${idx >= slides.length - 1 ? 'disabled' : ''}>Próximo ${I('chevron-right')}</button>
+          </div>
+        ` : ''}
       </div>
     </div>
   `, 'summary-modal', { pushHistory });
+  bindSummaryPanzoom();
 }
 
 function showHighlightSheet(hlId) {
@@ -746,7 +858,7 @@ function showHighlightSheet(hlId) {
 
 function renderHighlights() {
   const rows = gistSync.listHighlights().filter(h =>
-    `${h.quote} ${h.bookTitle} ${h.section} ${h.ai?.explanation || ''}`.toLowerCase().includes(query.toLowerCase())
+    foldSearch(`${h.quote} ${h.bookTitle} ${h.section} ${h.ai?.explanation || ''}`).includes(foldSearch(query))
   );
   content.innerHTML = heading('Grifos', `${rows.length}`) +
     (rows.length
@@ -803,7 +915,7 @@ async function renderDownloads() {
       downloadRows.set(d.id, row);
       list.prepend(row);
     }
-    row.hidden = !d.title.toLowerCase().includes(query.toLowerCase());
+    row.hidden = !foldSearch(d.title).includes(foldSearch(query));
     if (!row.hidden) visible++;
     const { title, status, bar, size, action } = row.parts;
     title.textContent = d.title;
@@ -844,7 +956,7 @@ async function renderDownloads() {
 }
 
 function renderBookmarks() {
-  const rows = bookmarks.filter(b => `${b.title} ${b.note}`.toLowerCase().includes(query.toLowerCase())).sort((a, b) => b.createdAt - a.createdAt);
+  const rows = bookmarks.filter(b => foldSearch(`${b.title} ${b.note}`).includes(foldSearch(query))).sort((a, b) => b.createdAt - a.createdAt);
   content.innerHTML = heading('Marcadores', `${rows.length}`) +
     (rows.length ? rows.map(bookmarkRow).join('') : empty('Sem marcadores', 'Toque em Marcar no player para salvar uma passagem.', 'bookmark'));
 }
@@ -938,6 +1050,7 @@ function renderSettings() {
         <div class="form-row">
           <button type="submit" class="button">${I('cloud')} Salvar</button>
           <button type="button" class="button outline" data-act="sync-now" ${connected ? '' : 'disabled'}>${I('refresh')} Sincronizar</button>
+          ${connected ? `<button type="button" class="button outline" data-act="copy-pair">${I('copy')} Link pareamento</button>` : ''}
           ${connected ? `<button type="button" class="text-button danger" data-act="clear-token">Sair</button>` : ''}
         </div>
       </form>
@@ -976,20 +1089,43 @@ function renderSettings() {
   `;
 }
 
+function updateSidebarSyncUI() {
+  const btn = $('#sidebar-sync-btn');
+  const lbl = $('#sidebar-sync-label');
+  if (!btn || !lbl) return;
+  const connected = gistSync.isConfigured();
+  btn.classList.toggle('is-ok', connected && !gistSync.lastError);
+  btn.classList.toggle('is-error', Boolean(gistSync.lastError));
+  if (gistSync.lastError) {
+    lbl.textContent = 'Erro de sync';
+    btn.title = gistSync.lastError;
+  } else if (connected) {
+    const t = gistSync.lastSyncAt ? new Date(gistSync.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+    lbl.textContent = t ? `Sincronizado · ${t}` : 'Sincronizado';
+    btn.title = 'Clique para sincronizar agora';
+  } else {
+    lbl.textContent = 'Modo local';
+    btn.title = 'Configurar sincronização em Ajustes';
+  }
+}
+
 function syncSearchBar() {
   const searchable = ['library', 'downloads', 'concepts', 'highlights', 'bookmarks'].includes(view);
   if (!searchable) searchOpen = false;
   $('#topbar-main').hidden = searchOpen;
   $('#search-wrap').hidden = !searchOpen;
   $('#search-open').hidden = !searchable;
+  const topbar = $('.topbar');
+  if (topbar) topbar.classList.toggle('is-empty', !searchable && navigator.onLine);
 }
 
 function render() {
   const title = labels[view] || 'Biblioteca';
   document.title = `${title} · Leitura`;
   syncSearchBar();
+  updateSidebarSyncUI();
 
-  document.querySelectorAll('.bottom-tabs [data-view]').forEach(el => {
+  document.querySelectorAll('.bottom-tabs [data-view]:not(.sidebar-brand)').forEach(el => {
     const tab = ['concepts', 'highlights', 'bookmarks', 'history', 'settings'].includes(view) ? 'profile' : view;
     const active = el.dataset.view === tab;
     el.classList.toggle('active', active);
@@ -1364,7 +1500,7 @@ async function exportBackup() {
   const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
   const a = document.createElement('a');
   a.href = url;
-  a.download = `leitura-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  a.download = `leitura-backup-${todayKey()}.json`;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -1406,11 +1542,12 @@ async function updateWakeLock() {
 async function prepareWorker() {
   if (!('serviceWorker' in navigator)) return;
   try {
-    const hadController = Boolean(navigator.serviceWorker.controller);
     let reloading = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!hadController || reloading) return;
+      if (!userRequestedUpdate || reloading) return;
       reloading = true;
+      telemetry.flush();
+      reader.flushBeforeSwitch();
       player.persist().finally(() => location.reload());
     });
     workerRegistration = await navigator.serviceWorker.register('./sw.js', { scope: './' });
@@ -1423,7 +1560,14 @@ async function prepareWorker() {
         navigator.serviceWorker.addEventListener('controllerchange', ready, { once: true });
       });
     }
-    if (workerRegistration.waiting) offerUpdate();
+    if (workerRegistration.waiting) {
+      if (!reader.isOpen && !player.playing) {
+        userRequestedUpdate = true;
+        workerRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
+      } else {
+        offerUpdate();
+      }
+    }
     workerRegistration.addEventListener('updatefound', () => {
       const worker = workerRegistration.installing;
       worker?.addEventListener('statechange', () => {
@@ -1437,9 +1581,11 @@ function offerUpdate() {
   toast('Nova versão disponível.', false, {
     label: 'Atualizar',
     run: async () => {
+      userRequestedUpdate = true;
+      telemetry.flush();
+      reader.flushBeforeSwitch();
       await player.persist();
       workerRegistration?.waiting?.postMessage({ type: 'SKIP_WAITING' });
-      navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once: true });
     },
   });
 }
@@ -1459,19 +1605,43 @@ async function applyRemotePositions() {
       const p = { id: b.id, trackIndex: idx, position: remotePos.position || 0, elapsed, duration: sumDuration(b), completed: false, updatedAt: rTime };
       await db.put('progress', p);
       progress.set(b.id, p);
+      // Sync paused player so pressing Play resumes at the newer remote position
+      if (player.book?.id === b.id && !player.playing && !player.switching) {
+        player.index = idx;
+        player.pendingSeek = remotePos.position || 0;
+        updatePlayer();
+      }
     }
   }
+  // Sync remote bookmarks into IndexedDB
+  const remoteBms = Object.values(gistSync.state.bookmarks || {});
+  if (remoteBms.length) {
+    for (const bm of remoteBms) {
+      if (!bm?.id) continue;
+      if (bm.deleted) await db.delete('bookmarks', bm.id).catch(() => {});
+      else await db.put('bookmarks', bm).catch(() => {});
+    }
+    bookmarks = await db.all('bookmarks');
+  }
+  if (reader.isOpen) reader.refreshAllBlocks();
+  updateSidebarSyncUI();
 }
 
 function isUserTyping() {
   const active = document.activeElement;
-  return Boolean(active && active.matches('input, textarea, select'));
+  if (!active) return false;
+  if (active.isContentEditable) return true;
+  if (active.matches('textarea, select')) return true;
+  if (active.matches('input') && active.type !== 'range' && active.type !== 'checkbox' && active.type !== 'radio') return true;
+  return false;
 }
 
 function networkState({ sync = true } = {}) {
   $('#network-label').hidden = navigator.onLine;
+  syncSearchBar();
   if (sync && navigator.onLine && gistSync.isConfigured()) {
     void gistSync.sync().then(async ok => {
+      updateSidebarSyncUI();
       if (!ok) return;
       await applyRemotePositions();
       if (!isUserTyping()) render();
@@ -1480,14 +1650,16 @@ function networkState({ sync = true } = {}) {
 }
 
 async function syncFromCatalog({ quiet = false } = {}) {
-  const conceptsData = await fetchConceptsCatalog().catch(() => null);
+  const [conceptsData, catalog] = await Promise.all([
+    fetchConceptsCatalog().catch(() => null),
+    fetchLibraryCatalog(),
+  ]);
   if (conceptsData?.concepts) {
     conceptMap = new Map(conceptsData.concepts.map(c => [c.id, c]));
   }
   if (conceptsData?.maps) {
     mapCatalog = new Map(Object.entries(conceptsData.maps));
   }
-  const catalog = await fetchLibraryCatalog();
   gistSync.applyDefaults({ gistId: catalog.gistId, gistFile: catalog.gistFile });
   const incoming = catalogToFolioBooks(catalog);
   for (const b of incoming) await db.put('books', b);
@@ -1511,13 +1683,8 @@ $('#reader').addEventListener('click', async event => {
   const act = btn.dataset.readerAct;
   try {
     if (act === 'back') {
-      telemetry.onReaderClose();
-      reader.close();
+      closeReaderView({ popHistory: true });
       render();
-      if (history.state?.layer === 'reader') {
-        ignoreNextPop = true;
-        history.back();
-      }
     } else if (act === 'appearance') {
       showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: true });
     } else if (act === 'audio') {
@@ -1533,12 +1700,10 @@ $('#reader').addEventListener('click', async event => {
       const ch = reader.chapter;
       if (ch?.visualSummary?.length) showVisualSummaryModal(ch.visualSummary, 0, ch.title);
     } else if (act === 'review') {
-      telemetry.onReaderClose();
       openReviewFor(reader.book.id, reader.chapter.code);
     } else if (act === 'chapters') {
       const bId = reader.book.id;
-      telemetry.onReaderClose();
-      reader.close();
+      closeReaderView();
       if (history.state?.layer === 'reader') history.replaceState({ layer: 'modal' }, '');
       await showDetail(bId, 'chapters');
     } else if (act === 'done') {
@@ -1548,10 +1713,12 @@ $('#reader').addEventListener('click', async event => {
       reader.refreshDoneButton();
       toast(done ? 'Capítulo concluído.' : 'Marcado como pendente.');
     } else if (act === 'next') {
+      reader.flushBeforeSwitch();
       telemetry.onReaderClose();
       await openReaderView(reader.book.id, btn.dataset.chapter, { pushHistory: false });
     } else if (act === 'hl-define') {
       const word = reader.pendingSelection?.quote;
+      try { window.getSelection?.()?.removeAllRanges(); } catch {}
       reader._hideSelectionBar();
       if (word) void showDictionarySheet(word);
     } else if (act === 'hl-save') {
@@ -1613,26 +1780,63 @@ document.addEventListener('click', async event => {
       case 'open-book-summary': {
         const b = books.find(x => x.id === id);
         const allSlides = (b?.chapters || []).flatMap(c => (c.visualSummary || []).map(s => ({ ...s, caption: `${chapterShortLabel(c)} · ${s.caption || s.title}` })));
-        showVisualSummaryModal(allSlides, 0, b?.title || 'Resumos visuais');
+        showVisualSummaryModal(allSlides, 0, b?.title || 'Mapas mentais');
+        break;
+      }
+      case 'zoom-img': {
+        const src = target.dataset.src;
+        if (src) showVisualSummaryModal([{ src, title: target.dataset.title || 'Imagem', caption: '' }], 0, target.dataset.title || 'Imagem');
         break;
       }
       case 'summary-step': {
         if (!summaryModalState) break;
-        showVisualSummaryModal(summaryModalState.slides, summaryModalState.idx + (Number(value) || 0), summaryModalState.title, { pushHistory: false });
+        updateSummaryModalInPlace(summaryModalState.idx + (Number(value) || 0));
         break;
       }
       case 'summary-goto': {
         if (!summaryModalState) break;
-        showVisualSummaryModal(summaryModalState.slides, Number(index) || 0, summaryModalState.title, { pushHistory: false });
+        updateSummaryModalInPlace(Number(index) || 0);
+        break;
+      }
+      case 'summary-zoom': {
+        if (!summaryPanzoom) break;
+        if (value === 'in') summaryPanzoom.zoomIn({ animate: true });
+        else if (value === 'out') summaryPanzoom.zoomOut({ animate: true });
+        else summaryPanzoom.reset({ animate: true });
+        break;
+      }
+      case 'sidebar-sync': {
+        if (!gistSync.isConfigured()) { navigate('settings'); break; }
+        const ok = await gistSync.sync({ forcePush: true });
+        if (ok) await applyRemotePositions();
+        updateSidebarSyncUI();
+        render();
+        toast(ok ? 'Sincronizado.' : (gistSync.lastError || 'Falha na sincronização.'), !ok);
+        break;
+      }
+      case 'copy-pair': {
+        const url = gistSync.getPairingUrl();
+        if (!url) { toast('Nenhum token configurado.', true); break; }
+        try {
+          await navigator.clipboard.writeText(url);
+          toast('Link de pareamento copiado.');
+        } catch {
+          toast('Não foi possível copiar o link.', true);
+        }
         break;
       }
       case 'add-bookmark': bookmarkEditor(); break;
-      case 'delete-bookmark': await db.delete('bookmarks', id); bookmarks = bookmarks.filter(b => b.id !== id); render(); if (detailBook && modal.open) showDetail(detailBook, 'bookmarks'); toast('Marcador removido.'); break;
+      case 'delete-bookmark': await db.delete('bookmarks', id); gistSync.deleteBookmark(id); bookmarks = bookmarks.filter(b => b.id !== id); render(); if (detailBook && modal.open) showDetail(detailBook, 'bookmarks'); toast('Marcador removido.'); break;
       case 'jump-bookmark': { const b = bookmarks.find(x => x.id === id); if (b) await playBook(b.bookId, { index: b.trackIndex, position: b.position }); break; }
       case 'download': target.disabled = true; await downloadBook(id); break;
       case 'pause-download': await downloads.cancel(id); break;
       case 'remove-download': showModal('Remover offline', `<p>Remover arquivos offline de ${e(books.find(b => b.id === id)?.title || 'este livro')}? Seu progresso permanece salvo.</p><div class="modal-actions"><button class="button outline" data-act="close">Manter</button><button class="button" data-act="confirm-remove" data-id="${e(id)}">Remover</button></div>`); break;
-      case 'confirm-remove': await downloads.remove(id); closeModalClean(); toast('Arquivos offline removidos.'); break;
+      case 'confirm-remove':
+        await downloads.remove(id);
+        navigator.serviceWorker?.controller?.postMessage({ type: 'CLEAR_MEDIA_BLOB' });
+        closeModalClean();
+        toast('Arquivos offline removidos.');
+        break;
       case 'filter': filter = value; render(); break;
       case 'persist': toast((await downloads.requestPersistence()) ? 'Cache protegido.' : 'Gerenciado pelo navegador.'); downloadStorageAt = 0; render(); break;
       case 'export': await exportBackup(); toast('Backup exportado.'); break;
@@ -1791,7 +1995,7 @@ document.addEventListener('click', async event => {
   } catch (err) {
     toast(err.message || 'Ocorreu um erro.', true);
   } finally {
-    if (target.isConnected) target.disabled = false;
+    if (target.isConnected && ['play-book', 'download'].includes(act)) target.disabled = false;
   }
 });
 
@@ -1806,6 +2010,7 @@ document.addEventListener('submit', async event => {
       b.note = String(data.get('note')).trim();
       b.updatedAt = Date.now();
       await db.put('bookmarks', b);
+      gistSync.saveBookmark(b);
       bookmarks = await db.all('bookmarks');
       closeModalClean();
       render();
@@ -1832,6 +2037,8 @@ document.addEventListener('input', event => {
     activeSeeks.add(el);
     pendingSeeks.set(el, Number(el.value));
     updatePlayer();
+  } else if (el.id === 'volume') {
+    player.setVolume(el.value);
   }
 });
 document.addEventListener('pointerup', async () => {
@@ -1878,49 +2085,141 @@ document.addEventListener('change', async event => {
 });
 
 $('#search').addEventListener('input', event => { query = event.target.value; render(); });
-modal.addEventListener('close', () => { modalVersion++; });
+modal.addEventListener('close', () => {
+  modalVersion++;
+  destroySummaryPanzoom();
+  summaryModalState = null;
+});
 modal.addEventListener('cancel', event => { event.preventDefault(); closeModalClean(); });
-modal.addEventListener('click', event => {
+modal.addEventListener('pointerdown', event => {
   if (event.target === modal) {
+    const rect = modal.getBoundingClientRect();
+    modalBackdropDown = event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+  } else {
+    modalBackdropDown = false;
+  }
+});
+modal.addEventListener('click', event => {
+  if (modalBackdropDown && event.target === modal) {
     const rect = modal.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
       closeModalClean();
     }
   }
+  modalBackdropDown = false;
 });
 
 document.addEventListener('pointerdown', () => document.documentElement.classList.remove('keyboard-navigation'), true);
-document.addEventListener('keydown', event => {
-  document.documentElement.classList.add('keyboard-navigation');
-  if (isUserTyping()) return;
-  if (modal.open && modal.classList.contains('summary-modal') && summaryModalState) {
-    if (event.key === 'ArrowRight') showVisualSummaryModal(summaryModalState.slides, summaryModalState.idx + 1, summaryModalState.title, { pushHistory: false });
-    else if (event.key === 'ArrowLeft') showVisualSummaryModal(summaryModalState.slides, summaryModalState.idx - 1, summaryModalState.title, { pushHistory: false });
-  } else if (!modal.open && reader.isOpen && event.key === 'Escape') {
-    telemetry.onReaderClose();
-    reader.close();
-    render();
-  } else if (!modal.open && !reader.isOpen && view === 'review') {
-    if (['1', '2', '3', '4'].includes(event.key)) {
-      const opts = content.querySelectorAll('.drill-opt:not(:disabled)');
-      const btn = opts[Number(event.key) - 1];
-      if (btn) btn.click();
-    } else if (event.key === 'Enter' || event.key === ' ') {
+
+// Clean modifier-safe desktop keyboard shortcuts powered by open-source tinykeys
+const isInteractiveFocused = () => Boolean(document.activeElement?.matches('button, a, summary, input, textarea, select'));
+
+tinykeys(window, {
+  '$mod+KeyK': event => {
+    if (modal.open || reader.isOpen) return;
+    const searchable = ['library', 'downloads', 'concepts', 'highlights', 'bookmarks'].includes(view);
+    if (!searchable) return;
+    event.preventDefault();
+    searchOpen = true;
+    syncSearchBar();
+    $('#search')?.focus();
+  },
+  Escape: () => {
+    if (searchOpen && !modal.open && !reader.isOpen) {
+      searchOpen = false;
+      query = '';
+      const s = $('#search');
+      if (s) s.value = '';
+      syncSearchBar();
+      render();
+      return;
+    }
+    if (!modal.open && reader.isOpen) {
+      closeReaderView({ popHistory: true });
+      render();
+    }
+  },
+  ArrowRight: event => {
+    if (isUserTyping()) return;
+    if (modal.open && modal.classList.contains('summary-modal') && summaryModalState) {
+      event.preventDefault();
+      updateSummaryModalInPlace(summaryModalState.idx + 1);
+    } else if (!modal.open && !reader.isOpen && view === 'review' && reviewState.mode === 'all') {
+      const nextBtn = content.querySelector('[data-act="review-step"][data-value="1"]:not(:disabled)');
+      if (nextBtn) { event.preventDefault(); nextBtn.click(); }
+    }
+  },
+  ArrowLeft: event => {
+    if (isUserTyping()) return;
+    if (modal.open && modal.classList.contains('summary-modal') && summaryModalState) {
+      event.preventDefault();
+      updateSummaryModalInPlace(summaryModalState.idx - 1);
+    } else if (!modal.open && !reader.isOpen && view === 'review' && reviewState.mode === 'all') {
+      const prevBtn = content.querySelector('[data-act="review-step"][data-value="-1"]:not(:disabled)');
+      if (prevBtn) { event.preventDefault(); prevBtn.click(); }
+    }
+  },
+  KeyK: event => {
+    if (isUserTyping() || !player.book) return;
+    if (reader.isOpen || (modal.open && !modal.classList.contains('player-modal'))) return;
+    event.preventDefault();
+    void player.toggle();
+  },
+  'Shift+ArrowLeft': event => {
+    if (isUserTyping() || !player.book) return;
+    event.preventDefault();
+    void player.skip(-15);
+  },
+  'Shift+ArrowRight': event => {
+    if (isUserTyping() || !player.book) return;
+    event.preventDefault();
+    void player.skip(30);
+  },
+  Digit1: () => triggerReviewChoice(0),
+  Digit2: () => triggerReviewChoice(1),
+  Digit3: () => triggerReviewChoice(2),
+  Digit4: () => triggerReviewChoice(3),
+  Digit5: () => triggerReviewChoice(4),
+  KeyA: () => {
+    if (isUserTyping() || modal.open || reader.isOpen || view !== 'review') return;
+    content.querySelector('.review-btn-again')?.click();
+  },
+  KeyL: () => {
+    if (isUserTyping() || modal.open || reader.isOpen || view !== 'review') return;
+    content.querySelector('.review-btn-good')?.click();
+  },
+  Enter: event => {
+    if (isUserTyping() || modal.open || reader.isOpen || view !== 'review' || isInteractiveFocused()) return;
+    const rev = content.querySelector('[data-act="review-reveal"]');
+    if (rev) { event.preventDefault(); rev.click(); }
+  },
+  Space: event => {
+    if (isUserTyping() || isInteractiveFocused()) return;
+    if (modal.open && modal.classList.contains('player-modal') && player.book) {
+      event.preventDefault();
+      void player.toggle();
+    } else if (!modal.open && !reader.isOpen && view === 'review') {
       const rev = content.querySelector('[data-act="review-reveal"]');
       if (rev) { event.preventDefault(); rev.click(); }
-    } else if (event.key.toLowerCase() === 'a') {
-      content.querySelector('.review-btn-again')?.click();
-    } else if (event.key.toLowerCase() === 'l') {
-      content.querySelector('.review-btn-good')?.click();
     }
-  }
-}, true);
+  },
+});
+
+function triggerReviewChoice(idx) {
+  if (isUserTyping() || modal.open || reader.isOpen || view !== 'review') return;
+  const opts = content.querySelectorAll('.drill-opt:not(:disabled), .map-pin:not(:disabled)');
+  if (opts[idx]) { opts[idx].click(); return; }
+  // After reveal, 1 = Rever, 2 = Lembrei
+  if (idx === 0) content.querySelector('.review-btn-again')?.click();
+  else if (idx === 1) content.querySelector('.review-btn-good')?.click();
+}
 
 // Android hardware Back button handling
 window.addEventListener('popstate', () => {
   if (ignoreNextPop) { ignoreNextPop = false; return; }
   if (modal.open) { closeModalClean({ fromPopState: true }); return; }
-  if (reader.isOpen) { reader.close(); render(); return; }
+  if (reader.isOpen) { closeReaderView(); render(); return; }
+  if (searchOpen) { searchOpen = false; query = ''; const s = $('#search'); if (s) s.value = ''; syncSearchBar(); render(); return; }
   const next = parseViewFromHash();
   if (next !== view) { view = next; render(); }
 });
@@ -1931,13 +2230,14 @@ window.addEventListener('hashchange', () => {
     return;
   }
   if (modal.open) { modalReturn = null; modal.close(); }
-  if (reader.isOpen) reader.close();
+  if (reader.isOpen) closeReaderView();
   const next = parseViewFromHash();
   if (next !== view) { view = next; render(); }
 });
 
 // Player events
 player.addEventListener('change', () => { updatePlayer(); void updateWakeLock(); });
+player.addEventListener('listendelta', event => { telemetry.addListenSeconds(event.detail?.seconds || 0); });
 player.addEventListener('error', event => toast(event.detail.message, true));
 player.addEventListener('progress', event => {
   const p = event.detail;
@@ -1957,6 +2257,7 @@ player.addEventListener('sleepend', () => toast('Timer encerrado.'));
 player.addEventListener('chaptercomplete', event => {
   const { book, track } = event.detail || {};
   if (book && track) {
+    gistSync.setChapterCompleted(book.id, track.chapterCode, true);
     toast(`Capítulo finalizado: ${track.shortTitle || book.title}.`, false, {
       label: 'Revisar',
       run: () => { openReviewFor(book.id, track.chapterCode); },
@@ -1982,7 +2283,23 @@ downloads.addEventListener('change', event => {
 window.addEventListener('online', () => networkState({ sync: true }));
 window.addEventListener('offline', () => networkState({ sync: false }));
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && reader.isOpen) reader._persistNow();
+  if (document.hidden) {
+    if (reader.isOpen) reader.flushBeforeSwitch();
+    gistSync.flushKeepalive();
+  } else if (navigator.onLine && gistSync.isConfigured() && Date.now() - lastForegroundSyncAt > 15_000) {
+    lastForegroundSyncAt = Date.now();
+    void gistSync.sync().then(async ok => {
+      updateSidebarSyncUI();
+      if (!ok) return;
+      await applyRemotePositions();
+      if (!isUserTyping() && !modal.open) render();
+    });
+  }
+});
+window.addEventListener('pagehide', () => {
+  if (reader.isOpen) reader.flushBeforeSwitch();
+  telemetry.flush();
+  gistSync.flushKeepalive();
 });
 
 async function reloadState() {
@@ -2009,6 +2326,8 @@ async function boot() {
     const paired = gistSync.checkPairingHash();
     await downloads.ready;
     await reloadState();
+    // Instant warm boot: render cached library immediately while syncing catalog in background
+    if (books.length) render();
     try {
       await syncFromCatalog({ quiet: true });
     } catch (err) {

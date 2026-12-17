@@ -972,7 +972,7 @@ h1 {
 .now-controls .icon-button .skip-icon { width: 32px; height: 32px; }
 .now-dock {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 4px;
   padding-top: 12px;
   border-top: 1px solid var(--line);
@@ -1048,7 +1048,7 @@ select {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.field textarea { min-height: 110px; resize: vertical; }
+.field textarea { min-height: 110px; resize: vertical; white-space: pre-wrap; overflow: auto; text-overflow: clip; }
 .form-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .form-row .field { flex: 1; min-width: 140px; margin-bottom: 0; }
 

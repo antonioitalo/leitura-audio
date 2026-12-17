@@ -1,0 +1,67 @@
+name: Build Windows 11 Desktop Installer (Tauri v2)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'desktop-app/**'
+      - '.github/workflows/build-windows.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Rust cache
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: desktop-app/src-tauri -> target
+
+      - name: Install Tauri CLI
+        working-directory: desktop-app
+        run: npm install
+
+      - name: Build Windows 11 NSIS installer
+        working-directory: desktop-app
+        run: npm run build
+
+      - name: Collect installer
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem -Path "desktop-app\src-tauri\target\release\bundle\nsis\*-setup.exe" | Select-Object -First 1
+          if (-not $exe) { throw "Instalador NSIS nao encontrado." }
+          Copy-Item $exe.FullName -Destination "Leitura-Windows11-Setup.exe"
+          Write-Host "Instalador pronto: $($exe.Name) ($([math]::Round($exe.Length / 1MB, 2)) MB)"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Leitura-Windows11-Setup
+          path: Leitura-Windows11-Setup.exe
+
+      - name: Publish to GitHub Release (desktop-latest)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: desktop-latest
+          name: Leitura Windows 11 (Tauri v2)
+          body: |
+            Instalador nativo para Windows 11 (Tauri v2 + Edge WebView2, sem Chromium embutido).
+            - Atualiza automaticamente os livros, capitulos e melhorias via GitHub Pages sem precisar reinstalar.
+            - Sincroniza em tempo real com o celular (S20 FE) via GitHub Gist privado.
+            - Lembra tamanho/posicao da janela e evita janelas duplicadas.
+          files: Leitura-Windows11-Setup.exe
+          make_latest: false

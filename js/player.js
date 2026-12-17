@@ -196,7 +196,11 @@ export class Player extends EventTarget {
   }
   accountListening() {
     const now = Date.now();
-    if (this.listening && this.session) this.session.listened += Math.max(0, (now - this.lastTick) / 1000);
+    if (this.listening && this.session) {
+      const delta = Math.min(7200, Math.max(0, (now - this.lastTick) / 1000));
+      this.session.listened += delta;
+      if (delta > 0) this.dispatchEvent(new CustomEvent('listendelta', { detail: { seconds: delta } }));
+    }
     this.lastTick = now;
   }
   async open(book, options = {}) {

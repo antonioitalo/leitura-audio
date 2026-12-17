@@ -4,3 +4,9 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+desktop-app/node_modules/
+desktop-app/src-tauri/target/
+desktop-app/src-tauri/gen/
+android-app/node_modules/
+android-app/android/app/build/
+Leitura-Windows11-Setup.exe
