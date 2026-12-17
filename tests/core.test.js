@@ -13,7 +13,7 @@ globalThis.localStorage = {
 };
 
 const { GistSync } = await import('../js/gist-sync.js');
-const { gradeCard, previewIntervals, isCardDue, formatCardsForRemNote } = await import('../js/review.js');
+const { gradeCard, previewIntervals, isCardDue, projectLatLon, pickConceptDrill } = await import('../js/review.js');
 const { renderRichText, renderBlockWithHighlights } = await import('../js/reader.js');
 const { catalogToFolioBooks, chapterLabel } = await import('../js/notebooklm-catalog.js');
 
@@ -113,7 +113,7 @@ test('GistSync: FSRS, highlight delete tombstones, and independent AI enrichment
   assert.equal(sync.getFsrsMap()['cisne-negro:cap-01:r1'].reps, 2);
 });
 
-test('Review FSRS: schedules multi-day intervals and exports clean RemNote text', () => {
+test('Review FSRS: schedules multi-day intervals, rotates drills per rep, and projects map coordinates', () => {
   const now = new Date('2026-06-01T10:00:00Z');
   assert.equal(isCardDue(null, now), true);
 
@@ -128,13 +128,20 @@ test('Review FSRS: schedules multi-day intervals and exports clean RemNote text'
   const afterAgain = gradeCard(null, false, now);
   assert.ok(new Date(afterAgain.due).getTime() < new Date(afterGood.due).getTime());
 
-  const remnote = formatCardsForRemNote([
-    { type: 'remnote', front: 'O que é Mediocristão?', back: 'Domínio sem extremos dominantes.', detail: 'Exemplo: altura humana.' },
-    { type: 'passage', bookTitle: 'A Lógica do Cisne Negro', quote: 'A história não rasteja, ela salta.', context: 'Tese central sobre saltos.' },
-  ]);
-  assert.match(remnote, />> Domínio sem extremos dominantes\./);
-  assert.match(remnote, /#\[\[Extra Card Detail\]\]/);
-  assert.doesNotMatch(remnote, /[—–]/);
+  // Concept drill rotation across reps (never repetitive)
+  const concept = { id: 'monte-libano', drills: [{ format: 'map-tap' }, { format: 'image-identify' }, { format: 'map-identify' }] };
+  assert.equal(pickConceptDrill(concept, null).format, 'map-tap');
+  assert.equal(pickConceptDrill(concept, { reps: 1 }).format, 'image-identify');
+  assert.equal(pickConceptDrill(concept, { reps: 2 }).format, 'map-identify');
+  assert.equal(pickConceptDrill(concept, { reps: 3 }).format, 'map-tap');
+
+  // Web Mercator projection stays cleanly inside [4..96] bounds for Mount Lebanon on Levante map
+  const pos = projectLatLon(34.05, 35.85, {
+    zoom: 6,
+    bounds: { xMin: 37.155556, xMax: 39.324444, yMin: 24.731694, yMax: 26.445828 },
+  });
+  assert.ok(pos.left > 45 && pos.left < 70, `Unexpected left% ${pos.left}`);
+  assert.ok(pos.top > 35 && pos.top < 65, `Unexpected top% ${pos.top}`);
 });
 
 test('Reader: renderRichText composes spans, footnotes, annotations, and highlights safely', () => {
@@ -211,16 +218,28 @@ test('Catalog, 21 editorial chapters, Cap 01 annotations, visuals, and cards are
   assert.ok(cap1Text.blocks.some(b => b.type === 'list-item'), 'Expected structured list-item blocks');
   assert.ok(cap1Text.blocks.some(b => b.spans?.length > 0), 'Expected preserved italic spans');
 
-  // Verify global concepts DB + Cap 01 contextual links + local SVG visuals
+  // Verify global concepts DB, real maps, rotating drills, Cap 01 links & assets
   const conceptsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concepts.json'), 'utf8'));
+  const mapById = new Map(Object.entries(conceptsJson.maps || {}));
+  assert.ok(mapById.size >= 3);
+  for (const m of mapById.values()) {
+    const mapPath = path.join(ROOT, m.src.replace(/^\.\//, ''));
+    assert.ok(fs.existsSync(mapPath), `Missing map file: ${mapPath}`);
+  }
+
   const conceptById = new Map(conceptsJson.concepts.map(c => [c.id, c]));
   assert.ok(conceptById.size >= 10);
   for (const con of conceptsJson.concepts) {
     assert.doesNotMatch(JSON.stringify(con), /[—–]/, `Em-dash in concept ${con.id}`);
-    assert.doesNotMatch(con.cardFront, /[()]/, `Parentheses in cardFront ${con.id}`);
+    assert.ok(Array.isArray(con.drills) && con.drills.length >= 1, `Missing drills on ${con.id}`);
     if (con.visual?.src) {
       const visPath = path.join(ROOT, con.visual.src.replace(/^\.\//, ''));
       assert.ok(fs.existsSync(visPath), `Missing visual asset: ${visPath}`);
+    }
+    for (const dr of con.drills) {
+      if (dr.mapId) assert.ok(mapById.has(dr.mapId), `Unknown mapId ${dr.mapId} on ${con.id}`);
+      if (dr.image) assert.ok(fs.existsSync(path.join(ROOT, dr.image.replace(/^\.\//, ''))), `Missing drill image ${dr.image}`);
+      if (dr.revealImage) assert.ok(fs.existsSync(path.join(ROOT, dr.revealImage.replace(/^\.\//, ''))), `Missing revealImage ${dr.revealImage}`);
     }
   }
 
@@ -234,18 +253,15 @@ test('Catalog, 21 editorial chapters, Cap 01 annotations, visuals, and cards are
     assert.ok(blockText.toLowerCase().includes(ann.anchor.toLowerCase()), `Anchor not in block ${ann.blockIndex}: ${ann.anchor}`);
   }
 
-  // Verify Cap 01 cards
+  // Verify Cap 01 cards: ONLY literal passages + starterConcepts (zero V/F, zero RemNote)
   assert.ok(cap1.cardsUrl);
   const cardsJson = JSON.parse(fs.readFileSync(path.join(ROOT, cap1.cardsUrl.replace(/^\.\//, '')), 'utf8'));
-  assert.ok(cardsJson.cards.length >= 10);
+  assert.ok(cardsJson.cards.length >= 5);
+  assert.ok(Array.isArray(cardsJson.starterConcepts) && cardsJson.starterConcepts.length >= 4);
   for (const card of cardsJson.cards) {
-    assert.doesNotMatch(JSON.stringify(card), /[—–]/, `Em-dash found in ${card.id}`);
-    if (card.type === 'remnote') {
-      assert.doesNotMatch(card.front, /[()]/, `Parentheses in front of ${card.id}`);
-      assert.doesNotMatch(card.back, /[()]/, `Parentheses in back of ${card.id}`);
-    } else if (card.type === 'passage') {
-      const blockText = cap1Text.blocks[card.blockIndex]?.text || '';
-      assert.ok(blockText.toLowerCase().includes(card.quote.toLowerCase()), `Quote not literally in block ${card.blockIndex} for ${card.id}`);
-    }
+    assert.equal(card.type, 'passage', `Unexpected non-passage card ${card.id}`);
+    assert.doesNotMatch(JSON.stringify(card), /[—–]|VERDADEIRO ou FALSO/i, `Forbidden content in ${card.id}`);
+    const blockText = cap1Text.blocks[card.blockIndex]?.text || '';
+    assert.ok(blockText.toLowerCase().includes(card.quote.toLowerCase()), `Quote not literally in block ${card.blockIndex} for ${card.id}`);
   }
 });

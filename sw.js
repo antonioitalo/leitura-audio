@@ -1,5 +1,5 @@
 importScripts('js/background-downloads-sw.js');
-const SHELL_CACHE = 'leitura-shell-v9';
+const SHELL_CACHE = 'leitura-shell-v10';
 const MEDIA_CACHE = 'folio-media-v1';
 const DATA_CACHE = 'leitura-data-v2';
 const ROOT = new URL(self.registration.scope);

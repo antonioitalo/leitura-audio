@@ -4,6 +4,16 @@ import { chapterShortLabel } from './notebooklm-catalog.js';
 
 const scheduler = fsrs({ enable_fuzz: false, enable_short_term: false, maximum_interval: 365 });
 
+const FORMAT_LABELS = {
+  'map-tap': 'Mapa interativo',
+  'map-identify': 'Geografia',
+  'image-identify': 'Reconhecimento visual',
+  'chart-identify': 'Leitura de gráfico',
+  scenario: 'Aplicação',
+  passage: 'Trecho literal',
+  qa: 'Cartão',
+};
+
 export function toFsrsCard(saved, now = new Date()) {
   if (!saved) return createEmptyCard(now);
   return {
@@ -69,21 +79,111 @@ export function gradeCard(saved, remembered, now = new Date()) {
   return serializeFsrsCard(next);
 }
 
-export function formatCardsForRemNote(cards = []) {
-  const lines = [];
-  for (const c of cards) {
-    if (c.type === 'remnote') {
-      lines.push(`- ${c.front} >> ${c.back}`);
-      if (c.detail) lines.push(`  - ${c.detail} #[[Extra Card Detail]]`);
-    } else {
-      const origin = c.bookTitle ? `Trecho literal de ${c.bookTitle}` : 'Trecho literal';
-      lines.push(`- ${origin}: ${c.quote} >> ${c.context || c.section || 'Passagem marcada'}`);
-    }
-  }
-  return lines.join('\n');
+// Exact Web Mercator projection from (lat, lon) onto stitched regional tile bounds
+export function projectLatLon(lat, lon, mapDef) {
+  if (!mapDef?.bounds) return { left: 50, top: 50 };
+  const n = 2 ** (mapDef.zoom || 6);
+  const x = ((lon + 180) / 360) * n;
+  const latRad = (lat * Math.PI) / 180;
+  const y = ((1 - Math.asinh(Math.tan(latRad)) / Math.PI) / 2) * n;
+  const { xMin, xMax, yMin, yMax } = mapDef.bounds;
+  const left = Math.max(4, Math.min(96, ((x - xMin) / (xMax - xMin)) * 100));
+  const top = Math.max(6, Math.min(94, ((y - yMin) / (yMax - yMin)) * 100));
+  return { left: Math.round(left * 100) / 100, top: Math.round(top * 100) / 100 };
 }
 
-export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, revealed = false, fsrsMap = {}, reviewedToday = 0, icon }) {
+// Rotate through different drills for the same concept across FSRS reps (never repetitive)
+export function pickConceptDrill(concept, savedFsrs) {
+  const drills = concept?.drills || [];
+  if (!drills.length) return null;
+  const reps = Number(savedFsrs?.reps) || 0;
+  return drills[reps % drills.length];
+}
+
+function deterministicShuffle(items, seedStr) {
+  let seed = 2166136261;
+  for (let i = 0; i < seedStr.length; i++) {
+    seed ^= seedStr.charCodeAt(i);
+    seed = Math.imul(seed, 16777619);
+  }
+  const arr = items.map((item, origIndex) => ({ item, origIndex }));
+  for (let i = arr.length - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = seed % (i + 1);
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function renderOptionsGrid(options, correctIdx, seedStr, pickedVal, revealed) {
+  const shuffled = deterministicShuffle(options, seedStr);
+  return `
+    <div class="drill-options">
+      ${shuffled.map(({ item, origIndex }) => {
+        const isPicked = pickedVal !== null && String(origIndex) === String(pickedVal);
+        const isCorrect = origIndex === correctIdx;
+        let stateCls = '';
+        if (revealed) {
+          if (isCorrect) stateCls = 'is-correct';
+          else if (isPicked) stateCls = 'is-wrong';
+          else stateCls = 'is-dim';
+        }
+        return `<button type="button" class="drill-opt ${stateCls}" data-act="drill-pick" data-value="${origIndex}" ${revealed ? 'disabled' : ''}>${e(item)}</button>`;
+      }).join('')}
+    </div>
+  `;
+}
+
+function renderInteractiveMap(drill, mapDef, seedStr, pickedVal, revealed) {
+  if (!mapDef) return '';
+  const eraBadge = drill.era ? `<span class="map-era">${e(drill.era)}</span>` : '';
+
+  if (drill.format === 'map-tap') {
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    const shuffledPins = deterministicShuffle(drill.pins || [], seedStr);
+    const pinsHtml = shuffledPins.map(({ item: pin }, idx) => {
+      const pos = projectLatLon(pin.lat, pin.lon, mapDef);
+      const isPicked = pickedVal !== null && String(pin.id) === String(pickedVal);
+      let stateCls = '';
+      if (revealed) {
+        if (pin.correct) stateCls = 'is-correct';
+        else if (isPicked) stateCls = 'is-wrong';
+        else stateCls = 'is-dim';
+      }
+      const labelHtml = revealed ? `<span class="map-pin-label">${e(pin.label)}</span>` : '';
+      return `
+        <button type="button" class="map-pin ${stateCls}" style="left:${pos.left}%;top:${pos.top}%" data-act="drill-pick" data-value="${e(pin.id)}" aria-label="Pino ${letters[idx] || idx + 1}" ${revealed ? 'disabled' : ''}>
+          <span class="map-pin-dot">${letters[idx] || idx + 1}</span>
+          ${labelHtml}
+        </button>
+      `;
+    }).join('');
+    return `
+      <div class="drill-map">
+        <img src="${e(mapDef.src)}" alt="Mapa geográfico">
+        ${eraBadge}
+        ${pinsHtml}
+      </div>
+    `;
+  }
+
+  // map-identify: single pulsing target pin
+  const pin = drill.pin || { lat: 34, lon: 35.8, label: '' };
+  const pos = projectLatLon(pin.lat, pin.lon, mapDef);
+  return `
+    <div class="drill-map">
+      <img src="${e(mapDef.src)}" alt="Mapa geográfico">
+      ${eraBadge}
+      <div class="map-target-pin ${revealed ? 'is-revealed' : ''}" style="left:${pos.left}%;top:${pos.top}%">
+        <span class="map-target-pulse"></span>
+        <span class="map-target-dot"></span>
+        ${revealed && pin.label ? `<span class="map-pin-label">${e(pin.label)}</span>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, revealed = false, picked = null, fsrsMap = {}, mapCatalog = new Map(), reviewedToday = 0, icon }) {
   const pool = mode === 'due' ? dueCards : cards;
   const toolbar = `
     <div class="review-bar">
@@ -91,12 +191,11 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
         <button role="tab" aria-selected="${mode === 'due'}" class="${mode === 'due' ? 'active' : ''}" data-act="review-mode" data-value="due">Hoje ${dueCards.length}</button>
         <button role="tab" aria-selected="${mode === 'all'}" class="${mode === 'all' ? 'active' : ''}" data-act="review-mode" data-value="all">Todos ${cards.length}</button>
       </div>
-      ${cards.length ? `<button class="icon-button" data-act="copy-remnote" aria-label="Copiar para RemNote" title="Copiar RemNote">${icon('copy')}</button>` : ''}
     </div>
   `;
 
   if (!cards.length) {
-    return toolbar + `<div class="empty-state">${icon('review')}<h2>Sem cartões</h2><p>Os cartões aparecem conforme os capítulos são adicionados ou quando você cria cards no leitor.</p></div>`;
+    return toolbar + `<div class="empty-state">${icon('review')}<h2>Sem cartões</h2><p>Os cartões aparecem conforme você lê os capítulos e salva conceitos ou grifos no leitor.</p></div>`;
   }
 
   if (!pool.length || index >= pool.length) {
@@ -113,17 +212,74 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
   const card = pool[index];
   const saved = fsrsMap[card.id] || null;
   const intervals = previewIntervals(saved);
+  const reps = Number(saved?.reps) || 0;
   const chTag = card.chapterCode ? chapterShortLabel({ code: card.chapterCode, number: card.chapterNumber }) : '';
-  const meta = [card.bookTitle, chTag, card.section].filter(Boolean).join(' · ');
-  const isPassage = card.type === 'passage';
+  const meta = [card.bookTitle, chTag, revealed && card.conceptTitle ? card.conceptTitle : card.section].filter(Boolean).join(' · ');
 
-  const cardBody = isPassage
-    ? `
+  let cardBody = '';
+  let showRating = false;
+  let answeredRight = null;
+
+  if (card.type === 'drill' && card.drill) {
+    const d = card.drill;
+    const fmtLabel = FORMAT_LABELS[d.format] || 'Conceito';
+    const seedStr = `${card.id}:${reps}`;
+    const drillIndexTag = card.drillCount > 1 ? ` · ${(reps % card.drillCount) + 1}/${card.drillCount}` : '';
+
+    if (d.format === 'map-tap') {
+      const mapDef = mapCatalog.get(d.mapId);
+      const chosenPin = (d.pins || []).find(p => String(p.id) === String(picked));
+      if (revealed && chosenPin) answeredRight = Boolean(chosenPin.correct);
+      cardBody = `
+        <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>
+        <p class="rc-prompt">${e(d.prompt)}</p>
+        ${renderInteractiveMap(d, mapDef, seedStr, picked, revealed)}
+        ${revealed && d.explain ? `<p class="rc-explain ${answeredRight === false ? 'is-miss' : ''}">${e(d.explain)}</p>` : ''}
+      `;
+      showRating = revealed;
+    } else if (d.format === 'map-identify') {
+      const mapDef = mapCatalog.get(d.mapId);
+      if (revealed && picked !== null) answeredRight = Number(picked) === Number(d.answer);
+      cardBody = `
+        <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>
+        <p class="rc-prompt">${e(d.prompt)}</p>
+        ${renderInteractiveMap(d, mapDef, seedStr, picked, revealed)}
+        ${renderOptionsGrid(d.options || [], d.answer, seedStr, picked, revealed)}
+        ${revealed && d.explain ? `<p class="rc-explain ${answeredRight === false ? 'is-miss' : ''}">${e(d.explain)}</p>` : ''}
+      `;
+      showRating = revealed;
+    } else if (d.format === 'image-identify' || d.format === 'chart-identify') {
+      if (revealed && picked !== null) answeredRight = Number(picked) === Number(d.answer);
+      const imgSrc = revealed && d.revealImage ? d.revealImage : d.image;
+      const cls = d.imageKind === 'portrait' ? 'is-portrait' : d.format === 'chart-identify' ? 'is-chart' : 'is-photo';
+      cardBody = `
+        <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>
+        <p class="rc-prompt">${e(d.prompt)}</p>
+        <div class="drill-media ${cls}"><img src="${e(imgSrc)}" alt="Imagem do cartão"></div>
+        ${renderOptionsGrid(d.options || [], d.answer, seedStr, picked, revealed)}
+        ${revealed && d.explain ? `<p class="rc-explain ${answeredRight === false ? 'is-miss' : ''}">${e(d.explain)}</p>` : ''}
+      `;
+      showRating = revealed;
+    } else {
+      // scenario
+      if (revealed && picked !== null) answeredRight = Number(picked) === Number(d.answer);
+      cardBody = `
+        <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>
+        <p class="rc-front">${e(d.prompt)}</p>
+        ${renderOptionsGrid(d.options || [], d.answer, seedStr, picked, revealed)}
+        ${revealed && d.explain ? `<p class="rc-explain ${answeredRight === false ? 'is-miss' : ''}">${e(d.explain)}</p>` : ''}
+      `;
+      showRating = revealed;
+    }
+  } else if (card.type === 'passage') {
+    cardBody = `
       <p class="rc-type">Trecho literal</p>
       <blockquote class="rc-passage">${e(card.quote)}</blockquote>
       ${card.context ? `<details class="rc-detail"><summary>Contexto</summary><p>${e(card.context)}</p></details>` : ''}
-    `
-    : `
+    `;
+    showRating = true;
+  } else {
+    cardBody = `
       <p class="rc-type">Cartão</p>
       <p class="rc-front">${e(card.front)}</p>
       ${revealed ? `
@@ -132,8 +288,8 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
         ${card.detail ? `<p class="rc-extra">${e(card.detail)}</p>` : ''}
       ` : ''}
     `;
-
-  const showRating = isPassage || revealed;
+    showRating = revealed;
+  }
 
   const navControls = mode === 'all' && pool.length > 1
     ? `
@@ -158,13 +314,13 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
     </article>
     <div class="review-actions">
       ${showRating ? `
-        <button class="button outline review-btn-again" data-act="review-grade" data-card-id="${e(card.id)}" data-value="0">
+        <button class="button ${answeredRight === false ? '' : 'outline'} review-btn-again" data-act="review-grade" data-card-id="${e(card.id)}" data-value="0">
           <span>Rever</span><small>${e(intervals.again)}</small>
         </button>
-        <button class="button review-btn-good" data-act="review-grade" data-card-id="${e(card.id)}" data-value="1">
+        <button class="button ${answeredRight === false ? 'outline' : ''} review-btn-good" data-act="review-grade" data-card-id="${e(card.id)}" data-value="1">
           <span>Lembrei</span><small>${e(intervals.good)}</small>
         </button>
-      ` : `
+      ` : card.type === 'drill' ? '' : `
         <button class="button review-btn-reveal" data-act="review-reveal">Mostrar resposta</button>
       `}
     </div>

@@ -102,13 +102,21 @@ export async function cacheBookExtras(book, { signal } = {}) {
         await cache.put(url, res.clone());
         if (url.includes('/annotations/') || url.endsWith('/concepts.json')) {
           const data = await res.json().catch(() => null);
-          const list = data?.annotations || data?.concepts || [];
-          for (const item of list) {
-            if (item?.visual?.src) {
-              const vUrl = new URL(item.visual.src, ROOT).href;
-              const vRes = await fetch(vUrl, { cache: 'no-cache', signal }).catch(() => null);
-              if (vRes?.ok) await cache.put(vUrl, vRes);
+          const extraAssets = new Set();
+          for (const m of Object.values(data?.maps || {})) {
+            if (m?.src) extraAssets.add(m.src);
+          }
+          for (const item of (data?.annotations || data?.concepts || [])) {
+            if (item?.visual?.src) extraAssets.add(item.visual.src);
+            for (const dr of (item?.drills || [])) {
+              if (dr?.image) extraAssets.add(dr.image);
+              if (dr?.revealImage) extraAssets.add(dr.revealImage);
             }
+          }
+          for (const rel of extraAssets) {
+            const vUrl = new URL(rel, ROOT).href;
+            const vRes = await fetch(vUrl, { cache: 'no-cache', signal }).catch(() => null);
+            if (vRes?.ok) await cache.put(vUrl, vRes);
           }
         }
       }

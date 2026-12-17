@@ -179,12 +179,9 @@ def find_block_for_quote(text_data: dict | None, quote: str) -> tuple[int | None
 def generate_chapter_cards(notebook_id: str, book: dict, chapter: dict, text_data: dict | None) -> dict:
     prompt = (
         f'Com base exclusivamente no Capítulo {chapter["number"]} ("{chapter["title"]}") do livro "{book["title"]}" ({book["author"]}), '
-        "devolva APENAS um objeto JSON válido (sem markdown, sem travessão e sem parênteses nas perguntas/respostas) com as chaves:\n"
+        "devolva APENAS um objeto JSON válido (sem markdown e sem travessão) com as chaves:\n"
         '- "coreConcepts": lista com 5 conceitos-chave curtos do capítulo.\n'
-        '- "cards": lista com 12 cartões misturando dois tipos:\n'
-        '  1) 7 cartões {"type": "remnote", "section": "...", "front": "...", "back": "...", "detail": "..."} '
-        "seguindo o método RemNote: 1 único conceito por cartão, pergunta clara em 1 segundo, resposta curta e direta, sem parênteses nem travessão.\n"
-        '  2) 5 cartões {"type": "passage", "section": "...", "quote": "...", "context": "..."} '
+        '- "cards": lista com 6 cartões {"type": "passage", "section": "...", "quote": "...", "context": "..."} '
         "com trechos literais marcantes do capítulo (1 a 3 frases curtas exatas do texto) e um contexto breve de 1 frase."
     )
     proc = run_cmd([str(NLM_BIN), "notebook", "query", notebook_id, prompt], timeout=240)
@@ -196,10 +193,9 @@ def generate_chapter_cards(notebook_id: str, book: dict, chapter: dict, text_dat
 
     cards_out = []
     for i, raw_card in enumerate(parsed.get("cards", []), start=1):
-        ctype = raw_card.get("type", "remnote")
-        cid = f"{book['id']}:{chapter['code']}:{i:02d}"
-        section = clean_dashes(raw_card.get("section", ""))
-        if ctype == "passage" and raw_card.get("quote"):
+        if raw_card.get("quote"):
+            cid = f"{book['id']}:{chapter['code']}:p{i}"
+            section = clean_dashes(raw_card.get("section", ""))
             quote = clean_dashes(raw_card["quote"])
             b_idx, found_section = find_block_for_quote(text_data, quote)
             cards_out.append({
@@ -210,16 +206,6 @@ def generate_chapter_cards(notebook_id: str, book: dict, chapter: dict, text_dat
                 "quote": quote,
                 "context": clean_dashes(raw_card.get("context", "")),
             })
-        elif raw_card.get("front") and raw_card.get("back"):
-            cards_out.append({
-                "id": cid,
-                "type": "remnote",
-                "section": section,
-                "blockIndex": None,
-                "front": clean_dashes(raw_card["front"]),
-                "back": clean_dashes(raw_card["back"]),
-                "detail": clean_dashes(raw_card.get("detail", "")),
-            })
 
     return {
         "bookId": book["id"],
@@ -228,6 +214,7 @@ def generate_chapter_cards(notebook_id: str, book: dict, chapter: dict, text_dat
         "title": chapter["title"],
         "generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "coreConcepts": [clean_dashes(c) for c in parsed.get("coreConcepts", [])],
+        "starterConcepts": [],
         "cards": cards_out,
     }
 
@@ -386,7 +373,6 @@ def main() -> int:
         text_data = load_chapter_text(book, chapter)
         cards_payload = generate_chapter_cards(notebook_id, book, chapter, text_data)
         cards_file.write_text(json.dumps(cards_payload, ensure_ascii=False, indent=2), encoding="utf-8")
-        save_remnote_export(book, chapter, cards_payload)
 
     # 3. Aguarda conclusão do Áudio
     audio_meta = poll_artifact(notebook_id, audio_id, timeout_sec=1800, interval_sec=30)

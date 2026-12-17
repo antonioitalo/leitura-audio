@@ -1,5 +1,43 @@
 {
-  "version": 1,
+  "version": 2,
+  "maps": {
+    "levante": {
+      "id": "levante",
+      "src": "./assets/visuals/maps/levante.webp",
+      "zoom": 6,
+      "bounds": {
+        "xMin": 37.155556,
+        "xMax": 39.324444,
+        "yMin": 24.731694,
+        "yMax": 26.445828
+      },
+      "credit": "Esri / Natural Earth"
+    },
+    "mediterraneo-central": {
+      "id": "mediterraneo-central",
+      "src": "./assets/visuals/maps/mediterraneo-central.webp",
+      "zoom": 6,
+      "bounds": {
+        "xMin": 33.955556,
+        "xMax": 36.711111,
+        "yMin": 23.147566,
+        "yMax": 25.350261
+      },
+      "credit": "Esri / Natural Earth"
+    },
+    "europa-central": {
+      "id": "europa-central",
+      "src": "./assets/visuals/maps/europa-central.webp",
+      "zoom": 5,
+      "bounds": {
+        "xMin": 15.866667,
+        "xMax": 17.866667,
+        "yMin": 9.964586,
+        "yMax": 11.635831
+      },
+      "credit": "Esri / Natural Earth"
+    }
+  },
   "concepts": [
     {
       "id": "monte-libano",
@@ -10,13 +48,83 @@
         "Syria Libanensis"
       ],
       "general": "Cadeia montanhosa e região costeira histórica do Mediterrâneo oriental, no Levante. Durante séculos abrigou comunidades cristãs maronitas, greco-ortodoxas, drusas e muçulmanas ligadas ao comércio marítimo, antes da criação do Estado moderno do Líbano após a queda do Império Otomano.",
-      "cardFront": "O que é o Monte Líbano na geografia histórica do Levante?",
       "visual": {
         "src": "./assets/visuals/cisne-negro/monte-libano.webp",
         "caption": "Cordilheira e vales do Monte Líbano, no Mediterrâneo oriental.",
         "credit": "Wikimedia Commons",
         "kind": "photo"
-      }
+      },
+      "drills": [
+        {
+          "format": "map-tap",
+          "mapId": "levante",
+          "era": "Mediterrâneo Oriental",
+          "prompt": "Toque no pino que marca o Monte Líbano",
+          "pins": [
+            {
+              "id": "a",
+              "label": "Monte Líbano",
+              "lat": 34.05,
+              "lon": 35.85,
+              "correct": true
+            },
+            {
+              "id": "b",
+              "label": "Chipre",
+              "lat": 35.05,
+              "lon": 33.2,
+              "correct": false
+            },
+            {
+              "id": "c",
+              "label": "Delta do Nilo",
+              "lat": 30.85,
+              "lon": 31.1,
+              "correct": false
+            },
+            {
+              "id": "d",
+              "label": "Anatólia",
+              "lat": 36.95,
+              "lon": 33.5,
+              "correct": false
+            }
+          ],
+          "explain": "O Monte Líbano ergue-se direto na costa do Levante, a cerca de 100 km de Chipre."
+        },
+        {
+          "format": "image-identify",
+          "image": "./assets/visuals/cisne-negro/monte-libano.webp",
+          "prompt": "Qual região histórica do Mediterrâneo aparece nesta fotografia?",
+          "options": [
+            "Monte Líbano",
+            "Montes Cárpatos",
+            "Peloponeso",
+            "Atlas Marroquino"
+          ],
+          "answer": 0,
+          "explain": "Cadeia costeira do Levante (Syria Libanensis) que abrigou comunidades mercantis por mais de um milênio."
+        },
+        {
+          "format": "map-identify",
+          "mapId": "levante",
+          "era": "Século XIX a XX",
+          "prompt": "Que região costeira histórica está destacada no mapa?",
+          "pin": {
+            "lat": 34.05,
+            "lon": 35.85,
+            "label": "Monte Líbano"
+          },
+          "options": [
+            "Monte Líbano",
+            "Creta",
+            "Península do Sinai",
+            "Mesopotâmia"
+          ],
+          "answer": 0,
+          "explain": "Conhecida historicamente como Syria Libanensis, foi incorporada ao Estado moderno do Líbano após a queda do Império Otomano."
+        }
+      ]
     },
     {
       "id": "elisio",
@@ -27,8 +135,21 @@
         "Campos Elísios"
       ],
       "general": "Adjetivo derivado dos Campos Elísios da mitologia grega, o paraíso destinado às almas virtuosas. Usa-se para descrever algo idílico, sereno ou paradisíaco demais para a realidade comum.",
-      "cardFront": "O que significa o adjetivo elísio?",
-      "visual": null
+      "visual": null,
+      "drills": [
+        {
+          "format": "scenario",
+          "prompt": "Ao relembrar a infância na cidade natal, alguém descreve o lugar como um paraíso perfeito sem conflitos. Que adjetivo de origem grega descreve essa visão idílica?",
+          "options": [
+            "Elísio",
+            "Pírrico",
+            "Quimérico",
+            "Platônico"
+          ],
+          "answer": 0,
+          "explain": "Derivado dos Campos Elísios da mitologia grega, indica algo paradisíaco demais para a realidade."
+        }
+      ]
     },
     {
       "id": "guerra-civil-libanesa",
@@ -39,13 +160,46 @@
         "guerra no Líbano"
       ],
       "general": "Conflito armado ocorrido entre 1975 e 1990 no Líbano, envolvendo milícias sectárias cristãs e muçulmanas, a OLP e intervenções da Síria e de Israel. Deixou cerca de 120 mil mortos, destruiu o centro cosmopolita de Beirute e impulsionou forte emigração.",
-      "cardFront": "O que foi a Guerra Civil Libanesa?",
       "visual": {
         "src": "./assets/visuals/cisne-negro/guerra-civil-libanesa.webp",
         "caption": "Linha Verde dividindo Beirute durante a guerra civil, em 1982.",
         "credit": "Wikimedia Commons",
         "kind": "photo"
-      }
+      },
+      "drills": [
+        {
+          "format": "image-identify",
+          "image": "./assets/visuals/cisne-negro/guerra-civil-libanesa.webp",
+          "prompt": "Que conflito histórico está retratado nesta fotografia de 1982?",
+          "options": [
+            "Guerra Civil Libanesa",
+            "Guerra da Bósnia",
+            "Guerra dos Seis Dias",
+            "Guerra Irã-Iraque"
+          ],
+          "answer": 0,
+          "explain": "A Linha Verde dividiu Beirute entre 1975 e 1990, transformando um centro cosmopolita em zona de guerra."
+        },
+        {
+          "format": "map-identify",
+          "mapId": "levante",
+          "era": "1975 a 1990",
+          "prompt": "Onde ocorreu a guerra civil que durou 15 anos nesta região?",
+          "pin": {
+            "lat": 33.89,
+            "lon": 35.5,
+            "label": "Beirute"
+          },
+          "options": [
+            "Líbano (Beirute)",
+            "Chipre (Nicósia)",
+            "Egito (Alexandria)",
+            "Jordânia (Amã)"
+          ],
+          "answer": 0,
+          "explain": "A guerra civil no Líbano começou em 1975 quando quase todos acreditavam que duraria apenas alguns dias."
+        }
+      ]
     },
     {
       "id": "terceto-da-opacidade",
@@ -55,8 +209,21 @@
         "terceto da opacidade"
       ],
       "general": "Três distorções cognitivas que nos impedem de entender como eventos históricos acontecem: ilusão da compreensão, distorção retrospectiva e supervalorização de fatos combinada com platonificação.",
-      "cardFront": "Quais são os três males do terceto da opacidade?",
-      "visual": null
+      "visual": null,
+      "drills": [
+        {
+          "format": "scenario",
+          "prompt": "Após uma crise política inesperada, comentaristas afirmam que todos os sinais já eram óbvios e encaixam o caso em uma teoria simples. Qual conceito de Taleb resume esse conjunto de vieses?",
+          "options": [
+            "Terceto da opacidade",
+            "Pensamento quimérico",
+            "Empirismo cético",
+            "Flânerie"
+          ],
+          "answer": 0,
+          "explain": "Combina ilusão da compreensão, distorção retrospectiva e platonificação diante de uma história opaca."
+        }
+      ]
     },
     {
       "id": "pensamento-quimerico",
@@ -67,8 +234,21 @@
         "quimérico"
       ],
       "general": "Equivalente a wishful thinking, derivado de quimera, criatura fantástica da mitologia grega. É o viés de tomar como provável ou real aquilo que apenas desejamos que aconteça.",
-      "cardFront": "O que significa pensamento quimérico?",
-      "visual": null
+      "visual": null,
+      "drills": [
+        {
+          "format": "scenario",
+          "prompt": "Em meio a uma guerra que já dura meses, moradores se recusam a desfazer as malas convencidos de que tudo terminará no domingo porque desejam muito voltar. Que viés é esse?",
+          "options": [
+            "Pensamento quimérico",
+            "Dobra platônica",
+            "Vitória pírrica",
+            "Ceticismo empírico"
+          ],
+          "answer": 0,
+          "explain": "Equivalente a wishful thinking: confundir o que desejamos com o que é provável acontecer."
+        }
+      ]
     },
     {
       "id": "georges-duby",
@@ -79,13 +259,28 @@
         "Collège de France"
       ],
       "general": "Historiador francês do século XX, referência em história medieval e titular de cátedra no Collège de France, instituição fundada em Paris em 1530. Ficou conhecido por estudar mentalidades e rupturas culturais profundas.",
-      "cardFront": "Quem foi Georges Duby na historiografia?",
       "visual": {
         "src": "./assets/visuals/cisne-negro/georges-duby.webp",
         "caption": "Georges Duby fotografado pelo Studio Harcourt, em 1967.",
         "credit": "Wikimedia Commons",
         "kind": "portrait"
-      }
+      },
+      "drills": [
+        {
+          "format": "image-identify",
+          "image": "./assets/visuals/cisne-negro/georges-duby.webp",
+          "imageKind": "portrait",
+          "prompt": "Quem é este historiador francês do Collège de France citado sobre rupturas históricas?",
+          "options": [
+            "Georges Duby",
+            "Fernand Braudel",
+            "Marc Bloch",
+            "Jacques Le Goff"
+          ],
+          "answer": 0,
+          "explain": "Duby destacou a rapidez com que dez séculos de helenismo levantino desapareceram em saltos bruscos."
+        }
+      ]
     },
     {
       "id": "funes-o-memorioso",
@@ -95,13 +290,40 @@
         "Funes, o Memorioso"
       ],
       "general": "Conto de Jorge Luis Borges publicado em Ficções, em 1944, sobre um jovem incapaz de esquecer qualquer percepção mínima. Por lembrar de tudo em detalhe bruto, não consegue abstrair nem generalizar.",
-      "cardFront": "Qual é a ideia central do conto Funes, o Memorioso de Borges?",
       "visual": {
         "src": "./assets/visuals/cisne-negro/funes-o-memorioso.webp",
         "caption": "Jorge Luis Borges em retrato de Grete Stern, em 1951.",
         "credit": "Domínio público · Wikimedia Commons",
         "kind": "portrait"
-      }
+      },
+      "drills": [
+        {
+          "format": "image-identify",
+          "image": "./assets/visuals/cisne-negro/funes-o-memorioso.webp",
+          "imageKind": "portrait",
+          "prompt": "Quem é este escritor argentino, autor do conto Funes, o Memorioso?",
+          "options": [
+            "Jorge Luis Borges",
+            "Julio Cortázar",
+            "Gabriel García Márquez",
+            "Octavio Paz"
+          ],
+          "answer": 0,
+          "explain": "No conto de Borges, lembrar de absolutamente cada detalhe impede Funes de abstrair e pensar."
+        },
+        {
+          "format": "scenario",
+          "prompt": "Um personagem recorda cada folha de cada árvore já vista, mas é incapaz de entender o conceito geral de cachorro. A qual conto literário essa ideia pertence?",
+          "options": [
+            "Funes, o Memorioso",
+            "O Estrangeiro",
+            "A Metamorfose",
+            "O Castelo"
+          ],
+          "answer": 0,
+          "explain": "Borges mostra que pensar exige esquecer diferenças irrelevantes; Taleb alerta que esse mesmo filtro distorce o passado."
+        }
+      ]
     },
     {
       "id": "diario-de-berlim",
@@ -112,13 +334,45 @@
         "William Shirer"
       ],
       "general": "Relato escrito em tempo real pelo jornalista americano William Shirer enquanto cobria a ascensão do nazismo em Berlim para a rádio CBS entre 1934 e 1941, sem o filtro do desfecho da Segunda Guerra.",
-      "cardFront": "Por que o Diário de Berlim de William Shirer é valioso como fonte histórica?",
       "visual": {
         "src": "./assets/visuals/cisne-negro/diario-de-berlim.webp",
         "caption": "O jornalista e historiador William L. Shirer, em 1954.",
         "credit": "Domínio público · Wikimedia Commons",
         "kind": "portrait"
-      }
+      },
+      "drills": [
+        {
+          "format": "map-identify",
+          "mapId": "europa-central",
+          "era": "1934 a 1941",
+          "prompt": "Em qual capital europeia William Shirer escreveu seu diário em tempo real antes da guerra?",
+          "pin": {
+            "lat": 52.52,
+            "lon": 13.4,
+            "label": "Berlim"
+          },
+          "options": [
+            "Berlim",
+            "Viena",
+            "Varsóvia",
+            "Praga"
+          ],
+          "answer": 0,
+          "explain": "De Berlim, Shirer registrou como diplomatas e elites subestimavam o risco de guerra enquanto ela ainda era incerta."
+        },
+        {
+          "format": "scenario",
+          "prompt": "Por que um diário escrito durante uma crise ensina algo que um livro de história escrito 30 anos depois geralmente apaga?",
+          "options": [
+            "Preserva a incerteza real antes de conhecer o desfecho",
+            "Tem acesso a arquivos secretos de todos os governos",
+            "Usa modelos estatísticos mais precisos",
+            "Resume apenas os fatos vencedores"
+          ],
+          "answer": 0,
+          "explain": "Mostra a história no sentido forward (tempo real), sem a ilusão de inevitabilidade criada pelo retrovisor."
+        }
+      ]
     },
     {
       "id": "crash-1987",
@@ -129,13 +383,40 @@
         "quebra da Bolsa de 1987"
       ],
       "general": "Segunda-Feira Negra de Wall Street, quando o índice Dow Jones caiu 22,6% em um único pregão, a maior queda percentual diária da história moderna, sem uma notícia detonadora proporcional.",
-      "cardFront": "O que foi o Crash de 19 de outubro de 1987?",
       "visual": {
         "src": "./assets/visuals/cisne-negro/crash-1987.webp",
         "caption": "Fechamentos diários reais do índice Dow Jones em outubro de 1987.",
         "credit": "Série histórica DJIA",
         "kind": "chart"
-      }
+      },
+      "drills": [
+        {
+          "format": "chart-identify",
+          "image": "./assets/visuals/cisne-negro/crash-1987-blind.webp",
+          "revealImage": "./assets/visuals/cisne-negro/crash-1987.webp",
+          "prompt": "Que evento financeiro gerou esta queda diária de 22,6% no Dow Jones?",
+          "options": [
+            "Segunda-Feira Negra (1987)",
+            "Quebra de 1929",
+            "Crise Subprime (2008)",
+            "Bolha Pontocom (2000)"
+          ],
+          "answer": 0,
+          "explain": "Em 19 de outubro de 1987 o Dow Jones despencou 22,6% em um único pregão, derrubando a confiança nos modelos gaussianos."
+        },
+        {
+          "format": "scenario",
+          "prompt": "Um modelo estatístico prevê que uma queda acima de 10% em um dia só ocorreria uma vez em milhões de anos. Que episódio real expôs essa falha em um único pregão?",
+          "options": [
+            "Crash de 1987",
+            "Acordo de Bretton Woods",
+            "Plano Marshall",
+            "Crise do Petróleo de 1973"
+          ],
+          "answer": 0,
+          "explain": "A Segunda-Feira Negra de 1987 caiu mais de 20 desvios-padrão sob a curva normal, sem uma notícia detonadora proporcional."
+        }
+      ]
     },
     {
       "id": "vitoria-pirrica",
@@ -146,13 +427,59 @@
         "vitória pírrica"
       ],
       "general": "Vitória obtida com perdas tão severas que equivale na prática a uma derrota. O nome vem do rei Pirro do Epiro, que venceu os romanos em 279 a.C. ao custo de quase todo o seu exército.",
-      "cardFront": "O que significa a expressão vitória pírrica?",
       "visual": {
         "src": "./assets/visuals/cisne-negro/vitoria-pirrica.webp",
         "caption": "Busto romano em mármore de Pirro do Epiro (Museu Arqueológico de Nápoles).",
         "credit": "Wikimedia Commons",
         "kind": "portrait"
-      }
+      },
+      "drills": [
+        {
+          "format": "scenario",
+          "prompt": "Um diretor vence uma disputa interna pelo controle de um projeto, mas perde seus melhores engenheiros e o produto fracassa. Que expressão descreve essa vitória?",
+          "options": [
+            "Vitória pírrica",
+            "Dobra platônica",
+            "Pensamento quimérico",
+            "Efeito borboleta"
+          ],
+          "answer": 0,
+          "explain": "Vitória tão custosa que equivale na prática a uma derrota, em referência ao rei Pirro do Epiro."
+        },
+        {
+          "format": "map-identify",
+          "mapId": "mediterraneo-central",
+          "era": "279 a.C.",
+          "prompt": "De qual região do Mediterrâneo veio o rei Pirro, que deu nome à vitória pírrica?",
+          "pin": {
+            "lat": 39.66,
+            "lon": 20.85,
+            "label": "Epiro"
+          },
+          "options": [
+            "Epiro (noroeste da Grécia)",
+            "Cartago",
+            "Sicília",
+            "Trácia"
+          ],
+          "answer": 0,
+          "explain": "Pirro reinou no Epiro e venceu os romanos em Ásculo ao custo de quase todo o seu exército."
+        },
+        {
+          "format": "image-identify",
+          "image": "./assets/visuals/cisne-negro/vitoria-pirrica.webp",
+          "imageKind": "portrait",
+          "prompt": "Este busto romano retrata o rei antigo que originou qual expressão?",
+          "options": [
+            "Vitória pírrica",
+            "Calcanhar de Aquiles",
+            "Nó górdio",
+            "Espada de Dâmocles"
+          ],
+          "answer": 0,
+          "explain": "Pirro do Epiro, cuja campanha contra Roma inspirou a expressão para vitórias ruinosas."
+        }
+      ]
     },
     {
       "id": "dobra-platonica",
@@ -162,8 +489,21 @@
         "dobra platônica"
       ],
       "general": "Ponto cego onde nossos modelos mentais, equações ou categorias rígidas deixam de corresponder à realidade complexa sem que percebamos a ruptura.",
-      "cardFront": "O que significa dobra platônica?",
-      "visual": null
+      "visual": null,
+      "drills": [
+        {
+          "format": "scenario",
+          "prompt": "Um banco confia em fórmulas elegantes para medir risco por uma década até um evento fora das premissas quebrar o modelo de um dia para o outro. Que conceito descreve essa fronteira?",
+          "options": [
+            "Dobra platônica",
+            "Vitória pírrica",
+            "Pensamento quimérico",
+            "Distinção social"
+          ],
+          "answer": 0,
+          "explain": "A dobra platônica é o ponto oculto onde nossa representação teórica deixa de corresponder à realidade."
+        }
+      ]
     },
     {
       "id": "quant",
@@ -173,8 +513,21 @@
         "quant"
       ],
       "general": "Abreviação de analista quantitativo no mercado financeiro: profissional que usa matemática avançada, estatística e programação para precificar ativos, derivativos e risco.",
-      "cardFront": "O que faz um quant no mercado financeiro?",
-      "visual": null
+      "visual": null,
+      "drills": [
+        {
+          "format": "scenario",
+          "prompt": "Qual termo designa o especialista financeiro que usa equações estocásticas e programação para precificar derivativos e estimar risco?",
+          "options": [
+            "Quant",
+            "Flâneur",
+            "Atuário civil",
+            "Auditor fiscal"
+          ],
+          "answer": 0,
+          "explain": "Abreviação de analista quantitativo. Taleb dizia atuar como um quant ao contrário, caçando falhas nos modelos."
+        }
+      ]
     },
     {
       "id": "flaneur",
@@ -184,13 +537,39 @@
         "flâneur"
       ],
       "general": "Termo francês popularizado por Charles Baudelaire e Walter Benjamin para o observador urbano ocioso que caminha sem pressa pelas ruas e cafés observando a vida moderna.",
-      "cardFront": "O que significa a palavra francesa flâneur?",
       "visual": {
         "src": "./assets/visuals/cisne-negro/flaneur.webp",
         "caption": "Rua de Paris em dia chuvoso (Gustave Caillebotte, 1877), retrato clássico dos flâneurs parisienses.",
         "credit": "Domínio público · Art Institute of Chicago",
         "kind": "photo"
-      }
+      },
+      "drills": [
+        {
+          "format": "image-identify",
+          "image": "./assets/visuals/cisne-negro/flaneur.webp",
+          "prompt": "Esta pintura de Caillebotte (Paris, 1877) retrata qual figura cultural francesa?",
+          "options": [
+            "Flâneur",
+            "Dândi vitoriano",
+            "Estoico",
+            "Mecenas"
+          ],
+          "answer": 0,
+          "explain": "O flâneur é o observador urbano que caminha sem pressa por ruas e cafés para observar e pensar."
+        },
+        {
+          "format": "scenario",
+          "prompt": "Alguém recusa reuniões corporativas para passar tardes caminhando sem destino pela cidade, observando pessoas em cafés e anotando ideias. Qual termo descreve esse estilo?",
+          "options": [
+            "Flâneur",
+            "Quant",
+            "Erudito escolástico",
+            "Burocrata"
+          ],
+          "answer": 0,
+          "explain": "Termo popularizado por Baudelaire e Walter Benjamin; Taleb adota a imagem para defender autonomia intelectual."
+        }
+      ]
     },
     {
       "id": "pierre-bourdieu",
@@ -200,13 +579,40 @@
         "Pierre Bourdieu"
       ],
       "general": "Sociólogo francês de grande influência no século XX, autor de A Distinção, obra que analisa como gostos culturais, linguagem e consumo operam como marcadores de classe e capital simbólico.",
-      "cardFront": "Qual é a contribuição central do sociólogo Pierre Bourdieu em A Distinção?",
       "visual": {
         "src": "./assets/visuals/cisne-negro/pierre-bourdieu.webp",
         "caption": "O sociólogo francês Pierre Bourdieu.",
         "credit": "Wikimedia Commons",
         "kind": "portrait"
-      }
+      },
+      "drills": [
+        {
+          "format": "image-identify",
+          "image": "./assets/visuals/cisne-negro/pierre-bourdieu.webp",
+          "imageKind": "portrait",
+          "prompt": "Quem é este sociólogo francês, autor de A Distinção?",
+          "options": [
+            "Pierre Bourdieu",
+            "Michel Foucault",
+            "Émile Durkheim",
+            "Raymond Aron"
+          ],
+          "answer": 0,
+          "explain": "Bourdieu analisou como gostos, linguagem e marcas operam como sinais de status e capital simbólico."
+        },
+        {
+          "format": "scenario",
+          "prompt": "Em um voo de primeira classe, uma passageira muda o tratamento ao saber que o vizinho diz ser motorista de limusine. A obra de qual pensador explica esse código de status?",
+          "options": [
+            "Pierre Bourdieu",
+            "Georges Duby",
+            "William Shirer",
+            "Pirro do Epiro"
+          ],
+          "answer": 0,
+          "explain": "Em A Distinção, Bourdieu mostra como profissão, marcas e gestos funcionam como marcadores sociais."
+        }
+      ]
     }
   ]
 }

@@ -7,7 +7,7 @@ import { bindPortraitMode } from './portrait.js';
 import { escapeHTML as e, clock, duration, bytes, sumDuration, playbackChapter } from './utils.js';
 import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFolioBooks, fetchChapterCards, cacheBookExtras, removeBookExtras, chapterShortLabel } from './notebooklm-catalog.js';
 import { GistSync } from './gist-sync.js';
-import { renderReviewDeck, gradeCard, isCardDue, formatCardsForRemNote } from './review.js';
+import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
 import { BookReader, renderRichText } from './reader.js';
 
 // Uniform Lucide outline SVG paths (stroke-width 1.75, fill none)
@@ -97,6 +97,7 @@ const gistSync = new GistSync();
 
 let books = [];
 let conceptMap = new Map();
+let mapCatalog = new Map();
 let conceptFilter = 'all';
 let progress = new Map();
 let downloadRecords = new Map();
@@ -111,7 +112,7 @@ let workerRegistration;
 
 // Minimalist FSRS review state
 const cardsCache = new Map();
-let reviewState = { mode: 'due', index: 0, revealed: false, reviewedToday: 0, filterBookId: null, filterChapterCode: null };
+let reviewState = { mode: 'due', index: 0, revealed: false, picked: null, reviewedToday: 0, filterBookId: null, filterChapterCode: null };
 let reviewLoadVersion = 0;
 
 const workerReady = prepareWorker();
@@ -328,14 +329,56 @@ async function loadAllChapterCards() {
 }
 
 function assembleReviewCards() {
-  const list = [];
+  const fsrsMap = gistSync.getFsrsMap();
+  const conceptCards = [];
+  const passageCards = [];
+  const addedConcepts = new Set();
+
+  const pushConcept = (cid, fallbackBookTitle = 'Conceitos', bookId = '') => {
+    if (!cid || addedConcepts.has(cid)) return;
+    const con = conceptMap.get(cid);
+    if (!con) return;
+    const cardId = `concept:${con.id}`;
+    const drill = pickConceptDrill(con, fsrsMap[cardId]);
+    if (!drill) return;
+    addedConcepts.add(cid);
+    conceptCards.push({
+      id: cardId,
+      type: 'drill',
+      conceptId: con.id,
+      bookId,
+      bookTitle: fallbackBookTitle,
+      chapterCode: '',
+      chapterNumber: 0,
+      section: ANN_CATEGORY_LABELS[con.category] || 'Conceito',
+      conceptTitle: con.title,
+      blockIndex: null,
+      drill,
+      drillCount: (con.drills || []).length,
+    });
+  };
+
+  // 1. User-saved concept cards (LingQ learning concepts across all books)
+  if (!reviewState.filterChapterCode) {
+    for (const rec of gistSync.listConceptRecords()) {
+      if (!rec.isCard) continue;
+      if (reviewState.filterBookId && !(rec.books || []).includes(reviewState.filterBookId)) continue;
+      pushConcept(rec.id, 'Conceitos', (rec.books || [])[0] || '');
+    }
+  }
+
+  // 2. Chapter starter concepts (unless already marked known) + literal book passages
   for (const book of books) {
     for (const ch of (book.chapters || [])) {
       if (reviewState.filterBookId && book.id !== reviewState.filterBookId) continue;
       if (reviewState.filterChapterCode && ch.code !== reviewState.filterChapterCode) continue;
       const data = cardsCache.get(`${book.id}:${ch.code}`);
+      for (const cid of (data?.starterConcepts || [])) {
+        if (gistSync.getConceptState(cid) === 'known') continue;
+        pushConcept(cid, book.title, book.id);
+      }
       for (const c of (data?.cards || [])) {
-        list.push({
+        passageCards.push({
           ...c,
           bookId: book.id,
           bookTitle: book.title,
@@ -346,6 +389,7 @@ function assembleReviewCards() {
     }
   }
 
+  // 3. User highlight cards created inside the Reader
   for (const h of gistSync.listHighlights()) {
     if (!h.isCard) continue;
     if (reviewState.filterBookId && h.bookId !== reviewState.filterBookId) continue;
@@ -360,15 +404,15 @@ function assembleReviewCards() {
       blockIndex: h.blockIndex,
     };
     if (h.cardFront && h.cardBack) {
-      list.push({
+      passageCards.push({
         ...base,
-        type: 'remnote',
+        type: 'qa',
         front: h.cardFront,
         back: h.cardBack,
         detail: h.cardDetail || '',
       });
     } else {
-      list.push({
+      passageCards.push({
         ...base,
         type: 'passage',
         quote: h.quote,
@@ -377,29 +421,7 @@ function assembleReviewCards() {
     }
   }
 
-  // Concept cards saved via LingQ flow (general explanation reused across books)
-  if (!reviewState.filterChapterCode) {
-    for (const rec of gistSync.listConceptRecords()) {
-      if (!rec.isCard) continue;
-      if (reviewState.filterBookId && !(rec.books || []).includes(reviewState.filterBookId)) continue;
-      const con = conceptMap.get(rec.id);
-      if (!con) continue;
-      list.push({
-        id: `concept:${con.id}`,
-        type: 'remnote',
-        bookId: (rec.books || [])[0] || '',
-        bookTitle: 'Conceitos',
-        chapterCode: '',
-        chapterNumber: 0,
-        section: ANN_CATEGORY_LABELS[con.category] || 'Conceito',
-        blockIndex: null,
-        front: con.cardFront || `O que significa ${con.title}?`,
-        back: con.general,
-        detail: '',
-      });
-    }
-  }
-  return list;
+  return [...conceptCards, ...passageCards];
 }
 
 function drawReviewView() {
@@ -407,7 +429,6 @@ function drawReviewView() {
   const fsrsMap = gistSync.getFsrsMap();
   const now = new Date();
   const dueCards = cards.filter(c => isCardDue(fsrsMap[c.id], now));
-  const pool = reviewState.mode === 'due' ? dueCards : cards;
   if (reviewState.index < 0) reviewState.index = 0;
 
   let filterAction = '';
@@ -426,7 +447,9 @@ function drawReviewView() {
       mode: reviewState.mode,
       index: reviewState.index,
       revealed: reviewState.revealed,
+      picked: reviewState.picked,
       fsrsMap,
+      mapCatalog,
       reviewedToday: reviewState.reviewedToday,
       icon: I,
     });
@@ -454,6 +477,7 @@ function openReviewFor(bookId = null, chapterCode = null) {
   reviewState.mode = 'due';
   reviewState.index = 0;
   reviewState.revealed = false;
+  reviewState.picked = null;
   view = 'review';
   if (hadOverlay) history.replaceState(null, '', '#review');
   else if (location.hash !== '#review') location.hash = 'review';
@@ -880,6 +904,7 @@ function navigate(target) {
     reviewState.filterBookId = null;
     reviewState.filterChapterCode = null;
     reviewState.revealed = false;
+    reviewState.picked = null;
   }
   filter = 'all';
   query = '';
@@ -1357,6 +1382,9 @@ async function syncFromCatalog({ quiet = false } = {}) {
   if (conceptsData?.concepts) {
     conceptMap = new Map(conceptsData.concepts.map(c => [c.id, c]));
   }
+  if (conceptsData?.maps) {
+    mapCatalog = new Map(Object.entries(conceptsData.maps));
+  }
   gistSync.applyDefaults({ gistId: catalog.gistId, gistFile: catalog.gistFile });
   const incoming = catalogToFolioBooks(catalog);
   for (const b of incoming) await db.put('books', b);
@@ -1508,15 +1536,23 @@ document.addEventListener('click', async event => {
         reviewState.filterChapterCode = null;
         reviewState.index = 0;
         reviewState.revealed = false;
+        reviewState.picked = null;
         drawReviewView();
         break;
       case 'review-mode':
         reviewState.mode = value === 'all' ? 'all' : 'due';
         reviewState.index = 0;
         reviewState.revealed = false;
+        reviewState.picked = null;
         drawReviewView();
         break;
       case 'review-reveal':
+        reviewState.revealed = true;
+        drawReviewView();
+        break;
+      case 'drill-pick':
+        if (reviewState.revealed) break;
+        reviewState.picked = value;
         reviewState.revealed = true;
         drawReviewView();
         break;
@@ -1527,6 +1563,7 @@ document.addEventListener('click', async event => {
         gistSync.saveFsrsCard(cardId, next);
         reviewState.reviewedToday++;
         reviewState.revealed = false;
+        reviewState.picked = null;
         if (reviewState.mode === 'all') reviewState.index++;
         else reviewState.index = 0;
         drawReviewView();
@@ -1535,6 +1572,7 @@ document.addEventListener('click', async event => {
       case 'review-restart':
         reviewState.index = 0;
         reviewState.revealed = false;
+        reviewState.picked = null;
         drawReviewView();
         break;
       case 'review-step': {
@@ -1542,19 +1580,8 @@ document.addEventListener('click', async event => {
         const delta = Number(value) || 0;
         reviewState.index = Math.max(0, Math.min(cards.length - 1, reviewState.index + delta));
         reviewState.revealed = false;
+        reviewState.picked = null;
         drawReviewView();
-        break;
-      }
-      case 'copy-remnote': {
-        const cards = assembleReviewCards();
-        if (!cards.length) break;
-        const text = formatCardsForRemNote(cards);
-        try {
-          await navigator.clipboard.writeText(text);
-          toast('Cartões copiados para o RemNote.');
-        } catch {
-          showModal('RemNote', `<label class="field">Copie os cartões<textarea readonly rows="10" style="font:12px monospace">${e(text)}</textarea></label>`);
-        }
         break;
       }
       case 'open-hl-sheet': showHighlightSheet(id); break;

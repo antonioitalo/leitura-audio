@@ -244,3 +244,221 @@
   align-items: center;
   gap: 4px;
 }
+
+/* ================= INTERACTIVE CONCEPT DRILLS (MAPS, IMAGES, SCENARIOS) ================= */
+.rc-prompt {
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+}
+.rc-explain {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--accent-tint);
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin: 4px 0 0;
+}
+.rc-explain.is-miss {
+  background: var(--surface-subtle);
+  border-left: 3px solid #D96B52;
+}
+
+/* Real physical map container with Web Mercator interactive pins */
+.drill-map {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #14222B;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.drill-map img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 280px;
+  object-fit: cover;
+}
+html[data-theme="dark"] .drill-map img {
+  filter: brightness(0.84) contrast(1.06) saturate(0.92);
+}
+.map-era {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(11, 15, 13, 0.78);
+  color: #F1F5F2;
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+.map-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  z-index: 3;
+}
+.map-pin-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0F1714;
+  color: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.42);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  transition: transform 140ms var(--ease-out), background-color 140ms ease;
+}
+.map-pin:active .map-pin-dot { transform: scale(1.12); }
+.map-pin.is-correct .map-pin-dot {
+  background: #1B7A4E;
+  border-color: #DDF7E8;
+  transform: scale(1.12);
+}
+.map-pin.is-wrong .map-pin-dot {
+  background: #C44933;
+  border-color: #FCE2DD;
+}
+.map-pin.is-correct:disabled,
+.map-pin.is-wrong:disabled,
+.drill-opt.is-correct:disabled,
+.drill-opt.is-wrong:disabled {
+  opacity: 1;
+}
+.map-pin.is-dim,
+.map-pin.is-dim:disabled { opacity: 0.72; }
+.map-pin-label {
+  position: absolute;
+  top: calc(50% + 17px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(11, 15, 13, 0.86);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.map-target-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  z-index: 3;
+}
+.map-target-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #1B7A4E;
+  border: 2.5px solid #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+.map-target-pulse {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: rgba(27, 122, 78, 0.42);
+  animation: pinPulse 1.8s ease-out infinite;
+}
+@keyframes pinPulse {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+/* Visual & chart media inside review card */
+.drill-media {
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-subtle);
+}
+.drill-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 210px;
+  object-fit: cover;
+}
+.drill-media.is-portrait {
+  display: flex;
+  justify-content: center;
+  background: var(--surface-subtle);
+  padding: 8px;
+}
+.drill-media.is-portrait img {
+  width: auto;
+  max-width: 100%;
+  max-height: 205px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+.drill-media.is-chart {
+  background: #111513;
+}
+.drill-media.is-chart img {
+  object-fit: contain;
+  max-height: 230px;
+}
+
+/* Crisp option buttons */
+.drill-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.drill-opt {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+  background: var(--surface-subtle);
+  border: 1.5px solid transparent;
+  transition: background-color 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+.drill-opt.is-correct {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.drill-opt.is-wrong {
+  background: rgba(217, 107, 82, 0.14);
+  border-color: #D96B52;
+  color: #D96B52;
+}
+.drill-opt.is-dim {
+  opacity: 0.45;
+}

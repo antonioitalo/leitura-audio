@@ -4,70 +4,15 @@
   "number": 1,
   "title": "O aprendizado de um cético empírico",
   "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
+  "starterConcepts": [
+    "monte-libano",
+    "crash-1987",
+    "vitoria-pirrica",
+    "flaneur",
+    "dobra-platonica",
+    "guerra-civil-libanesa"
+  ],
   "cards": [
-    {
-      "id": "cisne-negro:cap-01:r1",
-      "type": "remnote",
-      "section": "História e o terceto da opacidade",
-      "blockIndex": 21,
-      "front": "VERDADEIRO ou FALSO: Observar os resultados históricos permite enxergar o mecanismo que gera os eventos.",
-      "back": "FALSO, vemos apenas os resultados, nunca o roteiro interno do gerador.",
-      "detail": "História e o terceto da opacidade: Taleb compara a história à comida na mesa de um restaurante sem ver o que acontece na cozinha."
-    },
-    {
-      "id": "cisne-negro:cap-01:r2",
-      "type": "remnote",
-      "section": "História e o terceto da opacidade",
-      "blockIndex": 23,
-      "front": "Quais são os três males do terceto da opacidade histórica?",
-      "back": "Ilusão da compreensão, distorção retrospectiva e supervalorização factual com platonificação.",
-      "detail": "História e o terceto da opacidade: a mente julga entender um mundo opaco, enxerga ordem só no retrovisor e cria categorias rígidas."
-    },
-    {
-      "id": "cisne-negro:cap-01:r3",
-      "type": "remnote",
-      "section": "Ninguém sabe o que está acontecendo",
-      "blockIndex": 32,
-      "front": "Qual efeito cognitivo faz um evento imprevisível parecer óbvio depois que já ocorreu?",
-      "back": "Plausibilidade retrospectiva.",
-      "detail": "Ninguém sabe o que está acontecendo: a coerência inventada após o fato gera um desconto artificial na raridade percebida."
-    },
-    {
-      "id": "cisne-negro:cap-01:r4",
-      "type": "remnote",
-      "section": "Querido diário: A História anda para trás",
-      "blockIndex": 43,
-      "front": "Por que o Diário de Berlim de William Shirer ensinou mais a Taleb do que manuais de história?",
-      "back": "Registra eventos enquanto acontecem, sem contaminação do desfecho posterior.",
-      "detail": "Querido diário: mostra a diferença entre processos para a frente e relatos editados olhando para trás."
-    },
-    {
-      "id": "cisne-negro:cap-01:r5",
-      "type": "remnote",
-      "section": "Educação em um táxi",
-      "blockIndex": 50,
-      "front": "VERDADEIRO ou FALSO: Segundo Taleb, intelectuais e ministros preveem crises melhor do que motoristas de táxi.",
-      "back": "FALSO, ninguém sabe o desfecho, mas os motoristas admitem a ignorância.",
-      "detail": "Educação em um táxi: o motorista Mikhail dizia apenas Só Deus sabe, enquanto a elite sofria da maldição do aprendizado."
-    },
-    {
-      "id": "cisne-negro:cap-01:r6",
-      "type": "remnote",
-      "section": "4kg depois",
-      "blockIndex": 69,
-      "front": "O que Taleb chama de dobra platônica?",
-      "back": "O ponto onde nossa representação da realidade deixa de funcionar sem percebermos.",
-      "detail": "4kg depois: como quant ao contrário, Taleb buscava justamente as falhas dos modelos matemáticos gaussianos."
-    },
-    {
-      "id": "cisne-negro:cap-01:r7",
-      "type": "remnote",
-      "section": "4kg depois",
-      "blockIndex": 70,
-      "front": "O que significa catar centavos diante de uma locomotiva nos mercados financeiros?",
-      "back": "Buscar ganhos pequenos frequentes expondo-se a um choque raro devastador.",
-      "detail": "4kg depois: operadores dormiam tranquilos confiando na curva em sino até a quebra de 19 de outubro de 1987."
-    },
     {
       "id": "cisne-negro:cap-01:p1",
       "type": "passage",
