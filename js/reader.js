@@ -1,5 +1,5 @@
 import { escapeHTML as e } from './utils.js';
-import { fetchChapterText, fetchChapterAnnotations, chapterShortLabel } from './notebooklm-catalog.js';
+import { fetchChapterText, fetchChapterAnnotations, peekCachedJson, chapterShortLabel } from './notebooklm-catalog.js';
 import { computePosition, flip, shift, offset } from './vendor/floating-ui-dom.mjs';
 import { haptics } from './haptics.js';
 
@@ -10,6 +10,12 @@ const THEME_BAR = {
 };
 
 const FONT_SIZES = [17, 18.5, 20, 22];
+
+const COLUMN_WIDTHS = {
+  narrow: 600,
+  standard: 690,
+  wide: 780,
+};
 
 function normalizeSpaces(str) {
   return String(str || '').replace(/[\u00A0\s]+/g, ' ');
@@ -24,7 +30,6 @@ function findNormalizedMatch(text, query) {
   start = lower.indexOf(qLower);
   if (start >= 0) return { start, end: start + query.length };
 
-  // Normalized whitespace fallback (handles NBSP or double spaces in source text)
   const normChars = [];
   const origIdx = [];
   let prevSpace = false;
@@ -59,7 +64,6 @@ function findRanges(text, items, getPhrase, { allowOverlap = false } = {}) {
     const q = String(getPhrase(item) || '').trim();
     if (!q) continue;
 
-    // 1. Prefer exact stored character offsets when present and matching
     if (Number.isInteger(item?.startOffset) && Number.isInteger(item?.endOffset)) {
       const s = Math.max(0, Math.min(text.length, item.startOffset));
       const en = Math.max(s, Math.min(text.length, item.endOffset));
@@ -73,7 +77,6 @@ function findRanges(text, items, getPhrase, { allowOverlap = false } = {}) {
       }
     }
 
-    // 2. Fallback to exact/case-insensitive/whitespace-normalized substring search
     const match = findNormalizedMatch(text, q);
     if (match) out.push({ start: match.start, end: match.end, item });
   }
@@ -93,7 +96,6 @@ function findRanges(text, items, getPhrase, { allowOverlap = false } = {}) {
 
 function computeBlockSelection(range, blockEl, blockText) {
   if (!range || !blockEl || !blockText) return null;
-  // Walk all text nodes inside blockEl, skipping interactive .reader-fn superscript buttons
   const walker = document.createTreeWalker(
     blockEl,
     NodeFilter.SHOW_TEXT,
@@ -116,7 +118,6 @@ function computeBlockSelection(range, blockEl, blockText) {
       if (node === range.startContainer) {
         startOffset = offsetCursor + Math.max(0, Math.min(len, range.startOffset));
       } else if (range.intersectsNode(node)) {
-        // Selection started before this node (e.g., whitespace or element boundary)
         startOffset = offsetCursor;
       }
     }
@@ -128,15 +129,11 @@ function computeBlockSelection(range, blockEl, blockText) {
   }
 
   if (startOffset === null) return null;
-  if (endOffset === null) {
-    // Selection extended past this paragraph into the next block: clamp cleanly to paragraph end
-    endOffset = offsetCursor;
-  }
+  if (endOffset === null) endOffset = offsetCursor;
 
   startOffset = Math.max(0, Math.min(blockText.length, startOffset));
   endOffset = Math.max(startOffset, Math.min(blockText.length, endOffset));
 
-  // Trim leading/trailing whitespace on offsets so exact quote matches cleanly
   while (startOffset < endOffset && /\s/.test(blockText[startOffset])) startOffset++;
   while (endOffset > startOffset && /\s/.test(blockText[endOffset - 1])) endOffset--;
 
@@ -150,7 +147,6 @@ export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = 
   const text = String(rawText || '');
   if (!text) return '';
 
-  // Support overlapping & nested highlights instead of silently dropping them
   const hlRanges = findRanges(text, highlights, h => h.quote, { allowOverlap: true });
   const rawAnnRanges = findRanges(text, annotations, a => a.anchor, { allowOverlap: false });
   const annRanges = rawAnnRanges.filter(ar => !hlRanges.some(hr => ar.start < hr.end && ar.end > hr.start));
@@ -196,7 +192,6 @@ export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = 
 
     const coveringHls = hlRanges.filter(r => r.start <= a && r.end >= b);
     if (coveringHls.length) {
-      // Prefer card highlight, then shortest/most specific nested highlight, then newest
       coveringHls.sort((x, y) =>
         (Number(Boolean(y.item.isCard)) - Number(Boolean(x.item.isCard)))
         || ((x.end - x.start) - (y.end - y.start))
@@ -234,7 +229,7 @@ export function renderBlockWithHighlights(rawText, highlights = []) {
 }
 
 export class BookReader {
-  constructor({ rootEl, icon, gistSync, getSettings, saveSettings, getConceptMap, onHighlightTap, onAnnotationTap, onFootnoteTap, onDefineWord }) {
+  constructor({ rootEl, icon, gistSync, getSettings, saveSettings, getConceptMap, onHighlightTap, onAnnotationTap, onFootnoteTap, onDefineWord, onChapterOpened }) {
     this.root = rootEl;
     this.icon = icon;
     this.gistSync = gistSync;
@@ -245,6 +240,7 @@ export class BookReader {
     this.onAnnotationTap = onAnnotationTap;
     this.onFootnoteTap = onFootnoteTap;
     this.onDefineWord = onDefineWord;
+    this.onChapterOpened = onChapterOpened;
 
     this.book = null;
     this.chapter = null;
@@ -257,10 +253,19 @@ export class BookReader {
     this.maxReadBlock = 0;
     this.saveTimer = null;
     this.selTimer = null;
+    this.hlBarTimer = null;
     this.tapTimer = null;
+    this.chromeIdleTimer = null;
     this.lastTapAt = 0;
     this.lastTapPos = { x: 0, y: 0 };
     this.pointerInHlBar = false;
+    this.hoverZoneActive = null;
+    this.drawerOpen = false;
+    this.aaOpen = false;
+    this.isScrubbing = false;
+    this.pendingSyncRefresh = false;
+    this._fsOwned = false;
+    this._tauriFullscreen = false;
     this.scrollEl = null;
     this.isOpen = false;
     this.loaded = false;
@@ -273,6 +278,28 @@ export class BookReader {
       this.selTimer = setTimeout(() => this._syncSelectionBar(), 90);
     };
     document.addEventListener('selectionchange', this._onSelectionChange);
+
+    // Kindle-class desktop hover-edge reveal & outside popover dismiss (registered once)
+    this._onPointerMove = ev => this._handleDesktopPointerMove(ev);
+    this._onPointerLeaveDoc = () => {
+      if (!this.isOpen || !this._isDesktopMode()) return;
+      this.hoverZoneActive = null;
+      this._scheduleAutoHide(1800);
+    };
+    this._onFullscreenChange = () => this.syncFullscreenUI();
+    this._onOutsidePointerDown = ev => {
+      if (!this.isOpen || !this.aaOpen) return;
+      const pop = this.root.querySelector('#reader-aa-popover');
+      const btn = this.root.querySelector('#reader-aa-btn');
+      if (pop && !pop.contains(ev.target) && !btn?.contains(ev.target)) {
+        this.closeAppearancePopover();
+      }
+    };
+
+    this.root?.addEventListener('pointermove', this._onPointerMove, { passive: true });
+    document.documentElement?.addEventListener('mouseleave', this._onPointerLeaveDoc);
+    document.addEventListener('fullscreenchange', this._onFullscreenChange);
+    document.addEventListener('pointerdown', this._onOutsidePointerDown, true);
   }
 
   get prefs() {
@@ -281,24 +308,274 @@ export class BookReader {
       theme: s.readerTheme || (s.darkMode ? 'amoled' : 'paper'),
       fontSize: Number(s.readerFontSize) || 18.5,
       lineHeight: Number(s.readerLineHeight) || 1.72,
+      width: COLUMN_WIDTHS[s.readerWidth] ? s.readerWidth : 'standard',
       guides: s.readerGuides !== false,
     };
+  }
+
+  _isDesktopMode() {
+    return typeof window !== 'undefined' && window.matchMedia?.('(min-width: 900px)')?.matches;
   }
 
   _isDesktopPointer() {
     return typeof window !== 'undefined' && window.matchMedia?.('(min-width: 900px) and (pointer: fine)')?.matches;
   }
 
+  _getTauriWindow() {
+    return typeof window !== 'undefined' ? (window.__TAURI__?.window?.getCurrentWindow?.() || null) : null;
+  }
+
+  isFullscreenActive() {
+    return Boolean(document.fullscreenElement || this._tauriFullscreen);
+  }
+
   applyAppearance() {
     const p = this.prefs;
+    const colPx = COLUMN_WIDTHS[p.width] || 690;
     this.root.dataset.readerTheme = p.theme;
     this.root.dataset.guides = p.guides ? 'on' : 'off';
     this.root.style.setProperty('--reader-font-size', `${p.fontSize}px`);
     this.root.style.setProperty('--reader-line-height', String(p.lineHeight));
+    this.root.style.setProperty('--reader-col-width', `${colPx}px`);
     document.body.dataset.readerTheme = this.isOpen ? p.theme : '';
     if (this.isOpen) {
       window.FolioTheme?.setStatusBar(THEME_BAR[p.theme] || THEME_BAR.paper);
     }
+  }
+
+  // Kindle-Class Focus Mode & Hover-Edge Reveal
+  _canAutoHideChrome() {
+    if (!this.isOpen || !this._isDesktopMode()) return false;
+    if (this.drawerOpen || this.aaOpen || this.isScrubbing || this.hoverZoneActive) return false;
+    if (document.querySelector('#modal')?.open) return false;
+    const hlBar = this.root.querySelector('#reader-hl-bar');
+    if (hlBar && !hlBar.hidden) return false;
+    return true;
+  }
+
+  _scheduleAutoHide(delayMs = 2000) {
+    clearTimeout(this.chromeIdleTimer);
+    if (!this._isDesktopMode()) return;
+    this.chromeIdleTimer = setTimeout(() => {
+      if (this._canAutoHideChrome()) {
+        this.root.classList.add('chrome-hidden');
+      }
+    }, delayMs);
+  }
+
+  _revealChrome({ autoHideMs = null } = {}) {
+    clearTimeout(this.chromeIdleTimer);
+    this.root.classList.remove('chrome-hidden');
+    if (autoHideMs != null && this._isDesktopMode()) {
+      this._scheduleAutoHide(autoHideMs);
+    }
+  }
+
+  toggleFocusMode() {
+    if (!this.isOpen) return;
+    const hidden = this.root.classList.contains('chrome-hidden');
+    if (hidden) {
+      this._revealChrome({ autoHideMs: 2600 });
+    } else {
+      this.closeOverlays();
+      clearTimeout(this.chromeIdleTimer);
+      this.hoverZoneActive = null;
+      this.root.classList.add('chrome-hidden');
+    }
+  }
+
+  _handleDesktopPointerMove(ev) {
+    if (!this.isOpen || !this.loaded || !this._isDesktopMode()) return;
+    if (ev.pointerType === 'touch') return;
+    const inTopZone = ev.clientY <= 64 || Boolean(ev.target.closest?.('.reader-topbar, #reader-aa-popover'));
+    const inBottomZone = ev.clientY >= (window.innerHeight - 72) || Boolean(ev.target.closest?.('.reader-bottombar'));
+    const inDrawer = Boolean(ev.target.closest?.('#reader-toc-drawer'));
+
+    if (inTopZone || inBottomZone || inDrawer) {
+      this.hoverZoneActive = inTopZone ? 'top' : inBottomZone ? 'bottom' : 'drawer';
+      clearTimeout(this.chromeIdleTimer);
+      this.root.classList.remove('chrome-hidden');
+    } else if (this.hoverZoneActive !== null || !this.root.classList.contains('chrome-hidden')) {
+      this.hoverZoneActive = null;
+      if (this._canAutoHideChrome()) this._scheduleAutoHide(1800);
+    }
+  }
+
+  async toggleFullscreen() {
+    const tauriWin = this._getTauriWindow();
+    try {
+      if (tauriWin?.isFullscreen && tauriWin?.setFullscreen) {
+        const cur = await tauriWin.isFullscreen();
+        await tauriWin.setFullscreen(!cur);
+        this._tauriFullscreen = !cur;
+        this._fsOwned = !cur;
+      } else if (!document.fullscreenElement) {
+        if (document.documentElement.requestFullscreen) {
+          await document.documentElement.requestFullscreen();
+          this._fsOwned = true;
+        }
+      } else if (document.exitFullscreen) {
+        this._fsOwned = false;
+        await document.exitFullscreen();
+      }
+    } catch {}
+    this.syncFullscreenUI();
+  }
+
+  async exitFullscreenIfOwned() {
+    if (!this._fsOwned) return;
+    this._fsOwned = false;
+    const tauriWin = this._getTauriWindow();
+    try {
+      if (tauriWin?.setFullscreen && this._tauriFullscreen) {
+        this._tauriFullscreen = false;
+        await tauriWin.setFullscreen(false);
+      } else if (document.fullscreenElement && document.exitFullscreen) {
+        await document.exitFullscreen();
+      }
+    } catch {}
+    this.syncFullscreenUI();
+  }
+
+  syncFullscreenUI() {
+    const isFs = this.isFullscreenActive();
+    if (!isFs) this._fsOwned = false;
+    this.root.classList.toggle('is-fullscreen', isFs);
+    const btn = this.root.querySelector('#reader-fs-btn');
+    if (btn) {
+      btn.innerHTML = this.icon(isFs ? 'minimize' : 'maximize');
+      btn.setAttribute('aria-label', isFs ? 'Sair da tela cheia' : 'Tela cheia');
+      btn.setAttribute('aria-pressed', String(isFs));
+      btn.title = isFs ? 'Sair da tela cheia (F11)' : 'Tela cheia (F11)';
+    }
+  }
+
+  _renderChaptersDrawerHTML() {
+    const book = this.book;
+    if (!book) return '';
+    const doneSet = this.gistSync.completedChapters(book.id);
+    const allChapters = (book.chapters || []).filter(c => c.status !== 'skipped');
+    const doneCount = allChapters.filter(c => doneSet.has(c.code)).length;
+    let lastPart = '';
+    const rows = [];
+
+    for (const ch of allChapters) {
+      if (ch.part && ch.part !== lastPart) {
+        lastPart = ch.part;
+        rows.push(`<div class="reader-toc-part">${e(ch.part)}</div>`);
+      }
+      const isCurrent = ch.code === this.chapter?.code;
+      const isDone = doneSet.has(ch.code);
+      const numLabel = ch.code === 'prologo' ? 'PR' : ch.code === 'epilogo' ? 'EP' : String(ch.number).padStart(2, '0');
+      const mins = ch.readingMinutes ? `${ch.readingMinutes} min` : '';
+      const words = ch.wordCount ? `${ch.wordCount.toLocaleString('pt-BR')} palavras` : '';
+      const meta = [mins, words].filter(Boolean).join(' · ');
+
+      rows.push(`
+        <button type="button"
+          class="reader-toc-item ${isCurrent ? 'is-current' : ''} ${isDone ? 'is-done' : ''}"
+          data-reader-act="jump-chapter"
+          data-chapter="${e(ch.code)}"
+          ${ch.textUrl ? '' : 'disabled'}
+          aria-current="${isCurrent ? 'true' : 'false'}">
+          <span class="reader-toc-num">${isDone ? this.icon('check') : numLabel}</span>
+          <span class="reader-toc-body">
+            <strong>${e(ch.title)}</strong>
+            ${meta ? `<small>${e(meta)}</small>` : ''}
+          </span>
+        </button>
+      `);
+    }
+
+    return `
+      <div class="reader-toc-head">
+        <div class="reader-toc-head-text">
+          <h2>${e(book.title)}</h2>
+          <span>${doneCount}/${allChapters.length}</span>
+        </div>
+        <button type="button" class="icon-button" data-reader-act="close-overlays" aria-label="Fechar capítulos">${this.icon('close')}</button>
+      </div>
+      <div class="reader-toc-list">${rows.join('')}</div>
+    `;
+  }
+
+  toggleChaptersDrawer(forceState = null) {
+    if (!this._isDesktopMode()) return;
+    const next = forceState != null ? Boolean(forceState) : !this.drawerOpen;
+    if (next) this.closeAppearancePopover();
+    this.drawerOpen = next;
+    const drawer = this.root.querySelector('#reader-toc-drawer');
+    const backdrop = this.root.querySelector('#reader-toc-backdrop');
+    if (!drawer) return;
+
+    if (next) {
+      drawer.innerHTML = this._renderChaptersDrawerHTML();
+      this._revealChrome();
+      if (backdrop) backdrop.hidden = false;
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      requestAnimationFrame(() => {
+        drawer.querySelector('.reader-toc-item.is-current')?.scrollIntoView({ block: 'nearest' });
+      });
+    } else {
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('aria-hidden', 'true');
+      if (backdrop) backdrop.hidden = true;
+      this._scheduleAutoHide(1800);
+    }
+  }
+
+  closeChaptersDrawer() {
+    if (this.drawerOpen) this.toggleChaptersDrawer(false);
+  }
+
+  toggleAppearancePopover(forceState = null) {
+    if (!this._isDesktopMode()) return;
+    const next = forceState != null ? Boolean(forceState) : !this.aaOpen;
+    if (next) this.closeChaptersDrawer();
+    this.aaOpen = next;
+    const pop = this.root.querySelector('#reader-aa-popover');
+    const btn = this.root.querySelector('#reader-aa-btn');
+    if (!pop || !btn) return;
+
+    btn.setAttribute('aria-expanded', String(next));
+    if (next) {
+      this._revealChrome();
+      pop.innerHTML = this.renderAppearanceHTML({ includeWidth: true });
+      pop.hidden = false;
+      this._positionAppearancePopover(btn, pop);
+    } else {
+      pop.hidden = true;
+      this._scheduleAutoHide(1800);
+    }
+  }
+
+  closeAppearancePopover() {
+    if (this.aaOpen) this.toggleAppearancePopover(false);
+  }
+
+  refreshAppearancePopover() {
+    if (!this.aaOpen) return;
+    const pop = this.root.querySelector('#reader-aa-popover');
+    if (pop) pop.innerHTML = this.renderAppearanceHTML({ includeWidth: true });
+  }
+
+  _positionAppearancePopover(btn, pop) {
+    computePosition(btn, pop, {
+      strategy: 'fixed',
+      placement: 'bottom-end',
+      middleware: [offset(10), flip({ fallbackPlacements: ['bottom-start', 'left-start'] }), shift({ padding: 16 })],
+    }).then(({ x, y }) => {
+      if (!pop.hidden) {
+        pop.style.left = `${Math.round(x)}px`;
+        pop.style.top = `${Math.round(y)}px`;
+      }
+    }).catch(() => {});
+  }
+
+  closeOverlays() {
+    this.closeChaptersDrawer();
+    this.closeAppearancePopover();
   }
 
   async open(book, chapterCode, { blockIndex = null } = {}) {
@@ -310,6 +587,9 @@ export class BookReader {
     this.chapter = chapter;
     this.pendingJumpBlock = blockIndex != null && Number.isFinite(Number(blockIndex)) ? Number(blockIndex) : null;
     this.pendingSelection = null;
+    this.drawerOpen = false;
+    this.aaOpen = false;
+    this.isScrubbing = false;
     this.isOpen = true;
     this.loaded = false;
     document.body.classList.add('is-reading');
@@ -318,20 +598,40 @@ export class BookReader {
     this.applyAppearance();
 
     const cacheKey = `${book.id}:${chapter.code}`;
+    // Instant L1 hydration from preloader/memCache (0ms, zero flicker!)
+    if (!this.cache.has(cacheKey)) {
+      const peekT = peekCachedJson(chapter.textUrl);
+      if (peekT) this.cache.set(cacheKey, peekT);
+    }
+    if (chapter.annotationsUrl && !this.annCache.has(cacheKey)) {
+      const peekA = peekCachedJson(chapter.annotationsUrl);
+      if (peekA) this.annCache.set(cacheKey, peekA.annotations || []);
+    }
+
     const needText = !this.cache.has(cacheKey);
     const needAnn = Boolean(chapter.annotationsUrl) && !this.annCache.has(cacheKey);
 
     if (needText || needAnn) {
-      if (needText) this.renderShell('<p class="loading">Carregando capítulo...</p>');
+      let finished = false;
+      // 80ms deferred spinner: L2 Cache API hits (<2ms) never flash "Carregando..."
+      const spinnerTimer = needText ? setTimeout(() => {
+        if (!finished && version === this.openVersion && this.isOpen) {
+          this.renderShell('<p class="loading">Carregando capítulo...</p>');
+        }
+      }, 80) : null;
       try {
         const [textData, annData] = await Promise.all([
           needText ? fetchChapterText(chapter.textUrl) : Promise.resolve(this.cache.get(cacheKey)),
           needAnn ? fetchChapterAnnotations(chapter.annotationsUrl).catch(() => null) : Promise.resolve(this.annCache.get(cacheKey) || null),
         ]);
+        finished = true;
+        clearTimeout(spinnerTimer);
         if (version !== this.openVersion || !this.isOpen) return;
         this.cache.set(cacheKey, textData);
         this.annCache.set(cacheKey, annData?.annotations || []);
       } catch (err) {
+        finished = true;
+        clearTimeout(spinnerTimer);
         if (version === this.openVersion) this.close();
         throw err;
       }
@@ -341,10 +641,12 @@ export class BookReader {
     this.maxReadBlock = 0;
     this.renderArticle();
     await this._restoreScroll();
-    // Focus scrollable reader container on Desktop so ArrowDown/PageDown/Space work immediately
-    if (this._isDesktopPointer()) {
+
+    if (this._isDesktopMode()) {
       try { this.scrollEl?.focus({ preventScroll: true }); } catch {}
+      this._scheduleAutoHide(2000);
     }
+    this.onChapterOpened?.(book, chapter);
   }
 
   _resolveChapterAnnotations(rawChapterAnns) {
@@ -432,8 +734,14 @@ export class BookReader {
     if (!this.isOpen) return;
     clearTimeout(this.tapTimer);
     clearTimeout(this.selTimer);
+    clearTimeout(this.chromeIdleTimer);
+    this.hoverZoneActive = null;
+    this.isScrubbing = false;
+    this.pendingSyncRefresh = false;
+    this.closeOverlays();
+    void this.exitFullscreenIfOwned();
+
     if (this.loaded) {
-      // Persist FIRST so maxReadBlock is updated before flushing passed concepts
       this._persistNow();
       this._flushPassedConcepts();
     }
@@ -486,6 +794,7 @@ export class BookReader {
 
   refreshAllBlocks() {
     if (!this.isOpen || !this.loaded || !this.textData?.blocks) return;
+    this.pendingSyncRefresh = false;
     for (let i = 0; i < this.textData.blocks.length; i++) {
       const b = this.textData.blocks[i];
       if (b && b.type !== 'synopsis') this.refreshBlock(i);
@@ -540,7 +849,6 @@ export class BookReader {
   }
 
   savePendingHighlight({ isCard = false } = {}) {
-    // Flush any debounced selection update synchronously before saving
     if (!this.pendingSelection) this._syncSelectionBar();
     const sel = this.pendingSelection;
     if (!sel || !this.book || !this.chapter) return null;
@@ -560,6 +868,7 @@ export class BookReader {
     try { window.getSelection?.()?.removeAllRanges(); } catch {}
     this._hideSelectionBar();
     this.refreshBlock(sel.blockIndex);
+    if (this.pendingSyncRefresh) this.refreshAllBlocks();
     return saved;
   }
 
@@ -574,6 +883,9 @@ export class BookReader {
       bar.style.left = '';
       bar.style.top = '';
     }
+    if (this.pendingSyncRefresh && this.isOpen && this.loaded) {
+      this.refreshAllBlocks();
+    }
   }
 
   _positionSelectionBar(bar, range) {
@@ -581,7 +893,6 @@ export class BookReader {
     if (!rect || (!rect.width && !rect.height)) return;
 
     if (this._isDesktopPointer()) {
-      // Float right above/below the selected text Range via open-source @floating-ui/dom
       bar.classList.add('is-floating');
       bar.classList.remove('is-top-dock');
       const virtualEl = {
@@ -603,7 +914,6 @@ export class BookReader {
         }
       }).catch(() => {});
     } else {
-      // Mobile S20 FE: dock at top when selecting in bottom 35% so it clears Android native handles
       bar.classList.remove('is-floating');
       bar.style.left = '';
       bar.style.top = '';
@@ -632,7 +942,6 @@ export class BookReader {
       return;
     }
 
-    // Locate the first valid [data-block] containing or intersecting the range (handles backwards & gap drags)
     let blockEl = startEl.closest('[data-block]');
     if (!blockEl || blockEl.tagName === 'DETAILS') {
       const blocks = article.querySelectorAll('[data-block]');
@@ -709,10 +1018,15 @@ export class BookReader {
       <div class="reader-progress-track"><div class="reader-progress-bar" id="reader-progress-bar"></div></div>
       <header class="reader-topbar">
         <button class="icon-button" data-reader-act="back" aria-label="Voltar">${this.icon('chevron-left')}</button>
+        <button class="icon-button reader-desktop-only" data-reader-act="chapters" aria-label="Capítulos" title="Capítulos (T)">${this.icon('list')}</button>
         <span class="reader-top-title">${e(ch?.title || '')}</span>
-        <button class="reader-aa-btn" data-reader-act="appearance" aria-label="Aparência">Aa</button>
+        <button class="reader-aa-btn" id="reader-aa-btn" data-reader-act="appearance" aria-label="Aparência" aria-expanded="false" title="Aparência (A)">Aa</button>
+        <button class="icon-button reader-desktop-only" id="reader-fs-btn" data-reader-act="fullscreen" aria-label="Tela cheia" aria-pressed="false" title="Tela cheia (F11)">${this.icon(this.isFullscreenActive() ? 'minimize' : 'maximize')}</button>
         ${hasAudio ? `<button class="icon-button" data-reader-act="audio" aria-label="Ouvir capítulo">${this.icon('headphones')}</button>` : ''}
       </header>
+      <div class="reader-toc-backdrop" id="reader-toc-backdrop" data-reader-act="close-overlays" hidden></div>
+      <aside class="reader-toc-drawer" id="reader-toc-drawer" aria-label="Capítulos" aria-hidden="true"></aside>
+      <div class="reader-aa-popover" id="reader-aa-popover" role="dialog" aria-label="Aparência" hidden></div>
       <div class="reader-scroll" id="reader-scroll" tabindex="-1">
         <article class="reader-article" id="reader-article">${articleInnerHtml}</article>
       </div>
@@ -721,10 +1035,15 @@ export class BookReader {
         <button type="button" data-reader-act="hl-save">${this.icon('highlighter')} Grifar</button>
         <button type="button" class="is-primary" data-reader-act="hl-card">${this.icon('review')} Criar card</button>
       </div>
+      <div class="reader-quiet-footer" id="reader-quiet-footer" aria-hidden="true"></div>
       <footer class="reader-bottombar">
         <div class="reader-bottom-left">
-          <button class="icon-button" data-reader-act="chapters" aria-label="Capítulos">${this.icon('list')}</button>
+          <button class="icon-button" data-reader-act="chapters" aria-label="Capítulos" title="Capítulos (T)">${this.icon('list')}</button>
           <span class="reader-pct" id="reader-pct">0%</span>
+        </div>
+        <div class="reader-scrubber-wrap" id="reader-scrubber-wrap">
+          <input type="range" class="reader-scrubber" id="reader-scrubber" min="0" max="1000" value="0" step="1" aria-label="Posição no capítulo">
+          <span class="reader-remaining" id="reader-remaining"></span>
         </div>
         <div class="reader-bottom-right">
           ${hasAudio ? `<button class="reader-pill-btn reader-bottom-audio" data-reader-act="audio">${this.icon('headphones')} Ouvir</button>` : ''}
@@ -736,6 +1055,30 @@ export class BookReader {
     this.scrollEl = this.root.querySelector('#reader-scroll');
     this.lastScrollTop = 0;
     this.scrollEl?.addEventListener('scroll', () => this._onScroll(), { passive: true });
+
+    const scrubber = this.root.querySelector('#reader-scrubber');
+    if (scrubber) {
+      scrubber.addEventListener('pointerdown', () => {
+        this.isScrubbing = true;
+        clearTimeout(this.chromeIdleTimer);
+      });
+      scrubber.addEventListener('input', () => {
+        if (!this.scrollEl) return;
+        const ratio = Math.max(0, Math.min(1, Number(scrubber.value) / 1000));
+        const max = Math.max(0, this.scrollEl.scrollHeight - this.scrollEl.clientHeight);
+        this.scrollEl.scrollTop = Math.round(max * ratio);
+        this._updateProgressUI();
+      });
+      const endScrub = () => {
+        if (!this.isScrubbing) return;
+        this.isScrubbing = false;
+        this._persistNow();
+      };
+      scrubber.addEventListener('pointerup', endScrub);
+      scrubber.addEventListener('change', endScrub);
+      scrubber.addEventListener('pointercancel', endScrub);
+    }
+    this.syncFullscreenUI();
 
     const hlBar = this.root.querySelector('#reader-hl-bar');
     const guardBarDown = ev => {
@@ -768,7 +1111,6 @@ export class BookReader {
       }
       if (ev.target.closest('button, a, summary')) return;
 
-      // Alt+click on desktop triggers instant dictionary lookup without interfering with normal selection
       if (ev.altKey && this._isDesktopPointer()) {
         const w = this._extractWordAtPoint(ev.clientX, ev.clientY);
         if (w && w.length >= 2) {
@@ -796,10 +1138,8 @@ export class BookReader {
         return;
       }
 
-      // Desktop mouse: do NOT toggle chrome on plain-text click (keeps selection clearing & focus calm)
       if (this._isDesktopPointer() && ev.pointerType !== 'touch') return;
 
-      // Mobile touch: single-tap vs double-tap discriminator (240ms) so double-tap opens dictionary without flashing chrome
       const now = Date.now();
       const dist = Math.hypot(ev.clientX - this.lastTapPos.x, ev.clientY - this.lastTapPos.y);
       if (now - this.lastTapAt < 280 && dist < 36) {
@@ -923,6 +1263,15 @@ export class BookReader {
     });
   }
 
+  _remainingLabel(ratio) {
+    const totalMins = Number(this.textData?.readingMinutes || this.chapter?.readingMinutes || 0)
+      || Math.max(1, Math.round((this.textData?.wordCount || 0) / 220));
+    if (!totalMins) return '';
+    if (ratio >= 0.99) return 'Fim';
+    const rem = Math.max(1, Math.round(totalMins * (1 - ratio)));
+    return `${rem} min restantes`;
+  }
+
   _updateProgressUI() {
     if (!this.scrollEl) return 0;
     const max = Math.max(1, this.scrollEl.scrollHeight - this.scrollEl.clientHeight);
@@ -930,8 +1279,22 @@ export class BookReader {
     const pct = Math.round(ratio * 100);
     const bar = this.root.querySelector('#reader-progress-bar');
     const lbl = this.root.querySelector('#reader-pct');
+    const scrubber = this.root.querySelector('#reader-scrubber');
+    const remEl = this.root.querySelector('#reader-remaining');
+    const quietEl = this.root.querySelector('#reader-quiet-footer');
+    const remText = this._remainingLabel(ratio);
+
     if (bar) bar.style.width = `${pct}%`;
     if (lbl) lbl.textContent = `${pct}%`;
+    if (scrubber) {
+      if (!this.isScrubbing) scrubber.value = String(Math.round(ratio * 1000));
+      scrubber.style.setProperty('--scrub-pct', `${(ratio * 100).toFixed(2)}%`);
+    }
+    if (remEl) remEl.textContent = remText;
+    if (quietEl && this.chapter) {
+      const chTag = chapterShortLabel(this.chapter);
+      quietEl.textContent = [chTag, `${pct}%`, remText].filter(Boolean).join(' · ');
+    }
     return ratio;
   }
 
@@ -964,11 +1327,13 @@ export class BookReader {
     const st = this.scrollEl.scrollTop;
     const delta = st - this.lastScrollTop;
     const ratio = this._updateProgressUI();
-    if (!this._isDesktopPointer()) {
-      // Always reveal topbar & bottombar at top OR end of chapter so Back/Chapters/Aa are 1 tap away
+    if (!this._isDesktopMode()) {
       if (st < 40 || ratio >= 0.94) this.root.classList.remove('chrome-hidden');
       else if (delta > 18) this.root.classList.add('chrome-hidden');
       else if (delta < -14) this.root.classList.remove('chrome-hidden');
+    } else if (Math.abs(delta) > 24 && this._canAutoHideChrome()) {
+      clearTimeout(this.chromeIdleTimer);
+      this.root.classList.add('chrome-hidden');
     }
     this.lastScrollTop = st;
 
@@ -985,7 +1350,7 @@ export class BookReader {
     this.gistSync.saveReaderPosition(this.book.id, this.chapter.code, { ratio, blockIndex });
   }
 
-  renderAppearanceHTML() {
+  renderAppearanceHTML({ includeWidth = false } = {}) {
     const p = this.prefs;
     return `
       <div class="aa-sheet-group">
@@ -1002,6 +1367,16 @@ export class BookReader {
           <button class="aa-swatch amoled ${p.theme === 'amoled' ? 'active' : ''}" data-act="reader-theme" data-value="amoled">AMOLED</button>
         </div>
       </div>
+      ${includeWidth ? `
+        <div class="aa-sheet-group">
+          <span class="aa-label">Largura</span>
+          <div class="aa-width-grid">
+            <button class="${p.width === 'narrow' ? 'active' : ''}" data-act="reader-width" data-value="narrow">Estreita</button>
+            <button class="${p.width === 'standard' ? 'active' : ''}" data-act="reader-width" data-value="standard">Padrão</button>
+            <button class="${p.width === 'wide' ? 'active' : ''}" data-act="reader-width" data-value="wide">Ampla</button>
+          </div>
+        </div>
+      ` : ''}
       <div class="aa-sheet-group">
         <span class="aa-label">Espaçamento</span>
         <div class="aa-spacing-grid">

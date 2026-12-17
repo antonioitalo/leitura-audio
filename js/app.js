@@ -5,13 +5,14 @@ import { Player } from './player.js';
 import { bindBookSheet } from './book-sheet.js';
 import { bindPortraitMode } from './portrait.js';
 import { escapeHTML as e, clock, duration, bytes, sumDuration, playbackChapter } from './utils.js';
-import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFolioBooks, fetchChapterCards, cacheBookExtras, removeBookExtras, chapterShortLabel } from './notebooklm-catalog.js';
-import { GistSync } from './gist-sync.js';
+import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFolioBooks, fetchChapterCards, peekCachedJson, cacheBookExtras, removeBookExtras, chapterShortLabel } from './notebooklm-catalog.js';
+import { GistSync, SYNCED_PREF_KEYS } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
 import { BookReader, renderRichText } from './reader.js';
 import { lookupWord } from './dictionary.js';
 import { ReadingTelemetry, formatStudyTime, computeStreak, last7DaysActivity, todayKey } from './telemetry.js';
 import { haptics } from './haptics.js';
+import { PredictivePreloader } from './preloader.js';
 import Panzoom from './vendor/panzoom.mjs';
 import { tinykeys } from './vendor/tinykeys.mjs';
 
@@ -50,6 +51,8 @@ const paths = {
   next: 'M19 4v16M5 4l12 8-12 8z',
   copy: 'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2',
   headphones: 'M3 14v-3a9 9 0 0 1 18 0v3M3 14a2 2 0 0 1 2-2h1a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-3zm18 0a2 2 0 0 0-2-2h-1a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2v-3z',
+  maximize: 'M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7',
+  minimize: 'M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7',
 };
 
 function I(name, extraClass = '') {
@@ -136,6 +139,12 @@ let userRequestedUpdate = false;
 let modalBackdropDown = false;
 let lastForegroundSyncAt = 0;
 
+const preloader = new PredictivePreloader({
+  onCardsLoaded: (bookId, chapterCode, data) => {
+    if (data) cardsCache.set(`${bookId}:${chapterCode}`, data);
+  },
+});
+
 const reader = new BookReader({
   rootEl: $('#reader'),
   icon: I,
@@ -147,6 +156,13 @@ const reader = new BookReader({
   onAnnotationTap: annId => showAnnotationSheet(annId),
   onFootnoteTap: fnId => showFootnoteSheet(fnId),
   onDefineWord: word => { void showDictionarySheet(word); },
+  onChapterOpened: (book, chapter) => {
+    const readable = (book?.chapters || []).filter(c => c.textUrl);
+    const idx = readable.findIndex(c => c.code === chapter?.code);
+    const nextCh = idx >= 0 ? readable[idx + 1] : null;
+    if (nextCh) preloader.warmChapter(book, nextCh, { includeVisuals: true, priority: 'low' });
+    if (chapter?.visualSummary?.length) preloader.warmSummaryLookahead(chapter.visualSummary, -1);
+  },
 });
 
 const telemetry = new ReadingTelemetry({
@@ -470,6 +486,8 @@ function drawReviewView() {
     filterAction = `<button class="rc-jump" data-act="review-clear-filter">${e(lbl)} ${I('close')}</button>`;
   }
 
+  reviewState.activeCardId = activePool[reviewState.index]?.id || null;
+
   content.innerHTML =
     heading('Revisão', dueCards.length ? `${dueCards.length}` : '', filterAction) +
     renderReviewDeck({
@@ -484,17 +502,34 @@ function drawReviewView() {
       reviewedToday: Number(gistSync.getStats().daily?.[todayKey()]?.cardsReviewed) || reviewState.reviewedToday,
       icon: I,
     });
+  preloader.warmReviewLookahead(activePool, reviewState.index, mapCatalog);
 }
 
 async function renderReviewPage() {
+  // Hydrate synchronously from L1 memCache first -> 0ms instant render!
+  for (const b of books) {
+    for (const c of (b.chapters || [])) {
+      if (c.cardsUrl && !cardsCache.has(`${b.id}:${c.code}`)) {
+        const peek = peekCachedJson(c.cardsUrl);
+        if (peek) cardsCache.set(`${b.id}:${c.code}`, peek);
+      }
+    }
+  }
   const hasUncached = books.some(b => (b.chapters || []).some(c => c.cardsUrl && !cardsCache.has(`${b.id}:${c.code}`)));
   if (!hasUncached) {
     drawReviewView();
     return;
   }
   const version = ++reviewLoadVersion;
-  content.innerHTML = heading('Revisão') + '<p class="loading">Carregando...</p>';
+  let loaded = false;
+  const spinner = setTimeout(() => {
+    if (!loaded && version === reviewLoadVersion && view === 'review') {
+      content.innerHTML = heading('Revisão') + '<p class="loading">Carregando...</p>';
+    }
+  }, 80);
   await loadAllChapterCards();
+  loaded = true;
+  clearTimeout(spinner);
   if (version !== reviewLoadVersion || view !== 'review') return;
   drawReviewView();
 }
@@ -763,7 +798,13 @@ function updateSummaryModalInPlace(newIdx) {
   const headerTitle = $('#modal-content .modal-header h2');
   if (headerTitle) headerTitle.textContent = slides.length > 1 ? `${title} · ${idx + 1}/${slides.length}` : title;
   const img = $('#summary-img');
-  if (img) { img.src = slide.src; img.alt = slide.title || title; }
+  if (img) {
+    img.classList.remove('is-swapping');
+    void img.offsetWidth;
+    img.src = slide.src;
+    img.alt = slide.title || title;
+    img.classList.add('is-swapping');
+  }
   const partTitle = $('#summary-part-title');
   if (partTitle) partTitle.textContent = slide.title || '';
   const cap = $('#summary-caption');
@@ -776,6 +817,7 @@ function updateSummaryModalInPlace(newIdx) {
     btn.classList.toggle('active', Number(btn.dataset.index) === idx);
   });
   summaryPanzoom?.reset({ animate: false });
+  preloader.warmSummaryLookahead(slides, idx);
 }
 
 function showVisualSummaryModal(slides, startIdx = 0, title = 'Mapas mentais', { pushHistory = true } = {}) {
@@ -823,6 +865,7 @@ function showVisualSummaryModal(slides, startIdx = 0, title = 'Mapas mentais', {
     </div>
   `, 'summary-modal', { pushHistory });
   bindSummaryPanzoom();
+  preloader.warmSummaryLookahead(slides, idx);
 }
 
 function showHighlightSheet(hlId) {
@@ -1121,20 +1164,48 @@ function renderSettings() {
 function updateSidebarSyncUI() {
   const btn = $('#sidebar-sync-btn');
   const lbl = $('#sidebar-sync-label');
-  if (!btn || !lbl) return;
-  const connected = gistSync.isConfigured();
-  btn.classList.toggle('is-ok', connected && !gistSync.lastError);
-  btn.classList.toggle('is-error', Boolean(gistSync.lastError));
-  if (gistSync.lastError) {
-    lbl.textContent = 'Erro de sync';
-    btn.title = gistSync.lastError;
-  } else if (connected) {
-    const t = gistSync.lastSyncAt ? new Date(gistSync.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
-    lbl.textContent = t ? `Sincronizado · ${t}` : 'Sincronizado';
-    btn.title = 'Clique para sincronizar agora';
-  } else {
-    lbl.textContent = 'Modo local';
-    btn.title = 'Configurar sincronização em Ajustes';
+  const st = gistSync.getStatus();
+  if (btn && lbl) {
+    btn.classList.toggle('is-ok', st.status === 'idle');
+    btn.classList.toggle('is-syncing', st.status === 'syncing');
+    btn.classList.toggle('is-pending', st.status === 'pending' || st.status === 'offline');
+    btn.classList.toggle('is-error', st.status === 'error');
+    if (st.status === 'local') {
+      lbl.textContent = 'Modo local';
+      btn.title = 'Configurar sincronização em Ajustes';
+    } else if (st.status === 'syncing') {
+      lbl.textContent = 'Sincronizando...';
+      btn.title = 'Atualizando nuvem';
+    } else if (st.status === 'offline') {
+      lbl.textContent = st.dirty ? 'Pendente offline' : 'Offline';
+      btn.title = st.lastError || 'Sincronizará ao reconectar';
+    } else if (st.status === 'error') {
+      lbl.textContent = 'Erro de sync';
+      btn.title = st.lastError || 'Erro de sincronização';
+    } else if (st.status === 'pending') {
+      lbl.textContent = 'Sincronizando...';
+      btn.title = 'Alterações pendentes';
+    } else {
+      const t = st.lastSyncAt ? new Date(st.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+      lbl.textContent = t ? `Nuvem ativa · ${t}` : 'Nuvem ativa';
+      btn.title = 'Clique para sincronizar agora';
+    }
+  }
+  if (view === 'settings') {
+    const pill = content.querySelector('.sync-pill');
+    if (pill) {
+      const t = st.lastSyncAt ? new Date(st.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+      pill.classList.toggle('offline', st.status === 'local' || st.status === 'offline' || st.status === 'error');
+      pill.textContent = st.status === 'local'
+        ? 'Local'
+        : st.status === 'syncing'
+          ? 'Sincronizando...'
+          : st.status === 'offline'
+            ? (st.dirty ? 'Pendente offline' : 'Offline')
+            : st.status === 'error'
+              ? 'Erro'
+              : `Conectado${t ? ` · ${t}` : ''}`;
+    }
   }
 }
 
@@ -1174,10 +1245,16 @@ function render() {
 
 function navigate(target) {
   haptics.tap();
+  const prevView = view;
   const hadOverlay = reader.isOpen || modal.open || ['modal', 'reader'].includes(history.state?.layer);
   if (reader.isOpen) { telemetry.onReaderClose(); reader.close(); }
   if (modal.open) { modalReturn = null; modal.close(); }
   view = labels[target] ? target : 'library';
+  if (view !== prevView) {
+    content.classList.remove('is-entering');
+    void content.offsetWidth;
+    content.classList.add('is-entering');
+  }
   if (view === 'review') {
     reviewState.filterBookId = null;
     reviewState.filterChapterCode = null;
@@ -1508,12 +1585,13 @@ async function downloadBook(id) {
   if (modal.open) closeModalClean();
 }
 
-async function saveSettings() {
+async function saveSettings({ sync = true } = {}) {
   settings.id = 'preferences';
   await db.put('settings', settings);
   Object.assign(player.settings, settings);
   haptics.setEnabled(settings.haptics !== false);
   window.FolioTheme?.apply(settings.darkMode === true);
+  if (sync) gistSync.savePreferences(settings);
 }
 
 async function exportBackup() {
@@ -1658,6 +1736,106 @@ async function applyRemotePositions() {
   updateSidebarSyncUI();
 }
 
+async function applyRemoteHistory() {
+  const remoteList = gistSync.listHistory();
+  const clrTs = Date.parse(gistSync.state.historyClearedAt || '') || 0;
+  const localAll = await db.all('history');
+  for (const h of localAll) {
+    const ts = Number(h.updatedAt) || Number(h.startedAt) || 0;
+    if (clrTs && ts <= clrTs) await db.delete('history', h.id).catch(() => {});
+  }
+  for (const h of remoteList) {
+    await db.put('history', h).catch(() => {});
+  }
+  historyList = await db.all('history');
+}
+
+async function applyRemotePreferences() {
+  const prefs = gistSync.getPreferences();
+  if (!prefs.updatedAt || !Object.keys(prefs.values || {}).length) return;
+  let changed = false;
+  for (const k of SYNCED_PREF_KEYS) {
+    if (prefs.values[k] !== undefined && settings[k] !== prefs.values[k]) {
+      settings[k] = prefs.values[k];
+      changed = true;
+    }
+  }
+  if (!changed) return;
+  await saveSettings({ sync: false });
+  if (player.audio && !player.switching && Number(settings.speed)) {
+    player.setSpeed(settings.speed);
+  }
+  if (reader.isOpen) {
+    reader.applyAppearance();
+    if (reader.aaOpen) reader.refreshAppearancePopover();
+  }
+}
+
+async function handleSyncChange({ changedKeys = [] } = {}) {
+  const keys = new Set(changedKeys);
+  if (keys.has('positions') || keys.has('bookmarks')) await applyRemotePositions();
+  if (keys.has('history')) await applyRemoteHistory();
+  if (keys.has('preferences')) await applyRemotePreferences();
+
+  if (reader.isOpen) {
+    const selecting = Boolean(reader.pendingSelection || !window.getSelection?.()?.isCollapsed);
+    if (keys.has('highlights') || keys.has('concepts')) {
+      if (selecting) reader.pendingSyncRefresh = true;
+      else reader.refreshAllBlocks();
+    }
+    if (keys.has('books')) reader.refreshDoneButton();
+    return;
+  }
+
+  if (isUserTyping() || activeSeeks.size > 0) return;
+  if (modal.open) {
+    if (modal.classList.contains('player-modal')) updatePlayer();
+    return;
+  }
+
+  if (view === 'review' && (keys.has('fsrs') || keys.has('highlights') || keys.has('concepts') || keys.has('stats'))) {
+    const cards = assembleReviewCards();
+    const fsrsMap = gistSync.getFsrsMap();
+    const dueCards = cards.filter(c => isCardDue(fsrsMap[c.id]));
+    const activePool = reviewState.mode === 'due' ? dueCards : cards;
+    const patchCounts = () => {
+      const hc = content.querySelector('.heading-count');
+      if (hc) hc.textContent = dueCards.length ? `${dueCards.length}` : '';
+      const dBtn = content.querySelector('[data-act="review-mode"][data-value="due"]');
+      const aBtn = content.querySelector('[data-act="review-mode"][data-value="all"]');
+      if (dBtn) dBtn.textContent = `Hoje ${dueCards.length}`;
+      if (aBtn) aBtn.textContent = `Todos ${cards.length}`;
+    };
+    if (reviewState.revealed || reviewState.picked !== null) {
+      patchCounts();
+    } else if (activePool[reviewState.index]?.id === reviewState.activeCardId) {
+      patchCounts();
+    } else {
+      drawReviewView();
+    }
+    return;
+  }
+
+  if (view === 'library' && (keys.has('books') || keys.has('positions'))) {
+    const y = window.scrollY;
+    renderShelf();
+    window.scrollTo(0, y);
+  } else if (view === 'profile' && (keys.has('stats') || keys.has('highlights') || keys.has('concepts'))) {
+    renderProfile();
+  } else if (view === 'concepts' && keys.has('concepts')) {
+    renderConcepts();
+  } else if (view === 'highlights' && keys.has('highlights')) {
+    renderHighlights();
+  } else if (view === 'bookmarks' && keys.has('bookmarks')) {
+    renderBookmarks();
+  } else if (view === 'history' && keys.has('history')) {
+    void renderHistory();
+  }
+}
+
+gistSync.addEventListener('status', () => updateSidebarSyncUI());
+gistSync.addEventListener('syncchange', ev => { void handleSyncChange(ev.detail); });
+
 function isUserTyping() {
   const active = document.activeElement;
   if (!active) return false;
@@ -1717,7 +1895,12 @@ $('#reader').addEventListener('click', async event => {
       closeReaderView({ popHistory: true });
       render();
     } else if (act === 'appearance') {
-      showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: true });
+      haptics.tap();
+      if (reader._isDesktopMode()) reader.toggleAppearancePopover();
+      else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: true });
+    } else if (act === 'fullscreen') {
+      haptics.tap();
+      await reader.toggleFullscreen();
     } else if (act === 'audio') {
       const b = reader.book;
       const ch = reader.chapter;
@@ -1733,10 +1916,28 @@ $('#reader').addEventListener('click', async event => {
     } else if (act === 'review') {
       openReviewFor(reader.book.id, reader.chapter.code);
     } else if (act === 'chapters') {
-      const bId = reader.book.id;
-      closeReaderView();
-      if (history.state?.layer === 'reader') history.replaceState({ layer: 'modal' }, '');
-      await showDetail(bId, 'chapters');
+      haptics.tap();
+      if (reader._isDesktopMode()) {
+        reader.toggleChaptersDrawer();
+      } else {
+        const bId = reader.book.id;
+        closeReaderView();
+        if (history.state?.layer === 'reader') history.replaceState({ layer: 'modal' }, '');
+        await showDetail(bId, 'chapters');
+      }
+    } else if (act === 'jump-chapter') {
+      const code = btn.dataset.chapter;
+      if (!code || code === reader.chapter?.code) {
+        reader.closeOverlays();
+        return;
+      }
+      haptics.tap();
+      reader.closeOverlays();
+      reader.flushBeforeSwitch();
+      telemetry.onReaderClose();
+      await openReaderView(reader.book.id, code, { pushHistory: false });
+    } else if (act === 'close-overlays') {
+      reader.closeOverlays();
     } else if (act === 'done') {
       const done = !gistSync.isChapterCompleted(reader.book.id, reader.chapter.code);
       gistSync.setChapterCompleted(reader.book.id, reader.chapter.code, done);
@@ -1791,10 +1992,11 @@ document.addEventListener('click', async event => {
         if (b && ch) await openReaderView(b.id, ch);
         break;
       }
-      case 'reader-font': haptics.tap(); settings.readerFontSize = Number(value); await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
-      case 'reader-theme': haptics.tap(); settings.readerTheme = value; await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
-      case 'reader-spacing': haptics.tap(); settings.readerLineHeight = Number(value); await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
-      case 'reader-guides': haptics.tap(); settings.readerGuides = value === '1'; await saveSettings(); reader.applyAppearance(); showModal('Aparência', reader.renderAppearanceHTML(), '', { pushHistory: false }); break;
+      case 'reader-font': haptics.tap(); settings.readerFontSize = Number(value); await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
+      case 'reader-theme': haptics.tap(); settings.readerTheme = value; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
+      case 'reader-spacing': haptics.tap(); settings.readerLineHeight = Number(value); await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
+      case 'reader-width': haptics.tap(); settings.readerWidth = value; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); break;
+      case 'reader-guides': haptics.tap(); settings.readerGuides = value === '1'; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
       case 'toggle': haptics.tap(); await player.toggle(); break;
       case 'back': haptics.tap(); await player.skip(-15); break;
       case 'forward': haptics.tap(); await player.skip(30); break;
@@ -1887,7 +2089,7 @@ document.addEventListener('click', async event => {
       }
       case 'clear-token': gistSync.clearToken(); render(); toast('Sincronização desconectada.'); break;
       case 'clear-history': showModal('Limpar histórico', '<p>Remover todas as sessões de escuta deste aparelho?</p><div class="modal-actions"><button class="button outline" data-act="close">Cancelar</button><button class="button" data-act="confirm-clear-history">Limpar</button></div>'); break;
-      case 'confirm-clear-history': await db.clear('history'); historyList = []; player.session = null; closeModalClean(); render(); toast('Histórico limpo.'); break;
+      case 'confirm-clear-history': await db.clear('history'); gistSync.clearHistory(); historyList = []; player.session = null; closeModalClean(); render(); toast('Histórico limpo.'); break;
 
       // Review & Highlights
       case 'open-chapter-review': openReviewFor(bookId, chapter); break;
@@ -2166,7 +2368,7 @@ tinykeys(window, {
     syncSearchBar();
     $('#search')?.focus();
   },
-  Escape: () => {
+  Escape: event => {
     if (searchOpen && !modal.open && !reader.isOpen) {
       searchOpen = false;
       query = '';
@@ -2177,9 +2379,34 @@ tinykeys(window, {
       return;
     }
     if (!modal.open && reader.isOpen) {
+      if (reader.drawerOpen || reader.aaOpen) {
+        event.preventDefault();
+        reader.closeOverlays();
+        return;
+      }
+      if (reader.isFullscreenActive()) {
+        event.preventDefault();
+        void reader.exitFullscreenIfOwned();
+        return;
+      }
       closeReaderView({ popHistory: true });
       render();
     }
+  },
+  KeyF: event => {
+    if (isUserTyping() || modal.open || !reader.isOpen) return;
+    event.preventDefault();
+    reader.toggleFocusMode();
+  },
+  KeyT: event => {
+    if (isUserTyping() || modal.open || !reader.isOpen || !reader._isDesktopMode()) return;
+    event.preventDefault();
+    reader.toggleChaptersDrawer();
+  },
+  F11: event => {
+    if (isUserTyping() || modal.open || !reader.isOpen) return;
+    event.preventDefault();
+    void reader.toggleFullscreen();
   },
   ArrowRight: event => {
     if (isUserTyping()) return;
@@ -2222,8 +2449,15 @@ tinykeys(window, {
   Digit3: () => triggerReviewChoice(2),
   Digit4: () => triggerReviewChoice(3),
   Digit5: () => triggerReviewChoice(4),
-  KeyA: () => {
-    if (isUserTyping() || modal.open || reader.isOpen || view !== 'review') return;
+  KeyA: event => {
+    if (isUserTyping() || modal.open) return;
+    if (reader.isOpen) {
+      event.preventDefault();
+      if (reader._isDesktopMode()) reader.toggleAppearancePopover();
+      else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: true });
+      return;
+    }
+    if (view !== 'review') return;
     content.querySelector('.review-btn-again')?.click();
   },
   KeyL: () => {
@@ -2294,6 +2528,9 @@ player.addEventListener('progress', event => {
       duration: track.duration,
     });
   }
+  if (player.session && (Number(player.session.listened) || 0) > 0.5) {
+    gistSync.saveHistorySession({ ...player.session, updatedAt: Date.now() });
+  }
 });
 player.addEventListener('sleepend', () => toast('Timer encerrado.'));
 player.addEventListener('chaptercomplete', event => {
@@ -2325,18 +2562,7 @@ downloads.addEventListener('change', event => {
 window.addEventListener('online', () => networkState({ sync: true }));
 window.addEventListener('offline', () => networkState({ sync: false }));
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    if (reader.isOpen) reader.flushBeforeSwitch();
-    gistSync.flushKeepalive();
-  } else if (navigator.onLine && gistSync.isConfigured() && Date.now() - lastForegroundSyncAt > 15_000) {
-    lastForegroundSyncAt = Date.now();
-    void gistSync.sync().then(async ok => {
-      updateSidebarSyncUI();
-      if (!ok) return;
-      await applyRemotePositions();
-      if (!isUserTyping() && !modal.open) render();
-    });
-  }
+  if (document.hidden && reader.isOpen) reader.flushBeforeSwitch();
 });
 window.addEventListener('pagehide', () => {
   if (reader.isOpen) reader.flushBeforeSwitch();
@@ -2357,7 +2583,7 @@ async function reloadState() {
   progress = new Map(savedProgress.map(p => [p.id, p]));
   bookmarks = savedBookmarks;
   historyList = savedHistory;
-  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, haptics: true, readerFontSize: 18.5, readerLineHeight: 1.72, readerGuides: true, ...savedSettings };
+  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, haptics: true, readerFontSize: 18.5, readerLineHeight: 1.72, readerWidth: 'standard', readerGuides: true, ...savedSettings };
   Object.assign(player.settings, settings);
   haptics.setEnabled(settings.haptics !== false);
   window.FolioTheme?.apply(settings.darkMode === true);
@@ -2369,15 +2595,29 @@ async function boot() {
     const paired = gistSync.checkPairingHash();
     await downloads.ready;
     await reloadState();
-    // Instant warm boot: render cached library immediately while syncing catalog in background
+    // Bind hover-intent preload & live cloud sync early
+    preloader.bindIntentPreload(document, {
+      getBooks: () => books,
+      getActiveChapter: b => defaultReadChapterForBook(b),
+      getReaderState: () => ({ book: reader.book, chapter: reader.chapter }),
+    });
     if (books.length) render();
     try {
       await syncFromCatalog({ quiet: true });
+      await applyRemotePreferences();
+      await applyRemoteHistory();
     } catch (err) {
       if (!books.length) throw err;
       render();
       toast('Modo offline: usando biblioteca salva.');
     }
+    gistSync.startLiveSync();
+    preloader.warmStartup({
+      books,
+      mapCatalog,
+      getActiveChapter: b => defaultReadChapterForBook(b),
+      getLatestBook: () => latestBook(),
+    });
     networkState({ sync: false });
     if (paired) toast('Sincronização pareada.');
     const latest = latestBook();

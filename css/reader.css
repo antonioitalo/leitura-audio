@@ -637,6 +637,16 @@ body[data-reader-theme="amoled"] .modal {
   background: #111513;
   color: #E2E7E3;
 }
+
+/* Desktop-only Kindle reader elements strictly hidden on mobile (< 900px) */
+.reader-desktop-only,
+.reader-toc-backdrop,
+.reader-toc-drawer,
+.reader-aa-popover,
+.reader-quiet-footer,
+.reader-scrubber-wrap {
+  display: none;
+}
 .reader-hl-bar button {
   min-height: 44px;
   padding: 0 14px;

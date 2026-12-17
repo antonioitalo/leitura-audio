@@ -1,10 +1,15 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "Default capability for Leitura Windows 11 desktop window",
+  "description": "Default capability for Leitura Windows 11 desktop window including native fullscreen",
   "windows": ["main"],
+  "remote": {
+    "urls": ["https://antonioitalo.github.io/leitura-audio/*"]
+  },
   "permissions": [
     "core:default",
+    "core:window:allow-set-fullscreen",
+    "core:window:allow-is-fullscreen",
     "window-state:default"
   ]
 }

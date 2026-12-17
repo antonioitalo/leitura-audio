@@ -1356,8 +1356,26 @@ h1, h2, h3 {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
 }
+@keyframes viewEnter {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes imgFade {
+  from { opacity: 0.35; transform: scale(0.99); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes syncPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.78); }
+}
 .modal[open] {
   animation: sheetUp 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+#content.is-entering {
+  animation: viewEnter 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.summary-panzoom img.is-swapping {
+  animation: imgFade 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -214,6 +214,28 @@ test('GistSync v6: per-device daily G-Counter sums PC + S20 FE, explicit beats i
   sync.saveBookmark({ id: 'bm:2', bookId: 'cisne-negro', title: 'Cap 1', note: 'Nova', createdAt: 2000 });
   sync._clearDirty(revBefore);
   assert.equal(sync.dirty, true);
+
+  // Cloud Sync v7: preferences LWW + history merge + historyClearedAt tombstone
+  const res = sync._mergeRemote({
+    preferences: { values: { readerTheme: 'amoled', readerWidth: 'wide', darkMode: true }, updatedAt: '2026-12-17T23:10:00Z' },
+    history: [
+      { id: 'sess:1', bookId: 'cisne-negro', title: 'A Lógica do Cisne Negro', author: 'Taleb', startedAt: 1700000000000, updatedAt: 1700000060000, listened: 120 },
+    ],
+  });
+  assert.equal(res.changed, true);
+  assert.ok(res.changedKeys.includes('preferences'));
+  assert.ok(res.changedKeys.includes('history'));
+  assert.equal(sync.getPreferences().values.readerWidth, 'wide');
+  assert.equal(sync.listHistory().length, 1);
+
+  sync.clearHistory();
+  assert.equal(sync.listHistory().length, 0);
+  sync._mergeRemote({
+    history: [
+      { id: 'sess:1', bookId: 'cisne-negro', title: 'Old', author: 'Taleb', startedAt: 1700000000000, updatedAt: 1700000060000, listened: 120 },
+    ],
+  });
+  assert.equal(sync.listHistory().length, 0, 'Cleared history must not resurrect older remote sessions');
 });
 
 test('GistSync: LingQ concept states (new -> learning | passive known) and cross-book merge', () => {

@@ -1,6 +1,10 @@
 const ROOT = new URL('../', import.meta.url);
 const DATA_CACHE = 'leitura-data-v3';
 const OFFLINE_CACHE = 'leitura-offline-v1';
+const REVALIDATE_TTL_MS = 5 * 60_000;
+
+const memCache = new Map();   // url -> { data, rawText, etag, fetchedAt }
+const inflight = new Map();   // url -> Promise<any>
 
 export const CATALOG_SERVER = {
   id: 'notebooklm-catalog',
@@ -37,6 +41,12 @@ export class CatalogProvider {
   async markPlayed() {}
 }
 
+export function peekCachedJson(relPath) {
+  if (!relPath) return null;
+  const url = new URL(relPath, ROOT).href;
+  return memCache.get(url)?.data ?? null;
+}
+
 async function matchCachedJson(url) {
   if (!('caches' in globalThis)) return null;
   for (const name of [DATA_CACHE, OFFLINE_CACHE]) {
@@ -49,51 +59,117 @@ async function matchCachedJson(url) {
   return null;
 }
 
-async function fetchJsonCached(relPath) {
-  const url = new URL(relPath, ROOT).href;
-  let cache = null;
-  if ('caches' in globalThis) {
-    try { cache = await caches.open(DATA_CACHE); } catch {}
-  }
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 5000);
-  try {
-    const res = await fetch(url, { cache: 'no-cache', signal: controller.signal });
-    clearTimeout(timeout);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    if (cache) {
-      try { await cache.put(url, res.clone()); } catch {}
+async function _fetchAndCacheJson(url, { timeoutMs = 5000, prevEntry = null, onFresh = null } = {}) {
+  if (inflight.has(url)) return inflight.get(url);
+
+  const p = (async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const headers = {};
+      if (prevEntry?.etag) headers['If-None-Match'] = prevEntry.etag;
+      const res = await fetch(url, { cache: 'no-cache', headers, signal: controller.signal });
+      clearTimeout(timer);
+
+      if (res.status === 304 && prevEntry) {
+        prevEntry.fetchedAt = Date.now();
+        return prevEntry.data;
+      }
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+      const rawText = await res.clone().text();
+      const data = JSON.parse(rawText);
+      const etag = res.headers?.get?.('etag') || '';
+
+      if ('caches' in globalThis) {
+        try {
+          const cache = await caches.open(DATA_CACHE);
+          await cache.put(url, res.clone());
+        } catch {}
+      }
+
+      const changed = !prevEntry || rawText !== prevEntry.rawText;
+      memCache.set(url, { data, rawText, etag, fetchedAt: Date.now() });
+      if (changed && onFresh) {
+        try { onFresh(data); } catch {}
+      }
+      return data;
+    } catch (err) {
+      clearTimeout(timer);
+      if (prevEntry) return prevEntry.data;
+      const cached = await matchCachedJson(url);
+      if (cached) {
+        const rawText = await cached.text();
+        const data = JSON.parse(rawText);
+        memCache.set(url, { data, rawText, etag: cached.headers?.get?.('etag') || '', fetchedAt: 0 });
+        return data;
+      }
+      throw err;
+    } finally {
+      inflight.delete(url);
     }
-    return await res.json();
-  } catch (err) {
-    clearTimeout(timeout);
-    const cached = await matchCachedJson(url);
-    if (cached) return await cached.json();
-    throw err;
+  })();
+
+  inflight.set(url, p);
+  return p;
+}
+
+// 3-Tier Stale-While-Revalidate JSON Reader (L1 Memory <0.1ms -> L2 Cache API <2ms -> L3 Network)
+export async function fetchJsonInstant(relPath, { onFresh = null, forceNetwork = false, timeoutMs = 5000 } = {}) {
+  const url = new URL(relPath, ROOT).href;
+  const online = typeof navigator === 'undefined' ? true : navigator.onLine !== false;
+
+  // Tier 1: L1 RAM hit (< 0.1ms)
+  if (!forceNetwork && memCache.has(url)) {
+    const entry = memCache.get(url);
+    if (online && Date.now() - entry.fetchedAt > REVALIDATE_TTL_MS) {
+      void _fetchAndCacheJson(url, { timeoutMs, prevEntry: entry, onFresh }).catch(() => {});
+    }
+    return entry.data;
   }
+
+  // Tier 2: L2 Cache API hit (< 2ms, zero loading spinner!)
+  if (!forceNetwork) {
+    const hit = await matchCachedJson(url);
+    if (hit) {
+      try {
+        const rawText = await hit.text();
+        const data = JSON.parse(rawText);
+        const entry = { data, rawText, etag: hit.headers?.get?.('etag') || '', fetchedAt: 0 };
+        memCache.set(url, entry);
+        if (online) {
+          void _fetchAndCacheJson(url, { timeoutMs, prevEntry: entry, onFresh }).catch(() => {});
+        }
+        return data;
+      } catch {}
+    }
+  }
+
+  // Tier 3: Network (deduplicated single-flight)
+  return _fetchAndCacheJson(url, { timeoutMs, prevEntry: memCache.get(url) || null, onFresh });
 }
 
-export async function fetchLibraryCatalog() {
-  return fetchJsonCached('./data/library.json');
+export async function fetchLibraryCatalog(opts) {
+  return fetchJsonInstant('./data/library.json', opts);
 }
 
-export async function fetchConceptsCatalog() {
-  return fetchJsonCached('./data/concepts.json');
+export async function fetchConceptsCatalog(opts) {
+  return fetchJsonInstant('./data/concepts.json', opts);
 }
 
-export async function fetchChapterCards(cardsUrl) {
+export async function fetchChapterCards(cardsUrl, opts) {
   if (!cardsUrl) return null;
-  return fetchJsonCached(cardsUrl);
+  return fetchJsonInstant(cardsUrl, opts);
 }
 
-export async function fetchChapterText(textUrl) {
+export async function fetchChapterText(textUrl, opts) {
   if (!textUrl) return null;
-  return fetchJsonCached(textUrl);
+  return fetchJsonInstant(textUrl, opts);
 }
 
-export async function fetchChapterAnnotations(annotationsUrl) {
+export async function fetchChapterAnnotations(annotationsUrl, opts) {
   if (!annotationsUrl) return null;
-  return fetchJsonCached(annotationsUrl);
+  return fetchJsonInstant(annotationsUrl, opts);
 }
 
 export async function cacheBookExtras(book, { signal } = {}) {
@@ -145,7 +221,13 @@ export async function cacheBookExtras(book, { signal } = {}) {
 }
 
 export async function removeBookExtras(book) {
-  if (!('caches' in globalThis) || !book) return;
+  if (!book) return;
+  for (const ch of book.chapters || []) {
+    for (const rel of [ch.cardsUrl, ch.textUrl, ch.annotationsUrl]) {
+      if (rel) memCache.delete(new URL(rel, ROOT).href);
+    }
+  }
+  if (!('caches' in globalThis)) return;
   for (const name of [DATA_CACHE, OFFLINE_CACHE]) {
     const cache = await caches.open(name).catch(() => null);
     if (!cache) continue;
