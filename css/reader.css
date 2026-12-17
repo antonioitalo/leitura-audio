@@ -18,7 +18,8 @@
   --reader-on-accent: #F7F9F7;
   --reader-line: #E2E5DC;
   --reader-quote-bg: #EFEFE8;
-  --reader-hl-bg: rgba(24, 66, 51, 0.14);
+  --reader-hl-bg: rgba(214, 173, 72, 0.30);
+  --reader-hl-border: rgba(180, 134, 34, 0.58);
   --reader-hl-card-bg: rgba(24, 66, 51, 0.22);
 }
 .reader-view[data-reader-theme="sepia"] {
@@ -31,7 +32,8 @@
   --reader-on-accent: #FAF4E6;
   --reader-line: #E2D6BC;
   --reader-quote-bg: #EBE1C8;
-  --reader-hl-bg: rgba(24, 66, 51, 0.14);
+  --reader-hl-bg: rgba(204, 154, 48, 0.30);
+  --reader-hl-border: rgba(166, 118, 24, 0.58);
   --reader-hl-card-bg: rgba(24, 66, 51, 0.24);
 }
 .reader-view[data-reader-theme="amoled"] {
@@ -44,7 +46,8 @@
   --reader-on-accent: #07130C;
   --reader-line: #1E2421;
   --reader-quote-bg: #0E1210;
-  --reader-hl-bg: rgba(143, 196, 158, 0.18);
+  --reader-hl-bg: rgba(217, 177, 84, 0.26);
+  --reader-hl-border: rgba(217, 177, 84, 0.58);
   --reader-hl-card-bg: rgba(143, 196, 158, 0.28);
 }
 
@@ -328,6 +331,7 @@
 /* Reader Highlights & Selection Action Bar */
 .reader-hl {
   background: var(--reader-hl-bg);
+  border-bottom: 1.5px solid var(--reader-hl-border);
   color: inherit;
   border-radius: 4px;
   padding: 1px 2px;
@@ -402,6 +406,8 @@
   margin: 0 2px;
   position: relative;
   top: -2px;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .reader-fn::after {
   content: '';

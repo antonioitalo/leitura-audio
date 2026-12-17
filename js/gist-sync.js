@@ -3,7 +3,7 @@ const STATE_KEY = 'leitura.study.state.v1';
 const DIRTY_KEY = 'leitura.sync.dirty.v1';
 
 const defaultState = () => ({
-  version: 4,
+  version: 5,
   updatedAt: '',
   books: {},
   positions: {},
@@ -11,6 +11,16 @@ const defaultState = () => ({
   fsrs: {},
   highlights: {},
   concepts: {},
+  stats: {
+    totalReadSec: 0,
+    totalListenSec: 0,
+    totalWordsRead: 0,
+    avgWpm: 0,
+    wpmSamples: 0,
+    totalCardsReviewed: 0,
+    daily: {},
+    updatedAt: '',
+  },
 });
 
 function safeSetItem(key, value) {
@@ -366,10 +376,86 @@ export class GistSync {
     return changed;
   }
 
+  // Smart Reading & Listening Telemetry Stats (synced across PC & mobile)
+  _ensureStats() {
+    this.state.stats ||= {
+      totalReadSec: 0,
+      totalListenSec: 0,
+      totalWordsRead: 0,
+      avgWpm: 0,
+      wpmSamples: 0,
+      totalCardsReviewed: 0,
+      daily: {},
+      updatedAt: '',
+    };
+    this.state.stats.daily ||= {};
+    return this.state.stats;
+  }
+
+  getStats() {
+    return this._ensureStats();
+  }
+
+  addStudyTime({ readSec = 0, listenSec = 0 } = {}, date = new Date()) {
+    const r = Math.max(0, Math.round(Number(readSec) || 0));
+    const l = Math.max(0, Math.round(Number(listenSec) || 0));
+    if (!r && !l) return;
+    const stats = this._ensureStats();
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    const day = stats.daily[key] || { readSec: 0, listenSec: 0, wordsRead: 0, cardsReviewed: 0 };
+    day.readSec = (Number(day.readSec) || 0) + r;
+    day.listenSec = (Number(day.listenSec) || 0) + l;
+    stats.daily[key] = day;
+    stats.totalReadSec = (Number(stats.totalReadSec) || 0) + r;
+    stats.totalListenSec = (Number(stats.totalListenSec) || 0) + l;
+    const now = new Date().toISOString();
+    stats.updatedAt = now;
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this.scheduleSync(8000);
+  }
+
+  recordReadingSpeed(wpm, wordsRead = 0, date = new Date()) {
+    const speed = Math.round(Number(wpm) || 0);
+    if (speed < 60 || speed > 700) return;
+    const stats = this._ensureStats();
+    const samples = Number(stats.wpmSamples) || 0;
+    stats.avgWpm = samples === 0 ? speed : Math.round(stats.avgWpm * 0.75 + speed * 0.25);
+    stats.wpmSamples = samples + 1;
+    const w = Math.max(0, Math.round(Number(wordsRead) || 0));
+    stats.totalWordsRead = (Number(stats.totalWordsRead) || 0) + w;
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    const day = stats.daily[key] || { readSec: 0, listenSec: 0, wordsRead: 0, cardsReviewed: 0 };
+    day.wordsRead = (Number(day.wordsRead) || 0) + w;
+    stats.daily[key] = day;
+    const now = new Date().toISOString();
+    stats.updatedAt = now;
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this.scheduleSync(6000);
+  }
+
+  recordCardReview(date = new Date()) {
+    const stats = this._ensureStats();
+    const key = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    const day = stats.daily[key] || { readSec: 0, listenSec: 0, wordsRead: 0, cardsReviewed: 0 };
+    day.cardsReviewed = (Number(day.cardsReviewed) || 0) + 1;
+    stats.daily[key] = day;
+    stats.totalCardsReviewed = (Number(stats.totalCardsReviewed) || 0) + 1;
+    const now = new Date().toISOString();
+    stats.updatedAt = now;
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this.scheduleSync(2000);
+  }
+
   _mergeRemote(remote) {
     if (!remote || typeof remote !== 'object') return;
     const merged = {
-      version: 4,
+      version: 5,
       updatedAt: this.state.updatedAt || remote.updatedAt || new Date().toISOString(),
       books: {},
       positions: { ...(this.state.positions || {}) },
@@ -377,6 +463,7 @@ export class GistSync {
       fsrs: { ...(this.state.fsrs || {}) },
       highlights: { ...(this.state.highlights || {}) },
       concepts: { ...(this.state.concepts || {}) },
+      stats: JSON.parse(JSON.stringify(this._ensureStats())),
     };
 
     const allBookIds = new Set([...Object.keys(this.state.books || {}), ...Object.keys(remote.books || {})]);
@@ -452,6 +539,43 @@ export class GistSync {
       const base = rt > lt ? { ...lCon, ...rCon } : { ...rCon, ...lCon };
       base.books = [...new Set([...(lCon.books || []), ...(rCon.books || [])])];
       merged.concepts[cid] = base;
+    }
+
+    if (remote.stats && typeof remote.stats === 'object') {
+      const ls = merged.stats;
+      const rs = remote.stats;
+      const allDays = new Set([...Object.keys(ls.daily || {}), ...Object.keys(rs.daily || {})]);
+      const daily = {};
+      let sumRead = 0;
+      let sumListen = 0;
+      let sumWords = 0;
+      let sumCards = 0;
+      for (const dk of allDays) {
+        const ld = ls.daily?.[dk] || {};
+        const rd = rs.daily?.[dk] || {};
+        daily[dk] = {
+          readSec: Math.max(Number(ld.readSec) || 0, Number(rd.readSec) || 0),
+          listenSec: Math.max(Number(ld.listenSec) || 0, Number(rd.listenSec) || 0),
+          wordsRead: Math.max(Number(ld.wordsRead) || 0, Number(rd.wordsRead) || 0),
+          cardsReviewed: Math.max(Number(ld.cardsReviewed) || 0, Number(rd.cardsReviewed) || 0),
+        };
+        sumRead += daily[dk].readSec;
+        sumListen += daily[dk].listenSec;
+        sumWords += daily[dk].wordsRead;
+        sumCards += daily[dk].cardsReviewed;
+      }
+      const rTs = Date.parse(rs.updatedAt || '') || 0;
+      const lTs = Date.parse(ls.updatedAt || '') || 0;
+      merged.stats = {
+        totalReadSec: Math.max(sumRead, Number(ls.totalReadSec) || 0, Number(rs.totalReadSec) || 0),
+        totalListenSec: Math.max(sumListen, Number(ls.totalListenSec) || 0, Number(rs.totalListenSec) || 0),
+        totalWordsRead: Math.max(sumWords, Number(ls.totalWordsRead) || 0, Number(rs.totalWordsRead) || 0),
+        avgWpm: rTs > lTs ? (Number(rs.avgWpm) || Number(ls.avgWpm) || 0) : (Number(ls.avgWpm) || Number(rs.avgWpm) || 0),
+        wpmSamples: Math.max(Number(ls.wpmSamples) || 0, Number(rs.wpmSamples) || 0),
+        totalCardsReviewed: Math.max(sumCards, Number(ls.totalCardsReviewed) || 0, Number(rs.totalCardsReviewed) || 0),
+        daily,
+        updatedAt: rTs > lTs ? (rs.updatedAt || '') : (ls.updatedAt || ''),
+      };
     }
 
     this.state = merged;

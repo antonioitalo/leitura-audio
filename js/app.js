@@ -9,11 +9,15 @@ import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFol
 import { GistSync } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
 import { BookReader, renderRichText } from './reader.js';
+import { lookupWord } from './dictionary.js';
+import { ReadingTelemetry, formatStudyTime, computeStreak, last7DaysActivity } from './telemetry.js';
 
 // Uniform Lucide outline SVG paths (stroke-width 1.75, fill none)
 const paths = {
   library: 'M16 6l4 14M12 6v14M8 8v12M4 4v16',
   review: 'M12 2L2 7l10 5l10-5zM2 17l10 5l10-5M2 12l10 5l10-5',
+  layers: 'M12 2L2 7l10 5l10-5zM2 17l10 5l10-5M2 12l10 5l10-5',
+  user: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8z',
   highlighter: 'M9 11l-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4',
   'book-open': 'M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z',
   download: 'M12 15V3m9 12v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4m4-5l5 5l5-5',
@@ -53,6 +57,7 @@ const labels = {
   library: 'Biblioteca',
   review: 'Revisão',
   downloads: 'Downloads',
+  profile: 'Perfil',
   concepts: 'Conceitos',
   highlights: 'Grifos',
   bookmarks: 'Marcadores',
@@ -118,6 +123,8 @@ let reviewLoadVersion = 0;
 const workerReady = prepareWorker();
 const player = new Player({ plex: mediaAPI, downloads, getServer, artworkURL: cover, settings });
 
+let summaryModalState = null;
+
 const reader = new BookReader({
   rootEl: $('#reader'),
   icon: I,
@@ -128,7 +135,16 @@ const reader = new BookReader({
   onHighlightTap: hlId => showHighlightSheet(hlId),
   onAnnotationTap: annId => showAnnotationSheet(annId),
   onFootnoteTap: fnId => showFootnoteSheet(fnId),
+  onDefineWord: word => { void showDictionarySheet(word); },
 });
+
+const telemetry = new ReadingTelemetry({
+  gistSync,
+  isReading: () => reader.isOpen,
+  isListening: () => player.playing,
+  getReaderWords: () => reader.getReadWordsSoFar(),
+});
+telemetry.start();
 
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = I(el.dataset.icon); });
 
@@ -358,13 +374,11 @@ function assembleReviewCards() {
     });
   };
 
-  // 1. User-saved concept cards (LingQ learning concepts across all books)
-  if (!reviewState.filterChapterCode) {
-    for (const rec of gistSync.listConceptRecords()) {
-      if (!rec.isCard) continue;
-      if (reviewState.filterBookId && !(rec.books || []).includes(reviewState.filterBookId)) continue;
-      pushConcept(rec.id, 'Conceitos', (rec.books || [])[0] || '');
-    }
+  // 1. User-saved concept cards (LingQ learning concepts across all books, including chapter-filtered mode)
+  for (const rec of gistSync.listConceptRecords()) {
+    if (!rec.isCard) continue;
+    if (reviewState.filterBookId && !(rec.books || []).includes(reviewState.filterBookId)) continue;
+    pushConcept(rec.id, 'Conceitos', (rec.books || [])[0] || '');
   }
 
   // 2. Chapter starter concepts (unless already marked known) + literal book passages
@@ -429,7 +443,11 @@ function drawReviewView() {
   const fsrsMap = gistSync.getFsrsMap();
   const now = new Date();
   const dueCards = cards.filter(c => isCardDue(fsrsMap[c.id], now));
+  const activePool = reviewState.mode === 'due' ? dueCards : cards;
   if (reviewState.index < 0) reviewState.index = 0;
+  if (activePool.length > 0 && reviewState.index >= activePool.length && reviewState.mode === 'all') {
+    reviewState.index = activePool.length - 1;
+  }
 
   let filterAction = '';
   if (reviewState.filterChapterCode) {
@@ -491,6 +509,7 @@ const ANN_CATEGORY_LABELS = {
   historico: 'História',
   referencia: 'Referência',
   conceito: 'Conceito',
+  pessoa: 'Pessoa',
 };
 
 function showFootnoteSheet(fnId) {
@@ -540,9 +559,10 @@ function showAnnotationSheet(annId) {
     `;
 
   showModal(ann.title, `
-    <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
       <span class="ann-cat" style="margin:0">${e(catLabel)}</span>
       <span class="chip">${e(statusLabel)}</span>
+      ${ann.personMeta ? `<span style="font-size:12px;color:var(--muted)">${e(ann.personMeta)}</span>` : ''}
     </div>
     <p class="ann-body">${e(ann.general)}</p>
     ${visualHtml}
@@ -562,9 +582,10 @@ function showConceptDetailSheet(conceptId) {
   const visualHtml = renderConceptVisual(con.visual, con.title);
 
   showModal(con.title, `
-    <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px">
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
       <span class="ann-cat" style="margin:0">${e(catLabel)}</span>
       <span class="chip">${e(statusLabel)}</span>
+      ${con.personMeta ? `<span style="font-size:12px;color:var(--muted)">${e(con.personMeta)}</span>` : ''}
     </div>
     <p class="ann-body">${e(con.general)}</p>
     ${visualHtml}
@@ -621,6 +642,51 @@ function renderConcepts() {
       : empty('Sem conceitos', 'Conforme você lê os capítulos, os conceitos aprendidos e conhecidos aparecem aqui.', 'review'));
 }
 
+async function showDictionarySheet(rawWord) {
+  const word = String(rawWord || '').trim();
+  if (!word) return;
+  showModal(word, '<p class="loading">Buscando definição...</p>', '', { pushHistory: true });
+  const version = modalVersion;
+  const res = await lookupWord(word);
+  if (version !== modalVersion || !modal.open) return;
+  if (!res) {
+    showModal(word, '<p class="ann-body">Definição não encontrada nos dicionários públicos. Você pode grifar a palavra para consultar depois.</p>', '', { pushHistory: false });
+    return;
+  }
+  const title = res.lemma ? `${res.word}` : (res.word || word);
+  const sensesHtml = res.senses.map(s => `
+    <div class="dict-sense">
+      ${s.pos ? `<span class="dict-pos">${e(s.pos)}</span>` : ''}
+      <p class="dict-def">${e(s.def)}</p>
+    </div>
+  `).join('');
+  showModal(title, `
+    ${sensesHtml}
+    <p class="dict-source">Fonte: ${e(res.source)}</p>
+  `, '', { pushHistory: false });
+}
+
+function showVisualSummaryModal(slides, startIdx = 0, title = 'Resumo visual', { pushHistory = true } = {}) {
+  if (!slides?.length) { toast('Nenhum resumo visual disponível ainda.'); return; }
+  const idx = Math.max(0, Math.min(slides.length - 1, Number(startIdx) || 0));
+  summaryModalState = { slides, idx, title };
+  const slide = slides[idx];
+  const dotsHtml = slides.length > 1
+    ? `<div class="summary-dots">${slides.map((_, i) => `<button type="button" class="summary-dot ${i === idx ? 'active' : ''}" data-act="summary-goto" data-index="${i}" aria-label="Slide ${i + 1}"></button>`).join('')}</div>`
+    : '<span></span>';
+  showModal(`${title} · ${idx + 1}/${slides.length}`, `
+    <div class="summary-carousel">
+      <div class="summary-slide-frame"><img src="${e(slide.src)}" alt="${e(slide.title || title)}"></div>
+      ${slide.caption ? `<p class="summary-caption">${e(slide.caption)}</p>` : ''}
+      <div class="summary-controls">
+        <button type="button" class="button outline" data-act="summary-step" data-value="-1" ${idx <= 0 ? 'disabled' : ''}>${I('chevron-left')} Anterior</button>
+        ${dotsHtml}
+        <button type="button" class="button" data-act="summary-step" data-value="1" ${idx >= slides.length - 1 ? 'disabled' : ''}>Próximo ${I('chevron-right')}</button>
+      </div>
+    </div>
+  `, 'summary-modal', { pushHistory });
+}
+
 function showHighlightSheet(hlId) {
   const h = gistSync.state.highlights?.[hlId];
   if (!h || h.deleted) return;
@@ -656,14 +722,26 @@ function showHighlightSheet(hlId) {
     `;
   }
 
+  const isSingleWord = h.quote && h.quote.split(/\s+/).length === 1;
   showModal('Grifo', `
     <blockquote class="rc-passage" style="margin-bottom:16px;font-size:16px">${e(h.quote)}</blockquote>
+    <div id="hl-dict-slot"></div>
     ${aiHtml}
     <div class="modal-actions" style="flex-direction:column;align-items:stretch">
       <button class="button secondary" data-act="toggle-hl-card" data-id="${e(h.id)}">${I('review')} ${h.isCard ? 'Remover da revisão' : 'Criar card literal'}</button>
       <button class="button outline danger" data-act="delete-hl" data-id="${e(h.id)}">${I('trash')} Remover grifo</button>
     </div>
   `, '', { pushHistory: true });
+
+  if (isSingleWord) {
+    const ver = modalVersion;
+    void lookupWord(h.quote).then(res => {
+      if (ver !== modalVersion || !modal.open || !res?.senses?.length) return;
+      const slot = $('#hl-dict-slot');
+      if (!slot) return;
+      slot.innerHTML = `<div class="hl-ai-box"><h4>Dicionário</h4><p>${e(res.senses[0].def)}</p></div>`;
+    });
+  }
 }
 
 function renderHighlights() {
@@ -800,19 +878,52 @@ async function renderHistory() {
       : empty('Sem sessões', 'Seu tempo de escuta aparecerá aqui.', 'history'));
 }
 
-function renderSettings() {
-  const connected = gistSync.isConfigured();
-  const lastSync = gistSync.lastSyncAt ? new Date(gistSync.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+function renderProfile() {
+  const stats = gistSync.getStats();
+  const streak = computeStreak(stats.daily);
+  const days = last7DaysActivity(stats.daily);
+  const maxDaySec = Math.max(60, ...days.map(d => d.totalSec));
   const hlCount = gistSync.listHighlights().length;
   const knownCount = gistSync.listConceptRecords().length;
 
-  content.innerHTML = heading('Ajustes') + `
-    <div class="more-menu">
-      <button class="more-item" data-view="concepts"><span class="more-item-icon">${I('review')}</span><strong>Conceitos${knownCount ? ` (${knownCount})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
-      <button class="more-item" data-view="highlights"><span class="more-item-icon">${I('highlighter')}</span><strong>Grifos${hlCount ? ` (${hlCount})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
-      <button class="more-item" data-view="bookmarks"><span class="more-item-icon">${I('bookmark')}</span><strong>Marcadores</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
-      <button class="more-item" data-view="history"><span class="more-item-icon">${I('history')}</span><strong>Histórico</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
+  content.innerHTML = heading('Perfil') + `
+    <div class="profile-grid">
+      <div class="profile-stat"><strong>${e(formatStudyTime(stats.totalReadSec))}</strong><span>Lendo</span></div>
+      <div class="profile-stat"><strong>${e(formatStudyTime(stats.totalListenSec))}</strong><span>Ouvindo</span></div>
+      <div class="profile-stat"><strong>${stats.avgWpm ? `${stats.avgWpm} ppm` : '0 ppm'}</strong><span>Velocidade</span></div>
+      <div class="profile-stat"><strong>${streak} ${streak === 1 ? 'dia' : 'dias'}</strong><span>Sequência</span></div>
     </div>
+    <div class="profile-layout">
+      <section class="activity-card">
+        <h2>Últimos 7 dias</h2>
+        <div class="activity-bars">
+          ${days.map(d => {
+            const pct = d.totalSec > 0 ? Math.max(10, Math.round((d.totalSec / maxDaySec) * 100)) : 0;
+            return `
+              <div class="activity-col" title="${e(d.label)}: ${e(formatStudyTime(d.totalSec))}">
+                <div class="activity-bar-wrap">${pct ? `<div class="activity-bar-fill" style="height:${pct}%"></div>` : ''}</div>
+                <small>${e(d.label)}</small>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </section>
+      <div class="more-menu">
+        <button class="more-item" data-view="concepts"><span class="more-item-icon">${I('review')}</span><strong>Conceitos${knownCount ? ` (${knownCount})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
+        <button class="more-item" data-view="highlights"><span class="more-item-icon">${I('highlighter')}</span><strong>Grifos${hlCount ? ` (${hlCount})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
+        <button class="more-item" data-view="bookmarks"><span class="more-item-icon">${I('bookmark')}</span><strong>Marcadores</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
+        <button class="more-item" data-view="history"><span class="more-item-icon">${I('history')}</span><strong>Histórico</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
+        <button class="more-item" data-view="settings"><span class="more-item-icon">${I('settings')}</span><strong>Ajustes</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
+      </div>
+    </div>
+  `;
+}
+
+function renderSettings() {
+  const connected = gistSync.isConfigured();
+  const lastSync = gistSync.lastSyncAt ? new Date(gistSync.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
+
+  content.innerHTML = heading('Ajustes') + `
     <section class="settings-card">
       <h2>Sincronização</h2>
       <span class="sync-pill ${connected ? '' : 'offline'}">${connected ? `Conectado${lastSync ? ` · ${lastSync}` : ''}` : 'Local'}</span>
@@ -879,7 +990,7 @@ function render() {
   syncSearchBar();
 
   document.querySelectorAll('.bottom-tabs [data-view]').forEach(el => {
-    const tab = ['concepts', 'highlights', 'bookmarks', 'history'].includes(view) ? 'settings' : view;
+    const tab = ['concepts', 'highlights', 'bookmarks', 'history', 'settings'].includes(view) ? 'profile' : view;
     const active = el.dataset.view === tab;
     el.classList.toggle('active', active);
     el.setAttribute('aria-current', active ? 'page' : 'false');
@@ -888,6 +999,7 @@ function render() {
   if (view === 'library') renderShelf();
   else if (view === 'review') void renderReviewPage();
   else if (view === 'downloads') renderDownloads().catch(err => toast(err.message, true));
+  else if (view === 'profile') renderProfile();
   else if (view === 'concepts') renderConcepts();
   else if (view === 'highlights') renderHighlights();
   else if (view === 'bookmarks') renderBookmarks();
@@ -897,12 +1009,13 @@ function render() {
 
 function navigate(target) {
   const hadOverlay = reader.isOpen || modal.open || ['modal', 'reader'].includes(history.state?.layer);
-  if (reader.isOpen) reader.close();
+  if (reader.isOpen) { telemetry.onReaderClose(); reader.close(); }
   if (modal.open) { modalReturn = null; modal.close(); }
   view = labels[target] ? target : 'library';
   if (view === 'review') {
     reviewState.filterBookId = null;
     reviewState.filterChapterCode = null;
+    reviewState.index = 0;
     reviewState.revealed = false;
     reviewState.picked = null;
   }
@@ -958,6 +1071,7 @@ async function openReaderView(bookId, chapterCode, { pushHistory = true, blockIn
   const replacingOverlay = modal.open || ['modal', 'reader'].includes(history.state?.layer);
   if (modal.open) { modalReturn = null; modal.close(); }
   await reader.open(book, chapterCode, { blockIndex });
+  telemetry.onReaderOpen();
   reader.refreshAudioIndicator(player.playing && player.book?.id === book.id);
   if (pushHistory) {
     if (replacingOverlay) history.replaceState({ layer: 'reader', bookId, chapterCode }, '');
@@ -1061,6 +1175,7 @@ async function showDetail(id, tab = 'chapters') {
       ${readCh ? `<button class="button secondary" data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(readCh.code)}">${I('book-open')} Ler</button>` : '<span></span>'}
       <button class="icon-button ${dlActive ? 'is-accent' : ''}" data-act="${dlAction}" data-id="${e(id)}" aria-label="${e(dlLabel)}" title="${e(dlLabel)}">${I('download')}</button>
     </div>
+    ${(book.chapters || []).some(c => c.visualSummary?.length) ? `<div style="margin-bottom:14px"><button class="button outline" style="width:100%" data-act="open-book-summary" data-id="${e(id)}">${I('layers')} Resumos visuais</button></div>` : ''}
     ${book.summary ? `<p class="detail-summary" data-act="toggle-summary">${e(book.summary)}</p>` : ''}
     ${book.genres?.length ? `<div class="chips">${book.genres.map(g => `<span class="chip">${e(g)}</span>`).join('')}</div>` : ''}
     <div class="detail-tabs">
@@ -1107,7 +1222,6 @@ function showNowPlaying({ pushHistory = true } = {}) {
       </div>
       <div class="now-dock">
         <button data-act="speed">${I('volume')}<span id="now-speed">${player.speed}×</span></button>
-        <button data-act="sleep">${I('moon')}<span id="now-sleep">Timer</span></button>
         <button data-act="open-current-reader" ${hasText ? '' : 'disabled'}>${I('book-open')}<span>Ler</span></button>
         <button data-act="open-current-review">${I('review')}<span>Revisão</span></button>
         <button data-act="add-bookmark">${I('bookmark')}<span>Marcar</span></button>
@@ -1167,7 +1281,6 @@ function updatePlayer() {
     }
     $('#now-chapter').textContent = chapter.title || player.track?.title || b.title;
     $('#now-speed').textContent = `${player.speed}×`;
-    $('#now-sleep').textContent = player.sleep ? (player.sleep.type === 'chapter' ? 'Fim cap' : `${Math.max(0, Math.ceil((player.sleep.end - Date.now()) / 60000))} min`) : 'Timer';
     $('#now-offline').textContent = player.local ? 'Offline' : '';
   }
 }
@@ -1187,22 +1300,6 @@ function showSpeed() {
     </div>
     <label class="sound-control">Volume<input type="range" id="volume" min="0" max="1" step=".05" value="${settings.volume ?? 1}"></label>
     <div class="modal-actions"><button class="button" data-act="close">Fechar</button></div>
-  `, '', { pushHistory: !fromPlayer, returnTo: fromPlayer ? 'now-playing' : null });
-}
-
-function showSleep() {
-  if (!player.book) return toast('Inicie um capítulo.');
-  const fromPlayer = modal.open && modal.classList.contains('player-modal');
-  showModal('Timer', `
-    <div class="sleep-options">
-      ${[5, 10, 15, 30, 45, 60].map(n => `<button data-act="set-sleep" data-value="${n}">${n} min</button>`).join('')}
-      <button class="span-2" data-act="set-sleep" data-value="chapter">Fim do capítulo</button>
-    </div>
-    <form id="sleep-form" class="form-row">
-      <label class="field">Minutos<input type="number" name="minutes" min="1" max="480" required placeholder="20"></label>
-      <button class="button" type="submit">Definir</button>
-    </form>
-    ${player.sleep ? '<button class="text-button danger" data-act="cancel-sleep">Cancelar timer</button>' : ''}
   `, '', { pushHistory: !fromPlayer, returnTo: fromPlayer ? 'now-playing' : null });
 }
 
@@ -1375,16 +1472,14 @@ function networkState({ sync = true } = {}) {
 }
 
 async function syncFromCatalog({ quiet = false } = {}) {
-  const [catalog, conceptsData] = await Promise.all([
-    fetchLibraryCatalog(),
-    fetchConceptsCatalog().catch(() => null),
-  ]);
+  const conceptsData = await fetchConceptsCatalog().catch(() => null);
   if (conceptsData?.concepts) {
     conceptMap = new Map(conceptsData.concepts.map(c => [c.id, c]));
   }
   if (conceptsData?.maps) {
     mapCatalog = new Map(Object.entries(conceptsData.maps));
   }
+  const catalog = await fetchLibraryCatalog();
   gistSync.applyDefaults({ gistId: catalog.gistId, gistFile: catalog.gistFile });
   const incoming = catalogToFolioBooks(catalog);
   for (const b of incoming) await db.put('books', b);
@@ -1408,6 +1503,7 @@ $('#reader').addEventListener('click', async event => {
   const act = btn.dataset.readerAct;
   try {
     if (act === 'back') {
+      telemetry.onReaderClose();
       reader.close();
       render();
       if (history.state?.layer === 'reader') {
@@ -1425,10 +1521,15 @@ $('#reader').addEventListener('click', async event => {
         else await playBook(b.id, { index: idx, position: 0 });
         reader.refreshAudioIndicator(player.playing);
       }
+    } else if (act === 'visual-summary') {
+      const ch = reader.chapter;
+      if (ch?.visualSummary?.length) showVisualSummaryModal(ch.visualSummary, 0, ch.title);
     } else if (act === 'review') {
+      telemetry.onReaderClose();
       openReviewFor(reader.book.id, reader.chapter.code);
     } else if (act === 'chapters') {
       const bId = reader.book.id;
+      telemetry.onReaderClose();
       reader.close();
       if (history.state?.layer === 'reader') history.replaceState({ layer: 'modal' }, '');
       await showDetail(bId, 'chapters');
@@ -1439,7 +1540,12 @@ $('#reader').addEventListener('click', async event => {
       reader.refreshDoneButton();
       toast(done ? 'Capítulo concluído.' : 'Marcado como pendente.');
     } else if (act === 'next') {
+      telemetry.onReaderClose();
       await openReaderView(reader.book.id, btn.dataset.chapter, { pushHistory: false });
+    } else if (act === 'hl-define') {
+      const word = reader.pendingSelection?.quote;
+      reader._hideSelectionBar();
+      if (word) void showDictionarySheet(word);
     } else if (act === 'hl-save') {
       const saved = reader.savePendingHighlight({ isCard: false });
       if (saved) toast('Grifo salvo.');
@@ -1496,9 +1602,22 @@ document.addEventListener('click', async event => {
         showSpeed();
         break;
       }
-      case 'sleep': showSleep(); break;
-      case 'set-sleep': player.setSleep(value === 'chapter' ? 'chapter' : Number(value)); closeModalClean(); toast(value === 'chapter' ? 'Timer até o fim do capítulo.' : `Timer: ${value} min.`); break;
-      case 'cancel-sleep': player.clearSleep(); closeModalClean(); toast('Timer cancelado.'); break;
+      case 'open-book-summary': {
+        const b = books.find(x => x.id === id);
+        const allSlides = (b?.chapters || []).flatMap(c => (c.visualSummary || []).map(s => ({ ...s, caption: `${chapterShortLabel(c)} · ${s.caption || s.title}` })));
+        showVisualSummaryModal(allSlides, 0, b?.title || 'Resumos visuais');
+        break;
+      }
+      case 'summary-step': {
+        if (!summaryModalState) break;
+        showVisualSummaryModal(summaryModalState.slides, summaryModalState.idx + (Number(value) || 0), summaryModalState.title, { pushHistory: false });
+        break;
+      }
+      case 'summary-goto': {
+        if (!summaryModalState) break;
+        showVisualSummaryModal(summaryModalState.slides, Number(index) || 0, summaryModalState.title, { pushHistory: false });
+        break;
+      }
       case 'add-bookmark': bookmarkEditor(); break;
       case 'delete-bookmark': await db.delete('bookmarks', id); bookmarks = bookmarks.filter(b => b.id !== id); render(); if (detailBook && modal.open) showDetail(detailBook, 'bookmarks'); toast('Marcador removido.'); break;
       case 'jump-bookmark': { const b = bookmarks.find(x => x.id === id); if (b) await playBook(b.bookId, { index: b.trackIndex, position: b.position }); break; }
@@ -1561,6 +1680,7 @@ document.addEventListener('click', async event => {
         const saved = gistSync.getFsrsMap()[cardId] || null;
         const next = gradeCard(saved, remembered);
         gistSync.saveFsrsCard(cardId, next);
+        gistSync.recordCardReview();
         reviewState.reviewedToday++;
         reviewState.revealed = false;
         reviewState.picked = null;
@@ -1682,10 +1802,6 @@ document.addEventListener('submit', async event => {
       closeModalClean();
       render();
       toast('Marcador salvo.');
-    } else if (form.id === 'sleep-form') {
-      player.setSleep(Number(data.get('minutes')));
-      closeModalClean();
-      toast(`Timer: ${data.get('minutes')} min.`);
     } else if (form.id === 'gist-sync-form') {
       gistSync.setCredentials({ gistId: data.get('gistId'), token: data.get('token') });
       const ok = await gistSync.sync({ forcePush: true });
@@ -1766,7 +1882,31 @@ modal.addEventListener('click', event => {
 });
 
 document.addEventListener('pointerdown', () => document.documentElement.classList.remove('keyboard-navigation'), true);
-document.addEventListener('keydown', () => document.documentElement.classList.add('keyboard-navigation'), true);
+document.addEventListener('keydown', event => {
+  document.documentElement.classList.add('keyboard-navigation');
+  if (isUserTyping()) return;
+  if (modal.open && modal.classList.contains('summary-modal') && summaryModalState) {
+    if (event.key === 'ArrowRight') showVisualSummaryModal(summaryModalState.slides, summaryModalState.idx + 1, summaryModalState.title, { pushHistory: false });
+    else if (event.key === 'ArrowLeft') showVisualSummaryModal(summaryModalState.slides, summaryModalState.idx - 1, summaryModalState.title, { pushHistory: false });
+  } else if (!modal.open && reader.isOpen && event.key === 'Escape') {
+    telemetry.onReaderClose();
+    reader.close();
+    render();
+  } else if (!modal.open && !reader.isOpen && view === 'review') {
+    if (['1', '2', '3', '4'].includes(event.key)) {
+      const opts = content.querySelectorAll('.drill-opt:not(:disabled)');
+      const btn = opts[Number(event.key) - 1];
+      if (btn) btn.click();
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      const rev = content.querySelector('[data-act="review-reveal"]');
+      if (rev) { event.preventDefault(); rev.click(); }
+    } else if (event.key.toLowerCase() === 'a') {
+      content.querySelector('.review-btn-again')?.click();
+    } else if (event.key.toLowerCase() === 'l') {
+      content.querySelector('.review-btn-good')?.click();
+    }
+  }
+}, true);
 
 // Android hardware Back button handling
 window.addEventListener('popstate', () => {

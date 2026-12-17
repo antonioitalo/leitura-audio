@@ -108,7 +108,7 @@ export function renderBlockWithHighlights(rawText, highlights = []) {
 }
 
 export class BookReader {
-  constructor({ rootEl, icon, gistSync, getSettings, saveSettings, getConceptMap, onHighlightTap, onAnnotationTap, onFootnoteTap }) {
+  constructor({ rootEl, icon, gistSync, getSettings, saveSettings, getConceptMap, onHighlightTap, onAnnotationTap, onFootnoteTap, onDefineWord }) {
     this.root = rootEl;
     this.icon = icon;
     this.gistSync = gistSync;
@@ -118,6 +118,7 @@ export class BookReader {
     this.onHighlightTap = onHighlightTap;
     this.onAnnotationTap = onAnnotationTap;
     this.onFootnoteTap = onFootnoteTap;
+    this.onDefineWord = onDefineWord;
 
     this.book = null;
     this.chapter = null;
@@ -223,6 +224,7 @@ export class BookReader {
         anchor: raw.anchor,
         title: globalCon?.title || raw.title || raw.anchor,
         category: globalCon?.category || raw.category || 'conceito',
+        personMeta: globalCon?.personMeta || '',
         general: globalCon?.general || raw.body || '',
         bookContext: raw.bookContext || raw.note || '',
         cardFront: globalCon?.cardFront || '',
@@ -253,6 +255,7 @@ export class BookReader {
               anchor: m[0],
               title: con.title,
               category: con.category || 'conceito',
+              personMeta: con.personMeta || '',
               general: con.general || '',
               bookContext: '',
               cardFront: con.cardFront || '',
@@ -290,6 +293,8 @@ export class BookReader {
     }
     this.isOpen = false;
     this.loaded = false;
+    this.book = null;
+    this.chapter = null;
     this.pendingJumpBlock = null;
     this.pendingSelection = null;
     this._hideSelectionBar();
@@ -297,6 +302,18 @@ export class BookReader {
     this.root.classList.remove('chrome-hidden');
     document.body.classList.remove('is-reading');
     window.FolioTheme?.restoreAppBar();
+  }
+
+  getReadWordsSoFar() {
+    if (!this.isOpen || !this.loaded || !this.textData?.blocks?.length) return 0;
+    const cur = this._currentBlockIndex();
+    let words = 0;
+    for (let i = 0; i <= Math.min(cur, this.textData.blocks.length - 1); i++) {
+      const b = this.textData.blocks[i];
+      if (!b || b.type === 'synopsis') continue;
+      words += (b.text || '').split(/\s+/).filter(Boolean).length;
+    }
+    return words;
   }
 
   getAnnotationById(annId) {
@@ -443,7 +460,31 @@ export class BookReader {
       section: this._sectionForBlock(blockIndex),
       quote: finalQuote,
     };
+    const isSingleWord = finalQuote.split(/\s+/).length === 1;
+    const defBtn = this.root.querySelector('[data-reader-act="hl-define"]');
+    if (defBtn) defBtn.hidden = !isSingleWord;
     bar.hidden = false;
+  }
+
+  _extractWordAtPoint(clientX, clientY) {
+    let range = null;
+    if (document.caretRangeFromPoint) {
+      range = document.caretRangeFromPoint(clientX, clientY);
+    } else if (document.caretPositionFromPoint) {
+      const pos = document.caretPositionFromPoint(clientX, clientY);
+      if (pos) {
+        range = document.createRange();
+        range.setStart(pos.offsetNode, pos.offset);
+      }
+    }
+    if (!range || range.startContainer?.nodeType !== 3) return '';
+    const text = range.startContainer.textContent || '';
+    let start = range.startOffset;
+    let end = range.startOffset;
+    const isWordChar = ch => /[A-Za-zÀ-ÿ-]/.test(ch);
+    while (start > 0 && isWordChar(text[start - 1])) start--;
+    while (end < text.length && isWordChar(text[end])) end++;
+    return text.slice(start, end).trim();
   }
 
   _hasChapterCards() {
@@ -469,6 +510,7 @@ export class BookReader {
         <article class="reader-article" id="reader-article">${articleInnerHtml}</article>
       </div>
       <div class="reader-hl-bar" id="reader-hl-bar" hidden>
+        <button type="button" data-reader-act="hl-define" hidden>${this.icon('search')} Definir</button>
         <button type="button" data-reader-act="hl-save">${this.icon('highlighter')} Grifar</button>
         <button type="button" class="is-primary" data-reader-act="hl-card">${this.icon('review')} Criar card</button>
       </div>
@@ -493,6 +535,14 @@ export class BookReader {
 
     const article = this.root.querySelector('#reader-article');
     article?.addEventListener('pointerup', () => this._onSelectionChange());
+    article?.addEventListener('dblclick', ev => {
+      if (ev.target.closest('button, a, summary, mark.reader-hl, span.reader-term')) return;
+      const selWord = window.getSelection?.()?.toString().trim() || this._extractWordAtPoint(ev.clientX, ev.clientY);
+      if (selWord && selWord.split(/\s+/).length === 1 && selWord.length >= 2) {
+        this._hideSelectionBar();
+        this.onDefineWord?.(selWord);
+      }
+    });
     article?.addEventListener('click', ev => {
       const fnBtn = ev.target.closest('button.reader-fn');
       if (fnBtn?.dataset.fnId) {
@@ -553,13 +603,15 @@ export class BookReader {
       d?.wordCount ? `${d.wordCount.toLocaleString('pt-BR')} palavras` : '',
     ].filter(Boolean).join(' · ');
 
+    const hasSummary = Boolean(ch.visualSummary?.length);
     const html = `
       <h1 class="reader-chapter-title">${e(ch.title)}</h1>
       <p class="reader-chapter-meta">${e(metaLine)}</p>
       <div class="reader-rule"></div>
       ${blocksHtml}
       <div class="reader-end">
-        ${hasCards ? `<button class="reader-end-primary" data-reader-act="review">${this.icon('review')} Revisar capítulo</button>` : ''}
+        ${hasSummary ? `<button class="reader-end-primary" data-reader-act="visual-summary">${this.icon('layers')} Resumo visual (${ch.visualSummary.length})</button>` : ''}
+        ${hasCards ? `<button class="${hasSummary ? 'reader-end-secondary' : 'reader-end-primary'}" style="width:100%" data-reader-act="review">${this.icon('review')} Revisar capítulo</button>` : ''}
         <div class="reader-end-row">
           <button class="reader-end-secondary" data-reader-act="done">${this.icon('check')} ${done ? 'Concluído' : 'Concluir'}</button>
           ${nextCh ? `<button class="reader-end-secondary" data-reader-act="next" data-chapter="${e(nextCh.code)}">Próximo ${this.icon('chevron-right')}</button>` : `<button class="reader-end-secondary" data-reader-act="back">Biblioteca</button>`}

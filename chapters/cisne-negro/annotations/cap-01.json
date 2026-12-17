@@ -99,6 +99,20 @@
       "blockIndex": 79,
       "anchor": "Pierre Bourdieu",
       "bookContext": "A ironia do final do capítulo é Taleb ler Bourdieu na primeira classe enquanto testa o esnobismo da passageira ao lado dizendo ser motorista de limusine."
+    },
+    {
+      "id": "cisne-negro:cap-01:a15",
+      "conceptId": "jorge-luis-borges",
+      "blockIndex": 41,
+      "anchor": "Jorge Luis Borges",
+      "bookContext": "Taleb recorre ao escritor argentino para ilustrar como uma memória que filtra detalhes cria a ilusão retrospectiva de previsibilidade."
+    },
+    {
+      "id": "cisne-negro:cap-01:a16",
+      "conceptId": "william-shirer",
+      "blockIndex": 43,
+      "anchor": "Shirer",
+      "bookContext": "Os registros diários de Shirer mostram a diferença entre viver a história sob incerteza real e explicá-la depois do desfecho."
     }
   ]
 }

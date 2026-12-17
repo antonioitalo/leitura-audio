@@ -545,7 +545,8 @@ export class Player extends EventTarget {
     const chapter = this.track.chapters?.findLast(chapter => (chapter.start || 0) <= this.position);
     const album = chapter?.title || this.track.title || this.book.title;
     const rawCover = this.artworkURL(this.book) || './assets/icon-512.png';
-    const mediaCover = /\.svg(\?|$)/i.test(rawCover) ? './assets/icon-512.png' : rawCover;
+    const isSvg = /\.svg(\?|$)/i.test(rawCover) || /\.svg(\?|$)/i.test(this.book.cover || '');
+    const mediaCover = isSvg ? './assets/icon-512.png' : rawCover;
     const src = new URL(mediaCover, location.href).href;
     const key = JSON.stringify([this.book.id, this.book.title, this.book.author, album, src]);
     if (key === this.mediaMetadataKey) return;

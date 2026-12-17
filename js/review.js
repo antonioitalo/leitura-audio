@@ -9,6 +9,9 @@ const FORMAT_LABELS = {
   'map-identify': 'Geografia',
   'image-identify': 'Reconhecimento visual',
   'chart-identify': 'Leitura de gráfico',
+  'person-portrait': 'Pessoa · Retrato',
+  'person-deed': 'Pessoa · Feitos',
+  'person-who': 'Pessoa · Biografia',
   scenario: 'Aplicação',
   passage: 'Trecho literal',
   qa: 'Cartão',
@@ -248,10 +251,10 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
         ${revealed && d.explain ? `<p class="rc-explain ${answeredRight === false ? 'is-miss' : ''}">${e(d.explain)}</p>` : ''}
       `;
       showRating = revealed;
-    } else if (d.format === 'image-identify' || d.format === 'chart-identify') {
+    } else if (d.format === 'image-identify' || d.format === 'chart-identify' || d.format === 'person-portrait') {
       if (revealed && picked !== null) answeredRight = Number(picked) === Number(d.answer);
       const imgSrc = revealed && d.revealImage ? d.revealImage : d.image;
-      const cls = d.imageKind === 'portrait' ? 'is-portrait' : d.format === 'chart-identify' ? 'is-chart' : 'is-photo';
+      const cls = (d.imageKind === 'portrait' || d.format === 'person-portrait') ? 'is-portrait' : d.format === 'chart-identify' ? 'is-chart' : 'is-photo';
       cardBody = `
         <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>
         <p class="rc-prompt">${e(d.prompt)}</p>

@@ -7,7 +7,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#f7f6f2",
   "theme_color": "#183f32",
   "categories": ["books", "education"],
@@ -20,6 +20,6 @@
   "shortcuts": [
     { "name": "Biblioteca", "url": "./#library" },
     { "name": "Revisão", "url": "./#review" },
-    { "name": "Downloads", "url": "./#downloads" }
+    { "name": "Perfil", "url": "./#profile" }
   ]
 }

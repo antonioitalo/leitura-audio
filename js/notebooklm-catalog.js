@@ -93,6 +93,9 @@ export async function cacheBookExtras(book, { signal } = {}) {
     if (ch.cardsUrl) urls.add(new URL(ch.cardsUrl, ROOT).href);
     if (ch.textUrl) urls.add(new URL(ch.textUrl, ROOT).href);
     if (ch.annotationsUrl) urls.add(new URL(ch.annotationsUrl, ROOT).href);
+    for (const slide of ch.visualSummary || []) {
+      if (slide?.src) urls.add(new URL(slide.src, ROOT).href);
+    }
   }
   for (const url of urls) {
     if (signal?.aborted) throw new DOMException('Download pausado.', 'AbortError');

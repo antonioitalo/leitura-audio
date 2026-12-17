@@ -52,7 +52,24 @@
           "wordCount": 7744,
           "readingMinutes": 35,
           "cardsUrl": "./chapters/cisne-negro/cards/cap-01.json",
-          "annotationsUrl": "./chapters/cisne-negro/annotations/cap-01.json"
+          "annotationsUrl": "./chapters/cisne-negro/annotations/cap-01.json",
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/cisne-negro/summary/cap-01-01.webp",
+              "title": "O Terceto da Opacidade",
+              "caption": "Ilusão da compreensão, distorção retrospectiva e platonificação."
+            },
+            {
+              "src": "./assets/visuals/cisne-negro/summary/cap-01-02.webp",
+              "title": "A História Não Se Arrasta, Dá Saltos",
+              "caption": "Contraste entre viver eventos em tempo real (forward) e explicá-los pelo retrovisor (backward)."
+            },
+            {
+              "src": "./assets/visuals/cisne-negro/summary/cap-01-03.webp",
+              "title": "A Dobra Platônica e o Crash de 1987",
+              "caption": "Onde modelos suaves quebram diante de saltos extremos e o papel do cético empírico."
+            }
+          ]
         },
         {
           "number": 2,

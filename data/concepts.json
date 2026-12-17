@@ -253,10 +253,10 @@
     {
       "id": "georges-duby",
       "title": "Georges Duby",
-      "category": "referencia",
+      "category": "pessoa",
       "aliases": [
         "Georges Duby",
-        "Collège de France"
+        "Duby"
       ],
       "general": "Historiador francês do século XX, referência em história medieval e titular de cátedra no Collège de France, instituição fundada em Paris em 1530. Ficou conhecido por estudar mentalidades e rupturas culturais profundas.",
       "visual": {
@@ -267,10 +267,10 @@
       },
       "drills": [
         {
-          "format": "image-identify",
+          "format": "person-portrait",
           "image": "./assets/visuals/cisne-negro/georges-duby.webp",
           "imageKind": "portrait",
-          "prompt": "Quem é este historiador francês do Collège de France citado sobre rupturas históricas?",
+          "prompt": "Quem é este historiador francês retratado pelo Studio Harcourt?",
           "options": [
             "Georges Duby",
             "Fernand Braudel",
@@ -278,9 +278,34 @@
             "Jacques Le Goff"
           ],
           "answer": 0,
-          "explain": "Duby destacou a rapidez com que dez séculos de helenismo levantino desapareceram em saltos bruscos."
+          "explain": "Georges Duby (1919 a 1996), titular no Collège de France, renovou a história medieval estudando mentalidades e rupturas culturais."
+        },
+        {
+          "format": "person-deed",
+          "prompt": "Qual historiador do Collège de France ficou famoso por estudar mentalidades medievais e destacar a rapidez com que o helenismo levantino desapareceu?",
+          "options": [
+            "Georges Duby",
+            "Niall Ferguson",
+            "William Shirer",
+            "Pierre Bourdieu"
+          ],
+          "answer": 0,
+          "explain": "Duby mostrou como dez séculos de cultura helenística no Levante foram apagados em poucos anos, reforçando a tese dos saltos históricos."
+        },
+        {
+          "format": "person-who",
+          "prompt": "Quem foi Georges Duby e qual foi sua principal contribuição?",
+          "options": [
+            "Historiador francês que renovou a história medieval pelo estudo das mentalidades e rupturas sociais",
+            "Economista austríaco que criou a teoria dos ciclos de crédito",
+            "Jornalista americano que cobriu Berlim antes da Segunda Guerra",
+            "Matemático polonês criador da geometria fractal"
+          ],
+          "answer": 0,
+          "explain": "Titular de história no Collège de France e membro da Academia Francesa, foi referência na Escola dos Annales."
         }
-      ]
+      ],
+      "personMeta": "1919 a 1996 · Historiador francês"
     },
     {
       "id": "funes-o-memorioso",
@@ -297,20 +322,6 @@
         "kind": "portrait"
       },
       "drills": [
-        {
-          "format": "image-identify",
-          "image": "./assets/visuals/cisne-negro/funes-o-memorioso.webp",
-          "imageKind": "portrait",
-          "prompt": "Quem é este escritor argentino, autor do conto Funes, o Memorioso?",
-          "options": [
-            "Jorge Luis Borges",
-            "Julio Cortázar",
-            "Gabriel García Márquez",
-            "Octavio Paz"
-          ],
-          "answer": 0,
-          "explain": "No conto de Borges, lembrar de absolutamente cada detalhe impede Funes de abstrair e pensar."
-        },
         {
           "format": "scenario",
           "prompt": "Um personagem recorda cada folha de cada árvore já vista, mas é incapaz de entender o conceito geral de cachorro. A qual conto literário essa ideia pertence?",
@@ -574,9 +585,10 @@
     {
       "id": "pierre-bourdieu",
       "title": "Pierre Bourdieu",
-      "category": "referencia",
+      "category": "pessoa",
       "aliases": [
-        "Pierre Bourdieu"
+        "Pierre Bourdieu",
+        "Bourdieu"
       ],
       "general": "Sociólogo francês de grande influência no século XX, autor de A Distinção, obra que analisa como gostos culturais, linguagem e consumo operam como marcadores de classe e capital simbólico.",
       "visual": {
@@ -587,10 +599,10 @@
       },
       "drills": [
         {
-          "format": "image-identify",
+          "format": "person-portrait",
           "image": "./assets/visuals/cisne-negro/pierre-bourdieu.webp",
           "imageKind": "portrait",
-          "prompt": "Quem é este sociólogo francês, autor de A Distinção?",
+          "prompt": "Quem é este pensador francês fotografado em retrato?",
           "options": [
             "Pierre Bourdieu",
             "Michel Foucault",
@@ -598,19 +610,146 @@
             "Raymond Aron"
           ],
           "answer": 0,
-          "explain": "Bourdieu analisou como gostos, linguagem e marcas operam como sinais de status e capital simbólico."
+          "explain": "Pierre Bourdieu (1930 a 2002), sociólogo francês autor de A Distinção e formulador dos conceitos de habitus e capital simbólico."
         },
         {
-          "format": "scenario",
-          "prompt": "Em um voo de primeira classe, uma passageira muda o tratamento ao saber que o vizinho diz ser motorista de limusine. A obra de qual pensador explica esse código de status?",
+          "format": "person-deed",
+          "prompt": "Qual sociólogo francês escreveu A Distinção e explicou como gostos, marcas e profissões funcionam como sinais de status social?",
           "options": [
             "Pierre Bourdieu",
             "Georges Duby",
-            "William Shirer",
-            "Pirro do Epiro"
+            "Jorge Luis Borges",
+            "Max Weber"
           ],
           "answer": 0,
-          "explain": "Em A Distinção, Bourdieu mostra como profissão, marcas e gestos funcionam como marcadores sociais."
+          "explain": "Em A Distinção (1979), Bourdieu demonstrou como o capital cultural e simbólico organiza hierarquias sociais cotidianas."
+        },
+        {
+          "format": "person-who",
+          "prompt": "Quem foi Pierre Bourdieu e o que ele investigou?",
+          "options": [
+            "Sociólogo francês que estudou como gosto cultural, linguagem e consumo reproduzem status e poder",
+            "Historiador medievalista especializado nas Cruzadas no Levante",
+            "Escritor argentino autor de contos sobre memória e infinitos",
+            "Operador financeiro criador do mercado moderno de opções"
+          ],
+          "answer": 0,
+          "explain": "Professor do Collège de France, cunhou noções centrais como habitus, campo e capital cultural."
+        }
+      ],
+      "personMeta": "1930 a 2002 · Sociólogo francês"
+    },
+    {
+      "id": "jorge-luis-borges",
+      "title": "Jorge Luis Borges",
+      "category": "pessoa",
+      "personMeta": "1899 a 1986 · Escritor argentino",
+      "aliases": [
+        "Jorge Luis Borges",
+        "Borges"
+      ],
+      "general": "Escritor, poeta e ensaísta argentino, autor de Ficções e O Aleph. Sua obra explora labirintos, tempo, memória, filosofia e paradoxos lógicos, influenciando profundamente a literatura e o pensamento do século XX.",
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/funes-o-memorioso.webp",
+        "caption": "Jorge Luis Borges em retrato de Grete Stern, em 1951.",
+        "credit": "Domínio público · Wikimedia Commons",
+        "kind": "portrait"
+      },
+      "drills": [
+        {
+          "format": "person-portrait",
+          "image": "./assets/visuals/cisne-negro/funes-o-memorioso.webp",
+          "imageKind": "portrait",
+          "prompt": "Quem é este escritor latino-americano fotografado em 1951?",
+          "options": [
+            "Jorge Luis Borges",
+            "Julio Cortázar",
+            "Gabriel García Márquez",
+            "Octavio Paz"
+          ],
+          "answer": 0,
+          "explain": "Jorge Luis Borges (1899 a 1986), escritor argentino de Ficções e criador de personagens filosóficos como Funes, o Memorioso."
+        },
+        {
+          "format": "person-deed",
+          "prompt": "Qual escritor argentino criou contos sobre memória total, bibliotecas infinitas e labirintos em Ficções e O Aleph?",
+          "options": [
+            "Jorge Luis Borges",
+            "Ernesto Sabato",
+            "Mario Vargas Llosa",
+            "Pablo Neruda"
+          ],
+          "answer": 0,
+          "explain": "Borges transformou paradoxos sobre memória e abstração em clássicos da literatura mundial."
+        },
+        {
+          "format": "person-who",
+          "prompt": "Quem foi Jorge Luis Borges e pelo que sua obra é conhecida?",
+          "options": [
+            "Escritor argentino de contos breves e filosóficos sobre memória, tempo, bibliotecas e infinitos",
+            "Sociólogo francês autor de estudos sobre capital simbólico",
+            "Correspondente de rádio americano em Berlim nos anos 1930",
+            "Rei grego antigo que venceu Roma com perdas ruinosas"
+          ],
+          "answer": 0,
+          "explain": "Diretor da Biblioteca Nacional da Argentina e referência máxima do conto moderno em língua espanhola."
+        }
+      ]
+    },
+    {
+      "id": "william-shirer",
+      "title": "William Shirer",
+      "category": "pessoa",
+      "personMeta": "1904 a 1993 · Jornalista e historiador",
+      "aliases": [
+        "William Shirer",
+        "Shirer"
+      ],
+      "general": "Jornalista e historiador norte-americano que cobriu a ascensão do regime nazista como correspondente da rádio CBS em Berlim. Autor de Diário de Berlim e Ascensão e Queda do Terceiro Reich.",
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/diario-de-berlim.webp",
+        "caption": "O jornalista e historiador William L. Shirer, em 1954.",
+        "credit": "Domínio público · Wikimedia Commons",
+        "kind": "portrait"
+      },
+      "drills": [
+        {
+          "format": "person-portrait",
+          "image": "./assets/visuals/cisne-negro/diario-de-berlim.webp",
+          "imageKind": "portrait",
+          "prompt": "Quem é este jornalista e historiador norte-americano?",
+          "options": [
+            "William Shirer",
+            "Edward R. Murrow",
+            "Walter Lippmann",
+            "George Orwell"
+          ],
+          "answer": 0,
+          "explain": "William L. Shirer (1904 a 1993), correspondente em Berlim antes da Segunda Guerra e autor de Ascensão e Queda do Terceiro Reich."
+        },
+        {
+          "format": "person-deed",
+          "prompt": "Qual correspondente da rádio CBS registrou em tempo real o avanço do nazismo em Diário de Berlim antes da Segunda Guerra?",
+          "options": [
+            "William Shirer",
+            "Niall Ferguson",
+            "Georges Duby",
+            "Pierre Bourdieu"
+          ],
+          "answer": 0,
+          "explain": "Shirer anotou suas impressões sem saber o desfecho da guerra, revelando a incerteza real da época."
+        },
+        {
+          "format": "person-who",
+          "prompt": "Quem foi William Shirer e qual foi seu legado histórico?",
+          "options": [
+            "Jornalista americano que cobriu Berlim nos anos 1930 e escreveu Diário de Berlim e Ascensão e Queda do Terceiro Reich",
+            "Historiador francês do Collège de France especialista em Idade Média",
+            "Filósofo cético da Antiguidade citado por empiristas",
+            "Analista financeiro pioneiro em derivativos na Bolsa de Chicago"
+          ],
+          "answer": 0,
+          "explain": "Suas transmissões de rádio e diários são fontes primárias essenciais sobre a Europa pré-Segunda Guerra."
         }
       ]
     }
