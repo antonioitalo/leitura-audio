@@ -10,6 +10,7 @@ data/concepts.json                          Conceitos globais e mapas (compartil
 chapters/<bookId>/text/<code>.json          Texto estruturado do capítulo (blocks, spans, footnotes, tables)
 chapters/<bookId>/annotations/<code>.json   Conceitos proativos sublinhados no texto
 chapters/<bookId>/cards/<code>.json         Passagens opcionais (não entram na fila automática)
+chapters/<bookId>/show.json                 Especificação fixa de elenco e som (Immersive Audio, ideal para ficção)
 assets/covers/<bookId>.webp                 Capa do livro
 assets/visuals/<bookId>/summary/            Mapas mentais quadrados 1:1 (webp 1024x1024)
 assets/visuals/concepts/                    Fotos reais (Wikimedia) e mapas (Esri)
@@ -39,7 +40,14 @@ audio/<bookId>/<code>.m4a                  Audiobook comprimido em voz mono leve
    - **Regra da fila:** anotações no texto melhoram a leitura, mas só entram na fila de revisão os itens que o usuário salvar expressamente (`isCard: true`).
 
 4. **Gerar e comprimir o áudio do capítulo (obrigatório antes de commitar)**
-   - Gerar o áudio imersivo no NotebookLM (Voz 1 Leitor + Voz 2 Comentador Analítico) com duração proporcional ao `wordCount` do capítulo (até 600 palavras: 5 min; até 1.500: 10 min; até 6.500: 20 min; até 10.000: 30 min; acima: 40 min).
+   - **Não-ficção (formato Leitor + Comentador):** gerar áudio imersivo no NotebookLM (Voz 1 Leitor + Voz 2 Comentador Analítico) com duração proporcional ao `wordCount` do capítulo (até 600 palavras: 5 min; até 1.500: 10 min; até 6.500: 20 min; até 10.000: 30 min; acima: 40 min).
+   - **Ficção (elenco completo dramatizado, trilha e efeitos sonoros):**
+     1. Antes do Capítulo 1, criar e travar o arquivo `chapters/<bookId>/show.json` usando `nlm audio preview <notebookId> --language pt-BR --focus "<descrição do elenco, narrador, trilha e atmosfera>" --json` (testando o clipe de 25s com `-o preview.mp3` até o elenco e o clima ficarem exatos).
+     2. Ajustar `speaker_summary` e `sound_summary` (dentro de `preview_spec`) em `chapters/<bookId>/show.json` descrevendo com precisão o narrador e cada personagem recorrente (gênero, faixa etária, altura da voz, timbre, cadência) e a paisagem sonora do livro.
+     3. Gerar cada capítulo sempre reutilizando o mesmo `show.json`, priorizando `--minutes 40` para máxima fidelidade e isolando a fonte do capítulo via `--source-ids`:
+        ```bash
+        nlm audio create <notebookId> --format immersive --minutes 40 --language pt-BR --show-json @chapters/<bookId>/show.json --source-ids "<id_capitulo>,<id_biblia_elenco>" --focus "<instrução de fidelidade integral do capítulo>" --confirm --json
+        ```
    - Salvar em `audio/<bookId>/<code>.m4a` e **sempre comprimir antes do commit**:
      ```bash
      python scripts/comprimir_audio.py audio/<bookId>/<code>.m4a
