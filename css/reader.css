@@ -666,3 +666,65 @@ body[data-reader-theme="amoled"] .modal {
   color: var(--reader-on-accent);
 }
 .reader-hl-bar .icon { width: 16px; height: 16px; }
+
+
+/* Editorial Tables */
+.reader-table-wrap {
+  margin: 1.6em 0;
+  padding: 0;
+}
+.reader-table-cap {
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--reader-muted, var(--muted));
+  margin: 0 0 10px;
+}
+.reader-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--reader-rule, var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--reader-ink, var(--ink)) 2%, transparent);
+}
+.reader-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--reader-ink, var(--ink));
+  text-align: left;
+}
+.reader-table thead th {
+  font-weight: 600;
+  font-size: 13px;
+  padding: 11px 13px;
+  background: color-mix(in srgb, var(--reader-ink, var(--ink)) 6%, transparent);
+  border-bottom: 1px solid var(--reader-rule, var(--line));
+  vertical-align: bottom;
+}
+.reader-table tbody td {
+  padding: 10px 13px;
+  border-bottom: 1px solid color-mix(in srgb, var(--reader-rule, var(--line)) 65%, transparent);
+  vertical-align: top;
+}
+.reader-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.reader-table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, var(--reader-ink, var(--ink)) 2%, transparent);
+}
+.reader-table th + th,
+.reader-table td + td {
+  border-left: 1px solid color-mix(in srgb, var(--reader-rule, var(--line)) 55%, transparent);
+}
+.reader-table-note {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--reader-muted, var(--muted));
+  margin: 8px 2px 0;
+}

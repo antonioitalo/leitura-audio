@@ -428,124 +428,132 @@
       "text": "A Tabela 2 ilustra o impacto do altamente improvável. Ela mostra as contribuições do 1 por cento superior e de 20 por cento do total. Quanto menor for o expoente, maiores serão as contribuições. Mas veja o quanto o processo é sensível: entre 1,1 e 1,3, passamos de 66 por cento do total para 34 por cento. Uma diferença de apenas 0,2 no expoente muda dramaticamente o resultado — e tal diferença pode ser fruto de um simples erro de medição. Essa diferença não é trivial: simplesmente considere que não temos uma ideia precisa do valor do expoente porque não podemos medi-lo diretamente. Tudo que fazemos é estimá-lo a partir de dados passados ou contar com teorias que permitam a construção de algum modelo que possa nos dar alguma ideia — mas os modelos podem ter fraquezas ocultas que nos impedem de aplicá-las cegamente à realidade."
     },
     {
-      "type": "heading",
-      "text": "Tabela 2: Expoentes presumidos para diversos fenômenos*"
-    },
-    {
-      "type": "quote",
-      "text": "Fenômeno | Expoente presumido (aproximação vaga)"
-    },
-    {
-      "type": "paragraph",
-      "text": "Frequência de uso de palavras | 1,2"
-    },
-    {
-      "type": "paragraph",
-      "text": "Número de visitas a websites | 1,4"
-    },
-    {
-      "type": "paragraph",
-      "text": "Número de livros vendidos nos EUA | 1,5"
-    },
-    {
-      "type": "paragraph",
-      "text": "Chamadas telefônicas recebidas | 1,22"
-    },
-    {
-      "type": "paragraph",
-      "text": "Magnitude de terremotos | 2,8"
-    },
-    {
-      "type": "paragraph",
-      "text": "Diâmetro de crateras lunares | 2,14"
-    },
-    {
-      "type": "paragraph",
-      "text": "Intensidade de explosões solares | 0,8"
-    },
-    {
-      "type": "paragraph",
-      "text": "Intensidade de guerras | 0,8"
-    },
-    {
-      "type": "paragraph",
-      "text": "Patrimônio líquido dos americanos | 1,1"
-    },
-    {
-      "type": "paragraph",
-      "text": "Número de pessoas por sobrenome | 1"
-    },
-    {
-      "type": "paragraph",
-      "text": "População de cidades dos EUA | 1,3"
-    },
-    {
-      "type": "paragraph",
-      "text": "Movimentações de mercado | 3 (ou menor)"
-    },
-    {
-      "type": "paragraph",
-      "text": "Tamanho de empresas | 1,5"
-    },
-    {
-      "type": "paragraph",
-      "text": "Pessoas mortas em ataques terroristas | 2 (contudo, é possível que seja um expoente muito menor)"
-    },
-    {
-      "type": "quote",
-      "text": "* Fonte: M. E. J. Newman (2005) e cálculos do próprio autor."
+      "type": "table",
+      "headers": [
+        "Fenômeno",
+        "Expoente presumido (aproximação vaga)"
+      ],
+      "rows": [
+        [
+          "Frequência de uso de palavras",
+          "1,2"
+        ],
+        [
+          "Número de visitas a websites",
+          "1,4"
+        ],
+        [
+          "Número de livros vendidos nos EUA",
+          "1,5"
+        ],
+        [
+          "Chamadas telefônicas recebidas",
+          "1,22"
+        ],
+        [
+          "Magnitude de terremotos",
+          "2,8"
+        ],
+        [
+          "Diâmetro de crateras lunares",
+          "2,14"
+        ],
+        [
+          "Intensidade de explosões solares",
+          "0,8"
+        ],
+        [
+          "Intensidade de guerras",
+          "0,8"
+        ],
+        [
+          "Patrimônio líquido dos americanos",
+          "1,1"
+        ],
+        [
+          "Número de pessoas por sobrenome",
+          "1"
+        ],
+        [
+          "População de cidades dos EUA",
+          "1,3"
+        ],
+        [
+          "Movimentações de mercado",
+          "3 (ou menor)"
+        ],
+        [
+          "Tamanho de empresas",
+          "1,5"
+        ],
+        [
+          "Pessoas mortas em ataques terroristas",
+          "2 (contudo, é possível que seja um expoente muito menor)"
+        ]
+      ],
+      "caption": "Tabela 2: Expoentes presumidos para diversos fenômenos*",
+      "note": "* Fonte: M. E. J. Newman (2005) e cálculos do próprio autor."
     },
     {
       "type": "paragraph",
       "text": "Portanto, tenha em mente que o expoente 1,5 é uma aproximação, que é difícil de ser calculado, que não nos é dado pelos deuses, ao menos não facilmente, e que você terá um erro de amostragem monstruoso. Você observará que o número de livros que venderão mais de 1 milhão de cópias não será sempre oito — ele pode ser tão alto quanto vinte ou tão baixo quanto dois."
     },
     {
-      "type": "heading",
-      "text": "Tabela 3: O significado do expoente"
-    },
-    {
-      "type": "quote",
-      "text": "Expoente | Parcela do 1% Superior | Parcela dos 20% Superiores"
-    },
-    {
-      "type": "paragraph",
-      "text": "1 | 99,99%* | 99,99%"
-    },
-    {
-      "type": "paragraph",
-      "text": "1,1 | 66% | 86%"
-    },
-    {
-      "type": "paragraph",
-      "text": "1,2 | 47% | 76%"
-    },
-    {
-      "type": "paragraph",
-      "text": "1,3 | 34% | 69%"
-    },
-    {
-      "type": "paragraph",
-      "text": "1,4 | 27% | 63%"
-    },
-    {
-      "type": "paragraph",
-      "text": "1,5 | 22% | 58%"
-    },
-    {
-      "type": "paragraph",
-      "text": "2 | 10% | 45%"
-    },
-    {
-      "type": "paragraph",
-      "text": "2,5 | 6% | 38%"
-    },
-    {
-      "type": "paragraph",
-      "text": "3 | 4,6% | 34%"
-    },
-    {
-      "type": "quote",
-      "text": "* Claramente, não se observam 100 por cento em uma amostragem finita."
+      "type": "table",
+      "headers": [
+        "Expoente",
+        "Parcela do 1% Superior",
+        "Parcela dos 20% Superiores"
+      ],
+      "rows": [
+        [
+          "1",
+          "99,99%*",
+          "99,99%"
+        ],
+        [
+          "1,1",
+          "66%",
+          "86%"
+        ],
+        [
+          "1,2",
+          "47%",
+          "76%"
+        ],
+        [
+          "1,3",
+          "34%",
+          "69%"
+        ],
+        [
+          "1,4",
+          "27%",
+          "63%"
+        ],
+        [
+          "1,5",
+          "22%",
+          "58%"
+        ],
+        [
+          "2",
+          "10%",
+          "45%"
+        ],
+        [
+          "2,5",
+          "6%",
+          "38%"
+        ],
+        [
+          "3",
+          "4,6%",
+          "34%"
+        ]
+      ],
+      "caption": "Tabela 3: O significado do expoente",
+      "note": "* Claramente, não se observam 100 por cento em uma amostragem finita."
     },
     {
       "type": "paragraph",

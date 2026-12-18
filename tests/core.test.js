@@ -400,3 +400,13 @@ test('Review deck renders cloze drill blank before reveal and filled answer afte
   assert.ok(shown.includes('cloze-filled'));
   assert.ok(shown.includes('suporte lateral'));
 });
+
+test('Editorial tables: cap-03 Tabela 1 is structured as a native table block', () => {
+  const cap03 = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapters/cisne-negro/text/cap-03.json'), 'utf8'));
+  const tbl = cap03.blocks.find(b => b.type === 'table');
+  assert.ok(tbl, 'Expected a table block in cap-03');
+  assert.equal(tbl.caption, 'Tabela 1');
+  assert.deepEqual(tbl.headers, ['Mediocristão', 'Extremistão']);
+  assert.ok(tbl.rows.length >= 15);
+  assert.ok(tbl.note && tbl.note.includes('distribuição de probabilidade'));
+});

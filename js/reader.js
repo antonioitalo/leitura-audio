@@ -767,6 +767,11 @@ export class BookReader {
     for (let i = 0; i <= Math.min(cur, this.textData.blocks.length - 1); i++) {
       const b = this.textData.blocks[i];
       if (!b || b.type === 'synopsis') continue;
+      if (b.type === 'table') {
+        const flat = [b.caption || '', ...(b.headers || []), ...((b.rows || []).flat()), b.note || ''].join(' ');
+        words += flat.split(/\s+/).filter(Boolean).length;
+        continue;
+      }
       words += (b.text || '').split(/\s+/).filter(Boolean).length;
     }
     return words;
@@ -798,7 +803,7 @@ export class BookReader {
     this.pendingSyncRefresh = false;
     for (let i = 0; i < this.textData.blocks.length; i++) {
       const b = this.textData.blocks[i];
-      if (b && b.type !== 'synopsis') this.refreshBlock(i);
+      if (b && b.type !== 'synopsis' && b.type !== 'table') this.refreshBlock(i);
     }
   }
 
@@ -836,7 +841,7 @@ export class BookReader {
     if (!this.isOpen || !this.textData) return;
     const block = this.textData.blocks?.[blockIndex];
     const el = this.root.querySelector(`[data-block="${blockIndex}"]`);
-    if (!block || !el || block.type === 'synopsis') return;
+    if (!block || !el || block.type === 'synopsis' || block.type === 'table') return;
     const hls = this.gistSync.listHighlights(this.book.id, this.chapter.code)
       .filter(h => Number(h.blockIndex) === Number(blockIndex));
     const anns = (this.annotations || []).filter(a => Number(a.blockIndex) === Number(blockIndex));
@@ -1186,6 +1191,17 @@ export class BookReader {
       if (b.type === 'synopsis') {
         const items = (b.items || []).map(it => `<li>${e(it)}</li>`).join('');
         return `<details class="reader-synopsis" data-block="${idx}"><summary>Roteiro do capítulo</summary><ul>${items}</ul></details>`;
+      }
+      if (b.type === 'table') {
+        const capHtml = b.caption ? `<figcaption class="reader-table-cap">${e(b.caption)}</figcaption>` : '';
+        const headHtml = (b.headers || []).length
+          ? `<thead><tr>${b.headers.map(h => `<th>${e(h)}</th>`).join('')}</tr></thead>`
+          : '';
+        const bodyHtml = (b.rows || []).length
+          ? `<tbody>${b.rows.map(row => `<tr>${row.map(cell => `<td>${e(cell)}</td>`).join('')}</tr>`).join('')}</tbody>`
+          : '';
+        const noteHtml = b.note ? `<p class="reader-table-note">${e(b.note)}</p>` : '';
+        return `<figure class="reader-table-wrap" data-block="${idx}">${capHtml}<div class="reader-table-scroll"><table class="reader-table">${headHtml}${bodyHtml}</table></div>${noteHtml}</figure>`;
       }
       const inner = renderRichText(b.text, {
         spans: b.spans,

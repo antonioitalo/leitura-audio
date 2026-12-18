@@ -101,14 +101,14 @@ MISSÃO 2 (Prioridade máxima): Grifos novos (`highlights` sem `ai`)
 MISSÃO 3 (Curadoria editorial progressiva, 1 capítulo por ciclo ocioso):
 - Verifique em `leitura-progress.json` qual capítulo o usuário está lendo em cada livro de `data/library.json`.
 - Audite e enriqueça os próximos capítulos que ainda não têm curadoria completa (começando pelo capítulo seguinte ao progresso atual, por exemplo cap-02, cap-03, cap-04...):
-  - Limpe eventuais ruídos de formatação em `chapters/<bookId>/text/<code>.json`.
+  - Limpe eventuais ruídos de formatação em `chapters/<bookId>/text/<code>.json` e garanta que toda tabela do livro esteja estruturada como bloco `{"type": "table", "caption": "...", "headers": [...], "rows": [[...]], "note": "..."}` (nunca texto achatado com `|`). Consulte `docs/ADD-BOOK.md` para o schema exato.
   - Crie ou aprimore `chapters/<bookId>/annotations/<code>.json` com conceitos de alta utilidade para o leitor (datas, lugares, pessoas, termos, obras, referências).
   - Adicione os novos conceitos em `data/concepts.json` com `general`, `visual` (real ou diagrama SVG limpo) e `drills[]` prontos caso o usuário decida salvar algum deles.
   - Valide que 100% dos `anchor` existem literalmente no `blockIndex` indicado, commite e dê `git push origin main`.
 
 MISSÃO 4 (NotebookLM: áudios à frente + fontes + alertas no WhatsApp):
 - Verifique se o livro atual tem áudios gerados pelo menos 2 capítulos à frente do progresso do usuário.
-- Quando faltar áudio e `nlm` estiver autenticado: enfileire o áudio imersivo no NotebookLM (Voz 1 Leitor fiel + Voz 2 Comentador Analítico, duração proporcional ao tamanho do capítulo), baixe quando pronto, meça a duração com `ffprobe`, salve em `audio/<bookId>/<code>.m4a` (ou local configurado) e atualize `data/library.json`.
+- Quando faltar áudio e `nlm` estiver autenticado: enfileire o áudio imersivo no NotebookLM (Voz 1 Leitor fiel + Voz 2 Comentador Analítico, duração proporcional ao tamanho do capítulo), baixe quando pronto em `audio/<bookId>/<code>.m4a`, **comprima obrigatoriamente com `python3 scripts/comprimir_audio.py audio/<bookId>/<code>.m4a`** (reduz ~80% a 85% do tamanho para 20 kbps mono AAC leve para celular), meça a duração com `ffprobe` e atualize `data/library.json`.
 - Quando eu pedir ou quando um livro novo for adicionado, pesquise e adicione fontes relevantes (artigos, resenhas, referências) no caderno do NotebookLM via `nlm source add`.
 - Se o `nlm` falhar por sessão/cookie expirado, NÃO trave as Missões 1, 2 e 3: registre o aviso e me mande uma mensagem curta pelo MCP `whatsapp` avisando que o login do NotebookLM precisa ser renovado.
 

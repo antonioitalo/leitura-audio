@@ -83,6 +83,14 @@ def count_words(blocks: list[dict[str, Any]]) -> int:
     for block in blocks:
         if block.get("type") == "synopsis":
             continue
+        if block.get("type") == "table":
+            parts = [block.get("caption", ""), block.get("note", "")]
+            parts.extend(block.get("headers") or [])
+            for row in (block.get("rows") or []):
+                parts.extend(row)
+            tokens = re.findall(r"[A-Za-zÀ-ÿ0-9]+(?:['’-][A-Za-zÀ-ÿ0-9]+)*", " ".join(parts))
+            total += len(tokens)
+            continue
         tokens = re.findall(r"[A-Za-zÀ-ÿ0-9]+(?:['’-][A-Za-zÀ-ÿ0-9]+)*", block.get("text", ""))
         total += len(tokens)
     return total
@@ -404,12 +412,27 @@ class EpubChapterHTMLParser(HTMLParser):
     def _flush_table(self) -> None:
         if not self._table_rows:
             return
-        for idx, row in enumerate(self._table_rows):
-            cells = [c for c in row if c]
-            if not cells:
-                continue
-            line = " | ".join(cells)
-            self.blocks.append({"type": "quote" if idx == 0 else "paragraph", "text": line})
+        cleaned_rows: list[list[str]] = []
+        for row in self._table_rows:
+            cells = [clean_inline_text(c) for c in row]
+            if any(cells):
+                cleaned_rows.append(cells)
+        if not cleaned_rows:
+            return
+        caption = ""
+        if self.blocks and self.blocks[-1].get("type") == "heading":
+            prev_text = self.blocks[-1].get("text", "")
+            if re.match(r"^(Tabela|Quadro|Table)\b", prev_text, flags=re.IGNORECASE):
+                caption = prev_text
+                self.blocks.pop()
+        col_count = max(len(r) for r in cleaned_rows)
+        norm_rows = [r + [""] * (col_count - len(r)) for r in cleaned_rows]
+        headers = norm_rows[0] if len(norm_rows) > 1 else []
+        rows = norm_rows[1:] if len(norm_rows) > 1 else norm_rows
+        block: dict[str, Any] = {"type": "table", "headers": headers, "rows": rows}
+        if caption:
+            block["caption"] = caption
+        self.blocks.append(block)
 
     def _flush_footnote_block(self, classes: set[str]) -> None:
         if "rodape-titulo" in classes:

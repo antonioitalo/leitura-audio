@@ -75,35 +75,35 @@
     {
       "id": "cisne-negro:cap-16:a11",
       "conceptId": "problema-de-mascaramento",
-      "blockIndex": 91,
+      "blockIndex": 64,
       "anchor": "problema de mascaramento",
       "bookContext": "Alerta prático de Taleb: dados históricos de processos fractais quase sempre fazem o expoente parecer mais alto e o mundo mais calmo do que realmente são."
     },
     {
       "id": "cisne-negro:cap-16:a12",
       "conceptId": "regresso-estatistico",
-      "blockIndex": 104,
+      "blockIndex": 77,
       "anchor": "circularidade da estatística",
       "bookContext": "Paradoxo metodológico decisivo: você precisa de dados para descobrir a distribuição, mas precisa conhecer a distribuição para saber se tem dados suficientes."
     },
     {
       "id": "cisne-negro:cap-16:a13",
       "conceptId": "autoafinidade",
-      "blockIndex": 117,
+      "blockIndex": 23,
       "anchor": "autoafinidade",
       "bookContext": "Termo preferido por Taleb em vez de autossimilaridade estrita, pois indica semelhança de família entre escalas sem prometer precisão mecânica enganosa."
     },
     {
       "id": "cisne-negro:cap-16:a14",
       "conceptId": "cisne-cinzento",
-      "blockIndex": 121,
+      "blockIndex": 94,
       "anchor": "cisne cinzento",
       "bookContext": "Síntese da Parte III: a geometria fractal não prevê todos os Cisnes Negros, mas domestica parte deles ao tornar eventos extremos concebíveis."
     },
     {
       "id": "cisne-negro:cap-16:a15",
       "conceptId": "hasard-e-fortuit",
-      "blockIndex": 122,
+      "blockIndex": 95,
       "anchor": "hasard e fortuit",
       "bookContext": "Distinção resgatada por Mandelbrot e Schützenberger para separar o acaso calculável dos dados da surpresa radical e não quantificável do Cisne Negro."
     }

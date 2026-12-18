@@ -315,72 +315,74 @@
       "text": "Apresentei minhas ideias na área de finanças porque foi nela que as refinei. Examinemos agora uma categoria de pessoas que se espera que sejam mais pensativas: os filósofos."
     },
     {
-      "type": "heading",
-      "text": "Tabela 4: Duas formas de se abordar a aleatoriedade"
-    },
-    {
-      "type": "quote",
-      "text": "Empirismo cético e a escola aplatônica | A abordagem platônica"
-    },
-    {
-      "type": "paragraph",
-      "text": "Interessado no que jaz fora da dobra platônica | Concentra-se no interior da dobra platônica"
-    },
-    {
-      "type": "paragraph",
-      "text": "Respeito por aqueles que têm coragem de dizer “Eu não sei” | “Você continua criticando esses modelos. Eles são tudo que temos”"
-    },
-    {
-      "type": "paragraph",
-      "text": "Tony Gorducho Vê o Cisne Negro como uma forma dominante de aleatoriedade | Dr. John Vê flutuações ordinárias como fonte dominante de incerteza, vendo os saltos como uma reflexão posterior"
-    },
-    {
-      "type": "paragraph",
-      "text": "Caráter prático | Dogmática"
-    },
-    {
-      "type": "paragraph",
-      "text": "Normalmente, não usaria ternos (exceto em funerais) | Veste ternos escuros e camisas brancas; fala em um tom monótono"
-    },
-    {
-      "type": "paragraph",
-      "text": "Prefere estar certo de maneira geral | Precisamente errado"
-    },
-    {
-      "type": "paragraph",
-      "text": "Mínimo de teoria, considera a teoria uma doença a ser resistida | Tudo precisa se encaixar em um modelo geral socioeconômico grandioso e no “rigor da teoria econômica”; vê o “descritivo” com desagrado"
-    },
-    {
-      "type": "paragraph",
-      "text": "Não acredita que se pode computar probabilidades facilmente | Construiu todo o seu aparato em torno da pressuposição de que podemos computar probabilidades"
-    },
-    {
-      "type": "paragraph",
-      "text": "Modelo: Sextus Empiricus e a escola empírica de medicina baseada em evidências, com o mínimo de teoria | Modelo: Mecânica de Laplace, o mundo e a economia como um relógio"
-    },
-    {
-      "type": "paragraph",
-      "text": "Desenvolve intuições a partir da prática, parte da observação para os livros | Baseia-se em artigos científicos, parte de livros para a prática"
-    },
-    {
-      "type": "paragraph",
-      "text": "Não é inspirado por qualquer ciência, usa matemática confusa e métodos computacionais | Inspirada pela física, baseia-se em matemática abstrata"
-    },
-    {
-      "type": "paragraph",
-      "text": "Ideias baseadas no ceticismo, nos livros não lidos na biblioteca | Ideias baseadas em crenças, no que acredita que sabe"
-    },
-    {
-      "type": "paragraph",
-      "text": "Presume que o ponto de partida é o Extremistão | Presume que o ponto de partida é o Mediocristão"
-    },
-    {
-      "type": "paragraph",
-      "text": "Técnica sofisticada | Ciência pobre"
-    },
-    {
-      "type": "paragraph",
-      "text": "Procura estar aproximadamente certo, abrangendo uma vasta gama de eventualidades | Busca ser perfeitamente correta em um modelo estreito, sob pressuposições precisas"
+      "type": "table",
+      "headers": [
+        "Empirismo cético e a escola aplatônica",
+        "A abordagem platônica"
+      ],
+      "rows": [
+        [
+          "Interessado no que jaz fora da dobra platônica",
+          "Concentra-se no interior da dobra platônica"
+        ],
+        [
+          "Respeito por aqueles que têm coragem de dizer “Eu não sei”",
+          "“Você continua criticando esses modelos. Eles são tudo que temos”"
+        ],
+        [
+          "Tony Gorducho Vê o Cisne Negro como uma forma dominante de aleatoriedade",
+          "Dr. John Vê flutuações ordinárias como fonte dominante de incerteza, vendo os saltos como uma reflexão posterior"
+        ],
+        [
+          "Caráter prático",
+          "Dogmática"
+        ],
+        [
+          "Normalmente, não usaria ternos (exceto em funerais)",
+          "Veste ternos escuros e camisas brancas; fala em um tom monótono"
+        ],
+        [
+          "Prefere estar certo de maneira geral",
+          "Precisamente errado"
+        ],
+        [
+          "Mínimo de teoria, considera a teoria uma doença a ser resistida",
+          "Tudo precisa se encaixar em um modelo geral socioeconômico grandioso e no “rigor da teoria econômica”; vê o “descritivo” com desagrado"
+        ],
+        [
+          "Não acredita que se pode computar probabilidades facilmente",
+          "Construiu todo o seu aparato em torno da pressuposição de que podemos computar probabilidades"
+        ],
+        [
+          "Modelo: Sextus Empiricus e a escola empírica de medicina baseada em evidências, com o mínimo de teoria",
+          "Modelo: Mecânica de Laplace, o mundo e a economia como um relógio"
+        ],
+        [
+          "Desenvolve intuições a partir da prática, parte da observação para os livros",
+          "Baseia-se em artigos científicos, parte de livros para a prática"
+        ],
+        [
+          "Não é inspirado por qualquer ciência, usa matemática confusa e métodos computacionais",
+          "Inspirada pela física, baseia-se em matemática abstrata"
+        ],
+        [
+          "Ideias baseadas no ceticismo, nos livros não lidos na biblioteca",
+          "Ideias baseadas em crenças, no que acredita que sabe"
+        ],
+        [
+          "Presume que o ponto de partida é o Extremistão",
+          "Presume que o ponto de partida é o Mediocristão"
+        ],
+        [
+          "Técnica sofisticada",
+          "Ciência pobre"
+        ],
+        [
+          "Procura estar aproximadamente certo, abrangendo uma vasta gama de eventualidades",
+          "Busca ser perfeitamente correta em um modelo estreito, sob pressuposições precisas"
+        ]
+      ],
+      "caption": "Tabela 4: Duas formas de se abordar a aleatoriedade"
     }
   ],
   "footnotes": [

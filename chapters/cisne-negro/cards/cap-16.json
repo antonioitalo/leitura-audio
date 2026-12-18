@@ -41,7 +41,7 @@
       "id": "cisne-negro:cap-16:p4",
       "type": "passage",
       "section": "Cuidado com a precisão",
-      "blockIndex": 91,
+      "blockIndex": 64,
       "quote": "qualquer expoente que eu tente medir será provavelmente superestimado (lembre que um expoente mais alto implica em um papel menor para os desvios grandes) — o que você vê tende a ser menos parecido com um Cisne Negro do que o que você não vê.",
       "context": "Definição do problema de mascaramento: séries passadas quase sempre subestimam a violência real das caudas em processos fractais."
     },
@@ -49,7 +49,7 @@
       "id": "cisne-negro:cap-16:p5",
       "type": "passage",
       "section": "Da representação à realidade",
-      "blockIndex": 104,
+      "blockIndex": 77,
       "quote": "Portanto, precisamos que os dados nos digam qual é a distribuição de probabilidade, e de uma distribuição de probabilidade para dizer-nos que volume de dados é necessário. Isso causa um grave argumento de regresso.",
       "context": "A circularidade da estatística destrói a ilusão de que basta coletar mais dados históricos para saber com certeza qual lei governa o mundo."
     },
@@ -57,7 +57,7 @@
       "id": "cisne-negro:cap-16:p6",
       "type": "passage",
       "section": "Onde está o Cisne Negro?",
-      "blockIndex": 121,
+      "blockIndex": 94,
       "quote": "Um cisne cinzento diz respeito a eventos extremos modeláveis, um cisne negro diz respeito a desconhecidos desconhecidos.",
       "context": "Linha divisória entre a obra de Mandelbrot e a de Taleb: os fractais domesticam cisnes cinzentos, mas sempre restará um território de incerteza radical."
     }

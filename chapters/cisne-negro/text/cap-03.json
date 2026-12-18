@@ -398,80 +398,79 @@
       "text": "Você ainda pode experimentar Cisnes Negros graves no Mediocristão, mas não facilmente. Como? Pode esquecer que algo é aleatório, achar que é determinista, e ter uma surpresa. Ou pode se concentrar demais em algo e deixar passar uma fonte de incerteza, seja ela moderada ou acentuada, devido à falta de imaginação — a maioria dos Cisnes Negros resulta da doença de se “entrar em túneis”, que discutirei no Capítulo 9."
     },
     {
-      "type": "heading",
-      "text": "Tabela 1"
-    },
-    {
-      "type": "quote",
-      "text": "Mediocristão | Extremistão"
-    },
-    {
-      "type": "paragraph",
-      "text": "Não escalável. | Escalável."
-    },
-    {
-      "type": "paragraph",
-      "text": "Aleatoriedade moderada ou do tipo 1. | Aleatoriedade intensa (até superintensa) ou do tipo 2."
-    },
-    {
-      "type": "paragraph",
-      "text": "O membro mais típico é medíocre. | O mais “típico” ou é gigante ou anão, ou seja, não existe um membro típico."
-    },
-    {
-      "type": "paragraph",
-      "text": "Vencedores levam uma pequena fatia do bolo. | Efeitos do tipo “O vencedor leva quase tudo”."
-    },
-    {
-      "type": "paragraph",
-      "text": "Exemplo: o público de um cantor de ópera antes do gramofone. | O público de um artista, hoje."
-    },
-    {
-      "type": "paragraph",
-      "text": "Mais provavelmente encontrado em nosso ambiente ancestral. | Mais provavelmente encontrado no ambiente moderno."
-    },
-    {
-      "type": "paragraph",
-      "text": "Imune ao Cisne Negro. | Vulnerável ao Cisne Negro."
-    },
-    {
-      "type": "paragraph",
-      "text": "Sujeito à gravidade. | Não existem restrições físicas a um número."
-    },
-    {
-      "type": "paragraph",
-      "text": "Corresponde (geralmente) a quantidades físicas. Por exemplo: peso. | Corresponde a números. Por exemplo: a riqueza."
-    },
-    {
-      "type": "paragraph",
-      "text": "O mais próximo possível do que a realidade pode oferecer espontaneamente de igualdade utópica. | Dominada pela desigualdade extrema do tipo “O vencedor leva tudo”."
-    },
-    {
-      "type": "paragraph",
-      "text": "O total não é determinado por uma única instância ou observação. | O total será determinado por um pequeno número de eventos extremos."
-    },
-    {
-      "type": "paragraph",
-      "text": "Quando se observa por algum tempo, é possível saber o que está acontecendo. | É necessário muito tempo para que se saiba o que está acontecendo."
-    },
-    {
-      "type": "paragraph",
-      "text": "Tirania do coletivo. | Tirania do acidental."
-    },
-    {
-      "type": "paragraph",
-      "text": "Fácil de se fazer previsões a partir do que se observa e de estendê-las ao que não se observa. | Difícil de se prever a partir de informações do passado."
-    },
-    {
-      "type": "paragraph",
-      "text": "A história se arrasta. | A história dá saltos."
-    },
-    {
-      "type": "paragraph",
-      "text": "Eventos são distribuídos de acordo com a “curva na forma de sino”* (a GIF) ou suas variações. | A distribuição ou é feita por Cisnes “cinzentos” mandelbrotianos (cientificamente tratáveis) ou por Cisnes Negros totalmente intratáveis."
-    },
-    {
-      "type": "quote",
-      "text": "* O que chamo de “distribuição de probabilidade” aqui é o modelo usado para calcular a probabilidade de eventos diferentes e como são distribuídos. Quando digo que um evento é distribuído de acordo com a “curva na forma de sino”, quero dizer que a curva na forma de sino gaussiana (assim chamada por causa de C. F. Gauss; mais sobre ele em breve) pode ajudar a oferecer as probabilidades de diversas ocorrências."
+      "type": "table",
+      "headers": [
+        "Mediocristão",
+        "Extremistão"
+      ],
+      "rows": [
+        [
+          "Não escalável.",
+          "Escalável."
+        ],
+        [
+          "Aleatoriedade moderada ou do tipo 1.",
+          "Aleatoriedade intensa (até superintensa) ou do tipo 2."
+        ],
+        [
+          "O membro mais típico é medíocre.",
+          "O mais “típico” ou é gigante ou anão, ou seja, não existe um membro típico."
+        ],
+        [
+          "Vencedores levam uma pequena fatia do bolo.",
+          "Efeitos do tipo “O vencedor leva quase tudo”."
+        ],
+        [
+          "Exemplo: o público de um cantor de ópera antes do gramofone.",
+          "O público de um artista, hoje."
+        ],
+        [
+          "Mais provavelmente encontrado em nosso ambiente ancestral.",
+          "Mais provavelmente encontrado no ambiente moderno."
+        ],
+        [
+          "Imune ao Cisne Negro.",
+          "Vulnerável ao Cisne Negro."
+        ],
+        [
+          "Sujeito à gravidade.",
+          "Não existem restrições físicas a um número."
+        ],
+        [
+          "Corresponde (geralmente) a quantidades físicas. Por exemplo: peso.",
+          "Corresponde a números. Por exemplo: a riqueza."
+        ],
+        [
+          "O mais próximo possível do que a realidade pode oferecer espontaneamente de igualdade utópica.",
+          "Dominada pela desigualdade extrema do tipo “O vencedor leva tudo”."
+        ],
+        [
+          "O total não é determinado por uma única instância ou observação.",
+          "O total será determinado por um pequeno número de eventos extremos."
+        ],
+        [
+          "Quando se observa por algum tempo, é possível saber o que está acontecendo.",
+          "É necessário muito tempo para que se saiba o que está acontecendo."
+        ],
+        [
+          "Tirania do coletivo.",
+          "Tirania do acidental."
+        ],
+        [
+          "Fácil de se fazer previsões a partir do que se observa e de estendê-las ao que não se observa.",
+          "Difícil de se prever a partir de informações do passado."
+        ],
+        [
+          "A história se arrasta.",
+          "A história dá saltos."
+        ],
+        [
+          "Eventos são distribuídos de acordo com a “curva na forma de sino”* (a GIF) ou suas variações.",
+          "A distribuição ou é feita por Cisnes “cinzentos” mandelbrotianos (cientificamente tratáveis) ou por Cisnes Negros totalmente intratáveis."
+        ]
+      ],
+      "caption": "Tabela 1",
+      "note": "* O que chamo de “distribuição de probabilidade” aqui é o modelo usado para calcular a probabilidade de eventos diferentes e como são distribuídos. Quando digo que um evento é distribuído de acordo com a “curva na forma de sino”, quero dizer que a curva na forma de sino gaussiana (assim chamada por causa de C. F. Gauss; mais sobre ele em breve) pode ajudar a oferecer as probabilidades de diversas ocorrências."
     },
     {
       "type": "paragraph",
