@@ -135,7 +135,12 @@
         "Campos Elísios"
       ],
       "general": "Adjetivo derivado dos Campos Elísios da mitologia grega, o paraíso destinado às almas virtuosas. Usa-se para descrever algo idílico, sereno ou paradisíaco demais para a realidade comum.",
-      "visual": null,
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/elisio.webp",
+        "caption": "Chegada de Goethe aos Campos Elísios (Franz Nadorp, 1832).",
+        "credit": "Domínio público · Wikimedia Commons",
+        "kind": "photo"
+      },
       "drills": [
         {
           "format": "scenario",
@@ -148,6 +153,31 @@
           ],
           "answer": 0,
           "explain": "Derivado dos Campos Elísios da mitologia grega, indica algo paradisíaco demais para a realidade."
+        },
+        {
+          "format": "cloze",
+          "prompt": "A memória nostálgica costuma transformar a juventude em um passado ___, apagando conflitos e imperfeições da época.",
+          "options": [
+            "elísio",
+            "espartano",
+            "lúgubre",
+            "prosaico"
+          ],
+          "answer": 0,
+          "explain": "Elísio qualifica aquilo que parece paradisíaco, sereno ou idílico demais para corresponder à realidade comum."
+        },
+        {
+          "format": "image-identify",
+          "image": "./assets/visuals/cisne-negro/elisio.webp",
+          "prompt": "Esta gravura clássica retrata a chegada ao paraíso mitológico grego que originou qual adjetivo?",
+          "options": [
+            "Elísio",
+            "Estoico",
+            "Draconiano",
+            "Hercúleo"
+          ],
+          "answer": 0,
+          "explain": "Os Campos Elísios abrigavam as almas virtuosas na mitologia grega e deram origem ao adjetivo elísio para descrever cenários idílicos."
         }
       ]
     },
@@ -198,6 +228,43 @@
           ],
           "answer": 0,
           "explain": "A guerra civil no Líbano começou em 1975 quando quase todos acreditavam que duraria apenas alguns dias."
+        },
+        {
+          "format": "map-tap",
+          "mapId": "levante",
+          "era": "1975 a 1990",
+          "prompt": "Toque no pino onde estourou em 1975 a guerra civil que durou 15 anos e dividiu a capital pela Linha Verde",
+          "pins": [
+            {
+              "id": "a",
+              "label": "Beirute (Líbano)",
+              "lat": 33.89,
+              "lon": 35.5,
+              "correct": true
+            },
+            {
+              "id": "b",
+              "label": "Nicósia (Chipre)",
+              "lat": 35.19,
+              "lon": 33.38,
+              "correct": false
+            },
+            {
+              "id": "c",
+              "label": "Alexandria (Egito)",
+              "lat": 31.2,
+              "lon": 29.92,
+              "correct": false
+            },
+            {
+              "id": "d",
+              "label": "Alepo (Síria)",
+              "lat": 36.2,
+              "lon": 37.13,
+              "correct": false
+            }
+          ],
+          "explain": "Beirute foi o epicentro da Guerra Civil Libanesa (1975 a 1990), quando a Linha Verde separou a cidade em zonas rivais."
         }
       ]
     },
@@ -222,6 +289,30 @@
           ],
           "answer": 0,
           "explain": "Combina ilusão da compreensão, distorção retrospectiva e platonificação diante de uma história opaca."
+        },
+        {
+          "format": "cloze",
+          "prompt": "O ___ reúne a ilusão da compreensão, a distorção retrospectiva e a supervalorização de informações aliada à platonificação.",
+          "options": [
+            "terceto da opacidade",
+            "problema da indução",
+            "efeito de rede",
+            "viés de sobrevivência"
+          ],
+          "answer": 0,
+          "explain": "Taleb agrupa esses três vícios mentais para mostrar por que a história parece mais legível depois de acontecer do que era em tempo real."
+        },
+        {
+          "format": "scenario",
+          "prompt": "Um historiador trata a Primeira Guerra Mundial como consequência inevitável de três tratados antigos, ignorando o quanto os líderes da época consideravam o conflito improvável. Qual pilar do terceto da opacidade domina essa leitura?",
+          "options": [
+            "Distorção retrospectiva",
+            "Supervalorização de dados brutos",
+            "Aversão ao risco extremo",
+            "Ceticismo empírico"
+          ],
+          "answer": 0,
+          "explain": "A distorção retrospectiva faz os acontecimentos parecerem ordenados e previsíveis apenas quando vistos pelo retrovisor."
         }
       ]
     },
@@ -234,7 +325,12 @@
         "quimérico"
       ],
       "general": "Equivalente a wishful thinking, derivado de quimera, criatura fantástica da mitologia grega. É o viés de tomar como provável ou real aquilo que apenas desejamos que aconteça.",
-      "visual": null,
+      "visual": {
+        "src": "./assets/visuals/cisne-negro/pensamento-quimerico.webp",
+        "caption": "Quimera de Arezzo, escultura etrusca em bronze do século V a.C. (Museu Arqueológico Nacional de Florença).",
+        "credit": "Wikimedia Commons",
+        "kind": "photo"
+      },
       "drills": [
         {
           "format": "scenario",
@@ -247,6 +343,31 @@
           ],
           "answer": 0,
           "explain": "Equivalente a wishful thinking: confundir o que desejamos com o que é provável acontecer."
+        },
+        {
+          "format": "cloze",
+          "prompt": "Confiar na recuperação milagrosa de um negócio falido apenas porque admitir a perda seria doloroso demais é um exemplo de ___.",
+          "options": [
+            "pensamento quimérico",
+            "ceticismo empírico",
+            "platonificação",
+            "vitória pírrica"
+          ],
+          "answer": 0,
+          "explain": "O pensamento quimérico faz o desejo pessoal substituir a avaliação realista das probabilidades."
+        },
+        {
+          "format": "image-identify",
+          "image": "./assets/visuals/cisne-negro/pensamento-quimerico.webp",
+          "prompt": "Esta escultura etrusca retrata a criatura mitológica que deu origem a qual conceito sobre ilusão guiada pelo desejo?",
+          "options": [
+            "Pensamento quimérico",
+            "Dobra platônica",
+            "Vitória pírrica",
+            "Terceto da opacidade"
+          ],
+          "answer": 0,
+          "explain": "A quimera mitológica (mistura fantástica de leão, cabra e serpente) originou o termo quimérico, usado para crenças movidas apenas pelo desejo."
         }
       ]
     },
@@ -333,6 +454,30 @@
           ],
           "answer": 0,
           "explain": "Borges mostra que pensar exige esquecer diferenças irrelevantes; Taleb alerta que esse mesmo filtro distorce o passado."
+        },
+        {
+          "format": "book",
+          "prompt": "Em qual livro de contos Jorge Luis Borges publicou Funes, o Memorioso, explorando o paradoxo entre memória absoluta e pensamento abstrato?",
+          "options": [
+            "Ficções (1944)",
+            "Cem Anos de Solidão (1967)",
+            "O Processo (1925)",
+            "A Náusea (1938)"
+          ],
+          "answer": 0,
+          "explain": "Publicado em Ficções (1944), o conto mostra que generalizar exige descartar detalhes particulares."
+        },
+        {
+          "format": "cloze",
+          "prompt": "Ao contrário de ___, que lembrava cada detalhe bruto sem conseguir abstrair, a mente humana comum comprime o passado em narrativas simples e enganosas.",
+          "options": [
+            "Funes, o Memorioso",
+            "Pierre Bourdieu",
+            "William Shirer",
+            "Pirro do Epiro"
+          ],
+          "answer": 0,
+          "explain": "Taleb usa o personagem de Borges como espelho invertido: precisamos filtrar dados para pensar, mas esse filtro fabrica falsas certezas sobre a história."
         }
       ]
     },
@@ -426,6 +571,18 @@
           ],
           "answer": 0,
           "explain": "A Segunda-Feira Negra de 1987 caiu mais de 20 desvios-padrão sob a curva normal, sem uma notícia detonadora proporcional."
+        },
+        {
+          "format": "timeline",
+          "prompt": "Em que data exata ocorreu a Segunda-Feira Negra, quando o Dow Jones caiu 22,6% em um único pregão?",
+          "options": [
+            "19 de outubro de 1987",
+            "29 de outubro de 1929",
+            "15 de setembro de 2008",
+            "11 de setembro de 2001"
+          ],
+          "answer": 0,
+          "explain": "Em 19 de outubro de 1987 o mercado americano sofreu sua maior queda percentual diária moderna, expondo a fragilidade dos modelos gaussianos."
         }
       ]
     },
@@ -579,6 +736,18 @@
           ],
           "answer": 0,
           "explain": "Termo popularizado por Baudelaire e Walter Benjamin; Taleb adota a imagem para defender autonomia intelectual."
+        },
+        {
+          "format": "cloze",
+          "prompt": "Para defender uma vida de leitura livre e observação sem pressa, Taleb adota a imagem do ___, figura urbana popularizada por Baudelaire e Walter Benjamin.",
+          "options": [
+            "flâneur",
+            "quant",
+            "empirista",
+            "estoico"
+          ],
+          "answer": 0,
+          "explain": "O flâneur caminha sem objetivo rígido pela cidade para observar e pensar, em contraste com a rotina apressada do mundo corporativo."
         }
       ]
     },
@@ -750,6 +919,202 @@
           ],
           "answer": 0,
           "explain": "Suas transmissões de rádio e diários são fontes primárias essenciais sobre a Europa pré-Segunda Guerra."
+        }
+      ]
+    },
+    {
+      "id": "hipotese-mercados-eficientes",
+      "title": "Hipótese dos mercados eficientes",
+      "category": "conceito",
+      "aliases": [
+        "mercados eficientes",
+        "hipótese dos mercados eficientes"
+      ],
+      "general": "Teoria financeira formulada por Eugene Fama segundo a qual os preços dos ativos negociados incorporam rapidamente toda informação pública disponível, tornando inútil tentar lucrar apenas reagindo a notícias amplamente divulgadas.",
+      "visual": null,
+      "drills": [
+        {
+          "format": "scenario",
+          "prompt": "Um investidor lê na capa de um jornal que uma grande empresa registrou lucro recorde e compra ações na abertura do pregão esperando lucro fácil. Pela hipótese dos mercados eficientes, por que essa aposta tende a falhar?",
+          "options": [
+            "Porque a informação pública já foi incorporada aos preços antes da compra",
+            "Porque empresas com lucro recorde sempre caem no dia seguinte",
+            "Porque investidores individuais não podem operar na abertura",
+            "Porque notícias econômicas em jornais costumam ser proibidas pela bolsa"
+          ],
+          "answer": 0,
+          "explain": "Quando uma notícia chega a milhões de leitores, outros participantes já ajustaram o preço do ativo, eliminando a vantagem."
+        },
+        {
+          "format": "cloze",
+          "prompt": "Segundo a ideia de ___, notícias públicas compartilhadas com milhões de pessoas não oferecem vantagem prática, pois os preços dos títulos já incluem toda a informação disponível.",
+          "options": [
+            "mercados eficientes",
+            "dobra platônica",
+            "falácia narrativa",
+            "terceto da opacidade"
+          ],
+          "answer": 0,
+          "explain": "A hipótese dos mercados eficientes sustenta que a informação pública se reflete de imediato nas cotações."
+        },
+        {
+          "format": "scenario",
+          "prompt": "Ao refletir sobre o fato de que notícias públicas já estão embutidas nos preços, que mudança prática de rotina Taleb adotou aos 22 anos na Wharton School?",
+          "options": [
+            "Deixou de ler jornais e ver televisão para ganhar tempo de leitura profunda",
+            "Passou a assinar dez jornais financeiros para ler antes dos concorrentes",
+            "Abandonou o estudo de matemática para seguir comentaristas de mercado",
+            "Passou a operar apenas em horários fora do pregão"
+          ],
+          "answer": 0,
+          "explain": "Ao cortar jornais e TV, Taleb reduziu o ruído diário e liberou mais de uma hora por dia para ler livros duradouros."
+        }
+      ]
+    },
+    {
+      "id": "assimetria-humilhacao-financeira",
+      "title": "Humilhação financeira e moral",
+      "category": "conceito",
+      "aliases": [
+        "problemas financeiros e desmoralização"
+      ],
+      "general": "Observação psicológica de Taleb ao comparar a Guerra Civil Libanesa com o Crash de 1987: catástrofes coletivas como guerras são sofridas como destino externo compartilhado, enquanto a ruína financeira carrega vergonha individual, perda de status e isolamento.",
+      "visual": null,
+      "drills": [
+        {
+          "format": "scenario",
+          "prompt": "Ao comparar o choque do Crash de 1987 em Nova York com sua vivência na Guerra Civil Libanesa, qual contraste psicológico impressionou Taleb?",
+          "options": [
+            "Problemas financeiros podem ser mais desmoralizantes que a guerra por causa da humilhação individual",
+            "Guerras provocam mais suicídios diretos do que crises bancárias",
+            "Operadores de mercado não sentem emoção diante de perdas patrimoniais",
+            "Crises financeiras reforçam a solidariedade entre vizinhos mais do que conflitos armados"
+          ],
+          "answer": 0,
+          "explain": "Enquanto a guerra é vivida como tragédia externa coletiva, a quebra financeira costuma gerar vergonha pessoal intensa."
+        },
+        {
+          "format": "cloze",
+          "prompt": "Para Taleb, diferentemente da guerra, problemas financeiros podem levar mais diretamente ao desespero extremo por causa das ___ que os acompanham.",
+          "options": [
+            "humilhações pessoais",
+            "oscilações cambiais",
+            "regras fiscais",
+            "barreiras geográficas"
+          ],
+          "answer": 0,
+          "explain": "A perda súbita de patrimônio atinge diretamente a honra e o status social percebido pelo indivíduo."
+        },
+        {
+          "format": "scenario",
+          "prompt": "Um profissional perde suas economias em um colapso de mercado e se isola em vergonha paralisante, enquanto populações sob bombardeio frequentemente preservam coesão comunitária. O que explica essa diferença segundo Taleb?",
+          "options": [
+            "A ruína financeira é sentida como fracasso individual e estigma, enquanto a guerra é percebida como adversidade coletiva externa",
+            "A guerra elimina qualquer risco econômico para os civis",
+            "O mercado financeiro só afeta pessoas sem rede familiar",
+            "A mídia cobre crises financeiras com mais sensacionalismo do que guerras"
+          ],
+          "answer": 0,
+          "explain": "O peso moral da culpa e da perda de posição social torna a falência particularmente corrosiva para a autoestima."
+        }
+      ]
+    },
+    {
+      "id": "independencia-financeira-intelectual",
+      "title": "Dinheiro como independência intelectual",
+      "category": "conceito",
+      "aliases": [
+        "proteção psicológica financeira",
+        "autonomia intelectual"
+      ],
+      "general": "Uso do dinheiro não como busca sem fim por luxo ou status, mas como reserva mínima de proteção psicológica que liberta a pessoa da submissão a chefes, clientes e autoridades externas, preservando tempo e integridade para o estudo.",
+      "visual": null,
+      "drills": [
+        {
+          "format": "scenario",
+          "prompt": "Um executivo recebe um salário altíssimo, mas adula clientes e tolera humilhações diárias para sustentar um padrão de vida caro. Segundo Taleb, o que lhe falta em comparação com alguém que guarda uma reserva modesta para dizer não?",
+          "options": [
+            "Independência psicológica e liberdade frente à autoridade externa",
+            "Acesso a produtos financeiros mais alavancados",
+            "Maior exposição à mídia de negócios",
+            "Uma carreira em profissão ainda mais escalável"
+          ],
+          "answer": 0,
+          "explain": "Renda alta pode aumentar o servilismo quando cria dependência; autonomia nasce da capacidade real de recusar o que compromete a própria mente."
+        },
+        {
+          "format": "cloze",
+          "prompt": "Para Taleb, o ganho no Crash de 1987 funcionou como proteção psicológica que o curou da ambição material e o libertou da ___, devolvendo-lhe tempo para estudar.",
+          "options": [
+            "autoridade externa",
+            "pesquisa empírica",
+            "curiosidade filosófica",
+            "memória histórica"
+          ],
+          "answer": 0,
+          "explain": "Ter recursos suficientes para recusar ordens arbitrárias protege a liberdade intelectual contra pressões corporativas."
+        },
+        {
+          "format": "scenario",
+          "prompt": "Por que Taleb afirma que uma quantia suficiente para viver sem medo o curou literalmente de toda ambição financeira?",
+          "options": [
+            "Porque eliminou a ansiedade material e fez qualquer desvio dos estudos em busca de mais riqueza parecer vergonhoso",
+            "Porque tornou impossível perder dinheiro em novos investimentos",
+            "Porque permitiu abandonar qualquer contato com matemática e estatística",
+            "Porque substituiu a necessidade de ler livros por consultorias pagas"
+          ],
+          "answer": 0,
+          "explain": "Quando a autonomia está garantida, acumular dinheiro extra perde sentido diante do valor do tempo livre e do pensamento independente."
+        }
+      ]
+    },
+    {
+      "id": "profissoes-escalaveis-vs-nao-escalaveis",
+      "title": "Profissões escaláveis e não escaláveis",
+      "category": "conceito",
+      "aliases": [
+        "profissão escalável",
+        "profissão não escalável",
+        "escalabilidade"
+      ],
+      "general": "Distinção de Taleb entre ofícios cujo ganho depende das horas trabalhadas (não escaláveis, do Mediocristão, com renda mais previsível) e áreas onde um produto se replica para milhões (escaláveis, do Extremistão, onde poucos gigantes ficam com quase tudo).",
+      "visual": null,
+      "drills": [
+        {
+          "format": "scenario",
+          "prompt": "Uma cantora independente disputa atenção global em plataformas digitais enquanto seu irmão dentista atende pacientes locais por hora. Qual deles atua em uma profissão não escalável, menos sujeita à concentração extrema?",
+          "options": [
+            "O dentista, cuja renda acompanha o tempo dedicado e pertence ao Mediocristão",
+            "A cantora, porque a música digital reduz a desigualdade entre artistas",
+            "Ambos atuam no Extremistão por lidarem diretamente com clientes",
+            "Nenhum dos dois, pois só o mercado financeiro é escalável"
+          ],
+          "answer": 0,
+          "explain": "Um dentista não consegue atender dez mil pacientes ao mesmo tempo; isso limita o teto, mas protege contra a dinâmica em que um só vencedor toma todo o mercado."
+        },
+        {
+          "format": "cloze",
+          "prompt": "Profissões ___ produzem poucos gigantes e uma multidão de anões, pois pequenas vantagens iniciais ou sorte permitem que poucos fiquem com quase todo o mercado.",
+          "options": [
+            "escaláveis",
+            "artesanais",
+            "regulamentadas",
+            "domésticas"
+          ],
+          "answer": 0,
+          "explain": "No Extremistão escalável, esforço e recompensa se descolam drasticamente e a aleatoriedade decide grande parte dos vencedores."
+        },
+        {
+          "format": "scenario",
+          "prompt": "Mesmo tendo prosperado em uma atividade ligada ao Extremistão, por que Taleb recomendaria a alguém escolher uma profissão não escalável?",
+          "options": [
+            "Porque carreiras escaláveis são muito mais aleatórias e deixam a maioria competente de fora sem culpa própria",
+            "Porque profissões não escaláveis sempre pagam mais do que qualquer carreira escalável",
+            "Porque áreas escaláveis não exigem nenhum estudo nem talento técnico",
+            "Porque o Mediocristão oferece ganhos ilimitados em poucos meses"
+          ],
+          "answer": 0,
+          "explain": "Em campos escaláveis, apenas uma fração mínima vence; na média, profissões não escaláveis oferecem trajetória mais justa e resiliente."
         }
       ]
     }
