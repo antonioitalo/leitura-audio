@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "bookId": "cisne-negro",
+  "entries": [
+    {
+      "title": "Amioun",
+      "aliases": ["Amiun"],
+      "category": "lugar",
+      "definition": "Cidade histórica no distrito de Koura, no norte do Líbano, ligada às origens familiares de Nassim Nicholas Taleb e às comunidades greco-ortodoxas do Monte Líbano.",
+      "geo": { "lat": 34.2994, "lon": 35.8097, "zoom": 8, "region": "Norte do Líbano" }
+    },
+    {
+      "title": "Beirute",
+      "aliases": ["Beirut"],
+      "category": "lugar",
+      "definition": "Capital e maior cidade do Líbano, na costa do Mediterrâneo oriental. Centro cultural e comercial marcado pela Guerra Civil Libanesa iniciada em 1975.",
+      "geo": { "lat": 33.8869, "lon": 35.5131, "zoom": 6, "region": "Líbano" }
+    },
+    {
+      "title": "Levante",
+      "aliases": ["Levante mediterrâneo"],
+      "category": "lugar",
+      "definition": "Região histórica e geográfica do Mediterrâneo oriental que abrange o Líbano, Síria, Israel, Palestina, Jordânia e parte do sul da Turquia.",
+      "geo": { "lat": 34.5, "lon": 36.5, "zoom": 5, "region": "Mediterrâneo Oriental" }
+    },
+    {
+      "title": "Wall Street",
+      "aliases": ["Wall St."],
+      "category": "lugar",
+      "definition": "Rua em Manhattan, Nova York, que simboliza o mercado financeiro global, bancos de investimento e bolsas de valores.",
+      "geo": { "lat": 40.7069, "lon": -74.0113, "zoom": 11, "region": "Nova York, EUA" }
+    },
+    {
+      "title": "Zurique",
+      "aliases": ["Zurich"],
+      "category": "lugar",
+      "definition": "Maior cidade da Suíça e importante centro bancário e intelectual europeu, berço do movimento dadaísta em 1916.",
+      "geo": { "lat": 47.3769, "lon": 8.5417, "zoom": 6, "region": "Suíça" }
+    },
+    {
+      "title": "Yevgenia Krasnova",
+      "aliases": ["Yevgenia", "Krasnova"],
+      "category": "pessoa",
+      "personMeta": "Personagem conceitual · Romancista fictícia",
+      "definition": "Escritora criada por Taleb no livro para ilustrar como o sucesso editorial pode nascer de um evento raro e imprevisível no Extremistão."
+    },
+    {
+      "title": "Fat Tony",
+      "aliases": ["Tony Gordo"],
+      "category": "pessoa",
+      "personMeta": "Personagem conceitual · Pragmático de rua",
+      "definition": "Arquétipo criado por Taleb para representar a inteligência prática, cética e resistente a modelos acadêmicos excessivamente teóricos."
+    },
+    {
+      "title": "Dr. John",
+      "aliases": ["Doutor John"],
+      "category": "pessoa",
+      "personMeta": "Personagem conceitual · Analista teórico",
+      "definition": "Contraponto de Fat Tony na obra: representa o especialista bem treinado em estatística formal que confunde modelos de jogo com o mundo real."
+    },
+    {
+      "title": "Nero Tulip",
+      "aliases": ["Nero"],
+      "category": "pessoa",
+      "personMeta": "Personagem conceitual · Trader e filósofo",
+      "definition": "Alter ego ficcional de Taleb em seus livros, retratado como operador financeiro cético, amante da leitura e atento ao risco de ruína."
+    },
+    {
+      "title": "Umberto Eco",
+      "aliases": ["Eco"],
+      "category": "pessoa",
+      "personMeta": "1932 a 2016 · Escritor e semiólogo italiano",
+      "definition": "Intelectual italiano dono de uma biblioteca pessoal com cerca de 30 mil livros. Sua coleção inspira a metáfora da antibiblioteca sobre o valor do que ainda não lemos."
+    },
+    {
+      "title": "Karl Popper",
+      "aliases": ["Popper"],
+      "category": "pessoa",
+      "personMeta": "1902 a 1994 · Filósofo da ciência",
+      "definition": "Pensador austro-britânico que formulou o critério da falseabilidade: uma teoria só é científica se puder ser refutada por observação contrária."
+    },
+    {
+      "title": "Giacomo Casanova",
+      "aliases": ["Casanova"],
+      "category": "pessoa",
+      "personMeta": "1725 a 1798 · Escritor e aventureiro veneziano",
+      "definition": "Figura histórica usada por Taleb para ilustrar o problema da evidência silenciosa: ouvimos os sobreviventes sortudos, não os que faliram pelo mesmo risco."
+    },
+    {
+      "title": "Benoît Mandelbrot",
+      "aliases": ["Mandelbrot", "Benoit Mandelbrot"],
+      "category": "pessoa",
+      "personMeta": "1924 a 2010 · Matemático franco-americano",
+      "definition": "Pioneiro da geometria fractal e do estudo de caudas pesadas em finanças, mentor intelectual de Taleb na crítica à curva gaussiana."
+    },
+    {
+      "title": "Mediocristão",
+      "aliases": ["Mediocristan"],
+      "category": "conceito",
+      "definition": "Domínio estatístico onde eventos individuais têm pouco impacto sobre o total, como altura e peso humanos. Segue previsões mais estáveis e a curva normal."
+    },
+    {
+      "title": "Extremistão",
+      "aliases": ["Extremistan"],
+      "category": "conceito",
+      "definition": "Domínio estatístico escalável onde um único evento ou indivíduo pode alterar drasticamente o total, como riqueza, vendas de livros e crises financeiras."
+    },
+    {
+      "title": "Antibiblioteca",
+      "aliases": ["anti-biblioteca"],
+      "category": "conceito",
+      "definition": "Conjunto de livros ainda não lidos de uma biblioteca pessoal. Lembra ao leitor o tamanho da própria ignorância e o quanto ainda há por descobrir."
+    },
+    {
+      "title": "Cisne Negro",
+      "aliases": ["Cisnes Negros", "Black Swan"],
+      "category": "conceito",
+      "definition": "Evento que combina três traços: é imprevisível (fora do esperado), gera impacto extremo e só parece explicável em retrospecto."
+    },
+    {
+      "title": "Falácia narrativa",
+      "aliases": ["falacia narrativa"],
+      "category": "conceito",
+      "definition": "Tendência humana de encaixar fatos desconexos e aleatórios em histórias coerentes e causais depois que eles acontecem, criando falsa ilusão de controle."
+    },
+    {
+      "title": "Falácia lúdica",
+      "aliases": ["falacia ludica"],
+      "category": "conceito",
+      "definition": "Erro de aplicar as regras limpas e previsíveis de jogos de cassino ou dados às incertezas abertas da vida real."
+    },
+    {
+      "title": "Evidência silenciosa",
+      "aliases": ["viés de sobrevivência"],
+      "category": "conceito",
+      "definition": "Distorção causada por observar apenas os casos que deram certo ou sobreviveram, ignorando todos os fracassos que desapareceram sem deixar registro."
+    },
+    {
+      "title": "Platonificação",
+      "aliases": ["dobra platônica"],
+      "category": "conceito",
+      "definition": "Tendência de confundir mapas, modelos e definições puras com a realidade confusa e cheia de exceções em que de fato vivemos."
+    },
+    {
+      "title": "Heurística",
+      "aliases": ["heurísticas", "atalho mental"],
+      "category": "conceito",
+      "definition": "Regra prática e rápida usada pelo cérebro para julgar ou decidir em situações complexas, útil no dia a dia mas sujeita a vieses sistemáticos."
+    }
+  ]
+}

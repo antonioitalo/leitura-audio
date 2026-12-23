@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "bookId": "ivan-ilitch",
+  "entries": [
+    {
+      "title": "São Petersburgo",
+      "aliases": ["Petersburgo", "Sampetersburgo"],
+      "category": "lugar",
+      "definition": "Capital do Império Russo na época da narrativa, fundada por Pedro, o Grande, junto ao mar Báltico. Centro político, burocrático e aristocrático da Rússia do século XIX.",
+      "geo": { "lat": 59.9375, "lon": 30.3086, "zoom": 5, "region": "Rússia" }
+    },
+    {
+      "title": "Moscou",
+      "aliases": ["Moscovo"],
+      "category": "lugar",
+      "definition": "Antiga capital russa e grande centro cultural e jurídico do império, ligada às carreiras provinciais e à elite tradicional do século XIX.",
+      "geo": { "lat": 55.7558, "lon": 37.6173, "zoom": 5, "region": "Rússia" }
+    },
+    {
+      "title": "Saratov",
+      "aliases": ["Saratóvia"],
+      "category": "lugar",
+      "definition": "Cidade provincial russa às margens do rio Volga, típica do serviço público imperial fora da capital.",
+      "geo": { "lat": 51.55, "lon": 46.0, "zoom": 5, "region": "Rio Volga, Rússia" }
+    },
+    {
+      "title": "Rio Volga",
+      "aliases": ["Volga"],
+      "category": "lugar",
+      "definition": "O maior rio da Europa, artéria histórica de comércio e comunicação ligando o interior da Rússia ao mar Cáspio.",
+      "geo": { "lat": 48.7, "lon": 44.5, "zoom": 4, "region": "Rússia europeia" }
+    },
+    {
+      "title": "Ivan Ilitch Golovin",
+      "aliases": ["Ivan Ilitch", "Golovin"],
+      "category": "pessoa",
+      "personMeta": "Personagem central · Magistrado russo",
+      "definition": "Juiz e funcionário público disciplinado do Império Russo, guiado pela ascensão na carreira, pelo prestígio social e pelas conveniências da elite."
+    },
+    {
+      "title": "Praskóvia Fiódorovna",
+      "aliases": ["Praskóvia"],
+      "category": "pessoa",
+      "personMeta": "Personagem · Esposa de Ivan Ilitch",
+      "definition": "Mulher de família nobre e boas relações que se casa com Ivan Ilitch dentro dos códigos sociais e das aparências da burocracia russa."
+    },
+    {
+      "title": "Piotr Ivánovitch",
+      "aliases": ["Piotr"],
+      "category": "pessoa",
+      "personMeta": "Personagem · Colega magistrado",
+      "definition": "Amigo de juventude e colega de tribunal de Ivan Ilitch, habituado às convenções formais da sociedade jurídica russa."
+    },
+    {
+      "title": "Guerássim",
+      "aliases": ["Gerasim"],
+      "category": "pessoa",
+      "personMeta": "Personagem · Criado camponês",
+      "definition": "Jovem criado vindo do campo, de temperamento direto e acolhedor, que serve a casa com simplicidade e sem afetação."
+    },
+    {
+      "title": "Schwartz",
+      "aliases": ["Chvarts"],
+      "category": "pessoa",
+      "personMeta": "Personagem · Colega de tribunal",
+      "definition": "Colega elegante e bem-humorado de Ivan Ilitch, símbolo da leveza social e da rotina dos jogos de cartas entre magistrados."
+    },
+    {
+      "title": "Liza",
+      "aliases": ["Elizabeth"],
+      "category": "pessoa",
+      "personMeta": "Personagem · Filha de Ivan Ilitch",
+      "definition": "Filha mais velha da família Golovin, criada entre bailes, etiquetas e expectativas de um casamento vantajoso."
+    },
+    {
+      "title": "Vássia",
+      "aliases": ["Vassia"],
+      "category": "pessoa",
+      "personMeta": "Personagem · Filho de Ivan Ilitch",
+      "definition": "Filho mais novo de Ivan Ilitch, estudante ginasial ainda menos moldado pelas formalidades dos adultos."
+    },
+    {
+      "title": "Fiódor Petróvitch",
+      "aliases": ["Fiodor Petrovitch"],
+      "category": "pessoa",
+      "personMeta": "Personagem · Pretendente de Liza",
+      "definition": "Jovem juiz de instrução bem posicionado que frequenta a casa dos Golovin."
+    },
+    {
+      "title": "Liev Tolstói",
+      "aliases": ["Tolstói", "Leão Tolstói"],
+      "category": "pessoa",
+      "personMeta": "1828 a 1910 · Escritor russo",
+      "definition": "Autor de Guerra e Paz e Anna Kariênina, mestre do realismo psicológico e da crítica moral às aparências sociais."
+    },
+    {
+      "title": "Uíste",
+      "aliases": ["uíste", "whist"],
+      "category": "vocabulario",
+      "definition": "Jogo de cartas inglês em duplas, precursor do bridge, muito popular entre a aristocracia e os magistrados russos do século XIX como passatempo respeitável."
+    },
+    {
+      "title": "Comme il faut",
+      "aliases": ["comme il faut"],
+      "category": "vocabulario",
+      "etymology": "Expressão francesa: literalmente, como deve ser.",
+      "definition": "Critério de etiqueta da elite russa do século XIX para tudo o que parecia polido, elegante, correto e socialmente aceitável."
+    },
+    {
+      "title": "Conselheiro privado",
+      "aliases": ["conselheiro de Estado"],
+      "category": "historico",
+      "definition": "Título alto na Tabela de Postos do Império Russo, que definia salário, precedência oficial e status social dentro da burocracia estatal."
+    },
+    {
+      "title": "Juiz de instrução",
+      "aliases": ["juiz de instrucao"],
+      "category": "historico",
+      "definition": "Magistrado encarregado de conduzir inquéritos criminais e reunir provas antes do julgamento no sistema judicial russo reformado em 1864."
+    },
+    {
+      "title": "Samovar",
+      "aliases": ["samovar"],
+      "category": "vocabulario",
+      "etymology": "Do russo samovar: literalmente, que ferve sozinho.",
+      "definition": "Recipiente metálico russo com chaminé central de brasas usado para ferver água e manter o chá quente durante longas reuniões domésticas."
+    }
+  ]
+}

@@ -1,13 +1,16 @@
 import { fsrs, createEmptyCard, Rating } from './vendor/ts-fsrs.mjs';
 import { escapeHTML as e } from './utils.js';
 import { chapterShortLabel } from './notebooklm-catalog.js';
+import { renderLiveMapHTML } from './live-map.js';
 
 const scheduler = fsrs({ enable_fuzz: false, enable_short_term: false, maximum_interval: 365 });
 
 const FORMAT_LABELS = {
   'map-tap': 'Mapa interativo',
   'map-identify': 'Geografia',
+  'live-map-recall': 'Geografia',
   'image-identify': 'Reconhecimento visual',
+  'visual-recall': 'Reconhecimento visual',
   'chart-identify': 'Leitura de gráfico',
   'person-portrait': 'Pessoa · Retrato',
   'person-deed': 'Pessoa · Feitos',
@@ -256,6 +259,46 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
         ${revealed && d.explain ? `<p class="rc-explain ${answeredRight === false ? 'is-miss' : ''}">${e(d.explain)}</p>` : ''}
       `;
       showRating = revealed;
+    } else if (d.format === 'live-map-recall') {
+      const geo = d.geo || {};
+      const zoom = Math.max(3, (Number(geo.zoom) || 6) - 1);
+      const mapHtml = renderLiveMapHTML({
+        lat: geo.lat,
+        lon: geo.lon,
+        zoom,
+        mode: 'unlabeled',
+        label: d.answerText || card.conceptTitle || '',
+        revealed,
+      });
+      cardBody = `
+        <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>
+        <p class="rc-prompt">${e(d.prompt || 'Que local está marcado no mapa?')}</p>
+        ${mapHtml}
+        ${revealed ? `
+          <div class="rc-divider"></div>
+          <p class="rc-answer-reveal">${e(d.answerText || card.conceptTitle || '')}</p>
+          ${geo.region ? `<p class="rc-meta-line">${e(geo.region)}</p>` : ''}
+          ${d.explain ? `<p class="rc-explain">${e(d.explain)}</p>` : ''}
+          ${d.visual?.src ? `<div class="drill-media is-photo"><img src="${e(d.visual.src)}" alt="${e(d.answerText || card.conceptTitle || '')}" loading="lazy"></div>` : ''}
+          ${d.contextSentence ? `<blockquote class="rc-context-quote">${e(d.contextSentence)}</blockquote>` : ''}
+        ` : ''}
+      `;
+      showRating = revealed;
+    } else if (d.format === 'visual-recall') {
+      const cls = d.imageKind === 'portrait' ? 'is-portrait' : 'is-photo';
+      cardBody = `
+        <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>
+        <p class="rc-prompt">${e(d.prompt || 'Que conceito está representado?')}</p>
+        ${d.image ? `<div class="drill-media ${cls}"><img src="${e(d.image)}" alt="Imagem do cartão" data-act="zoom-img" data-src="${e(d.image)}" data-title="${e(revealed ? (d.answerText || card.conceptTitle || fmtLabel) : fmtLabel)}"></div>` : ''}
+        ${revealed ? `
+          <div class="rc-divider"></div>
+          <p class="rc-answer-reveal">${e(d.answerText || card.conceptTitle || '')}</p>
+          ${d.meta ? `<p class="rc-meta-line">${e(d.meta)}</p>` : ''}
+          ${d.explain ? `<p class="rc-explain">${e(d.explain)}</p>` : ''}
+          ${d.contextSentence ? `<blockquote class="rc-context-quote">${e(d.contextSentence)}</blockquote>` : ''}
+        ` : ''}
+      `;
+      showRating = revealed;
     } else if (d.format === 'image-identify' || d.format === 'chart-identify' || d.format === 'person-portrait') {
       if (revealed && picked !== null) answeredRight = Number(picked) === Number(d.answer);
       const imgSrc = revealed && d.revealImage ? d.revealImage : d.image;
@@ -274,11 +317,18 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
       const promptHtml = e(d.prompt || '').replace(/_{2,}|\{\{[^}]*\}\}/g, revealed
         ? `<span class="cloze-filled">${e(fillText)}</span>`
         : `<span class="cloze-blank" aria-label="lacuna">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>`);
+      const extraMeta = revealed ? `
+        ${d.geo?.lat != null ? renderLiveMapHTML({ lat: d.geo.lat, lon: d.geo.lon, zoom: Math.max(3, (Number(d.geo.zoom) || 6) - 1), mode: 'labeled', label: fillText, revealed: true }) : ''}
+        ${!d.geo && d.visual?.src ? `<div class="drill-media ${d.visual.kind === 'portrait' ? 'is-portrait' : 'is-photo'}"><img src="${e(d.visual.src)}" alt="${e(fillText)}" loading="lazy"></div>` : ''}
+        ${d.etymology ? `<p class="rc-etym"><strong>Origem:</strong> ${e(d.etymology)}</p>` : ''}
+        ${d.synonyms?.length ? `<div class="rc-chips">${d.synonyms.map(s => `<span class="chip">${e(s)}</span>`).join('')}</div>` : ''}
+      ` : '';
       cardBody = `
         <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>
         <p class="rc-front rc-cloze">${promptHtml}</p>
         ${Array.isArray(d.options) && d.options.length ? renderOptionsGrid(d.options, d.answer, seedStr, picked, revealed) : ''}
         ${revealed && d.explain ? `<p class="rc-explain ${answeredRight === false ? 'is-miss' : ''}">${e(d.explain)}</p>` : ''}
+        ${extraMeta}
       `;
       showRating = revealed;
     } else {
@@ -303,9 +353,13 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
     cardBody = `
       <p class="rc-type">Cartão</p>
       <p class="rc-front">${e(card.front)}</p>
+      ${card.contextSentence ? `<blockquote class="rc-context-quote">${e(card.contextSentence)}</blockquote>` : ''}
       ${revealed ? `
         <div class="rc-divider"></div>
+        ${card.visual?.src ? `<div class="drill-media ${card.visual.kind === 'portrait' ? 'is-portrait' : 'is-photo'}"><img src="${e(card.visual.src)}" alt="${e(card.front || '')}" loading="lazy"></div>` : ''}
         <p class="rc-back">${e(card.back)}</p>
+        ${card.etymology ? `<p class="rc-etym"><strong>Origem:</strong> ${e(card.etymology)}</p>` : ''}
+        ${card.synonyms?.length ? `<div class="rc-chips">${card.synonyms.map(s => `<span class="chip">${e(s)}</span>`).join('')}</div>` : ''}
         ${card.detail ? `<p class="rc-extra">${e(card.detail)}</p>` : ''}
       ` : ''}
     `;

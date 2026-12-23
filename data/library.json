@@ -20,6 +20,7 @@
       "summary": "Imersão capítulo a capítulo na obra de Nassim Nicholas Taleb, com áudio comentado, leitura integrada e revisão espaçada.",
       "cover": "./assets/covers/cisne-negro.svg",
       "accent": "#183f32",
+      "glossaryUrl": "./chapters/cisne-negro/glossary.json",
       "remnotePath": "Livros / A Lógica do Cisne Negro",
       "chapters": [
         {
@@ -343,6 +344,7 @@
       "summary": "A trajetória de um juiz russo do século XIX confrontado pela doença e pela descoberta tardia do sentido da própria vida.",
       "cover": "./assets/covers/ivan-ilitch.webp",
       "accent": "#2a3832",
+      "glossaryUrl": "./chapters/ivan-ilitch/glossary.json",
       "chapters": [
         {
           "number": 1,

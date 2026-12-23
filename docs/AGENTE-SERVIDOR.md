@@ -21,6 +21,7 @@ Leia tudo com atenção antes de agir. Primeiro faça o setup da infraestrutura 
   - `data/concepts.json`: banco global de conceitos e mapas (`maps` + `concepts[]`).
   - `chapters/<bookId>/text/<code>.json`: texto do capítulo (`blocks[].text`, `spans`, `footnotes`, `wordCount`).
   - `chapters/<bookId>/annotations/<code>.json`: anotações proativas de conceitos no texto do capítulo.
+  - `chapters/<bookId>/glossary.json`: glossário rápido offline por livro (`glossaryUrl` em `data/library.json`), com `category` (`vocabulario`, `conceito`, `historico`, `referencia`, `pessoa` ou `lugar` com `geo: { lat, lon, zoom, region }`).
   - `assets/visuals/<bookId>/...` e `assets/visuals/concepts/...`: imagens reais (Wikimedia) e mapas reais (Esri).
   - `scripts/baixar_visual_wikipedia.py` e `scripts/gerar_mapa_regiao.py`: scripts prontos para baixar imagens e gerar mapas.
 

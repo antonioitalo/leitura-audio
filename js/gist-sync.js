@@ -963,7 +963,58 @@ export class GistSync extends EventTarget {
     return slug ? `custom:${slug}` : `custom:${Date.now().toString(36)}`;
   }
 
-  saveVocabWord(word, { definition = '', bookId = '', chapterCode = '', chapterNumber = 0, blockIndex = null, status = 'learning', isCard = true, userNote, aliases } = {}) {
+  _applyRichMeta(target, existing, opts = {}) {
+    const pickStr = (val, fallback, maxLen) => {
+      const s = val !== undefined && val !== '' ? String(val).trim() : (fallback ? String(fallback).trim() : '');
+      return s ? (s.length > maxLen ? `${s.slice(0, maxLen - 3).trim()}...` : s) : '';
+    };
+    const cat = opts.category || existing?.category || '';
+    if (cat) target.category = cat;
+    const personMeta = pickStr(opts.personMeta, existing?.personMeta, 120);
+    if (personMeta) target.personMeta = personMeta;
+    const etym = pickStr(opts.etymology, existing?.etymology, 120);
+    if (etym) target.etymology = etym;
+    const ctx = pickStr(opts.contextSentence, existing?.contextSentence, 220);
+    if (ctx) target.contextSentence = ctx;
+    const syns = Array.isArray(opts.synonyms) && opts.synonyms.length
+      ? opts.synonyms.slice(0, 4).map(s => String(s).trim()).filter(Boolean)
+      : (Array.isArray(existing?.synonyms) ? existing.synonyms.slice(0, 4) : []);
+    if (syns.length) target.synonyms = [...new Set(syns)];
+    if (opts.visual?.src) {
+      const src = String(opts.visual.src).trim();
+      if (src.length <= 360) {
+        target.visual = {
+          src,
+          caption: pickStr(opts.visual.caption, '', 110),
+          credit: pickStr(opts.visual.credit, '', 48),
+          kind: opts.visual.kind || 'photo',
+        };
+      }
+    } else if (existing?.visual?.src) {
+      target.visual = existing.visual;
+    }
+    if (opts.geo && Number.isFinite(Number(opts.geo.lat)) && Number.isFinite(Number(opts.geo.lon))) {
+      target.geo = {
+        lat: Math.round(Number(opts.geo.lat) * 10000) / 10000,
+        lon: Math.round(Number(opts.geo.lon) * 10000) / 10000,
+        zoom: Number(opts.geo.zoom) || 6,
+        region: pickStr(opts.geo.region, '', 56),
+      };
+    } else if (existing?.geo) {
+      target.geo = existing.geo;
+    }
+    if (opts.rootConcept?.title && opts.rootConcept?.summary) {
+      target.rootConcept = {
+        title: pickStr(opts.rootConcept.title, '', 64),
+        summary: pickStr(opts.rootConcept.summary, '', 200),
+      };
+    } else if (existing?.rootConcept) {
+      target.rootConcept = existing.rootConcept;
+    }
+    if (target.definition) target.definition = pickStr(target.definition, '', 340);
+  }
+
+  saveVocabWord(word, { definition = '', bookId = '', chapterCode = '', chapterNumber = 0, blockIndex = null, status = 'learning', isCard = true, userNote, aliases, category, personMeta, etymology, synonyms, contextSentence, visual, geo, rootConcept } = {}) {
     const clean = cleanTermText(word);
     if (!clean) return null;
     const id = GistSync.vocabId(clean);
@@ -996,6 +1047,7 @@ export class GistSync extends EventTarget {
       createdAt: existing?.createdAt || now,
       updatedAt: now,
     };
+    this._applyRichMeta(next, existing, { category: category || 'vocabulario', personMeta, etymology, synonyms, contextSentence, visual, geo, rootConcept });
     if (userNote !== undefined) {
       next.userNote = String(userNote || '').trim();
       next.userNoteUpdatedAt = now;
@@ -1009,7 +1061,7 @@ export class GistSync extends EventTarget {
     return next;
   }
 
-  saveCustomConcept({ id = '', title = '', definition = '', category = 'conceito', aliases = [], status = 'learning', isCard = true, bookId = '', chapterCode = '', chapterNumber = 0, blockIndex = null, userNote } = {}) {
+  saveCustomConcept({ id = '', title = '', definition = '', category = 'conceito', aliases = [], status = 'learning', isCard = true, bookId = '', chapterCode = '', chapterNumber = 0, blockIndex = null, userNote, personMeta, etymology, synonyms, contextSentence, visual, geo, rootConcept } = {}) {
     const cleanTitle = cleanTermText(title) || String(title || '').trim();
     if (!cleanTitle) return null;
     const isSingle = !cleanTitle.includes(' ');
@@ -1044,6 +1096,7 @@ export class GistSync extends EventTarget {
       createdAt: existing?.createdAt || now,
       updatedAt: now,
     };
+    this._applyRichMeta(next, existing, { category, personMeta, etymology, synonyms, contextSentence, visual, geo, rootConcept });
     if (userNote !== undefined) {
       next.userNote = String(userNote || '').trim();
       next.userNoteUpdatedAt = now;
@@ -1439,6 +1492,20 @@ export class GistSync extends EventTarget {
         if (!base.conceptId && (rCon.conceptId || lCon.conceptId)) {
           base.conceptId = rCon.conceptId || lCon.conceptId;
         }
+      }
+      // Preserve rich dictionary metadata when either side has it
+      for (const rk of ['category', 'personMeta', 'etymology', 'contextSentence', 'visual', 'geo', 'rootConcept']) {
+        if (base[rk] == null || base[rk] === '') {
+          if (rCon[rk] != null && rCon[rk] !== '') {
+            base[rk] = rCon[rk];
+            changedKeys.add('concepts');
+          } else if (lCon[rk] != null && lCon[rk] !== '') {
+            base[rk] = lCon[rk];
+          }
+        }
+      }
+      if (lCon.synonyms?.length || rCon.synonyms?.length) {
+        base.synonyms = [...new Set([...(base.synonyms || []), ...(lCon.synonyms || []), ...(rCon.synonyms || [])])].slice(0, 4);
       }
       merged.concepts[cid] = base;
     }

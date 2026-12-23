@@ -172,6 +172,11 @@ export async function fetchChapterAnnotations(annotationsUrl, opts) {
   return fetchJsonInstant(annotationsUrl, opts);
 }
 
+export async function fetchBookGlossary(glossaryUrl, opts) {
+  if (!glossaryUrl) return null;
+  return fetchJsonInstant(glossaryUrl, opts);
+}
+
 export async function cacheBookExtras(book, { signal } = {}) {
   if (!('caches' in globalThis) || !book) return;
   const cache = await caches.open(OFFLINE_CACHE);
@@ -180,6 +185,7 @@ export async function cacheBookExtras(book, { signal } = {}) {
     new URL('./data/concepts.json', ROOT).href,
   ]);
   if (book.cover) urls.add(new URL(book.cover, ROOT).href);
+  if (book.glossaryUrl) urls.add(new URL(book.glossaryUrl, ROOT).href);
   for (const ch of book.chapters || []) {
     if (ch.cardsUrl) urls.add(new URL(ch.cardsUrl, ROOT).href);
     if (ch.textUrl) urls.add(new URL(ch.textUrl, ROOT).href);
@@ -222,6 +228,7 @@ export async function cacheBookExtras(book, { signal } = {}) {
 
 export async function removeBookExtras(book) {
   if (!book) return;
+  if (book.glossaryUrl) memCache.delete(new URL(book.glossaryUrl, ROOT).href);
   for (const ch of book.chapters || []) {
     for (const rel of [ch.cardsUrl, ch.textUrl, ch.annotationsUrl]) {
       if (rel) memCache.delete(new URL(rel, ROOT).href);
@@ -231,6 +238,7 @@ export async function removeBookExtras(book) {
   for (const name of [DATA_CACHE, OFFLINE_CACHE]) {
     const cache = await caches.open(name).catch(() => null);
     if (!cache) continue;
+    if (book.glossaryUrl) await cache.delete(new URL(book.glossaryUrl, ROOT).href).catch(() => {});
     for (const ch of book.chapters || []) {
       if (ch.cardsUrl) await cache.delete(new URL(ch.cardsUrl, ROOT).href).catch(() => {});
       if (ch.textUrl) await cache.delete(new URL(ch.textUrl, ROOT).href).catch(() => {});
@@ -270,6 +278,7 @@ export function catalogToFolioBooks(catalog) {
       localProgress: true,
       canDownload: true,
       notebookId: b.notebookId || '',
+      glossaryUrl: b.glossaryUrl || null,
       remnotePath: b.remnotePath || `Livros / ${b.title}`,
       title: b.title,
       subtitle: b.subtitle || '',

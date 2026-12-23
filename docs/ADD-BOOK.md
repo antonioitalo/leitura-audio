@@ -9,6 +9,7 @@ data/library.json                           Catálogo de livros e capítulos
 data/concepts.json                          Conceitos globais e mapas (compartilhados entre todos os livros)
 chapters/<bookId>/text/<code>.json          Texto estruturado do capítulo (blocks, spans, footnotes, tables)
 chapters/<bookId>/annotations/<code>.json   Conceitos proativos sublinhados no texto
+chapters/<bookId>/glossary.json             Glossário rápido offline do livro (lugares, pessoas, termos recorrentes)
 chapters/<bookId>/cards/<code>.json         Passagens opcionais (não entram na fila automática)
 chapters/<bookId>/show.json                 Especificação fixa de elenco e som (Immersive Audio, ideal para ficção)
 assets/covers/<bookId>.webp                 Capa do livro
@@ -20,7 +21,8 @@ audio/<bookId>/<code>.m4a                  Audiobook comprimido em voz mono leve
 ## 2. Passo a passo para adicionar qualquer livro novo
 
 1. **Cadastrar o livro em `data/library.json`**
-   - Crie uma entrada em `books[]` com `id` (slug curto em kebab-case, ex.: `antifragil`), `notebookId` (ID do caderno no NotebookLM), `title`, `subtitle`, `author`, `year`, `language`, `genres`, `cover`, `accent` e a lista `chapters[]` (`number`, `code`, `part`, `title`, `status: "pending"`).
+   - Crie uma entrada em `books[]` com `id` (slug curto em kebab-case, ex.: `antifragil`), `notebookId` (ID do caderno no NotebookLM), `glossaryUrl` opcional (`./chapters/<bookId>/glossary.json`), `title`, `subtitle`, `author`, `year`, `language`, `genres`, `cover`, `accent` e a lista `chapters[]` (`number`, `code`, `part`, `title`, `status: "pending"`).
+   - Categorias de conceito e glossário aceitas: `vocabulario`, `conceito`, `historico`, `referencia`, `pessoa` e `lugar` (com `geo: { lat, lon, zoom, region }` para exibir mapa interativo).
    - Ou rode `python scripts/adicionar_livro.py` se quiser o scaffolding automático.
 
 2. **Extrair o texto estruturado (preservando itálicos, notas e tabelas)**

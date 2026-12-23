@@ -9,7 +9,8 @@ import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFol
 import { GistSync, SYNCED_PREF_KEYS } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
 import { BookReader } from './reader.js';
-import { lookupWord, cleanWord } from './dictionary.js';
+import { lookupWord, cleanWord, extractContextSentence } from './dictionary.js';
+import { renderLiveMapHTML } from './live-map.js';
 import { cleanTermText } from './concept-engine.js';
 import { ReadingTelemetry, formatStudyTime, computeStreak, last7DaysActivity, todayKey } from './telemetry.js';
 import { haptics } from './haptics.js';
@@ -27,6 +28,10 @@ const paths = {
   library: 'M16 6l4 14M12 6v14M8 8v12M4 4v16',
   review: 'M12 2L2 7l10 5l10-5zM2 17l10 5l10-5M2 12l10 5l10-5',
   layers: 'M12 2L2 7l10 5l10-5zM2 17l10 5l10-5M2 12l10 5l10-5',
+  mindmap: 'M10 2h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM3 16h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM17 16h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM12 8v4M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3',
+  concepts: 'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4',
+  'map-pin': 'M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0zM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  image: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 11a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM21 15l-3.086-3.086a2 2 0 0 0-2.828 0L6 21',
   user: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8a4 4 0 0 0 0 8z',
   highlighter: 'M9 11l-6 6v3h9l3-3M22 12l-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4',
   'book-open': 'M12 5v16m8.001-2A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2a5 5 0 0 1 4-2z',
@@ -248,7 +253,7 @@ const reader = new BookReader({
   onHighlightTap: hlId => showHighlightSheet(hlId),
   onAnnotationTap: annId => showAnnotationSheet(annId),
   onConceptTap: info => openReaderConceptPopover(info),
-  onWordTap: hit => openReaderWordLookup(hit.word, { blockIndex: hit.blockIndex, rect: hit.rect }),
+  onWordTap: hit => openReaderWordLookup(hit),
   onFootnoteTap: fnId => showFootnoteSheet(fnId),
   onDefineWord: word => { void showDictionarySheet(word); },
   isBlockBookmarked: (bookId, chapterCode, blockIndex) => isReaderBlockBookmarked(bookId, chapterCode, blockIndex),
@@ -643,6 +648,155 @@ function assembleReviewCards() {
     });
   };
 
+  const makeClozeFromSentence = (sentence, candidates = []) => {
+    const src = String(sentence || '').trim();
+    if (!src) return '';
+    const sorted = [...new Set(candidates.map(c => String(c || '').trim()).filter(c => c.length >= 3))]
+      .sort((a, b) => b.length - a.length);
+    for (const term of sorted) {
+      const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const re = new RegExp(`(^|[^\\p{L}\\p{N}])(${esc})(?=$|[^\\p{L}\\p{N}])`, 'iu');
+      if (re.test(src)) {
+        return src.replace(re, '$1___');
+      }
+    }
+    return '';
+  };
+
+  const buildInstantSmartDrills = rec => {
+    const title = rec.word || rec.title || rec.id.replace(/^(vocab|custom):/, '');
+    const def = rec.definition || rec.userNote || '';
+    if (!def && !rec.visual?.src && !rec.geo) return [];
+    const candidates = [title, ...(rec.aliases || [])];
+    const clozePrompt = makeClozeFromSentence(rec.contextSentence, candidates);
+    const cat = rec.category || (rec.id.startsWith('vocab:') ? 'vocabulario' : 'conceito');
+    const items = [];
+
+    if (cat === 'lugar' && rec.geo && Number.isFinite(Number(rec.geo.lat)) && Number.isFinite(Number(rec.geo.lon))) {
+      items.push({
+        kind: 'drill',
+        drill: {
+          format: 'live-map-recall',
+          geo: rec.geo,
+          prompt: 'Que local está marcado no mapa?',
+          answerText: title,
+          explain: def,
+          visual: rec.visual || null,
+          contextSentence: rec.contextSentence || '',
+        },
+      });
+      if (clozePrompt) {
+        items.push({
+          kind: 'drill',
+          drill: {
+            format: 'cloze',
+            prompt: clozePrompt,
+            answerText: title,
+            options: [],
+            explain: def,
+            geo: rec.geo,
+          },
+        });
+      }
+      if (rec.visual?.src) {
+        items.push({
+          kind: 'drill',
+          drill: {
+            format: 'visual-recall',
+            image: rec.visual.src,
+            imageKind: 'photo',
+            prompt: rec.geo.region ? `Que local aparece nesta foto (${rec.geo.region})?` : 'Que local aparece nesta foto?',
+            answerText: title,
+            explain: def,
+            contextSentence: rec.contextSentence || '',
+          },
+        });
+      }
+      return items;
+    }
+
+    if (cat === 'pessoa') {
+      if (rec.visual?.src) {
+        items.push({
+          kind: 'drill',
+          drill: {
+            format: 'visual-recall',
+            image: rec.visual.src,
+            imageKind: 'portrait',
+            prompt: 'Quem é esta pessoa?',
+            answerText: title,
+            meta: rec.personMeta || '',
+            explain: def,
+            contextSentence: rec.contextSentence || '',
+          },
+        });
+      }
+      if (clozePrompt) {
+        items.push({
+          kind: 'drill',
+          drill: {
+            format: 'cloze',
+            prompt: clozePrompt,
+            answerText: title,
+            options: [],
+            explain: [rec.personMeta, def].filter(Boolean).join('. '),
+            visual: rec.visual || null,
+          },
+        });
+      }
+      items.push({
+        kind: 'qa',
+        front: title,
+        back: [rec.personMeta, def].filter(Boolean).join('. ') || title,
+        contextSentence: rec.contextSentence || '',
+        visual: rec.visual || null,
+        detail: rec.userNote && def ? rec.userNote : '',
+      });
+      return items;
+    }
+
+    if (clozePrompt) {
+      items.push({
+        kind: 'drill',
+        drill: {
+          format: 'cloze',
+          prompt: clozePrompt,
+          answerText: title,
+          options: [],
+          explain: def,
+          etymology: rec.etymology || '',
+          synonyms: rec.synonyms || [],
+          visual: rec.visual || null,
+        },
+      });
+    }
+    items.push({
+      kind: 'qa',
+      front: title,
+      back: def || rec.userNote || title,
+      contextSentence: rec.contextSentence || '',
+      etymology: rec.etymology || '',
+      synonyms: rec.synonyms || [],
+      visual: rec.visual || null,
+      detail: rec.userNote && def ? rec.userNote : '',
+    });
+    if (rec.visual?.src) {
+      items.push({
+        kind: 'drill',
+        drill: {
+          format: 'visual-recall',
+          image: rec.visual.src,
+          imageKind: rec.visual.kind || 'photo',
+          prompt: 'Que termo ou objeto é representado nesta imagem?',
+          answerText: title,
+          explain: def,
+          contextSentence: rec.contextSentence || '',
+        },
+      });
+    }
+    return items;
+  };
+
   // 1. Explicitly user-saved concepts, vocabulary words, and custom terms
   for (const rec of gistSync.listConceptRecords()) {
     if (!rec.isCard) continue;
@@ -662,27 +816,88 @@ function assembleReviewCards() {
         continue;
       }
       if (rec.drills?.length) {
-        pushInlineDrills(rec.id, rec.word || rec.title || rec.id, rec.drills, rec, rec.kind === 'vocab' ? 'Vocabulário' : 'Conceito');
+        pushInlineDrills(rec.id, rec.word || rec.title || rec.id, rec.drills, rec, ANN_CATEGORY_LABELS[rec.category] || (rec.kind === 'vocab' ? 'Vocabulário' : 'Conceito'));
         continue;
       }
       if (addedConcepts.has(rec.id)) continue;
       addedConcepts.add(rec.id);
-      const list = rec.cards?.length
-        ? rec.cards
-        : [{ type: 'qa', front: rec.word || rec.title || rec.id, back: rec.definition || rec.userNote || rec.word || rec.title || rec.id, detail: rec.userNote && rec.definition ? rec.userNote : '' }];
-      list.forEach((c, i) => conceptCards.push({
-        ...c,
-        type: c.type || 'qa',
-        id: `${rec.id}:${i}`,
-        conceptId: rec.id,
-        conceptTitle: rec.word || rec.title || rec.id,
-        bookId: prov.bookId,
-        bookTitle: prov.bookTitle,
-        chapterCode: prov.chapterCode,
-        chapterNumber: prov.chapterNumber,
-        section: rec.kind === 'vocab' ? 'Palavra' : 'Termo',
-        blockIndex: prov.blockIndex,
-      }));
+      if (rec.cards?.length) {
+        rec.cards.forEach((c, i) => conceptCards.push({
+          ...c,
+          type: c.type || 'qa',
+          id: `${rec.id}:${i}`,
+          conceptId: rec.id,
+          conceptTitle: rec.word || rec.title || rec.id,
+          bookId: prov.bookId,
+          bookTitle: prov.bookTitle,
+          chapterCode: prov.chapterCode,
+          chapterNumber: prov.chapterNumber,
+          section: ANN_CATEGORY_LABELS[rec.category] || (rec.kind === 'vocab' ? 'Palavra' : 'Termo'),
+          blockIndex: prov.blockIndex,
+        }));
+        continue;
+      }
+      const smartItems = buildInstantSmartDrills(rec);
+      const cardId = `concept:${rec.id}`;
+      const reps = Number(fsrsMap[cardId]?.reps) || 0;
+      const pickedItem = smartItems.length ? smartItems[reps % smartItems.length] : null;
+      const sectionLbl = ANN_CATEGORY_LABELS[rec.category] || (rec.kind === 'vocab' ? 'Vocabulário' : 'Conceito');
+      if (pickedItem?.kind === 'drill') {
+        conceptCards.push({
+          id: cardId,
+          type: 'drill',
+          conceptId: rec.id,
+          conceptTitle: rec.word || rec.title || rec.id,
+          bookId: prov.bookId,
+          bookTitle: prov.bookTitle,
+          chapterCode: prov.chapterCode,
+          chapterNumber: prov.chapterNumber,
+          section: sectionLbl,
+          blockIndex: prov.blockIndex,
+          drill: pickedItem.drill,
+          drillCount: smartItems.length,
+        });
+      } else if (pickedItem?.kind === 'qa') {
+        conceptCards.push({
+          id: cardId,
+          type: 'qa',
+          conceptId: rec.id,
+          conceptTitle: rec.word || rec.title || rec.id,
+          bookId: prov.bookId,
+          bookTitle: prov.bookTitle,
+          chapterCode: prov.chapterCode,
+          chapterNumber: prov.chapterNumber,
+          section: sectionLbl,
+          blockIndex: prov.blockIndex,
+          front: pickedItem.front,
+          back: pickedItem.back,
+          contextSentence: pickedItem.contextSentence || '',
+          etymology: pickedItem.etymology || '',
+          synonyms: pickedItem.synonyms || [],
+          visual: pickedItem.visual || null,
+          detail: pickedItem.detail || '',
+        });
+      } else {
+        conceptCards.push({
+          id: cardId,
+          type: 'qa',
+          conceptId: rec.id,
+          conceptTitle: rec.word || rec.title || rec.id,
+          bookId: prov.bookId,
+          bookTitle: prov.bookTitle,
+          chapterCode: prov.chapterCode,
+          chapterNumber: prov.chapterNumber,
+          section: sectionLbl,
+          blockIndex: prov.blockIndex,
+          front: rec.word || rec.title || rec.id,
+          back: rec.definition || rec.userNote || rec.word || rec.title || rec.id,
+          contextSentence: rec.contextSentence || '',
+          etymology: rec.etymology || '',
+          synonyms: rec.synonyms || [],
+          visual: rec.visual || null,
+          detail: rec.userNote && rec.definition ? rec.userNote : '',
+        });
+      }
       continue;
     }
 
@@ -702,10 +917,14 @@ function assembleReviewCards() {
         bookTitle: prov.bookTitle,
         chapterCode: prov.chapterCode,
         chapterNumber: prov.chapterNumber,
-        section: 'Conceito',
+        section: ANN_CATEGORY_LABELS[rec.category] || 'Conceito',
         blockIndex: prov.blockIndex,
         front: rec.title || rec.id,
         back: rec.definition || rec.userNote || rec.id,
+        contextSentence: rec.contextSentence || '',
+        etymology: rec.etymology || '',
+        synonyms: rec.synonyms || [],
+        visual: rec.visual || null,
         detail: rec.userNote && rec.definition ? rec.userNote : '',
       });
     }
@@ -858,6 +1077,7 @@ const ANN_CATEGORY_LABELS = {
   referencia: 'Referência',
   conceito: 'Conceito',
   pessoa: 'Pessoa',
+  lugar: 'Lugar',
 };
 
 const CONCEPT_STATUS_LABELS = {
@@ -872,7 +1092,7 @@ function renderConceptVisual(visual, fallbackAlt) {
   const kindCls = visual.kind === 'portrait' ? 'is-portrait' : visual.kind === 'chart' ? 'is-chart' : 'is-photo';
   const caption = visual.caption ? e(visual.caption) : '';
   const credit = visual.credit ? `<span class="ann-credit">${e(visual.credit)}</span>` : '';
-  return `<figure class="ann-visual ${kindCls}"><img src="${e(visual.src)}" alt="${e(visual.caption || fallbackAlt)}" loading="lazy">${caption || credit ? `<figcaption>${caption}${credit}</figcaption>` : ''}</figure>`;
+  return `<figure class="ann-visual ${kindCls}"><img src="${e(visual.src)}" alt="${e(visual.caption || fallbackAlt)}" loading="lazy" referrerpolicy="no-referrer">${caption || credit ? `<figcaption>${caption}${credit}</figcaption>` : ''}</figure>`;
 }
 
 function showFootnoteSheet(fnId) {
@@ -897,7 +1117,12 @@ function getMergedConceptsList() {
       personMeta: con.personMeta || '',
       general: con.general || '',
       aliases: con.aliases || [],
-      visual: con.visual || null,
+      visual: con.visual || rec?.visual || null,
+      geo: con.geo || rec?.geo || null,
+      etymology: con.etymology || rec?.etymology || '',
+      synonyms: con.synonyms || rec?.synonyms || [],
+      contextSentence: rec?.contextSentence || '',
+      rootConcept: con.rootConcept || rec?.rootConcept || null,
       status: rec?.status || 'new',
       level: rec?.level || 0,
       isCard: Boolean(rec?.isCard),
@@ -921,10 +1146,15 @@ function getMergedConceptsList() {
       id: rec.id,
       title: rec.word || rec.title || rec.id.replace(/^(vocab|custom):/, ''),
       category: rec.category || (isVocab ? 'vocabulario' : 'conceito'),
-      personMeta: '',
+      personMeta: rec.personMeta || '',
       general: rec.definition || rec.general || '',
       aliases: rec.aliases || [],
       visual: rec.visual || null,
+      geo: rec.geo || null,
+      etymology: rec.etymology || '',
+      synonyms: rec.synonyms || [],
+      contextSentence: rec.contextSentence || '',
+      rootConcept: rec.rootConcept || null,
       status: rec.status || 'learning',
       level: rec.level || 1,
       isCard: Boolean(rec.isCard),
@@ -952,6 +1182,19 @@ function getConceptJumpLocation(item) {
   return { bookId, chapterCode, blockIndex };
 }
 
+function composeSelfContainedDef(dictResult) {
+  if (!dictResult) return '';
+  const firstDef = String(dictResult.senses?.[0]?.def || '').trim();
+  const root = dictResult.rootConcept;
+  if (root?.title && root?.summary) {
+    if (!firstDef) return `${root.title}: ${root.summary}`;
+    if (firstDef.length < 130 && !firstDef.toLowerCase().includes(root.summary.slice(0, 24).toLowerCase())) {
+      return `${firstDef} ${root.title}: ${root.summary}`;
+    }
+  }
+  return firstDef;
+}
+
 function ensurePopoverConceptSaved(patch = {}) {
   if (!conceptPopoverState) return null;
   const st = conceptPopoverState;
@@ -967,30 +1210,53 @@ function ensurePopoverConceptSaved(patch = {}) {
   }
   const clean = cleanTermText(st.term);
   if (!clean) return null;
-  const def = st.dictResult?.senses?.[0]?.def || '';
-  const isSingle = !clean.includes(' ');
+  const dr = st.dictResult;
+  const def = composeSelfContainedDef(dr);
+  const targetTitle = dr?.word || clean;
+  const isSingle = !targetTitle.includes(' ') && !clean.includes(' ');
+  const aliases = [...new Set([clean, st.surface, st.properPhrase, dr?.word, dr?.lemma].map(v => cleanTermText(v)).filter(Boolean))];
+  const metaPayload = {
+    definition: def,
+    category: dr?.kind || (isSingle ? 'vocabulario' : 'conceito'),
+    personMeta: dr?.personMeta || '',
+    etymology: dr?.etymology || '',
+    synonyms: dr?.synonyms || [],
+    contextSentence: st.contextSentence || '',
+    visual: dr?.visual || null,
+    geo: dr?.geo || null,
+    rootConcept: dr?.rootConcept || null,
+    aliases,
+    status: patch.status || 'learning',
+    isCard: patch.isCard ?? false,
+    userNote: patch.userNote,
+    ...prov,
+  };
   const rec = isSingle
-    ? gistSync.saveVocabWord(clean, {
-        definition: def,
-        status: patch.status || 'learning',
-        isCard: patch.isCard ?? false,
-        userNote: patch.userNote,
-        ...prov,
-      })
-    : gistSync.saveCustomConcept({
-        title: clean,
-        definition: def,
-        status: patch.status || 'learning',
-        isCard: patch.isCard ?? false,
-        userNote: patch.userNote,
-        ...prov,
-      });
+    ? gistSync.saveVocabWord(targetTitle, metaPayload)
+    : gistSync.saveCustomConcept({ title: targetTitle, ...metaPayload });
   if (rec) {
     st.conceptId = rec.id;
     st.isNewCustom = false;
     reader.rebuildConceptIndex({ rerender: true });
   }
   return rec;
+}
+
+function renderEnrichedDictExtras({ rootConcept, etymology, synonyms, expressions, contextSentence }) {
+  const rootHtml = rootConcept?.title && rootConcept?.summary
+    ? `<div class="pop-root-box"><h4>Base: ${e(rootConcept.title)}</h4><p>${e(rootConcept.summary)}</p></div>`
+    : '';
+  const etymHtml = etymology ? `<p class="pop-etym"><strong>Origem:</strong> ${e(etymology)}</p>` : '';
+  const synHtml = Array.isArray(synonyms) && synonyms.length
+    ? `<div class="pop-chips"><span class="pop-chips-label">Sinônimos:</span>${synonyms.slice(0, 4).map(s => `<span class="chip">${e(s)}</span>`).join('')}</div>`
+    : '';
+  const exprHtml = Array.isArray(expressions) && expressions.length
+    ? `<p class="pop-expr"><strong>Expressão:</strong> ${e(expressions[0])}</p>`
+    : '';
+  const quoteHtml = contextSentence
+    ? `<blockquote class="pop-quote-cue">${e(contextSentence)}</blockquote>`
+    : '';
+  return `${rootHtml}${etymHtml}${synHtml}${exprHtml}${quoteHtml}`;
 }
 
 function renderActiveConceptPopover() {
@@ -1001,16 +1267,27 @@ function renderActiveConceptPopover() {
   const rec = cid ? gistSync.getConceptRecord(cid) : null;
   const occs = cid ? (reader.conceptIndex?.byConcept.get(cid) || []) : [];
   const curOcc = occs[st.occIdx] || occs[0] || null;
+  const dr = st.dictResult;
 
-  const title = conEntry?.title || rec?.word || rec?.title || st.term;
-  const category = conEntry?.category || rec?.category || (st.term?.includes(' ') ? 'conceito' : 'vocabulario');
+  const title = conEntry?.title || rec?.word || rec?.title || dr?.word || st.term;
+  const category = conEntry?.category || rec?.category || dr?.kind || (st.term?.includes(' ') ? 'conceito' : 'vocabulario');
   const catLabel = ANN_CATEGORY_LABELS[category] || 'Conceito';
   const status = rec?.status || 'new';
   const isCard = Boolean(rec?.isCard);
   const general = conEntry?.general || rec?.definition || '';
   const bookContext = curOcc?.bookContext || '';
-  const visualHtml = renderConceptVisual(curOcc?.visual || conEntry?.visual, title);
+  const visualObj = curOcc?.visual || conEntry?.visual || rec?.visual || dr?.visual || null;
+  const geoObj = conEntry?.geo || rec?.geo || dr?.geo || null;
+  const visualHtml = renderConceptVisual(visualObj, title);
   const userNote = rec?.userNote || '';
+  const personMeta = conEntry?.personMeta || rec?.personMeta || dr?.personMeta || '';
+  const syllables = dr?.syllables || '';
+  const lemmaNote = dr?.lemma && dr.lemma.toLowerCase() !== String(st.term || '').toLowerCase() ? `Forma de ${dr.lemma}` : '';
+  const rootConcept = dr?.rootConcept || rec?.rootConcept || null;
+  const etymology = dr?.etymology || rec?.etymology || '';
+  const synonyms = dr?.synonyms?.length ? dr.synonyms : (rec?.synonyms || []);
+  const expressions = dr?.expressions || [];
+  const altWord = dr?.alternateWord || '';
 
   const occStepperHtml = occs.length > 1
     ? `
@@ -1022,10 +1299,37 @@ function renderActiveConceptPopover() {
     `
     : '';
 
+  const buildMediaHtml = () => {
+    if (geoObj && Number.isFinite(Number(geoObj.lat)) && Number.isFinite(Number(geoObj.lon))) {
+      const hasPhoto = Boolean(visualObj?.src);
+      const tab = hasPhoto && st.placeMediaTab === 'photo' ? 'photo' : 'map';
+      const switchHtml = hasPhoto
+        ? `<div class="pop-media-switch" role="tablist">
+            <button type="button" class="${tab === 'map' ? 'active' : ''}" data-reader-act="pop-place-tab" data-value="map">Mapa</button>
+            <button type="button" class="${tab === 'photo' ? 'active' : ''}" data-reader-act="pop-place-tab" data-value="photo">Foto</button>
+          </div>`
+        : '';
+      const activeMedia = tab === 'photo'
+        ? visualHtml
+        : renderLiveMapHTML({
+            lat: geoObj.lat,
+            lon: geoObj.lon,
+            zoom: st.mapZoom ?? geoObj.zoom ?? 6,
+            mode: 'labeled',
+            theme: reader.prefs.theme,
+            label: title,
+            region: geoObj.region || '',
+            interactive: true,
+          });
+      return `${switchHtml}${activeMedia}`;
+    }
+    return visualHtml;
+  };
+
   let bodyHtml = '';
   if (st.loadingDict) {
     bodyHtml = '<p class="pop-muted">Buscando definição...</p>';
-  } else if (st.isNewCustom && !st.dictResult) {
+  } else if (st.isNewCustom && !dr) {
     const isMulti = st.term.includes(' ');
     bodyHtml = `
       <p class="pop-muted">${isMulti ? 'Expressão personalizada.' : 'Sem definição no dicionário.'}</p>
@@ -1035,17 +1339,28 @@ function renderActiveConceptPopover() {
         <button type="submit" class="button" style="width:100%">${I('review')} Salvar conceito</button>
       </form>
     `;
-  } else if (st.dictResult && !general) {
-    bodyHtml = st.dictResult.senses.slice(0, 3).map(s => `
+  } else if (dr && !general) {
+    const altHtml = altWord
+      ? `<button type="button" class="pop-alt-chip" data-reader-act="pop-lookup-alt" data-word="${e(altWord)}">Ver "${e(altWord)}"</button>`
+      : '';
+    const sensesHtml = (dr.senses || []).slice(0, 3).map(s => `
       <div class="dict-sense">
         ${s.pos ? `<span class="dict-pos">${e(s.pos)}</span>` : ''}
         <p class="dict-def">${e(s.def)}</p>
       </div>
-    `).join('') + `<p class="dict-source">Fonte: ${e(st.dictResult.source)}</p>`;
+    `).join('');
+    bodyHtml = `
+      ${altHtml}
+      ${buildMediaHtml()}
+      ${sensesHtml}
+      ${renderEnrichedDictExtras({ rootConcept, etymology, synonyms, expressions, contextSentence: '' })}
+      <p class="dict-source">Fonte: ${e(dr.source)}</p>
+    `;
   } else {
     bodyHtml = `
+      ${buildMediaHtml()}
       ${general ? `<p class="pop-body">${e(general)}</p>` : ''}
-      ${visualHtml}
+      ${renderEnrichedDictExtras({ rootConcept, etymology, synonyms, expressions, contextSentence: rec?.contextSentence || '' })}
       ${bookContext ? `<div class="hl-ai-box pop-context"><h4>Neste livro</h4><p>${e(bookContext)}</p></div>` : ''}
       ${st.hlId ? `<button type="button" class="pop-hl-chip" data-reader-act="pop-open-hl" data-hl-id="${e(st.hlId)}">${I('highlighter')} Ver grifo</button>` : ''}
       ${userNote ? `<div class="pop-user-note"><strong>Nota:</strong> ${e(userNote)}</div>` : ''}
@@ -1056,7 +1371,7 @@ function renderActiveConceptPopover() {
     `;
   }
 
-  const statesBar = (!st.isNewCustom || st.dictResult) ? `
+  const statesBar = (!st.isNewCustom || dr) ? `
     <div class="pop-footer">
       <div class="pop-state-group" role="group" aria-label="Estado">
         ${[
@@ -1082,7 +1397,9 @@ function renderActiveConceptPopover() {
         <h3>${e(title)}</h3>
         <div class="pop-meta">
           <span class="ann-cat">${e(catLabel)}</span>
-          ${conEntry?.personMeta ? `<span class="pop-person-meta">${e(conEntry.personMeta)}</span>` : ''}
+          ${personMeta ? `<span class="pop-person-meta">${e(personMeta)}</span>` : ''}
+          ${syllables ? `<span class="pop-syllables">${e(syllables)}</span>` : ''}
+          ${lemmaNote ? `<span class="pop-lemma-note">${e(lemmaNote)}</span>` : ''}
         </div>
       </div>
       ${occStepperHtml}
@@ -1101,6 +1418,9 @@ function openReaderConceptPopover({ conceptId, occId = '', hlId = '', anchorEl =
   const occs = reader.conceptIndex?.byConcept.get(cid) || [];
   let occIdx = occId ? occs.findIndex(o => o.occId === occId) : 0;
   if (occIdx < 0) occIdx = 0;
+  const conEntry = reader.conceptIndex?.lexicon?.byId.get(cid);
+  const rec = gistSync.getConceptRecord(cid);
+  const geo = conEntry?.geo || rec?.geo || null;
   conceptPopoverVersion++;
   conceptPopoverState = {
     conceptId: cid,
@@ -1111,15 +1431,34 @@ function openReaderConceptPopover({ conceptId, occId = '', hlId = '', anchorEl =
     isNewCustom: false,
     loadingDict: false,
     dictResult: null,
+    mapZoom: geo?.zoom || 6,
+    placeMediaTab: 'map',
   };
   reader.showConceptPopover('<p class="pop-muted">Carregando...</p>', { anchorEl, rect });
   renderActiveConceptPopover();
 }
 
-function openReaderWordLookup(rawTerm, { blockIndex = 0, rect = null, anchorEl = null } = {}) {
+function openReaderWordLookup(hitOrTerm, opts = {}) {
+  const isObj = hitOrTerm && typeof hitOrTerm === 'object';
+  const rawTerm = isObj ? hitOrTerm.word : hitOrTerm;
+  const blockIndex = isObj ? (hitOrTerm.blockIndex ?? 0) : (opts.blockIndex ?? 0);
+  const rect = isObj ? (hitOrTerm.rect || null) : (opts.rect || null);
+  const anchorEl = isObj ? (hitOrTerm.anchorEl || null) : (opts.anchorEl || null);
+  const surface = isObj ? (hitOrTerm.surface || rawTerm) : (opts.surface || rawTerm);
+  const forceSingleWord = Boolean(opts.forceSingleWord);
+  const properPhrase = forceSingleWord ? '' : (isObj ? (hitOrTerm.properPhrase || '') : (opts.properPhrase || ''));
+  const isCapitalized = isObj ? Boolean(hitOrTerm.isCapitalized) : Boolean(opts.isCapitalized);
+  const isSentenceStart = isObj ? Boolean(hitOrTerm.isSentenceStart) : Boolean(opts.isSentenceStart);
+  const contextSentence = isObj
+    ? (hitOrTerm.contextSentence || '')
+    : (opts.contextSentence || extractContextSentence(reader.textData?.blocks?.[blockIndex]?.text || '', rawTerm));
+
   const cleaned = cleanTermText(rawTerm);
   if (!cleaned) return;
-  const hit = reader.conceptIndex?.resolveTerm(cleaned);
+
+  // Check curated index with proper phrase first, then single word
+  const hit = (properPhrase ? reader.conceptIndex?.resolveTerm(properPhrase) : null)
+    || reader.conceptIndex?.resolveTerm(cleaned);
   if (hit) {
     const occs = reader.conceptIndex.byConcept.get(hit.id) || [];
     const nearOcc = occs.find(o => o.blockIndex === blockIndex) || occs[0];
@@ -1127,33 +1466,53 @@ function openReaderWordLookup(rawTerm, { blockIndex = 0, rect = null, anchorEl =
     return;
   }
 
-  const isSingleWord = !cleaned.includes(' ');
+  const queryWordCount = (properPhrase || cleaned).split(/\s+/).filter(Boolean).length;
+  const shouldLookup = queryWordCount <= 5;
   const version = ++conceptPopoverVersion;
   conceptPopoverState = {
     conceptId: '',
-    term: cleaned,
+    term: properPhrase || cleaned,
+    surface,
+    properPhrase,
+    isCapitalized,
+    isSentenceStart,
+    contextSentence,
     occIdx: 0,
     hlId: '',
     blockIndex,
     isNewCustom: true,
-    loadingDict: isSingleWord,
+    loadingDict: shouldLookup,
     dictResult: null,
+    mapZoom: 6,
+    placeMediaTab: 'map',
   };
   reader.showConceptPopover('<p class="pop-muted">Carregando...</p>', { anchorEl, rect });
   renderActiveConceptPopover();
 
-  if (isSingleWord) {
-    void lookupWord(cleaned).then(res => {
+  if (shouldLookup) {
+    void lookupWord(cleaned, {
+      surface,
+      properPhrase,
+      isCapitalized,
+      isSentenceStart,
+      contextSentence,
+      bookGlossary: reader.bookGlossary,
+      forceSingleWord,
+    }).then(res => {
       if (version !== conceptPopoverVersion || !reader.popoverOpen || !conceptPopoverState) return;
-      if (res?.lemma) {
-        const lemmaHit = reader.conceptIndex?.resolveTerm(res.lemma);
-        if (lemmaHit) {
-          openReaderConceptPopover({ conceptId: lemmaHit.id, anchorEl, rect });
+      if (res?.lemma || res?.word) {
+        const idxHit = (res.word ? reader.conceptIndex?.resolveTerm(res.word) : null)
+          || (res.lemma ? reader.conceptIndex?.resolveTerm(res.lemma) : null);
+        if (idxHit) {
+          openReaderConceptPopover({ conceptId: idxHit.id, anchorEl, rect });
           return;
         }
       }
       conceptPopoverState.loadingDict = false;
       conceptPopoverState.dictResult = res || null;
+      if (res?.word) conceptPopoverState.term = res.word;
+      if (res?.geo?.zoom) conceptPopoverState.mapZoom = res.geo.zoom;
+      conceptPopoverState.placeMediaTab = res?.geo ? 'map' : 'photo';
       renderActiveConceptPopover();
     });
   }
@@ -1171,6 +1530,9 @@ function showConceptDetailSheet(conceptId) {
   if (!c) return;
   const catLabel = ANN_CATEGORY_LABELS[c.category] || 'Conceito';
   const statusLabel = CONCEPT_STATUS_LABELS[c.status] || 'Novo';
+  const mapHtml = c.geo && Number.isFinite(Number(c.geo.lat)) && Number.isFinite(Number(c.geo.lon))
+    ? renderLiveMapHTML({ lat: c.geo.lat, lon: c.geo.lon, zoom: c.geo.zoom || 6, mode: 'labeled', theme: settings.readerTheme || (settings.darkMode ? 'amoled' : 'paper'), label: c.title, region: c.geo.region || '', interactive: false })
+    : '';
   const visualHtml = renderConceptVisual(c.visual, c.title);
   const loc = getConceptJumpLocation(c);
 
@@ -1180,8 +1542,10 @@ function showConceptDetailSheet(conceptId) {
       <span class="chip">${e(statusLabel)}</span>
       ${c.personMeta ? `<span style="font-size:12px;color:var(--muted)">${e(c.personMeta)}</span>` : ''}
     </div>
+    ${mapHtml}
     ${c.general ? `<p class="ann-body">${e(c.general)}</p>` : ''}
     ${visualHtml}
+    ${renderEnrichedDictExtras({ rootConcept: c.rootConcept, etymology: c.etymology, synonyms: c.synonyms, contextSentence: c.contextSentence })}
     <form id="concept-note-form" class="note-form">
       <input type="hidden" name="conceptId" value="${e(c.id)}">
       <label class="field">Nota pessoal<textarea name="note" rows="2" placeholder="Adicione uma observação">${e(c.userNote || '')}</textarea></label>
@@ -1282,12 +1646,21 @@ async function showDictionarySheet(rawWord) {
   const cleaned = cleanWord(rawWord) || cleanTermText(rawWord);
   if (!cleaned) return;
   if (reader.isOpen) {
-    openReaderWordLookup(cleaned, { blockIndex: reader._currentBlockIndex() });
+    openReaderWordLookup(cleaned, {
+      surface: rawWord,
+      properPhrase: String(rawWord || '').includes(' ') ? String(rawWord).trim() : '',
+      isCapitalized: /^\p{Lu}/u.test(String(rawWord || '').trim()),
+      blockIndex: reader._currentBlockIndex(),
+    });
     return;
   }
   showModal(cleaned, '<p class="loading">Buscando definição...</p>', '', { pushHistory: true });
   const version = modalVersion;
-  const res = await lookupWord(cleaned);
+  const res = await lookupWord(cleaned, {
+    surface: rawWord,
+    properPhrase: String(rawWord || '').includes(' ') ? String(rawWord).trim() : '',
+    isCapitalized: /^\p{Lu}/u.test(String(rawWord || '').trim()),
+  });
   if (version !== modalVersion || !modal.open) return;
   if (!res) {
     showModal(cleaned, `
@@ -1299,21 +1672,29 @@ async function showDictionarySheet(rawWord) {
     return;
   }
   const title = res.word || cleaned;
-  const sensesHtml = res.senses.map(s => `
+  const mapHtml = res.geo && Number.isFinite(Number(res.geo.lat)) && Number.isFinite(Number(res.geo.lon))
+    ? renderLiveMapHTML({ lat: res.geo.lat, lon: res.geo.lon, zoom: res.geo.zoom || 6, mode: 'labeled', theme: settings.readerTheme || (settings.darkMode ? 'amoled' : 'paper'), label: title, region: res.geo.region || '', interactive: false })
+    : '';
+  const visualHtml = !mapHtml ? renderConceptVisual(res.visual, title) : '';
+  const sensesHtml = (res.senses || []).map(s => `
     <div class="dict-sense">
       ${s.pos ? `<span class="dict-pos">${e(s.pos)}</span>` : ''}
       <p class="dict-def">${e(s.def)}</p>
     </div>
   `).join('');
   const saved = Boolean(gistSync.getConceptRecord(GistSync.vocabId(cleaned))?.isCard);
-  const firstDef = res.senses[0]?.def || '';
+  const firstDef = composeSelfContainedDef(res);
   showModal(title, `
+    ${res.personMeta ? `<p class="pop-person-meta" style="margin:0 0 8px">${e(res.personMeta)}</p>` : ''}
+    ${mapHtml}
+    ${visualHtml}
     ${sensesHtml}
+    ${renderEnrichedDictExtras({ rootConcept: res.rootConcept, etymology: res.etymology, synonyms: res.synonyms, expressions: res.expressions })}
     <p class="dict-source">Fonte: ${e(res.source)}</p>
     <div class="modal-actions">
       ${saved
         ? `<button class="button outline" data-act="remove-vocab" data-word="${e(cleaned)}">Remover palavra</button>`
-        : `<button class="button" data-act="save-vocab" data-word="${e(cleaned)}" data-def="${e(firstDef)}">${I('review')} Salvar palavra</button>`}
+        : `<button class="button" data-act="save-vocab" data-word="${e(title)}" data-def="${e(firstDef)}">${I('review')} Salvar palavra</button>`}
     </div>
   `, '', { pushHistory: false });
 }
@@ -1705,7 +2086,7 @@ function renderProfile() {
         </div>
       </section>
       <div class="more-menu">
-        <button class="more-item" data-view="concepts"><span class="more-item-icon">${I('review')}</span><strong>Conceitos${conceptTotal ? ` (${conceptTotal})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
+        <button class="more-item" data-view="concepts"><span class="more-item-icon">${I('concepts')}</span><strong>Conceitos${conceptTotal ? ` (${conceptTotal})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
         <button class="more-item" data-view="highlights"><span class="more-item-icon">${I('highlighter')}</span><strong>Grifos${hlCount ? ` (${hlCount})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
         <button class="more-item" data-view="bookmarks"><span class="more-item-icon">${I('bookmark')}</span><strong>Marcadores</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
         <button class="more-item" data-view="history"><span class="more-item-icon">${I('history')}</span><strong>Histórico</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
@@ -1990,7 +2371,7 @@ async function playBook(id, options) {
   if (modal.open && !modal.classList.contains('player-modal')) closeModalClean();
 }
 
-async function showDetail(id, tab = 'chapters') {
+async function showDetail(id) {
   const book = books.find(b => b.id === id);
   if (!book) throw new Error('Livro não encontrado.');
   detailBook = id;
@@ -2001,68 +2382,66 @@ async function showDetail(id, tab = 'chapters') {
   const doneSet = gistSync.completedChapters(id);
   const readCh = defaultReadChapterForBook(book);
 
-  let tabBody = '';
-  if (tab === 'chapters') {
-    const trackIndexByCode = new Map((book.tracks || []).map((t, i) => [t.chapterCode, i]));
-    let lastPart = '';
-    const partsHtml = [];
-
-    for (const ch of (book.chapters || [])) {
-      if (ch.part && ch.part !== lastPart) {
-        lastPart = ch.part;
-        partsHtml.push(`<p class="chapter-part-label">${e(ch.part)}</p>`);
-      }
-      const tIdx = trackIndexByCode.get(ch.code);
-      const isReady = tIdx != null;
-      const isDone = doneSet.has(ch.code);
-      const isPlaying = isReady && player.book?.id === id && player.index === tIdx;
-      const hasSummary = Boolean(ch.visualSummary?.length);
-      const hasCards = chapterHasSavedCards(id, ch.code);
-      const numLabel = ch.code === 'prologo' ? 'PR' : ch.code === 'epilogo' ? 'EP' : String(ch.number).padStart(2, '0');
-      const metaText = [
-        isReady && ch.duration ? clock(ch.duration) : '',
-        ch.readingMinutes ? `${ch.readingMinutes} min leitura` : '',
-      ].filter(Boolean).join(' · ');
-
-      const numBtn = `<button type="button" class="chapter-num chapter-num-btn ${isDone ? 'is-done' : ''}" data-act="toggle-chapter-done" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="${isDone ? 'Marcar como pendente' : 'Marcar como concluído'}" title="${isDone ? 'Concluído' : 'Marcar concluído'}">${isDone ? I('check') : numLabel}</button>`;
-      const summaryBtn = hasSummary ? `<button class="icon-button" data-act="open-chapter-summary" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Mapas mentais de ${e(ch.title)}" title="Mapas mentais">${I('layers')}</button>` : '';
-      const reviewBtn = hasCards ? `<button class="icon-button" data-act="open-chapter-review" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Revisar ${e(ch.title)}" title="Revisar">${I('review')}</button>` : '';
-
-      if (!isReady) {
-        partsHtml.push(`
-          <div class="chapter-row-wrap">
-            ${numBtn}
-            <button class="chapter-item is-pending ${isDone ? 'is-done' : ''}" ${ch.textUrl ? `data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(ch.code)}"` : 'disabled'}>
-              <span class="chapter-text"><strong>${e(ch.title)}</strong>${metaText ? `<small>${e(metaText)}</small>` : ''}</span>
-            </button>
-            <div class="chapter-actions">
-              ${summaryBtn}
-              ${reviewBtn}
-              ${ch.textUrl ? '' : '<span class="chapter-pill">Na fila</span>'}
-            </div>
-          </div>
-        `);
-      } else {
-        partsHtml.push(`
-          <div class="chapter-row-wrap">
-            ${numBtn}
-            <button class="chapter-item ${isPlaying ? 'active' : ''} ${isDone ? 'is-done' : ''}" data-act="play-chapter" data-id="${e(id)}" data-index="${tIdx}" data-position="0">
-              <span class="chapter-text"><strong>${e(ch.title)}</strong>${metaText ? `<small>${e(metaText)}</small>` : ''}</span>
-            </button>
-            <div class="chapter-actions">
-              ${summaryBtn}
-              ${ch.textUrl ? `<button class="icon-button" data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Ler ${e(ch.title)}" title="Ler">${I('book-open')}</button>` : ''}
-              ${reviewBtn}
-            </div>
-          </div>
-        `);
-      }
-    }
-    tabBody = `<div class="chapter-list">${partsHtml.join('')}</div>`;
-  } else {
-    const bookMarks = bookmarks.filter(b => b.bookId === id);
-    tabBody = bookMarks.length ? bookMarks.map(bookmarkRow).join('') : '<p class="loading">Sem marcadores neste livro.</p>';
+  const trackIndexByCode = new Map((book.tracks || []).map((t, i) => [t.chapterCode, i]));
+  let lastPart = '';
+  const partsHtml = [];
+  const firstCh = (book.chapters || [])[0];
+  if (firstCh && !firstCh.part) {
+    partsHtml.push('<p class="detail-section-label">Capítulos</p>');
   }
+
+  for (const ch of (book.chapters || [])) {
+    if (ch.part && ch.part !== lastPart) {
+      lastPart = ch.part;
+      partsHtml.push(`<p class="chapter-part-label">${e(ch.part)}</p>`);
+    }
+    const tIdx = trackIndexByCode.get(ch.code);
+    const isReady = tIdx != null;
+    const isDone = doneSet.has(ch.code);
+    const isPlaying = isReady && player.book?.id === id && player.index === tIdx;
+    const hasSummary = Boolean(ch.visualSummary?.length);
+    const hasCards = chapterHasSavedCards(id, ch.code);
+    const numLabel = ch.code === 'prologo' ? 'PR' : ch.code === 'epilogo' ? 'EP' : String(ch.number).padStart(2, '0');
+    const metaText = [
+      isReady && ch.duration ? clock(ch.duration) : '',
+      ch.readingMinutes ? `${ch.readingMinutes} min leitura` : '',
+    ].filter(Boolean).join(' · ');
+
+    const numBtn = `<button type="button" class="chapter-num chapter-num-btn ${isDone ? 'is-done' : ''}" data-act="toggle-chapter-done" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="${isDone ? 'Marcar como pendente' : 'Marcar como concluído'}" title="${isDone ? 'Concluído' : 'Marcar concluído'}">${isDone ? I('check') : numLabel}</button>`;
+    const summaryBtn = hasSummary ? `<button class="icon-button" data-act="open-chapter-summary" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Mapas mentais de ${e(ch.title)}" title="Mapas mentais">${I('mindmap')}</button>` : '';
+    const reviewBtn = hasCards ? `<button class="icon-button" data-act="open-chapter-review" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Revisar ${e(ch.title)}" title="Revisar">${I('review')}</button>` : '';
+
+    if (!isReady) {
+      partsHtml.push(`
+        <div class="chapter-row-wrap">
+          ${numBtn}
+          <button class="chapter-item is-pending ${isDone ? 'is-done' : ''}" ${ch.textUrl ? `data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(ch.code)}"` : 'disabled'}>
+            <span class="chapter-text"><strong>${e(ch.title)}</strong>${metaText ? `<small>${e(metaText)}</small>` : ''}</span>
+          </button>
+          <div class="chapter-actions">
+            ${summaryBtn}
+            ${reviewBtn}
+            ${ch.textUrl ? '' : '<span class="chapter-pill">Na fila</span>'}
+          </div>
+        </div>
+      `);
+    } else {
+      partsHtml.push(`
+        <div class="chapter-row-wrap">
+          ${numBtn}
+          <button class="chapter-item ${isPlaying ? 'active' : ''} ${isDone ? 'is-done' : ''}" data-act="play-chapter" data-id="${e(id)}" data-index="${tIdx}" data-position="0">
+            <span class="chapter-text"><strong>${e(ch.title)}</strong>${metaText ? `<small>${e(metaText)}</small>` : ''}</span>
+          </button>
+          <div class="chapter-actions">
+            ${summaryBtn}
+            ${ch.textUrl ? `<button class="icon-button" data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Ler ${e(ch.title)}" title="Ler">${I('book-open')}</button>` : ''}
+            ${reviewBtn}
+          </div>
+        </div>
+      `);
+    }
+  }
+  const tabBody = `<div class="chapter-list">${partsHtml.join('')}</div>`;
 
   const dlAction = d?.status === 'complete' && !missing ? 'remove-download' : 'download';
   const dlLabel = d?.status === 'complete' && !missing ? 'Remover offline' : d?.status === 'paused' ? 'Retomar download' : missing ? 'Baixar novos capítulos' : 'Baixar offline';
@@ -2085,10 +2464,6 @@ async function showDetail(id, tab = 'chapters') {
     </div>
     ${book.summary ? `<p class="detail-summary" data-act="toggle-summary">${e(book.summary)}</p>` : ''}
     ${book.genres?.length ? `<div class="chips">${book.genres.map(g => `<span class="chip">${e(g)}</span>`).join('')}</div>` : ''}
-    <div class="detail-tabs">
-      <button class="${tab === 'chapters' ? 'active' : ''}" data-act="detail-tab" data-value="chapters">Capítulos</button>
-      <button class="${tab === 'bookmarks' ? 'active' : ''}" data-act="detail-tab" data-value="bookmarks">Marcadores</button>
-    </div>
     ${tabBody}
   `, 'book-modal');
   modal.setAttribute('aria-label', book.title);
@@ -2744,9 +3119,44 @@ $('#reader').addEventListener('click', async event => {
       const word = sel?.quote;
       const rect = sel?.rect || null;
       const blockIdx = sel?.blockIndex ?? 0;
+      const blockText = String(reader.textData?.blocks?.[blockIdx]?.text || '');
+      const contextSentence = blockText ? extractContextSentence(blockText, word, sel?.startOffset ?? -1) : '';
       try { window.getSelection?.()?.removeAllRanges(); } catch {}
       reader._hideSelectionBar();
-      if (word) openReaderWordLookup(word, { blockIndex: blockIdx, rect });
+      if (word) {
+        openReaderWordLookup(word, {
+          blockIndex: blockIdx,
+          rect,
+          surface: word,
+          properPhrase: word.includes(' ') ? word : '',
+          isCapitalized: /^\p{Lu}/u.test(word),
+          contextSentence,
+        });
+      }
+    } else if (act === 'pop-map-zoom') {
+      if (!conceptPopoverState) return;
+      haptics.tap();
+      const delta = Number(btn.dataset.value) || 0;
+      const cur = Number(conceptPopoverState.mapZoom ?? conceptPopoverState.dictResult?.geo?.zoom ?? 6);
+      conceptPopoverState.mapZoom = Math.max(2, Math.min(12, cur + delta));
+      renderActiveConceptPopover();
+    } else if (act === 'pop-place-tab') {
+      if (!conceptPopoverState) return;
+      haptics.tap();
+      conceptPopoverState.placeMediaTab = btn.dataset.value === 'photo' ? 'photo' : 'map';
+      renderActiveConceptPopover();
+    } else if (act === 'pop-lookup-alt') {
+      if (!conceptPopoverState) return;
+      const alt = btn.dataset.word;
+      if (!alt) return;
+      haptics.tap();
+      openReaderWordLookup(alt, {
+        blockIndex: conceptPopoverState.blockIndex ?? 0,
+        rect: reader.popoverVirtualRect || null,
+        anchorEl: reader.popoverAnchorEl || null,
+        contextSentence: conceptPopoverState.contextSentence || '',
+        forceSingleWord: true,
+      });
     } else if (act === 'hl-save') {
       const saved = reader.savePendingHighlight({ isCard: false });
       if (saved) { haptics.select(); soundscape.highlight(); toast('Grifo salvo.'); }
@@ -2834,14 +3244,13 @@ document.addEventListener('click', async event => {
       case 'play-book': target.disabled = true; await playBook(id); break;
       case 'play-chapter': await playBook(id, { index: Number(index), position: Number(position) }); break;
       case 'detail': await showDetail(id); break;
-      case 'detail-tab': haptics.tap(); soundscape.tap(); await showDetail(detailBook, value); break;
       case 'toggle-chapter-done': {
         event.stopPropagation();
         const done = !gistSync.isChapterCompleted(bookId, chapter);
         gistSync.setChapterCompleted(bookId, chapter, done);
         haptics.tap();
         soundscape.tap();
-        if (detailBook === bookId && modal.open) await showDetail(bookId, 'chapters');
+        if (detailBook === bookId && modal.open) await showDetail(bookId);
         if (view === 'library') renderShelf();
         toast(done ? 'Capítulo concluído.' : 'Marcado como pendente.');
         break;
@@ -2933,7 +3342,6 @@ document.addEventListener('click', async event => {
         gistSync.deleteBookmark(id);
         bookmarks = bookmarks.filter(b => b.id !== id);
         render();
-        if (detailBook && modal.open) showDetail(detailBook, 'bookmarks');
         if (reader.isOpen) reader.refreshBookmarkButton();
         toast('Marcador removido.', false, snap ? {
           label: 'Desfazer',

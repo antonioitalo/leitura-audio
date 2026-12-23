@@ -721,3 +721,261 @@ test('GistSync: handles HTTP 403 secondary rate limit, fatal 403 permissions, pa
     globalThis.fetch = origFetch;
   }
 });
+
+test('Dictionary engine: lemmas, Wiktionary parser, circular refs, entity classification, context sentences, and lookupWord flows', async () => {
+  const {
+    generatePortugueseLemmas,
+    parseWiktionaryPtExtract,
+    detectCircularReference,
+    cleanWikiExtract,
+    isGoodIllustrationUrl,
+    classifyEntity,
+    extractContextSentence,
+    lookupWord,
+  } = await import('../js/dictionary.js');
+
+  // 1. Lemmas
+  const inexLemmas = generatePortugueseLemmas('inexoravelmente');
+  assert.ok(inexLemmas.includes('inexorável'), `Expected inexorável in ${inexLemmas.join(',')}`);
+  assert.ok(generatePortugueseLemmas('estribos').includes('estribo'));
+  assert.ok(generatePortugueseLemmas('céticos').includes('cético'));
+  assert.ok(generatePortugueseLemmas('epistemicamente').some(l => l === 'epistêmico' || l === 'epistemico'));
+
+  // 2. Wiktionary PT parser skips syllables & newspaper quotes, extracts etymology/synonyms/redirect
+  const wiktSample = `
+= Português =
+
+== Substantivo ==
+
+da.da.ís.ta
+
+artista pertencente à corrente do dadaísmo;
+Pesquisadores do jornal falaram do tema hoje em uma nota longa. (notícia do jornal O Estado de S. Paulo de 03 de setembro de 2006)
+
+=== Sinônimo ===
+vanguardista, iconoclasta
+
+=== Tradução ===
+dadaist
+
+== Etimologia ==
+Do francês dadaïste (fr).
+`;
+  const parsed = parseWiktionaryPtExtract(wiktSample, 'dadaísta');
+  assert.equal(parsed.syllables, 'da·da·ís·ta');
+  assert.equal(parsed.senses.length, 1);
+  assert.match(parsed.senses[0].def, /Artista pertencente/);
+  assert.deepEqual(parsed.synonyms, ['vanguardista', 'iconoclasta']);
+  assert.match(parsed.etymology, /Do francês dadaïste/);
+  assert.equal(detectCircularReference(parsed.senses, 'dadaísta'), 'dadaísmo');
+
+  const parsedRedir = parseWiktionaryPtExtract('= Português =\n== Adjetivo ==\npla.tô.ni.co\nvide platónico', 'platônico');
+  assert.equal(parsedRedir.redirectTarget, 'platónico');
+
+  // 3. Extract cleaning, illustration filter & entity classification
+  assert.doesNotMatch(cleanWikiExtract('Amioun (em árabe: أميون, transl. Amyūn) é uma cidade do Líbano.'), /أميون|transl/);
+  assert.equal(isGoodIllustrationUrl('https://upload.wikimedia.org/commons/Flag_of_Lebanon.svg'), false);
+  assert.equal(isGoodIllustrationUrl('https://upload.wikimedia.org/commons/Beirut_skyline.jpg', { allowPlacePhotos: true }), true);
+
+  const placeEnt = classifyEntity({
+    title: 'Beirute',
+    description: 'capital e maior cidade do Líbano',
+    wdClaims: { P31: [{ mainsnak: { datavalue: { value: { id: 'Q1549591' } } } }], P625: [{ mainsnak: { datavalue: { value: { latitude: 33.8869, longitude: 35.5131 } } } }] },
+  });
+  assert.equal(placeEnt.kind, 'lugar');
+  assert.equal(placeEnt.geo.lat, 33.8869);
+  assert.equal(placeEnt.geo.zoom, 6);
+
+  const personEnt = classifyEntity({
+    title: 'Umberto Eco',
+    description: 'filósofo e escritor italiano',
+    isProper: true,
+    wdClaims: {
+      P31: [{ mainsnak: { datavalue: { value: { id: 'Q5' } } } }],
+      P569: [{ mainsnak: { datavalue: { value: { time: '+1932-01-05T00:00:00Z' } } } }],
+      P570: [{ mainsnak: { datavalue: { value: { time: '+2016-02-19T00:00:00Z' } } } }],
+    },
+  });
+  assert.equal(personEnt.kind, 'pessoa');
+  assert.match(personEnt.personMeta, /1932 a 2016/);
+
+  // 4. Context sentence extraction preserves abbreviations
+  const sent = extractContextSentence('Dr. João visitou Beirute ontem. Depois seguiu viagem.', 'Beirute');
+  assert.equal(sent, 'Dr. João visitou Beirute ontem.');
+
+  // 5. Offline book glossary hit returns immediately without fetch
+  const glHit = await lookupWord('Amioun', {
+    surface: 'Amioun',
+    isCapitalized: true,
+    bookGlossary: { entries: [{ title: 'Amioun', category: 'lugar', definition: 'Cidade no Líbano.', geo: { lat: 34.2994, lon: 35.8097, zoom: 8 } }] },
+  });
+  assert.equal(glHit.source, 'Glossário do livro');
+  assert.equal(glHit.kind, 'lugar');
+  assert.equal(glHit.geo.lat, 34.2994);
+
+  // 6. Mocked network lookupWord flows: circular dadaísta, Beirute via Wikidata P625, Umberto Eco proper phrase, calma image guard
+  store.clear();
+  const origFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async url => {
+      const u = decodeURIComponent(String(url));
+      const okJson = obj => ({ ok: true, status: 200, json: async () => obj });
+      if (u.includes('pt.wiktionary.org') && u.includes('titles=dadaísta')) {
+        return okJson({ query: { pages: { 1: { title: 'dadaísta', extract: wiktSample } } } });
+      }
+      if (u.includes('pt.wikipedia.org') && u.includes('titles=dadaísmo')) {
+        return okJson({ query: { pages: { 2: { title: 'Dadaísmo', description: 'movimento artístico do século XX', extract: 'O dadaísmo foi uma vanguarda europeia de 1916 que rejeitava a lógica tradicional.', thumbnail: { source: 'https://upload.wikimedia.org/commons/Dada_poster.jpg' }, pageprops: { wikibase_item: 'Q6034' } } } } });
+      }
+      if (u.includes('pt.wikipedia.org') && u.includes('titles=Beirute')) {
+        return okJson({ query: { pages: { 3: { title: 'Beirute', description: 'capital e maior cidade do Líbano', extract: 'Beirute é a capital e maior cidade do Líbano.', thumbnail: { source: 'https://upload.wikimedia.org/commons/Beirut.jpg' }, pageprops: { wikibase_item: 'Q3820' } } } } });
+      }
+      if (u.includes('www.wikidata.org') && u.includes('ids=Q3820')) {
+        return okJson({ entities: { Q3820: { claims: { P31: [{ mainsnak: { datavalue: { value: { id: 'Q1549591' } } } }], P625: [{ mainsnak: { datavalue: { value: { latitude: 33.8869, longitude: 35.5131 } } } }] } } } });
+      }
+      if (u.includes('pt.wikipedia.org') && u.includes('titles=Umberto Eco')) {
+        return okJson({ query: { pages: { 4: { title: 'Umberto Eco', description: 'filósofo e escritor italiano', extract: 'Umberto Eco foi um escritor, filósofo e semiólogo italiano.', thumbnail: { source: 'https://upload.wikimedia.org/commons/Umberto_Eco.jpg' }, pageprops: { wikibase_item: 'Q12807' } } } } });
+      }
+      if (u.includes('www.wikidata.org') && u.includes('ids=Q12807')) {
+        return okJson({ entities: { Q12807: { claims: { P31: [{ mainsnak: { datavalue: { value: { id: 'Q5' } } } }], P569: [{ mainsnak: { datavalue: { value: { time: '+1932-01-05T00:00:00Z' } } } }], P570: [{ mainsnak: { datavalue: { value: { time: '+2016-02-19T00:00:00Z' } } } }] } } } });
+      }
+      if (u.includes('pt.wiktionary.org') && u.includes('titles=estribo')) {
+        return okJson({ query: { pages: { 5: { title: 'estribo', extract: '= Português =\n== Substantivo ==\nes.tri.bo\nPeça metálica da sela onde a pessoa põe o pé.' } } } });
+      }
+      if (u.includes('pt.wikipedia.org') && u.includes('titles=estribo')) {
+        return okJson({ query: { pages: { 6: { title: 'Estribo', description: 'componente de montaria', extract: 'Um estribo segura o pé do cavaleiro.', thumbnail: { source: 'https://upload.wikimedia.org/commons/Stirrup.jpg' }, pageprops: { wikibase_item: 'Q191657' } } } } });
+      }
+      if (u.includes('pt.wiktionary.org') && u.includes('titles=calma')) {
+        return okJson({ query: { pages: { 7: { title: 'calma', extract: '= Português =\n== Substantivo ==\ncal.ma\nAusência de agitação ou vento.' } } } });
+      }
+      if (u.includes('pt.wikipedia.org') && u.includes('titles=calma')) {
+        return okJson({ query: { pages: { 8: { title: 'Paciência', description: 'virtude humana', extract: 'Paciência é...', thumbnail: { source: 'https://upload.wikimedia.org/commons/Patience.jpg' } } } } });
+      }
+      return { ok: false, status: 404, json: async () => ({}) };
+    };
+
+    const resDada = await lookupWord('dadaísta');
+    assert.equal(resDada.rootConcept.title, 'Dadaísmo');
+    assert.match(resDada.rootConcept.summary, /vanguarda europeia/);
+    assert.ok(resDada.visual?.src?.includes('Dada_poster.jpg'));
+
+    const resBeirute = await lookupWord('Beirute', { surface: 'Beirute', isCapitalized: true, isSentenceStart: false });
+    assert.equal(resBeirute.kind, 'lugar');
+    assert.equal(resBeirute.geo.lat, 33.8869);
+    assert.ok(resBeirute.visual?.src?.includes('Beirut.jpg'));
+
+    const resEco = await lookupWord('Eco', { surface: 'Eco', properPhrase: 'Umberto Eco', isCapitalized: true });
+    assert.equal(resEco.kind, 'pessoa');
+    assert.equal(resEco.alternateWord, 'eco');
+    assert.match(resEco.personMeta, /1932 a 2016/);
+    assert.equal(resEco.visual.kind, 'portrait');
+
+    const resEstribo = await lookupWord('estribo');
+    assert.ok(resEstribo.visual?.src?.includes('Stirrup.jpg'));
+
+    const resCalma = await lookupWord('calma');
+    assert.equal(resCalma.visual, null, 'Unrelated Wikipedia redirect calma -> Paciência must be rejected');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('Live map renderer, GistSync rich vocab metadata, new review recall cards, and per-book glossaries are valid', async () => {
+  const { latLonToTile, buildTileUrl, renderLiveMapHTML } = await import('../js/live-map.js');
+
+  const t = latLonToTile(33.8869, 35.5131, 6);
+  assert.ok(t.x > 37 && t.x < 39);
+  assert.ok(t.y > 24 && t.y < 27);
+
+  // Esri ArcGIS axis order sanity: all modes strictly use z/y/x
+  assert.match(buildTileUrl(38, 25, 6, { mode: 'labeled', theme: 'amoled' }), /Canvas\/World_Dark_Gray_Base\/MapServer\/tile\/6\/25\/38$/);
+  assert.match(buildTileUrl(38, 25, 6, { mode: 'labeled', theme: 'amoled', layer: 'ref' }), /Canvas\/World_Dark_Gray_Reference\/MapServer\/tile\/6\/25\/38$/);
+  assert.match(buildTileUrl(38, 25, 6, { mode: 'labeled', theme: 'paper' }), /World_Topo_Map\/MapServer\/tile\/6\/25\/38$/);
+  assert.match(buildTileUrl(38, 25, 6, { mode: 'unlabeled' }), /World_Physical_Map\/MapServer\/tile\/6\/25\/38$/);
+
+  const mapHtml = renderLiveMapHTML({ lat: 33.8869, lon: 35.5131, zoom: 6, mode: 'labeled', interactive: true, region: 'Líbano' });
+  assert.match(mapHtml, /live-map-canvas/);
+  assert.match(mapHtml, /pop-map-zoom/);
+  assert.equal((mapHtml.match(/live-map-cell/g) || []).length, 9);
+
+  // GistSync rich metadata persist & merge
+  store.clear();
+  const sync = new GistSync();
+  sync.saveVocabWord('Beirute', {
+    definition: 'Capital do Líbano.',
+    category: 'lugar',
+    geo: { lat: 33.8869, lon: 35.5131, zoom: 6, region: 'Líbano' },
+    contextSentence: 'Cresci em Beirute antes da guerra.',
+    etymology: 'Do fenício Berot.',
+    synonyms: ['capital'],
+    visual: { src: 'https://upload.wikimedia.org/commons/Beirut.jpg', caption: 'Beirute', credit: 'Wikimedia', kind: 'photo' },
+    bookId: 'cisne-negro',
+  });
+  sync._mergeRemote({
+    concepts: {
+      'vocab:beirute': {
+        id: 'vocab:beirute',
+        status: 'learning',
+        updatedAt: '2099-01-01T00:00:00Z',
+        source: 'explicit',
+        synonyms: ['metrópole'],
+      },
+    },
+  });
+  const saved = sync.getConceptRecord('vocab:beirute');
+  assert.equal(saved.category, 'lugar');
+  assert.equal(saved.geo.lat, 33.8869);
+  assert.equal(saved.contextSentence, 'Cresci em Beirute antes da guerra.');
+  assert.ok(saved.synonyms.includes('capital') && saved.synonyms.includes('metrópole'));
+
+  // Review deck renders live-map-recall (unlabeled before reveal, name after), visual-recall, and contextual cloze
+  const mapCard = {
+    id: 'concept:vocab:beirute',
+    type: 'drill',
+    bookTitle: 'Cisne Negro',
+    conceptTitle: 'Beirute',
+    drill: { format: 'live-map-recall', geo: { lat: 33.8869, lon: 35.5131, zoom: 6, region: 'Líbano' }, answerText: 'Beirute', explain: 'Capital do Líbano.' },
+  };
+  const mapHidden = renderReviewDeck({ cards: [mapCard], dueCards: [mapCard], revealed: false, icon: () => '' });
+  assert.match(mapHidden, /World_Physical_Map/);
+  assert.doesNotMatch(mapHidden, /rc-answer-reveal/);
+  const mapShown = renderReviewDeck({ cards: [mapCard], dueCards: [mapCard], revealed: true, icon: () => '' });
+  assert.match(mapShown, /rc-answer-reveal/);
+  assert.match(mapShown, /Capital do Líbano/);
+
+  const visCard = {
+    id: 'concept:vocab:estribo',
+    type: 'drill',
+    bookTitle: 'Vocabulário',
+    conceptTitle: 'Estribo',
+    drill: { format: 'visual-recall', image: 'https://upload.wikimedia.org/commons/Stirrup.jpg', imageKind: 'photo', answerText: 'Estribo', explain: 'Suporte do pé na sela.' },
+  };
+  assert.match(renderReviewDeck({ cards: [visCard], dueCards: [visCard], revealed: true, icon: () => '' }), /Suporte do pé/);
+
+  const clozeCard = {
+    id: 'concept:vocab:dadaista',
+    type: 'drill',
+    bookTitle: 'Cisne Negro',
+    conceptTitle: 'Dadaísta',
+    drill: { format: 'cloze', prompt: 'Um artista ___ rejeita a lógica.', answerText: 'dadaísta', options: [], explain: 'Relativo ao dadaísmo.', etymology: 'Do francês dadaïste.', synonyms: ['vanguardista'] },
+  };
+  const clozeShown = renderReviewDeck({ cards: [clozeCard], dueCards: [clozeCard], revealed: true, icon: () => '' });
+  assert.match(clozeShown, /rc-etym/);
+  assert.match(clozeShown, /vanguardista/);
+
+  // Validate both per-book glossary JSON files
+  for (const bid of ['cisne-negro', 'ivan-ilitch']) {
+    const raw = fs.readFileSync(path.join(ROOT, `chapters/${bid}/glossary.json`), 'utf8');
+    assert.doesNotMatch(raw, /[—–]/, `Forbidden dash in ${bid}/glossary.json`);
+    const g = JSON.parse(raw);
+    assert.equal(g.bookId, bid);
+    assert.ok(Array.isArray(g.entries) && g.entries.length >= 15);
+    for (const ent of g.entries) {
+      assert.ok(ent.title && ent.category && ent.definition);
+      if (ent.geo) {
+        assert.ok(ent.geo.lat >= -85 && ent.geo.lat <= 85);
+        assert.ok(ent.geo.lon >= -180 && ent.geo.lon <= 180);
+      }
+    }
+  }
+});
+

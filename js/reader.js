@@ -1,9 +1,10 @@
 import { escapeHTML as e } from './utils.js';
-import { fetchChapterText, fetchChapterAnnotations, peekCachedJson, chapterShortLabel } from './notebooklm-catalog.js';
+import { fetchChapterText, fetchChapterAnnotations, fetchBookGlossary, peekCachedJson, chapterShortLabel } from './notebooklm-catalog.js';
 import { computePosition, flip, shift, offset } from './vendor/floating-ui-dom.mjs';
 import { haptics } from './haptics.js';
 import { soundscape } from './soundscape.js';
 import { buildChapterConceptIndex, cleanTermText } from './concept-engine.js';
+import { extractContextSentence } from './dictionary.js';
 
 const THEME_BAR = {
   paper: '#F7F6F2',
@@ -25,6 +26,7 @@ const CATEGORY_SHORT = {
   referencia: 'Referência',
   conceito: 'Conceito',
   pessoa: 'Pessoa',
+  lugar: 'Lugar',
 };
 
 const STATUS_SHORT = {
@@ -345,6 +347,8 @@ export class BookReader {
     this.conceptIndex = null;
     this.cache = new Map();
     this.annCache = new Map();
+    this.glossaryCache = new Map();
+    this.bookGlossary = null;
     this.openVersion = 0;
     this.lastScrollTop = 0;
     this.maxReadBlock = 0;
@@ -1033,6 +1037,26 @@ export class BookReader {
 
     this.textData = this.cache.get(cacheKey);
     this.rawAnnotations = this.annCache.get(cacheKey) || [];
+    if (book.glossaryUrl) {
+      if (this.glossaryCache.has(book.id)) {
+        this.bookGlossary = this.glossaryCache.get(book.id);
+      } else {
+        this.bookGlossary = peekCachedJson(book.glossaryUrl) || null;
+        if (this.bookGlossary) {
+          this.glossaryCache.set(book.id, this.bookGlossary);
+        } else {
+          const targetBookId = book.id;
+          void fetchBookGlossary(book.glossaryUrl).then(gl => {
+            if (gl) {
+              this.glossaryCache.set(targetBookId, gl);
+              if (this.book?.id === targetBookId) this.bookGlossary = gl;
+            }
+          }).catch(() => {});
+        }
+      }
+    } else {
+      this.bookGlossary = null;
+    }
     this.rebuildConceptIndex({ rerender: false });
     this.maxReadBlock = 0;
     this.renderArticle();
@@ -1545,9 +1569,116 @@ export class BookReader {
 
     const blockEl = parentEl.closest('[data-block]');
     const blockIndex = blockEl ? (Number(blockEl.dataset.block) || 0) : 0;
+    const blockText = String(this.textData?.blocks?.[blockIndex]?.text || '');
+
+    const SENT_START_STOPWORDS = new Set([
+      'o', 'a', 'os', 'as', 'em', 'no', 'na', 'nos', 'nas', 'de', 'do', 'da',
+      'dos', 'das', 'para', 'por', 'com', 'sem', 'que', 'mas', 'se', 'um',
+      'uma', 'uns', 'umas', 'quando', 'como', 'onde', 'ao', 'à', 'aos', 'às',
+      'entre', 'sobre', 'até', 'após', 'desde', 'durante', 'segundo', 'pelo',
+      'pela', 'pelos', 'pelas', 'este', 'esta', 'esse', 'essa', 'aquele', 'aquela',
+      'meu', 'minha', 'seu', 'sua', 'nosso', 'nossa', 'já', 'não', 'nem', 'e', 'ou',
+    ]);
+    const CONNECTORS = new Set(['de', 'da', 'do', 'dos', 'das', 'e', 'del', 'von', 'van', 'la', 'le']);
+    const isCap = tok => tok && /^\p{Lu}/u.test(tok.replace(/^["'\u201c\u00ab(]+/, ''));
+    const stripTok = tok => tok.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}'-]+$/gu, '');
+    const endsSentence = tok => /[.!?\u2026:\n]["'\u201d\u00bb)]*$/.test(tok);
+
+    const isCapitalized = isCap(rawWord);
+    // Find approximate offset inside blockText for sentence-start detection and sentence extraction
+    const textOffset = blockText.indexOf(rawWord) >= 0 ? (() => {
+      const prefix = text.slice(Math.max(0, start - 20), start);
+      const needle = prefix + rawWord;
+      const found = blockText.indexOf(needle);
+      if (found >= 0) return found + prefix.length;
+      return blockText.indexOf(rawWord);
+    })() : -1;
+
+    let isSentenceStart = false;
+    if (textOffset === 0) {
+      isSentenceStart = true;
+    } else if (textOffset > 0) {
+      const before = blockText.slice(0, textOffset).trimEnd();
+      isSentenceStart = !before || /[.!?\u2026:\n\u2014\u2013]["'\u201d\u00bb)\s]*$/.test(before);
+    }
+
+    let properPhrase = '';
+    if (blockText && textOffset >= 0) {
+      // Tokenize blockText with positions
+      const tokens = [];
+      const tokRe = /\S+/g;
+      let tm;
+      let curIdx = -1;
+      while ((tm = tokRe.exec(blockText)) !== null) {
+        const s = tm.index;
+        const ePos = s + tm[0].length;
+        tokens.push({ raw: tm[0], clean: stripTok(tm[0]), start: s, end: ePos });
+        if (curIdx < 0 && textOffset >= s && textOffset < ePos) curIdx = tokens.length - 1;
+      }
+      if (curIdx >= 0) {
+        const curTok = tokens[curIdx];
+        const curIsCap = isCap(curTok.raw);
+        const curIsConn = CONNECTORS.has(curTok.clean.toLowerCase());
+        const prevIsCap = curIdx > 0 && !endsSentence(tokens[curIdx - 1].raw) && isCap(tokens[curIdx - 1].raw);
+        const nextIsCap = curIdx + 1 < tokens.length && !endsSentence(curTok.raw) && isCap(tokens[curIdx + 1].raw);
+        if (curIsCap || (curIsConn && prevIsCap && nextIsCap)) {
+          let left = curIdx;
+          let right = curIdx;
+          let contentCount = curIsCap ? 1 : 0;
+          // Expand left across capitalized words and internal connectors
+          while (left > 0 && contentCount < 4) {
+            const prev = tokens[left - 1];
+            if (endsSentence(prev.raw)) break;
+            const pClean = prev.clean;
+            if (!pClean) break;
+            if (isCap(prev.raw)) {
+              left--;
+              contentCount++;
+            } else if (CONNECTORS.has(pClean.toLowerCase()) && left - 2 >= 0 && !endsSentence(tokens[left - 2].raw) && isCap(tokens[left - 2].raw)) {
+              left -= 2;
+              contentCount++;
+            } else {
+              break;
+            }
+          }
+          // Expand right across capitalized words and internal connectors
+          while (right + 1 < tokens.length && contentCount < 4) {
+            if (endsSentence(tokens[right].raw)) break;
+            const nxt = tokens[right + 1];
+            const nClean = nxt.clean;
+            if (!nClean) break;
+            if (isCap(nxt.raw)) {
+              right++;
+              contentCount++;
+            } else if (CONNECTORS.has(nClean.toLowerCase()) && right + 2 < tokens.length && !endsSentence(nxt.raw) && isCap(tokens[right + 2].raw)) {
+              right += 2;
+              contentCount++;
+            } else {
+              break;
+            }
+          }
+          // Strip sentence-initial Portuguese stopwords from the left edge
+          const slice = tokens.slice(left, right + 1);
+          const spanStartsSentence = left === 0 || endsSentence(tokens[left - 1].raw);
+          while (slice.length > 1 && spanStartsSentence && SENT_START_STOPWORDS.has(slice[0].clean.toLowerCase())) {
+            slice.shift();
+          }
+          if (slice.length >= 2) {
+            const phrase = cleanTermText(slice.map(t => t.clean).filter(Boolean).join(' '));
+            if (phrase.includes(' ')) properPhrase = phrase;
+          }
+        }
+      }
+    }
+
+    const contextSentence = blockText ? extractContextSentence(blockText, rawWord, textOffset) : '';
     return {
       word: cleaned,
       surface: rawWord,
+      properPhrase,
+      isCapitalized,
+      isSentenceStart,
+      contextSentence,
       blockIndex,
       rect: {
         top: hitRect.top,
@@ -1591,10 +1722,10 @@ export class BookReader {
         <button class="icon-button" data-reader-act="chapters" aria-label="Capítulos" title="Capítulos (T)">${this.icon('list')}</button>
         <span class="reader-top-title">${e(ch?.title || '')}</span>
         <button class="icon-button reader-concepts-btn" id="reader-concepts-btn" data-reader-act="concepts-drawer" aria-label="${stats.newCount > 0 ? `Conceitos (${stats.newCount} novos)` : 'Conceitos'}" title="Conceitos (C)">
-          ${this.icon('review')}
+          ${this.icon('concepts')}
           <span class="reader-concepts-count" ${stats.newCount > 0 ? '' : 'hidden'}>${stats.newCount > 0 ? stats.newCount : ''}</span>
         </button>
-        ${hasSummary ? `<button class="icon-button" data-reader-act="visual-summary" aria-label="Mapas mentais" title="Mapas mentais (M)">${this.icon('layers')}</button>` : ''}
+        ${hasSummary ? `<button class="icon-button" data-reader-act="visual-summary" aria-label="Mapas mentais" title="Mapas mentais (M)">${this.icon('mindmap')}</button>` : ''}
         <button class="icon-button" id="reader-bookmark-btn" data-reader-act="bookmark" aria-label="Marcar posição" aria-pressed="false" title="Marcar">${this.icon('bookmark')}</button>
         <button class="reader-aa-btn" id="reader-aa-btn" data-reader-act="appearance" aria-label="Aparência" aria-expanded="false" title="Aparência (A)">Aa</button>
         <button class="icon-button reader-desktop-only" id="reader-fs-btn" data-reader-act="fullscreen" aria-label="Tela cheia" aria-pressed="false" title="Tela cheia (F11)">${this.icon(this.isFullscreenActive() ? 'minimize' : 'maximize')}</button>
@@ -1793,7 +1924,7 @@ export class BookReader {
       ${blocksHtml}
       <div class="reader-end">
         <button class="reader-end-secondary" style="width:100%" data-reader-act="mark-remaining-known" ${stats.newCount > 0 ? '' : 'hidden'}>${this.icon('check')} Marcar ${stats.newCount} ${stats.newCount === 1 ? 'novo' : 'novos'} como conhecido${stats.newCount === 1 ? '' : 's'}</button>
-        ${hasSummary ? `<button class="reader-end-primary" data-reader-act="visual-summary">${this.icon('layers')} Mapas mentais (${ch.visualSummary.length})</button>` : ''}
+        ${hasSummary ? `<button class="reader-end-primary" data-reader-act="visual-summary">${this.icon('mindmap')} Mapas mentais (${ch.visualSummary.length})</button>` : ''}
         <button class="${hasSummary ? 'reader-end-secondary' : 'reader-end-primary'}" style="width:100%" data-reader-act="review" ${hasCards ? '' : 'hidden'}>${this.icon('review')} Revisar capítulo</button>
         <div class="reader-end-row">
           <button class="reader-end-secondary" data-reader-act="done">${this.icon('check')} ${done ? 'Concluído' : 'Concluir'}</button>
