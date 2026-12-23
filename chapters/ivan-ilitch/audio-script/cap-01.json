@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T21:42:39Z",
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-01",
+  "chapterTitle": "O velório e os colegas do tribunal",
+  "notebookId": "6d20775c-30a4-4c3e-9dbc-bd8d4e8d6c06",
+  "mode": "ficcao",
+  "showSpec": "chapters/ivan-ilitch/show.json",
+  "totalBlocks": 78,
+  "totalWords": 3079,
+  "sceneCount": 4,
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "file": "chapters/ivan-ilitch/audio-script/cap-01-cenas/cena-01.md",
+      "blockStart": 0,
+      "blockEnd": 25,
+      "blockCount": 26,
+      "wordCount": 855,
+      "recommendedMinutes": 5,
+      "arc": "abertura-instigante",
+      "speedDirective": "Keep the pace brisk and energetic.",
+      "toneDirective": "Keep the tone curious and inquisitive.",
+      "actingHint": "ataque firme logo na primeira frase, desperte curiosidade sem exageros",
+      "sfxCues": [
+        "folha de papel discreta",
+        "relogio de parede distante",
+        "porta de madeira ou sineta suave"
+      ],
+      "focusPrompt": "Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 1 de 4 (blocos 0 a 25) from Capitulo 1: O velório e os colegas do tribunal of \"A Morte de Ivan Ilitch\" (Liev Tolstói). Siga rigorosamente a ordem cronologica de [BLOCO 01] ate o ultimo bloco da fonte, sem resumir, sem pular dialogos e sem antecipa-los. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador homem de 45 anos com voz barítono quente, clara e cadência literária clássica; Ivan Ilitch homem de 45 anos com voz média-grave, polida e formal no início e cada vez mais tensa e vulnerável; Praskóvia Fiódorovna mulher de 42 anos com voz média-aguda, cortês em público e seca na intimidade; Piotr Ivánovitch homem de 48 anos com voz firme e burocrática; Schwarz homem de 40 anos com voz leve e irônica; Guerássim jovem camponês de 22 anos com voz simples, serena e compassiva; Médico homem de 55 anos com voz grave e pomposa. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nFeature music sparingly at transitions only (very low volume under voice). Ambience and subtle cues for this scene: folha de papel discreta, relogio de parede distante, porta de madeira ou sineta suave. Open directly on speech or at most 1 second of transition.\n\nKeep the pace brisk and energetic. Keep the tone curious and inquisitive. Arco desta cena (abertura-instigante): ataque firme logo na primeira frase, desperte curiosidade sem exageros. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 0): No palácio da justiça, que era um grande edifício, durante uma pausa no julgamento do processo...\n- [BLOCO 02] (paragraph, idx 1):, Meus senhores, morreu Ivan Ilitch!...\n- [BLOCO 03] (paragraph, idx 2):, Como assim?...\n- [BLOCO 04] (paragraph, idx 3):, Aqui está. Pode ler, respondeu, e pôs nas mãos de Fiódor Vassílievitch o jornal, que cheirav...\n- [BLOCO 05] (quote, idx 4): “Praskóvia Fiódorovna Golovina tem o profundo pesar de comunicar, a seus parentes e amigos, o f...\n- [BLOCO 06] (paragraph, idx 5): Ivan Ilitch era colega dos cavalheiros ali presentes e muito estimado por todos. Há várias sema...\n- [BLOCO 07] (paragraph, idx 6): “Seguramente ocuparei o lugar de Stabel ou Vinikov”, pensou Fiódor Vassílievitch. “Há um bocado...\n- [BLOCO 08] (paragraph, idx 7): “Tenho que aproveitar a ocasião e conseguir a transferência do meu cunhado de Kaluga para aqui”...\n- [BLOCO 09] (paragraph, idx 8): E, em voz alta, falou:...\n- [BLOCO 10] (paragraph, idx 9):, Bem desconfiava eu que ele não se levantaria mais. E uma pena....\n- ... ate [BLOCO 26], sem pular o encerramento da cena.\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 6d20775c-30a4-4c3e-9dbc-bd8d4e8d6c06 --format immersive --minutes 5 --language pt-BR --show-json @chapters/ivan-ilitch/show.json --source-ids \"<ID_FONTE_CENA_01>\" --focus \"Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 1 de 4 (blocos 0 a 25) from Capitulo 1: O velório e os colegas do tribunal of \"A ...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 2,
+      "file": "chapters/ivan-ilitch/audio-script/cap-01-cenas/cena-02.md",
+      "blockStart": 26,
+      "blockEnd": 41,
+      "blockCount": 16,
+      "wordCount": 807,
+      "recommendedMinutes": 5,
+      "arc": "narrativa-viva",
+      "speedDirective": "Speak at a natural, steady pace.",
+      "toneDirective": "Keep the tone clear and engaging.",
+      "actingHint": "fluidez cinematografica, enfase nitida em verbos de acao e imagens concretas",
+      "sfxCues": [
+        "porta de madeira ou sineta suave"
+      ],
+      "focusPrompt": "Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 2 de 4 (blocos 26 a 41) from Capitulo 1: O velório e os colegas do tribunal of \"A Morte de Ivan Ilitch\" (Liev Tolstói). Siga rigorosamente a ordem cronologica de [BLOCO 01] ate o ultimo bloco da fonte, sem resumir, sem pular dialogos e sem antecipa-los. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador homem de 45 anos com voz barítono quente, clara e cadência literária clássica; Ivan Ilitch homem de 45 anos com voz média-grave, polida e formal no início e cada vez mais tensa e vulnerável; Praskóvia Fiódorovna mulher de 42 anos com voz média-aguda, cortês em público e seca na intimidade; Piotr Ivánovitch homem de 48 anos com voz firme e burocrática; Schwarz homem de 40 anos com voz leve e irônica; Guerássim jovem camponês de 22 anos com voz simples, serena e compassiva; Médico homem de 55 anos com voz grave e pomposa. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nFeature music sparingly at transitions only (very low volume under voice). Ambience and subtle cues for this scene: porta de madeira ou sineta suave. Open directly on speech or at most 1 second of transition.\n\nSpeak at a natural, steady pace. Keep the tone clear and engaging. Arco desta cena (narrativa-viva): fluidez cinematografica, enfase nitida em verbos de acao e imagens concretas. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 26): Como acontece com toda gente em tais ocasiões, Piotr IVánovitch entrou sem saber ao certo o que...\n- [BLOCO 02] (paragraph, idx 27): E, então, ao transpor a porta, apelou para um discreto meio-termo: persignou-se e inclinou lige...\n- [BLOCO 03] (paragraph, idx 28): Dois rapazes, um dos quais estudante, provavelmente sobrinhos do falecido, deixavam o quarto, a...\n- [BLOCO 04] (paragraph, idx 29): Uma velha permanecia imóvel e uma senhora, de supercílios bizarramente espessos, cochichava-lhe...\n- [BLOCO 05] (paragraph, idx 30): Piotr Ivánovitch não cessava de fazer o sinal-da-cruz e de inclinar ligeiramente a cabeça, ende...\n- [BLOCO 06] (paragraph, idx 31): Como é próprio dos mortos, aquele estava pesadamente espichado, os endurecidos membros afundado...\n- [BLOCO 07] (paragraph, idx 32): sempre apoiada no travesseiro e mostrando a fronte de um amarelo de cera, as têmporas úmidas e...\n- [BLOCO 08] (paragraph, idx 33): Schwarz aguardava-o, na sala contígua, as pernas abertas, as mãos atrás das costas, brincando c...\n- [BLOCO 09] (paragraph, idx 34): Mas, segundo parece, o destino não traçara para Piotr Ivánovitch, naquela noite, um jogo de car...\n- [BLOCO 10] (paragraph, idx 35):, Façam o favor de entrar. A cerimônia fúnebre vai ser iniciada....\n- ... ate [BLOCO 16], sem pular o encerramento da cena.\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 6d20775c-30a4-4c3e-9dbc-bd8d4e8d6c06 --format immersive --minutes 5 --language pt-BR --show-json @chapters/ivan-ilitch/show.json --source-ids \"<ID_FONTE_CENA_02>\" --focus \"Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 2 de 4 (blocos 26 a 41) from Capitulo 1: O velório e os colegas do tribunal of \"A...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 3,
+      "file": "chapters/ivan-ilitch/audio-script/cap-01-cenas/cena-03.md",
+      "blockStart": 42,
+      "blockEnd": 60,
+      "blockCount": 19,
+      "wordCount": 780,
+      "recommendedMinutes": 5,
+      "arc": "reflexao-intima",
+      "speedDirective": "Keep the pace measured and unhurried.",
+      "toneDirective": "Keep the tone warm and conversational.",
+      "actingHint": "voz mais proxima e calma, pausas breves para deixar a ideia assentar",
+      "sfxCues": [],
+      "focusPrompt": "Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 3 de 4 (blocos 42 a 60) from Capitulo 1: O velório e os colegas do tribunal of \"A Morte de Ivan Ilitch\" (Liev Tolstói). Siga rigorosamente a ordem cronologica de [BLOCO 01] ate o ultimo bloco da fonte, sem resumir, sem pular dialogos e sem antecipa-los. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador homem de 45 anos com voz barítono quente, clara e cadência literária clássica; Ivan Ilitch homem de 45 anos com voz média-grave, polida e formal no início e cada vez mais tensa e vulnerável; Praskóvia Fiódorovna mulher de 42 anos com voz média-aguda, cortês em público e seca na intimidade; Piotr Ivánovitch homem de 48 anos com voz firme e burocrática; Schwarz homem de 40 anos com voz leve e irônica; Guerássim jovem camponês de 22 anos com voz simples, serena e compassiva; Médico homem de 55 anos com voz grave e pomposa. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nDo not include constant music in the show. Clean warm studio acoustics with zero distracting background effects; open directly on speech.\n\nKeep the pace measured and unhurried. Keep the tone warm and conversational. Arco desta cena (reflexao-intima): voz mais proxima e calma, pausas breves para deixar a ideia assentar. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 42): ” cinco......\n- [BLOCO 02] (paragraph, idx 43): Piotr Ivánovitch suspirou ainda mais profunda e tristemente, e Praskóvia Fiódorovna apertou-lhe...\n- [BLOCO 03] (paragraph, idx 44): Praskóvia Fiódorovna quisera avisá-lo que numa cadeira ficaria melhor, mas considerou que tais...\n- [BLOCO 04] (paragraph, idx 45):, Por favor, fume, disse ela em tom magnânimo, mas quebrado por uma dose de sofrimento, E imed...\n- [BLOCO 05] (paragraph, idx 46): Piotr Ivánovitch acendeu o cigarro e acompanhou o minucioso interrogatório que ela fez, concern...\n- [BLOCO 06] (paragraph, idx 47):, Eu providencio tudo sozinha, disse a Piotr...\n- [BLOCO 07] (paragraph, idx 48): Ivánovitch, afastando para um lado os álbuns espalhados sobre a mesa. E, notando que a cinza am...\n- [BLOCO 08] (paragraph, idx 49): Outra vez surgiu o lenço e ela ensaiou chorar, mas, de súbito, como se fizesse um extremo esfor...\n- [BLOCO 09] (paragraph, idx 50):, Tenho um caso muito sério para tratar com o senhor....\n- [BLOCO 10] (paragraph, idx 51): Piotr Ivánovitch inclinou-se, procurando evitar que as molas do pufe voltassem a desandar....\n- ... ate [BLOCO 19], sem pular o encerramento da cena.\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 6d20775c-30a4-4c3e-9dbc-bd8d4e8d6c06 --format immersive --minutes 5 --language pt-BR --show-json @chapters/ivan-ilitch/show.json --source-ids \"<ID_FONTE_CENA_03>\" --focus \"Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 3 de 4 (blocos 42 a 60) from Capitulo 1: O velório e os colegas do tribunal of \"A...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 4,
+      "file": "chapters/ivan-ilitch/audio-script/cap-01-cenas/cena-04.md",
+      "blockStart": 61,
+      "blockEnd": 77,
+      "blockCount": 17,
+      "wordCount": 637,
+      "recommendedMinutes": 5,
+      "arc": "sintese-energica",
+      "speedDirective": "Keep the pace brisk and energetic.",
+      "toneDirective": "Keep the tone clear and engaging.",
+      "actingHint": "encerramento objetivo e vibrante, deixando a ideia central gravada",
+      "sfxCues": [
+        "relogio de parede distante",
+        "porta de madeira ou sineta suave",
+        "passos leves em piso de madeira"
+      ],
+      "focusPrompt": "Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 4 de 4 (blocos 61 a 77) from Capitulo 1: O velório e os colegas do tribunal of \"A Morte de Ivan Ilitch\" (Liev Tolstói). Siga rigorosamente a ordem cronologica de [BLOCO 01] ate o ultimo bloco da fonte, sem resumir, sem pular dialogos e sem antecipa-los. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador homem de 45 anos com voz barítono quente, clara e cadência literária clássica; Ivan Ilitch homem de 45 anos com voz média-grave, polida e formal no início e cada vez mais tensa e vulnerável; Praskóvia Fiódorovna mulher de 42 anos com voz média-aguda, cortês em público e seca na intimidade; Piotr Ivánovitch homem de 48 anos com voz firme e burocrática; Schwarz homem de 40 anos com voz leve e irônica; Guerássim jovem camponês de 22 anos com voz simples, serena e compassiva; Médico homem de 55 anos com voz grave e pomposa. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nFeature music sparingly at transitions only (very low volume under voice). Ambience and subtle cues for this scene: relogio de parede distante, porta de madeira ou sineta suave, passos leves em piso de madeira. Open directly on speech or at most 1 second of transition.\n\nKeep the pace brisk and energetic. Keep the tone clear and engaging. Arco desta cena (sintese-energica): encerramento objetivo e vibrante, deixando a ideia central gravada. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 61): Foi uma longa exposição dos tormentos de Ivan Ilitch, tão mais terríveis, percebeu Piotr Ivánov...\n- [BLOCO 02] (paragraph, idx 62):, Ah, Piotr Ivánovitch, como é penoso! Como é terrivelmente penoso!, e tornou a chorar....\n- [BLOCO 03] (paragraph, idx 63): Ele suspirou e esperou que ela acabasse de se assoar. Então, disse:...\n- [BLOCO 04] (paragraph, idx 64):, Creia-me, senhora......\n- [BLOCO 05] (paragraph, idx 65): Ela, porém, interrompeu-o e, muito loquaz, atacou o assunto que, na realidade, era o único que...\n- [BLOCO 06] (paragraph, idx 66): Na sala de jantar, onde estava a pêndula que Ivan Ilitch, com tanta alegria, descobrira num fer...\n- [BLOCO 07] (paragraph, idx 67): Atrás dele, com a mesma expressão de pessoa ofendida, estava um rapaz rico, juiz de instrução,...\n- [BLOCO 08] (paragraph, idx 68): ouvira dizer, noivo da moça. Fez a ambos uma saudação grave e ia entrar na câmara mortuária, qu...\n- [BLOCO 09] (paragraph, idx 69): Era bem uma miniatura de Ivan Ilitch, tal como Piotr Ivánovitch se lembrava dele na faculdade d...\n- [BLOCO 10] (paragraph, idx 70): Quando deu com Piotr Ivánovitch, franziu o rosto, envergonhado. Piotr Ivánovitch fez-lhe um ace...\n- ... ate [BLOCO 17], sem pular o encerramento da cena.\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 6d20775c-30a4-4c3e-9dbc-bd8d4e8d6c06 --format immersive --minutes 5 --language pt-BR --show-json @chapters/ivan-ilitch/show.json --source-ids \"<ID_FONTE_CENA_04>\" --focus \"Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 4 de 4 (blocos 61 a 77) from Capitulo 1: O velório e os colegas do tribunal of \"A...\" --confirm --json"
+    }
+  ]
+}

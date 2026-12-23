@@ -1,0 +1,807 @@
+{
+  "version": 1,
+  "duration": 1797.42,
+  "segments": [
+    {
+      "start": 4.75,
+      "end": 12.93,
+      "blockIndex": 0,
+      "kind": "commentary",
+      "score": 0.18
+    },
+    {
+      "start": 12.93,
+      "end": 24.81,
+      "blockIndex": 0,
+      "kind": "text",
+      "score": 0.775
+    },
+    {
+      "start": 24.81,
+      "end": 50.39,
+      "blockIndex": 0,
+      "kind": "commentary",
+      "score": 0.078
+    },
+    {
+      "start": 50.39,
+      "end": 65.17,
+      "blockIndex": 0,
+      "kind": "text",
+      "score": 0.311
+    },
+    {
+      "start": 65.17,
+      "end": 77.73,
+      "blockIndex": 1,
+      "kind": "commentary",
+      "score": 0.183
+    },
+    {
+      "start": 77.73,
+      "end": 86.73,
+      "blockIndex": 3,
+      "kind": "commentary",
+      "score": 0.171
+    },
+    {
+      "start": 86.73,
+      "end": 96.13,
+      "blockIndex": 3,
+      "kind": "text",
+      "score": 0.271
+    },
+    {
+      "start": 96.13,
+      "end": 124.29,
+      "blockIndex": 4,
+      "kind": "text",
+      "score": 0.54
+    },
+    {
+      "start": 124.29,
+      "end": 175.08,
+      "blockIndex": 4,
+      "kind": "commentary",
+      "score": 0.021
+    },
+    {
+      "start": 175.08,
+      "end": 191.12,
+      "blockIndex": 5,
+      "kind": "text",
+      "score": 0.216
+    },
+    {
+      "start": 191.28,
+      "end": 203.4,
+      "blockIndex": 6,
+      "kind": "commentary",
+      "score": 0.18
+    },
+    {
+      "start": 203.4,
+      "end": 213.72,
+      "blockIndex": 6,
+      "kind": "text",
+      "score": 0.597
+    },
+    {
+      "start": 213.72,
+      "end": 225.04,
+      "blockIndex": 6,
+      "kind": "commentary",
+      "score": 0.054
+    },
+    {
+      "start": 225.04,
+      "end": 239.74,
+      "blockIndex": 7,
+      "kind": "text",
+      "score": 0.414
+    },
+    {
+      "start": 239.74,
+      "end": 250.14,
+      "blockIndex": 7,
+      "kind": "commentary",
+      "score": 0.009
+    },
+    {
+      "start": 250.14,
+      "end": 263.26,
+      "blockIndex": 9,
+      "kind": "text",
+      "score": 0.481
+    },
+    {
+      "start": 263.26,
+      "end": 275.5,
+      "blockIndex": 11,
+      "kind": "text",
+      "score": 0.281
+    },
+    {
+      "start": 275.5,
+      "end": 285.94,
+      "blockIndex": 11,
+      "kind": "commentary",
+      "score": 0.131
+    },
+    {
+      "start": 285.94,
+      "end": 298.26,
+      "blockIndex": 12,
+      "kind": "commentary",
+      "score": 0.14
+    },
+    {
+      "start": 298.26,
+      "end": 309.22,
+      "blockIndex": 14,
+      "kind": "commentary",
+      "score": 0.178
+    },
+    {
+      "start": 309.22,
+      "end": 314.62,
+      "blockIndex": 15,
+      "kind": "text",
+      "score": 0.695
+    },
+    {
+      "start": 314.62,
+      "end": 323.54,
+      "blockIndex": 16,
+      "kind": "text",
+      "score": 0.349
+    },
+    {
+      "start": 323.54,
+      "end": 332.46,
+      "blockIndex": 17,
+      "kind": "text",
+      "score": 0.74
+    },
+    {
+      "start": 332.46,
+      "end": 340.54,
+      "blockIndex": 18,
+      "kind": "text",
+      "score": 0.508
+    },
+    {
+      "start": 340.62,
+      "end": 354.9,
+      "blockIndex": 19,
+      "kind": "text",
+      "score": 0.217
+    },
+    {
+      "start": 354.9,
+      "end": 365.5,
+      "blockIndex": 20,
+      "kind": "commentary",
+      "score": 0.065
+    },
+    {
+      "start": 365.5,
+      "end": 386.54,
+      "blockIndex": 20,
+      "kind": "text",
+      "score": 0.47
+    },
+    {
+      "start": 386.54,
+      "end": 393.82,
+      "blockIndex": 21,
+      "kind": "commentary",
+      "score": 0.166
+    },
+    {
+      "start": 393.82,
+      "end": 402.78,
+      "blockIndex": 21,
+      "kind": "text",
+      "score": 0.552
+    },
+    {
+      "start": 402.78,
+      "end": 412.3,
+      "blockIndex": 22,
+      "kind": "text",
+      "score": 0.213
+    },
+    {
+      "start": 412.3,
+      "end": 424.3,
+      "blockIndex": 22,
+      "kind": "commentary",
+      "score": 0.115
+    },
+    {
+      "start": 424.3,
+      "end": 476.85,
+      "blockIndex": 23,
+      "kind": "text",
+      "score": 0.375
+    },
+    {
+      "start": 476.85,
+      "end": 500.57,
+      "blockIndex": 23,
+      "kind": "commentary",
+      "score": 0.061
+    },
+    {
+      "start": 500.57,
+      "end": 509.61,
+      "blockIndex": 24,
+      "kind": "text",
+      "score": 0.218
+    },
+    {
+      "start": 509.61,
+      "end": 530.53,
+      "blockIndex": 25,
+      "kind": "text",
+      "score": 0.496
+    },
+    {
+      "start": 530.53,
+      "end": 546.09,
+      "blockIndex": 25,
+      "kind": "commentary",
+      "score": 0.193
+    },
+    {
+      "start": 546.09,
+      "end": 576.36,
+      "blockIndex": 25,
+      "kind": "text",
+      "score": 0.229
+    },
+    {
+      "start": 576.36,
+      "end": 589.79,
+      "blockIndex": 26,
+      "kind": "commentary",
+      "score": 0.196
+    },
+    {
+      "start": 589.79,
+      "end": 598.49,
+      "blockIndex": 26,
+      "kind": "text",
+      "score": 0.294
+    },
+    {
+      "start": 598.49,
+      "end": 606.37,
+      "blockIndex": 26,
+      "kind": "commentary",
+      "score": 0.171
+    },
+    {
+      "start": 606.37,
+      "end": 622.21,
+      "blockIndex": 27,
+      "kind": "commentary",
+      "score": 0.186
+    },
+    {
+      "start": 622.23,
+      "end": 632.13,
+      "blockIndex": 28,
+      "kind": "text",
+      "score": 0.451
+    },
+    {
+      "start": 632.13,
+      "end": 683.77,
+      "blockIndex": 29,
+      "kind": "text",
+      "score": 0.396
+    },
+    {
+      "start": 684.07,
+      "end": 697.51,
+      "blockIndex": 30,
+      "kind": "text",
+      "score": 0.205
+    },
+    {
+      "start": 697.81,
+      "end": 709.75,
+      "blockIndex": 30,
+      "kind": "commentary",
+      "score": 0.17
+    },
+    {
+      "start": 709.75,
+      "end": 723.59,
+      "blockIndex": 31,
+      "kind": "text",
+      "score": 0.437
+    },
+    {
+      "start": 723.99,
+      "end": 763.35,
+      "blockIndex": 32,
+      "kind": "text",
+      "score": 0.421
+    },
+    {
+      "start": 763.35,
+      "end": 784.33,
+      "blockIndex": 32,
+      "kind": "commentary",
+      "score": 0.141
+    },
+    {
+      "start": 784.33,
+      "end": 795.81,
+      "blockIndex": 32,
+      "kind": "text",
+      "score": 0.369
+    },
+    {
+      "start": 801.02,
+      "end": 869.86,
+      "blockIndex": 33,
+      "kind": "text",
+      "score": 0.378
+    },
+    {
+      "start": 869.86,
+      "end": 904.38,
+      "blockIndex": 34,
+      "kind": "text",
+      "score": 0.457
+    },
+    {
+      "start": 904.38,
+      "end": 913.46,
+      "blockIndex": 34,
+      "kind": "commentary",
+      "score": 0.139
+    },
+    {
+      "start": 913.46,
+      "end": 926.94,
+      "blockIndex": 35,
+      "kind": "text",
+      "score": 0.558
+    },
+    {
+      "start": 926.94,
+      "end": 940.68,
+      "blockIndex": 37,
+      "kind": "text",
+      "score": 0.402
+    },
+    {
+      "start": 940.68,
+      "end": 952.95,
+      "blockIndex": 39,
+      "kind": "text",
+      "score": 0.217
+    },
+    {
+      "start": 952.95,
+      "end": 966.55,
+      "blockIndex": 39,
+      "kind": "commentary",
+      "score": 0.0
+    },
+    {
+      "start": 966.55,
+      "end": 977.39,
+      "blockIndex": 40,
+      "kind": "text",
+      "score": 0.559
+    },
+    {
+      "start": 977.39,
+      "end": 999.96,
+      "blockIndex": 41,
+      "kind": "text",
+      "score": 0.285
+    },
+    {
+      "start": 1000.04,
+      "end": 1034.64,
+      "blockIndex": 43,
+      "kind": "text",
+      "score": 0.392
+    },
+    {
+      "start": 1034.64,
+      "end": 1075.72,
+      "blockIndex": 44,
+      "kind": "text",
+      "score": 0.464
+    },
+    {
+      "start": 1075.72,
+      "end": 1098.08,
+      "blockIndex": 44,
+      "kind": "commentary",
+      "score": 0.157
+    },
+    {
+      "start": 1098.08,
+      "end": 1163.68,
+      "blockIndex": 44,
+      "kind": "text",
+      "score": 0.282
+    },
+    {
+      "start": 1163.68,
+      "end": 1184.08,
+      "blockIndex": 45,
+      "kind": "commentary",
+      "score": 0.091
+    },
+    {
+      "start": 1184.08,
+      "end": 1192.12,
+      "blockIndex": 46,
+      "kind": "text",
+      "score": 0.262
+    },
+    {
+      "start": 1192.12,
+      "end": 1204.12,
+      "blockIndex": 47,
+      "kind": "commentary",
+      "score": 0.189
+    },
+    {
+      "start": 1204.12,
+      "end": 1219.04,
+      "blockIndex": 48,
+      "kind": "text",
+      "score": 0.397
+    },
+    {
+      "start": 1219.04,
+      "end": 1226.08,
+      "blockIndex": 48,
+      "kind": "commentary",
+      "score": 0.149
+    },
+    {
+      "start": 1226.08,
+      "end": 1237.52,
+      "blockIndex": 48,
+      "kind": "text",
+      "score": 0.7
+    },
+    {
+      "start": 1237.52,
+      "end": 1248.04,
+      "blockIndex": 49,
+      "kind": "text",
+      "score": 0.218
+    },
+    {
+      "start": 1248.04,
+      "end": 1251.72,
+      "blockIndex": 50,
+      "kind": "text",
+      "score": 1.0
+    },
+    {
+      "start": 1251.72,
+      "end": 1263.32,
+      "blockIndex": 51,
+      "kind": "text",
+      "score": 0.256
+    },
+    {
+      "start": 1263.32,
+      "end": 1269.44,
+      "blockIndex": 52,
+      "kind": "text",
+      "score": 1.0
+    },
+    {
+      "start": 1269.44,
+      "end": 1294.88,
+      "blockIndex": 54,
+      "kind": "text",
+      "score": 0.535
+    },
+    {
+      "start": 1294.88,
+      "end": 1302.12,
+      "blockIndex": 56,
+      "kind": "text",
+      "score": 0.447
+    },
+    {
+      "start": 1302.12,
+      "end": 1310.2,
+      "blockIndex": 57,
+      "kind": "text",
+      "score": 0.71
+    },
+    {
+      "start": 1310.2,
+      "end": 1347.84,
+      "blockIndex": 58,
+      "kind": "text",
+      "score": 0.41
+    },
+    {
+      "start": 1347.84,
+      "end": 1358.86,
+      "blockIndex": 59,
+      "kind": "text",
+      "score": 1.0
+    },
+    {
+      "start": 1358.86,
+      "end": 1375.14,
+      "blockIndex": 59,
+      "kind": "commentary",
+      "score": 0.087
+    },
+    {
+      "start": 1375.14,
+      "end": 1390.0,
+      "blockIndex": 60,
+      "kind": "text",
+      "score": 0.344
+    },
+    {
+      "start": 1390.0,
+      "end": 1395.64,
+      "blockIndex": 60,
+      "kind": "commentary",
+      "score": 0.0
+    },
+    {
+      "start": 1395.64,
+      "end": 1405.04,
+      "blockIndex": 60,
+      "kind": "text",
+      "score": 0.393
+    },
+    {
+      "start": 1405.04,
+      "end": 1407.6,
+      "blockIndex": 60,
+      "kind": "commentary",
+      "score": 0.0
+    },
+    {
+      "start": 1407.6,
+      "end": 1431.44,
+      "blockIndex": 61,
+      "kind": "commentary",
+      "score": 0.124
+    },
+    {
+      "start": 1431.44,
+      "end": 1444.34,
+      "blockIndex": 62,
+      "kind": "text",
+      "score": 0.323
+    },
+    {
+      "start": 1444.34,
+      "end": 1456.74,
+      "blockIndex": 64,
+      "kind": "text",
+      "score": 0.298
+    },
+    {
+      "start": 1456.74,
+      "end": 1482.14,
+      "blockIndex": 65,
+      "kind": "text",
+      "score": 0.424
+    },
+    {
+      "start": 1482.24,
+      "end": 1490.74,
+      "blockIndex": 65,
+      "kind": "commentary",
+      "score": 0.0
+    },
+    {
+      "start": 1490.74,
+      "end": 1504.74,
+      "blockIndex": 65,
+      "kind": "text",
+      "score": 0.319
+    },
+    {
+      "start": 1504.74,
+      "end": 1517.34,
+      "blockIndex": 65,
+      "kind": "commentary",
+      "score": 0.098
+    },
+    {
+      "start": 1517.34,
+      "end": 1529.34,
+      "blockIndex": 65,
+      "kind": "text",
+      "score": 0.348
+    },
+    {
+      "start": 1531.71,
+      "end": 1563.21,
+      "blockIndex": 66,
+      "kind": "text",
+      "score": 0.597
+    },
+    {
+      "start": 1563.21,
+      "end": 1580.91,
+      "blockIndex": 67,
+      "kind": "text",
+      "score": 0.51
+    },
+    {
+      "start": 1581.01,
+      "end": 1593.81,
+      "blockIndex": 68,
+      "kind": "text",
+      "score": 0.211
+    },
+    {
+      "start": 1593.81,
+      "end": 1612.91,
+      "blockIndex": 69,
+      "kind": "text",
+      "score": 0.473
+    },
+    {
+      "start": 1612.91,
+      "end": 1625.21,
+      "blockIndex": 70,
+      "kind": "commentary",
+      "score": 0.176
+    },
+    {
+      "start": 1625.21,
+      "end": 1686.64,
+      "blockIndex": 70,
+      "kind": "text",
+      "score": 0.297
+    },
+    {
+      "start": 1686.74,
+      "end": 1700.04,
+      "blockIndex": 71,
+      "kind": "commentary",
+      "score": 0.166
+    },
+    {
+      "start": 1700.04,
+      "end": 1723.34,
+      "blockIndex": 72,
+      "kind": "text",
+      "score": 0.401
+    },
+    {
+      "start": 1723.34,
+      "end": 1728.24,
+      "blockIndex": 73,
+      "kind": "text",
+      "score": 0.787
+    },
+    {
+      "start": 1728.24,
+      "end": 1738.81,
+      "blockIndex": 73,
+      "kind": "commentary",
+      "score": 0.0
+    },
+    {
+      "start": 1743.71,
+      "end": 1755.21,
+      "blockIndex": 74,
+      "kind": "text",
+      "score": 0.502
+    },
+    {
+      "start": 1755.21,
+      "end": 1766.21,
+      "blockIndex": 76,
+      "kind": "text",
+      "score": 0.466
+    },
+    {
+      "start": 1766.21,
+      "end": 1780.11,
+      "blockIndex": 77,
+      "kind": "text",
+      "score": 0.303
+    },
+    {
+      "start": 1780.11,
+      "end": 1789.61,
+      "blockIndex": 77,
+      "kind": "commentary",
+      "score": 0.0
+    }
+  ],
+  "blockStart": {
+    "0": 12.93,
+    "3": 86.73,
+    "4": 96.13,
+    "5": 175.08,
+    "6": 203.4,
+    "7": 225.04,
+    "9": 250.14,
+    "11": 263.26,
+    "15": 309.22,
+    "16": 314.62,
+    "17": 323.54,
+    "18": 332.46,
+    "19": 340.62,
+    "20": 365.5,
+    "21": 393.82,
+    "22": 402.78,
+    "23": 424.3,
+    "24": 500.57,
+    "25": 509.61,
+    "26": 589.79,
+    "28": 622.23,
+    "29": 632.13,
+    "30": 684.07,
+    "31": 709.75,
+    "32": 723.99,
+    "33": 801.02,
+    "34": 869.86,
+    "35": 913.46,
+    "37": 926.94,
+    "39": 940.68,
+    "40": 966.55,
+    "41": 977.39,
+    "43": 1000.04,
+    "44": 1034.64,
+    "46": 1184.08,
+    "48": 1204.12,
+    "49": 1237.52,
+    "50": 1248.04,
+    "51": 1251.72,
+    "52": 1263.32,
+    "54": 1269.44,
+    "56": 1294.88,
+    "57": 1302.12,
+    "58": 1310.2,
+    "59": 1347.84,
+    "60": 1375.14,
+    "62": 1431.44,
+    "64": 1444.34,
+    "65": 1456.74,
+    "66": 1531.71,
+    "67": 1563.21,
+    "68": 1581.01,
+    "69": 1593.81,
+    "70": 1625.21,
+    "72": 1700.04,
+    "73": 1723.34,
+    "74": 1743.71,
+    "76": 1755.21,
+    "77": 1766.21
+  },
+  "stats": {
+    "confidence": 0.44,
+    "meanTextScore": 0.439,
+    "coverage": 0.787,
+    "commentaryRatio": 0.289,
+    "anchoredBlocks": 59,
+    "totalBlocks": 75
+  },
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-01",
+  "model": "base",
+  "generatedAt": "2026-12-23T21:59:06Z"
+}

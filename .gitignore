@@ -10,3 +10,6 @@ desktop-app/src-tauri/gen/
 android-app/node_modules/
 android-app/android/app/build/
 Leitura-Windows11-Setup.exe
+.venv*
+*.tmp.m4a
+*.tmp.wav

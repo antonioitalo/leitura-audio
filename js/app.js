@@ -5,7 +5,7 @@ import { Player } from './player.js';
 import { bindBookSheet } from './book-sheet.js';
 import { bindPortraitMode } from './portrait.js';
 import { escapeHTML as e, clock, duration, bytes, sumDuration, playbackChapter } from './utils.js';
-import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFolioBooks, chapterShortLabel } from './notebooklm-catalog.js';
+import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFolioBooks, chapterShortLabel, cacheBookExtras, removeBookExtras } from './notebooklm-catalog.js';
 import { GistSync, SYNCED_PREF_KEYS } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
 import { BookReader } from './reader.js';
@@ -173,9 +173,17 @@ function activeReaderProvenance(blockIndex = null) {
 function syncReaderAudioUI() {
   if (!reader.isOpen) return;
   const sameBook = Boolean(player.book && reader.book && player.book.id === reader.book.id);
+  const chapterCode = sameBook ? (player.track?.chapterCode || '') : '';
+  const position = sameBook ? (Number(player.position) || 0) : 0;
   reader.refreshAudioIndicator(player.playing, {
     speed: player.book ? player.speed : (settings.speed || 1),
     sameBook,
+  });
+  reader.updateAudioSync({
+    playing: player.playing,
+    sameBook,
+    chapterCode,
+    position,
   });
 }
 
@@ -261,6 +269,8 @@ const reader = new BookReader({
     playing: player.playing,
     speed: player.book ? player.speed : (settings.speed || 1),
     sameBook: Boolean(player.book && reader.book && player.book.id === reader.book.id),
+    chapterCode: player.book && reader.book && player.book.id === reader.book.id ? (player.track?.chapterCode || '') : '',
+    position: player.book ? (Number(player.position) || 0) : 0,
   }),
   onChapterOpened: (book, chapter) => {
     const readable = (book?.chapters || []).filter(c => c.textUrl);
@@ -2366,6 +2376,7 @@ async function playBook(id, options) {
   const targetIndex = options?.index ?? (saved?.trackIndex || 0);
   const track = book.tracks[Math.min(targetIndex, book.tracks.length - 1)];
   if (track && await downloads.hasTrack(book.id, track.id)) await workerReady;
+  player.applySoundFromSettings();
   await player.open(book, options);
   updatePlayer();
   if (modal.open && !modal.classList.contains('player-modal')) closeModalClean();
@@ -2576,9 +2587,26 @@ async function seekChapter(el, seconds) {
 function showSpeed() {
   if (!player.book) return toast('Inicie um capítulo.');
   const fromPlayer = (modal.open && modal.classList.contains('player-modal')) || modalReturn === 'now-playing';
-  showModal('Velocidade', `
-    <div class="speed-options">
-      ${[0.75, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5].map(n => `<button class="${player.speed === n ? 'active' : ''}" data-act="set-speed" data-value="${n}">${n}×</button>`).join('')}
+  const curPreset = settings.soundPreset || player.sound?.preset || 'default';
+  const curAmb = settings.soundAmbience || player.sound?.ambience || 'off';
+  showModal('Áudio', `
+    <div class="sound-group">
+      <span class="sound-group-label">Velocidade</span>
+      <div class="speed-options">
+        ${[0.75, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5].map(n => `<button class="${player.speed === n ? 'active' : ''}" data-act="set-speed" data-value="${n}">${n}×</button>`).join('')}
+      </div>
+    </div>
+    <div class="sound-group">
+      <span class="sound-group-label">Voz</span>
+      <div class="sound-pills">
+        ${[['default', 'Padrão'], ['voice', 'Clara'], ['night', 'Noturna']].map(([id, label]) => `<button class="${curPreset === id ? 'active' : ''}" data-act="set-sound-preset" data-value="${id}">${label}</button>`).join('')}
+      </div>
+    </div>
+    <div class="sound-group">
+      <span class="sound-group-label">Fundo</span>
+      <div class="sound-pills">
+        ${[['off', 'Off'], ['room', 'Sala'], ['rain', 'Chuva']].map(([id, label]) => `<button class="${curAmb === id ? 'active' : ''}" data-act="set-sound-ambience" data-value="${id}">${label}</button>`).join('')}
+      </div>
     </div>
     <label class="sound-control">Volume<input type="range" id="volume" min="0" max="1" step=".05" value="${settings.volume ?? 1}"></label>
     <div class="modal-actions"><button class="button" data-act="close">Fechar</button></div>
@@ -2976,6 +3004,7 @@ $('#reader').addEventListener('click', async event => {
       const ch = reader.chapter;
       const idx = b?.tracks?.findIndex(t => t.chapterCode === ch?.code);
       if (idx >= 0) {
+        player.applySoundFromSettings();
         if (player.book?.id === b.id && player.index === idx) await player.toggle();
         else await playBook(b.id, { index: idx, position: 0 });
         syncReaderAudioUI();
@@ -2984,9 +3013,22 @@ $('#reader').addEventListener('click', async event => {
       const b = reader.book;
       const ch = reader.chapter;
       const idx = b?.tracks?.findIndex(t => t.chapterCode === ch?.code);
+      player.applySoundFromSettings();
       if (player.book?.id === b?.id && idx >= 0 && player.index === idx) await player.toggle();
       else if (idx >= 0) await playBook(b.id, { index: idx, position: 0 });
       syncReaderAudioUI();
+    } else if (act === 'audio-follow') {
+      haptics.tap();
+      soundscape.tap();
+      const next = !reader.audioFollow;
+      settings.readerAudioFollow = next;
+      reader.setAudioFollow(next);
+      await saveSettings({ sync: false });
+      toast(next ? 'Acompanhando voz.' : 'Rolagem livre.');
+    } else if (act === 'sync-return') {
+      haptics.tap();
+      soundscape.tap();
+      reader.jumpToActiveAudioBlock();
     } else if (act === 'audio-back') {
       haptics.tap();
       await player.skip(-15);
@@ -3163,6 +3205,25 @@ $('#reader').addEventListener('click', async event => {
     } else if (act === 'hl-card') {
       const saved = reader.savePendingHighlight({ isCard: true });
       if (saved) { haptics.success(); soundscape.highlight(); updateReviewBadge(); toast('Card criado na revisão.'); }
+    } else if (act === 'hl-listen') {
+      const sel = reader.pendingSelection;
+      const b = reader.book;
+      const ch = reader.chapter;
+      const blockIdx = sel?.blockIndex;
+      const hit = blockIdx != null ? reader.getBlockTimestamp(blockIdx) : null;
+      const trackIdx = b?.tracks?.findIndex(t => t.chapterCode === ch?.code) ?? -1;
+      try { window.getSelection?.()?.removeAllRanges(); } catch {}
+      reader._hideSelectionBar();
+      if (hit && trackIdx >= 0) {
+        haptics.tap();
+        player.applySoundFromSettings();
+        reader.manualScrollPaused = false;
+        await playBook(b.id, { index: trackIdx, position: hit.time });
+        syncReaderAudioUI();
+        toast(hit.exact ? 'Reproduzindo trecho.' : 'Trecho aproximado.');
+      } else {
+        toast('Sem áudio alinhado para este trecho.');
+      }
     } else if (act === 'pop-occ-step') {
       if (!conceptPopoverState) return;
       const occs = reader.conceptIndex?.byConcept.get(conceptPopoverState.conceptId) || [];
@@ -3288,7 +3349,25 @@ document.addEventListener('click', async event => {
         settings.speed = spd;
         await saveSettings();
         syncReaderAudioUI();
-        closeModalClean();
+        if (modal.open && modal.querySelector('.speed-options')) showSpeed();
+        break;
+      }
+      case 'set-sound-preset': {
+        haptics.tap();
+        soundscape.tap();
+        settings.soundPreset = value;
+        player.configureSound({ preset: value, ambience: settings.soundAmbience || 'off' }, true);
+        await saveSettings({ sync: false });
+        if (modal.open && modal.querySelector('.sound-pills')) showSpeed();
+        break;
+      }
+      case 'set-sound-ambience': {
+        haptics.tap();
+        soundscape.tap();
+        settings.soundAmbience = value;
+        player.configureSound({ preset: settings.soundPreset || 'default', ambience: value }, true);
+        await saveSettings({ sync: false });
+        if (modal.open && modal.querySelector('.sound-pills')) showSpeed();
         break;
       }
       case 'zoom-img': {

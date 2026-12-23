@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T21:42:39Z",
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-01",
+  "chapterTitle": "O aprendizado de um cético empírico",
+  "notebookId": "01c164a3-6461-4f1c-b59d-31720cdc3be1",
+  "mode": "nao-ficcao-fiel",
+  "showSpec": "chapters/cisne-negro/show.json",
+  "totalBlocks": 80,
+  "totalWords": 7834,
+  "sceneCount": 12,
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "file": "chapters/cisne-negro/audio-script/cap-01-cenas/cena-01.md",
+      "blockStart": 0,
+      "blockEnd": 5,
+      "blockCount": 6,
+      "wordCount": 862,
+      "recommendedMinutes": 5,
+      "arc": "abertura-instigante",
+      "speedDirective": "Keep the pace brisk and energetic.",
+      "toneDirective": "Keep the tone curious and inquisitive.",
+      "actingHint": "ataque firme logo na primeira frase, desperte curiosidade sem exageros",
+      "sfxCues": [
+        "vinheta curta de 1s de abertura"
+      ],
+      "focusPrompt": "Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 1 de 12 (blocos 0 a 5) from Capitulo 1: O aprendizado de um cético empírico of \"A Lógica do Cisne Negro\" (Nassim Nicholas Taleb). Percorra rigorosamente na ordem de [BLOCO 01] ate o ultimo bloco, mantendo cada argumento, exemplo e citacao sem inverter a ordem nem omitir pontos. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador principal (voz baritono clara, segura, dinamica e proxima ao microfone) que le o texto integral em ritmo natural e envolvente; segunda voz sutil (timbre mais leve e agudo) reservada apenas para citacoes literais destacadas, tabelas comparativas ou interrupcoes curtas de esclarecimento. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nFeature music sparingly at transitions only (very low volume under voice). Ambience and subtle cues for this scene: vinheta curta de 1s de abertura. Open directly on speech or at most 1 second of transition.\n\nKeep the pace brisk and energetic. Keep the tone curious and inquisitive. Arco desta cena (abertura-instigante): ataque firme logo na primeira frase, desperte curiosidade sem exageros. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (synopsis, idx 0): Anatomia de um Cisne Negro, O terceto da opacidade, Lendo livros de trás para a frente, O es...\n- [BLOCO 02] (paragraph, idx 1): Este livro não é uma autobiografia, portanto pularei as cenas de guerra. Na verdade, mesmo que...\n- [BLOCO 03] (heading, idx 2): Anatomia de um Cisne Negro...\n- [BLOCO 04] (paragraph, idx 3): Durante mais de um milênio a região costeira do Mediterrâneo chamada Syria Libanensis, ou Monte...\n- [BLOCO 05] (paragraph, idx 4): Ambos os lados da minha família vieram da comunidade greco-síria, o último posto bizantino no N...\n- [BLOCO 06] (paragraph, idx 5): Por qualquer padrão, o país chamado Líbano, ao qual nos vimos repentinamente incorporados depoi...\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 01c164a3-6461-4f1c-b59d-31720cdc3be1 --format immersive --minutes 5 --language pt-BR --show-json @chapters/cisne-negro/show.json --source-ids \"<ID_FONTE_CENA_01>\" --focus \"Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 1 de 12 (blocos 0 a 5) from Capitulo 1: O aprendizado de um cético empíri...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 2,
+      "file": "chapters/cisne-negro/audio-script/cap-01-cenas/cena-02.md",
+      "blockStart": 6,
+      "blockEnd": 13,
+      "blockCount": 8,
+      "wordCount": 689,
+      "recommendedMinutes": 5,
+      "arc": "reflexao-intima",
+      "speedDirective": "Keep the pace measured and unhurried.",
+      "toneDirective": "Keep the tone warm and conversational.",
+      "actingHint": "voz mais proxima e calma, pausas breves para deixar a ideia assentar",
+      "sfxCues": [
+        "vinheta curta de 1s de abertura"
+      ],
+      "focusPrompt": "Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 2 de 12 (blocos 6 a 13) from Capitulo 1: O aprendizado de um cético empírico of \"A Lógica do Cisne Negro\" (Nassim Nicholas Taleb). Percorra rigorosamente na ordem de [BLOCO 01] ate o ultimo bloco, mantendo cada argumento, exemplo e citacao sem inverter a ordem nem omitir pontos. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador principal (voz baritono clara, segura, dinamica e proxima ao microfone) que le o texto integral em ritmo natural e envolvente; segunda voz sutil (timbre mais leve e agudo) reservada apenas para citacoes literais destacadas, tabelas comparativas ou interrupcoes curtas de esclarecimento. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nFeature music sparingly at transitions only (very low volume under voice). Ambience and subtle cues for this scene: vinheta curta de 1s de abertura. Open directly on speech or at most 1 second of transition.\n\nKeep the pace measured and unhurried. Keep the tone warm and conversational. Arco desta cena (reflexao-intima): voz mais proxima e calma, pausas breves para deixar a ideia assentar. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 6): O principal atributo do paraíso estava lá: diziam que os motoristas de táxi eram educados (apes...\n- [BLOCO 02] (paragraph, idx 7): Eu era jovem demais para desfrutar os prazeres do lugar, e tornei-me um idealista rebelde e ain...\n- [BLOCO 03] (paragraph, idx 8): Na adolescência, eu ansiava por me mudar para uma metrópole com menos homens ao estilo James Bo...\n- [BLOCO 04] (heading, idx 9): Sobre fazer o esperado...\n- [BLOCO 05] (paragraph, idx 10): Meus princípios foram moldados quando, aos 15 anos, fui preso por (supostamente) atacar um poli...\n- [BLOCO 06] (paragraph, idx 11): Houve alguns benefícios óbvios decorrentes da demonstração da capacidade de agir de acordo com...\n- [BLOCO 07] (paragraph, idx 12): Meu tio paterno não ficou muito incomodado com minhas ideias políticas (elas vêm e vão); mas fi...\n- [BLOCO 08] (paragraph, idx 13): O conhecimento público de minha captura teve outro grande benefício: permitiu-me evitar os sina...\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 01c164a3-6461-4f1c-b59d-31720cdc3be1 --format immersive --minutes 5 --language pt-BR --show-json @chapters/cisne-negro/show.json --source-ids \"<ID_FONTE_CENA_02>\" --focus \"Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 2 de 12 (blocos 6 a 13) from Capitulo 1: O aprendizado de um cético empír...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 3,
+      "file": "chapters/cisne-negro/audio-script/cap-01-cenas/cena-03.md",
+      "blockStart": 14,
+      "blockEnd": 19,
+      "blockCount": 6,
+      "wordCount": 432,
+      "recommendedMinutes": 5,
+      "arc": "tensao-crescente",
+      "speedDirective": "Speak at a natural, steady pace.",
+      "toneDirective": "Keep the tone calm and authoritative.",
+      "actingHint": "projecao controlada que cresce nos detalhes importantes, sem gritar",
+      "sfxCues": [
+        "vinheta curta de 1s de abertura"
+      ],
+      "focusPrompt": "Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 3 de 12 (blocos 14 a 19) from Capitulo 1: O aprendizado de um cético empírico of \"A Lógica do Cisne Negro\" (Nassim Nicholas Taleb). Percorra rigorosamente na ordem de [BLOCO 01] ate o ultimo bloco, mantendo cada argumento, exemplo e citacao sem inverter a ordem nem omitir pontos. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador principal (voz baritono clara, segura, dinamica e proxima ao microfone) que le o texto integral em ritmo natural e envolvente; segunda voz sutil (timbre mais leve e agudo) reservada apenas para citacoes literais destacadas, tabelas comparativas ou interrupcoes curtas de esclarecimento. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nFeature music sparingly at transitions only (very low volume under voice). Ambience and subtle cues for this scene: vinheta curta de 1s de abertura. Open directly on speech or at most 1 second of transition.\n\nSpeak at a natural, steady pace. Keep the tone calm and authoritative. Arco desta cena (tensao-crescente): projecao controlada que cresce nos detalhes importantes, sem gritar. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (heading, idx 14): “Paraíso” evaporado...\n- [BLOCO 02] (paragraph, idx 15): O “paraíso” libanês evaporou repentinamente, depois de alguns tiros e bombas de morteiro. Algun...\n- [BLOCO 03] (paragraph, idx 16): Além da destruição física (que se revelou fácil de ser revertida com alguns empreiteiros motiva...\n- [BLOCO 04] (heading, idx 17): A noite estrelada...\n- [BLOCO 05] (paragraph, idx 18): Na próxima vez que presenciar um blecaute, busque algum consolo olhando para o céu. Você não o...\n- [BLOCO 06] (paragraph, idx 19): Era possível ver as estrelas com muita clareza. Eu aprendera no ensino médio que os planetas es...\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 01c164a3-6461-4f1c-b59d-31720cdc3be1 --format immersive --minutes 5 --language pt-BR --show-json @chapters/cisne-negro/show.json --source-ids \"<ID_FONTE_CENA_03>\" --focus \"Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 3 de 12 (blocos 14 a 19) from Capitulo 1: O aprendizado de um cético empí...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 4,
+      "file": "chapters/cisne-negro/audio-script/cap-01-cenas/cena-04.md",
+      "blockStart": 20,
+      "blockEnd": 31,
+      "blockCount": 12,
+      "wordCount": 750,
+      "recommendedMinutes": 5,
+      "arc": "narrativa-viva",
+      "speedDirective": "Speak at a natural, steady pace.",
+      "toneDirective": "Keep the tone clear and engaging.",
+      "actingHint": "fluidez cinematografica, enfase nitida em verbos de acao e imagens concretas",
+      "sfxCues": [
+        "vinheta curta de 1s de abertura"
+      ],
+      "focusPrompt": "Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 4 de 12 (blocos 20 a 31) from Capitulo 1: O aprendizado de um cético empírico of \"A Lógica do Cisne Negro\" (Nassim Nicholas Taleb). Percorra rigorosamente na ordem de [BLOCO 01] ate o ultimo bloco, mantendo cada argumento, exemplo e citacao sem inverter a ordem nem omitir pontos. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador principal (voz baritono clara, segura, dinamica e proxima ao microfone) que le o texto integral em ritmo natural e envolvente; segunda voz sutil (timbre mais leve e agudo) reservada apenas para citacoes literais destacadas, tabelas comparativas ou interrupcoes curtas de esclarecimento. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nFeature music sparingly at transitions only (very low volume under voice). Ambience and subtle cues for this scene: vinheta curta de 1s de abertura. Open directly on speech or at most 1 second of transition.\n\nSpeak at a natural, steady pace. Keep the tone clear and engaging. Arco desta cena (narrativa-viva): fluidez cinematografica, enfase nitida em verbos de acao e imagens concretas. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (heading, idx 20): História e o terceto da opacidade...\n- [BLOCO 02] (paragraph, idx 21): A história é opaca. Você vê os resultados, mas não vê o roteiro que produz eventos, o gerador d...\n- [BLOCO 03] (paragraph, idx 22): Essa desconexão é similar à diferença entre a comida que se vê na mesa do restaurante e o proce...\n- [BLOCO 04] (paragraph, idx 23): A mente humana é afligida por três males quando entra em contato com a história, o que chamo de...\n- [BLOCO 05] (list-item, idx 24): a. a ilusão da compreensão, ou como todos acham que sabem o que está acontecendo em um mundo qu...\n- [BLOCO 06] (list-item, idx 25): b. a distorção retrospectiva, ou como podemos abordar assuntos somente após o fato, como se est...\n- [BLOCO 07] (list-item, idx 26): c. a supervalorização da informação factual e a deficiência de pessoas com conhecimentos profun...\n- [BLOCO 08] (heading, idx 27): Ninguém sabe o que está acontecendo...\n- [BLOCO 09] (paragraph, idx 28): A primeira peça do terceto é a patologia de se pensar que o mundo em que vivemos é mais compree...\n- [BLOCO 10] (paragraph, idx 29): Os adultos diziam constantemente para mim que a guerra, que durou quase 17 anos, terminaria em...\n- ... ate [BLOCO 12], sem pular o encerramento da cena.\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 01c164a3-6461-4f1c-b59d-31720cdc3be1 --format immersive --minutes 5 --language pt-BR --show-json @chapters/cisne-negro/show.json --source-ids \"<ID_FONTE_CENA_04>\" --focus \"Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 4 de 12 (blocos 20 a 31) from Capitulo 1: O aprendizado de um cético empí...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 5,
+      "file": "chapters/cisne-negro/audio-script/cap-01-cenas/cena-05.md",
+      "blockStart": 32,
+      "blockEnd": 37,
+      "blockCount": 6,
+      "wordCount": 793,
+      "recommendedMinutes": 5,
+      "arc": "tensao-crescente",
+      "speedDirective": "Speak at a natural, steady pace.",
+      "toneDirective": "Keep the tone calm and authoritative.",
+      "actingHint": "projecao controlada que cresce nos detalhes importantes, sem gritar",
+      "sfxCues": [],
+      "focusPrompt": "Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 5 de 12 (blocos 32 a 37) from Capitulo 1: O aprendizado de um cético empírico of \"A Lógica do Cisne Negro\" (Nassim Nicholas Taleb). Percorra rigorosamente na ordem de [BLOCO 01] ate o ultimo bloco, mantendo cada argumento, exemplo e citacao sem inverter a ordem nem omitir pontos. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador principal (voz baritono clara, segura, dinamica e proxima ao microfone) que le o texto integral em ritmo natural e envolvente; segunda voz sutil (timbre mais leve e agudo) reservada apenas para citacoes literais destacadas, tabelas comparativas ou interrupcoes curtas de esclarecimento. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nDo not include constant music in the show. Clean warm studio acoustics with zero distracting background effects; open directly on speech.\n\nSpeak at a natural, steady pace. Keep the tone calm and authoritative. Arco desta cena (tensao-crescente): projecao controlada que cresce nos detalhes importantes, sem gritar. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 32): Havia, é claro, certa dose de pensamento quimérico em todos esses erros de previsão, a cegueira...\n- [BLOCO 02] (heading, idx 33): A História não se arrasta, dá saltos...\n- [BLOCO 03] (paragraph, idx 34): Mais tarde, revendo os eventos do período de guerra em minha memória enquanto formulava minhas...\n- [BLOCO 04] (paragraph, idx 35): Então deixei o lugar chamado Líbano quando era adolescente, mas, como um grande número de paren...\n- [BLOCO 05] (paragraph, idx 36): Havia algumas questões difíceis. Como alguém poderia ter previsto que as pessoas que pareciam m...\n- [BLOCO 06] (paragraph, idx 37): O Levante tem sido algo como um produtor em massa de eventos importantes que ninguém previu. Qu...\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 01c164a3-6461-4f1c-b59d-31720cdc3be1 --format immersive --minutes 5 --language pt-BR --show-json @chapters/cisne-negro/show.json --source-ids \"<ID_FONTE_CENA_05>\" --focus \"Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 5 de 12 (blocos 32 a 37) from Capitulo 1: O aprendizado de um cético empí...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 6,
+      "file": "chapters/cisne-negro/audio-script/cap-01-cenas/cena-06.md",
+      "blockStart": 38,
+      "blockEnd": 46,
+      "blockCount": 9,
+      "wordCount": 937,
+      "recommendedMinutes": 5,
+      "arc": "narrativa-viva",
+      "speedDirective": "Speak at a natural, steady pace.",
+      "toneDirective": "Keep the tone clear and engaging.",
+      "actingHint": "fluidez cinematografica, enfase nitida em verbos de acao e imagens concretas",
+      "sfxCues": [],
+      "focusPrompt": "Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 6 de 12 (blocos 38 a 46) from Capitulo 1: O aprendizado de um cético empírico of \"A Lógica do Cisne Negro\" (Nassim Nicholas Taleb). Percorra rigorosamente na ordem de [BLOCO 01] ate o ultimo bloco, mantendo cada argumento, exemplo e citacao sem inverter a ordem nem omitir pontos. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador principal (voz baritono clara, segura, dinamica e proxima ao microfone) que le o texto integral em ritmo natural e envolvente; segunda voz sutil (timbre mais leve e agudo) reservada apenas para citacoes literais destacadas, tabelas comparativas ou interrupcoes curtas de esclarecimento. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nDo not include constant music in the show. Clean warm studio acoustics with zero distracting background effects; open directly on speech.\n\nSpeak at a natural, steady pace. Keep the tone clear and engaging. Arco desta cena (narrativa-viva): fluidez cinematografica, enfase nitida em verbos de acao e imagens concretas. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 38): História e sociedades não se arrastam. Elas dão saltos. Seguem de ruptura a ruptura, intermedia...\n- [BLOCO 02] (paragraph, idx 39): Fui atingido por uma crença que nunca mais me abandonou de que somos apenas uma grande máquina...\n- [BLOCO 03] (heading, idx 40): Querido diário: A História anda para trás...\n- [BLOCO 04] (paragraph, idx 41): Eventos apresentam-se a nós de forma distorcida. Considere a natureza da informação: dos milhõe...\n- [BLOCO 05] (paragraph, idx 42): Minha primeira exposição à distorção retrospectiva aconteceu da seguinte maneira: durante a inf...\n- [BLOCO 06] (paragraph, idx 43): Surpreendentemente, o livro que me influenciou não foi escrito por alguém no ramo do pensamento...\n- [BLOCO 07] (paragraph, idx 44): Como? Simplesmente, o diário propõe-se a descrever os eventos enquanto aconteciam e não depois....\n- [BLOCO 08] (paragraph, idx 45): O diário foi escrito propositadamente sem que Shirer soubesse o que aconteceria em seguida, qua...\n- [BLOCO 09] (paragraph, idx 46): Apesar de termos uma memória altamente instável, um diário oferece fatos indeléveis registrados...\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 01c164a3-6461-4f1c-b59d-31720cdc3be1 --format immersive --minutes 5 --language pt-BR --show-json @chapters/cisne-negro/show.json --source-ids \"<ID_FONTE_CENA_06>\" --focus \"Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 6 de 12 (blocos 38 a 46) from Capitulo 1: O aprendizado de um cético empí...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 7,
+      "file": "chapters/cisne-negro/audio-script/cap-01-cenas/cena-07.md",
+      "blockStart": 47,
+      "blockEnd": 54,
+      "blockCount": 8,
+      "wordCount": 837,
+      "recommendedMinutes": 5,
+      "arc": "reflexao-intima",
+      "speedDirective": "Keep the pace measured and unhurried.",
+      "toneDirective": "Keep the tone warm and conversational.",
+      "actingHint": "voz mais proxima e calma, pausas breves para deixar a ideia assentar",
+      "sfxCues": [
+        "vinheta curta de 1s de abertura"
+      ],
+      "focusPrompt": "Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 7 de 12 (blocos 47 a 54) from Capitulo 1: O aprendizado de um cético empírico of \"A Lógica do Cisne Negro\" (Nassim Nicholas Taleb). Percorra rigorosamente na ordem de [BLOCO 01] ate o ultimo bloco, mantendo cada argumento, exemplo e citacao sem inverter a ordem nem omitir pontos. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador principal (voz baritono clara, segura, dinamica e proxima ao microfone) que le o texto integral em ritmo natural e envolvente; segunda voz sutil (timbre mais leve e agudo) reservada apenas para citacoes literais destacadas, tabelas comparativas ou interrupcoes curtas de esclarecimento. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nFeature music sparingly at transitions only (very low volume under voice). Ambience and subtle cues for this scene: vinheta curta de 1s de abertura. Open directly on speech or at most 1 second of transition.\n\nKeep the pace measured and unhurried. Keep the tone warm and conversational. Arco desta cena (reflexao-intima): voz mais proxima e calma, pausas breves para deixar a ideia assentar. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 47): O diário de Shirer revelou-se um programa de treinamento sobre a dinâmica da incerteza. Eu quer...\n- [BLOCO 02] (heading, idx 48): Educação em um táxi...\n- [BLOCO 03] (paragraph, idx 49): Apresentarei o terceiro elemento do terceto, a maldição do aprendizado, a seguir. Observei aten...\n- [BLOCO 04] (paragraph, idx 50): Percebi que pessoas muito inteligentes e informadas não estavam em posição de vantagem em relaç...\n- [BLOCO 05] (paragraph, idx 51): Não é apenas o conhecimento que pode ter um valor dúbio, a informação também pode. Notei que qu...\n- [BLOCO 06] (heading, idx 52): Aglomerados...\n- [BLOCO 07] (paragraph, idx 53): Percebi também durante a guerra no Líbano que os jornalistas tendem a se aglomerar não necessar...\n- [BLOCO 08] (paragraph, idx 54): Se você quiser ver o que quero dizer por arbitrariedades das categorias, analise a situação da...\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 01c164a3-6461-4f1c-b59d-31720cdc3be1 --format immersive --minutes 5 --language pt-BR --show-json @chapters/cisne-negro/show.json --source-ids \"<ID_FONTE_CENA_07>\" --focus \"Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 7 de 12 (blocos 47 a 54) from Capitulo 1: O aprendizado de um cético empí...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 8,
+      "file": "chapters/cisne-negro/audio-script/cap-01-cenas/cena-08.md",
+      "blockStart": 55,
+      "blockEnd": 58,
+      "blockCount": 4,
+      "wordCount": 538,
+      "recommendedMinutes": 5,
+      "arc": "tensao-crescente",
+      "speedDirective": "Speak at a natural, steady pace.",
+      "toneDirective": "Keep the tone calm and authoritative.",
+      "actingHint": "projecao controlada que cresce nos detalhes importantes, sem gritar",
+      "sfxCues": [],
+      "focusPrompt": "Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 8 de 12 (blocos 55 a 58) from Capitulo 1: O aprendizado de um cético empírico of \"A Lógica do Cisne Negro\" (Nassim Nicholas Taleb). Percorra rigorosamente na ordem de [BLOCO 01] ate o ultimo bloco, mantendo cada argumento, exemplo e citacao sem inverter a ordem nem omitir pontos. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador principal (voz baritono clara, segura, dinamica e proxima ao microfone) que le o texto integral em ritmo natural e envolvente; segunda voz sutil (timbre mais leve e agudo) reservada apenas para citacoes literais destacadas, tabelas comparativas ou interrupcoes curtas de esclarecimento. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nDo not include constant music in the show. Clean warm studio acoustics with zero distracting background effects; open directly on speech.\n\nSpeak at a natural, steady pace. Keep the tone calm and authoritative. Arco desta cena (tensao-crescente): projecao controlada que cresce nos detalhes importantes, sem gritar. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 55): Percebi o absurdo do processo aglomerativo quando ainda era bem novo. Na guerra civil no Líbano...\n- [BLOCO 02] (paragraph, idx 56): A melhor forma de se provar o caráter arbitrário dessas categorias e o contágio produzido por e...\n- [BLOCO 03] (paragraph, idx 57): A categorização sempre gera uma redução na complexidade real. Essa é uma manifestação do gerado...\n- [BLOCO 04] (paragraph, idx 58): Alguns anos depois do início da guerra libanesa, quando estudava na Wharton School, aos 22 anos...\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 01c164a3-6461-4f1c-b59d-31720cdc3be1 --format immersive --minutes 5 --language pt-BR --show-json @chapters/cisne-negro/show.json --source-ids \"<ID_FONTE_CENA_08>\" --focus \"Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 8 de 12 (blocos 55 a 58) from Capitulo 1: O aprendizado de um cético empí...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 9,
+      "file": "chapters/cisne-negro/audio-script/cap-01-cenas/cena-09.md",
+      "blockStart": 59,
+      "blockEnd": 69,
+      "blockCount": 11,
+      "wordCount": 808,
+      "recommendedMinutes": 5,
+      "arc": "narrativa-viva",
+      "speedDirective": "Speak at a natural, steady pace.",
+      "toneDirective": "Keep the tone clear and engaging.",
+      "actingHint": "fluidez cinematografica, enfase nitida em verbos de acao e imagens concretas",
+      "sfxCues": [
+        "vinheta curta de 1s de abertura"
+      ],
+      "focusPrompt": "Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 9 de 12 (blocos 59 a 69) from Capitulo 1: O aprendizado de um cético empírico of \"A Lógica do Cisne Negro\" (Nassim Nicholas Taleb). Percorra rigorosamente na ordem de [BLOCO 01] ate o ultimo bloco, mantendo cada argumento, exemplo e citacao sem inverter a ordem nem omitir pontos. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador principal (voz baritono clara, segura, dinamica e proxima ao microfone) que le o texto integral em ritmo natural e envolvente; segunda voz sutil (timbre mais leve e agudo) reservada apenas para citacoes literais destacadas, tabelas comparativas ou interrupcoes curtas de esclarecimento. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nFeature music sparingly at transitions only (very low volume under voice). Ambience and subtle cues for this scene: vinheta curta de 1s de abertura. Open directly on speech or at most 1 second of transition.\n\nSpeak at a natural, steady pace. Keep the tone clear and engaging. Arco desta cena (narrativa-viva): fluidez cinematografica, enfase nitida em verbos de acao e imagens concretas. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (heading, idx 59): Onde é o show?...\n- [BLOCO 02] (paragraph, idx 60): Ainda não compreendo por que alguém que planeja ser um “filósofo” ou um “filósofo científico da...\n- [BLOCO 03] (paragraph, idx 61): Fiquei obcecado. Naquele momento, comecei a tomar consciência do meu objeto de estudo, o event...\n- [BLOCO 04] (heading, idx 62): 4 kg depois...\n- [BLOCO 05] (paragraph, idx 63): Quatro anos e meio depois de me formar em Wharton (e quatro quilos mais pesado), no dia 19 de o...\n- [BLOCO 06] (paragraph, idx 64): O dia testemunhou um evento financeiro traumático: a maior queda do mercado na história (modern...\n- [BLOCO 07] (paragraph, idx 65): Na Park Avenue, deparei com um colega, Demetrius, e quando começava a conversar com ele, uma mu...\n- [BLOCO 08] (paragraph, idx 66): Eu temia uma vitória pirrônica: eu fora vingado intelectualmente, mas temia estar certo demais...\n- [BLOCO 09] (paragraph, idx 67): Mas percebi naquele instante que não dava importância alguma ao dinheiro. Tive a sensação mais...\n- [BLOCO 10] (paragraph, idx 68): E sentia-me vingado? Como?...\n- ... ate [BLOCO 11], sem pular o encerramento da cena.\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 01c164a3-6461-4f1c-b59d-31720cdc3be1 --format immersive --minutes 5 --language pt-BR --show-json @chapters/cisne-negro/show.json --source-ids \"<ID_FONTE_CENA_09>\" --focus \"Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 9 de 12 (blocos 59 a 69) from Capitulo 1: O aprendizado de um cético empí...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 10,
+      "file": "chapters/cisne-negro/audio-script/cap-01-cenas/cena-10.md",
+      "blockStart": 70,
+      "blockEnd": 71,
+      "blockCount": 2,
+      "wordCount": 420,
+      "recommendedMinutes": 5,
+      "arc": "confronto-dialogado",
+      "speedDirective": "Keep the pace brisk and energetic.",
+      "toneDirective": "Keep the tone warm and conversational.",
+      "actingHint": "alternancia agil entre vozes, marcando contraste de temperamento e respiracao real",
+      "sfxCues": [
+        "vinheta curta de 1s de abertura"
+      ],
+      "focusPrompt": "Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 10 de 12 (blocos 70 a 71) from Capitulo 1: O aprendizado de um cético empírico of \"A Lógica do Cisne Negro\" (Nassim Nicholas Taleb). Percorra rigorosamente na ordem de [BLOCO 01] ate o ultimo bloco, mantendo cada argumento, exemplo e citacao sem inverter a ordem nem omitir pontos. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador principal (voz baritono clara, segura, dinamica e proxima ao microfone) que le o texto integral em ritmo natural e envolvente; segunda voz sutil (timbre mais leve e agudo) reservada apenas para citacoes literais destacadas, tabelas comparativas ou interrupcoes curtas de esclarecimento. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nFeature music sparingly at transitions only (very low volume under voice). Ambience and subtle cues for this scene: vinheta curta de 1s de abertura. Open directly on speech or at most 1 second of transition.\n\nKeep the pace brisk and energetic. Keep the tone warm and conversational. Arco desta cena (confronto-dialogado): alternancia agil entre vozes, marcando contraste de temperamento e respiracao real. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 70): Isso aconteceu porque abracei muito cedo, como ganha-pão, a profissão de “finanças quantitativa...\n- [BLOCO 02] (paragraph, idx 71): Além disso, a bagagem técnica que é parte de ser um quant (uma combinação de matemática aplicad...\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 01c164a3-6461-4f1c-b59d-31720cdc3be1 --format immersive --minutes 5 --language pt-BR --show-json @chapters/cisne-negro/show.json --source-ids \"<ID_FONTE_CENA_10>\" --focus \"Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 10 de 12 (blocos 70 a 71) from Capitulo 1: O aprendizado de um cético emp...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 11,
+      "file": "chapters/cisne-negro/audio-script/cap-01-cenas/cena-11.md",
+      "blockStart": 72,
+      "blockEnd": 75,
+      "blockCount": 4,
+      "wordCount": 487,
+      "recommendedMinutes": 5,
+      "arc": "narrativa-viva",
+      "speedDirective": "Speak at a natural, steady pace.",
+      "toneDirective": "Keep the tone clear and engaging.",
+      "actingHint": "fluidez cinematografica, enfase nitida em verbos de acao e imagens concretas",
+      "sfxCues": [],
+      "focusPrompt": "Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 11 de 12 (blocos 72 a 75) from Capitulo 1: O aprendizado de um cético empírico of \"A Lógica do Cisne Negro\" (Nassim Nicholas Taleb). Percorra rigorosamente na ordem de [BLOCO 01] ate o ultimo bloco, mantendo cada argumento, exemplo e citacao sem inverter a ordem nem omitir pontos. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador principal (voz baritono clara, segura, dinamica e proxima ao microfone) que le o texto integral em ritmo natural e envolvente; segunda voz sutil (timbre mais leve e agudo) reservada apenas para citacoes literais destacadas, tabelas comparativas ou interrupcoes curtas de esclarecimento. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nDo not include constant music in the show. Clean warm studio acoustics with zero distracting background effects; open directly on speech.\n\nSpeak at a natural, steady pace. Keep the tone clear and engaging. Arco desta cena (narrativa-viva): fluidez cinematografica, enfase nitida em verbos de acao e imagens concretas. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (heading, idx 72): O palavrão da independência...\n- [BLOCO 02] (paragraph, idx 73): Naquela noite, em 19 de outubro de 1987, dormi ininterruptamente por 12 horas....\n- [BLOCO 03] (paragraph, idx 74): Era difícil falar com os amigos sobre aquela sensação de estar vingado, pois todos sofreram de...\n- [BLOCO 04] (paragraph, idx 75): Aquela era a época em que era extremamente comum para operadores quebrar telefones quando perdi...\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 01c164a3-6461-4f1c-b59d-31720cdc3be1 --format immersive --minutes 5 --language pt-BR --show-json @chapters/cisne-negro/show.json --source-ids \"<ID_FONTE_CENA_11>\" --focus \"Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 11 de 12 (blocos 72 a 75) from Capitulo 1: O aprendizado de um cético emp...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 12,
+      "file": "chapters/cisne-negro/audio-script/cap-01-cenas/cena-12.md",
+      "blockStart": 76,
+      "blockEnd": 79,
+      "blockCount": 4,
+      "wordCount": 281,
+      "recommendedMinutes": 5,
+      "arc": "sintese-energica",
+      "speedDirective": "Keep the pace brisk and energetic.",
+      "toneDirective": "Keep the tone clear and engaging.",
+      "actingHint": "encerramento objetivo e vibrante, deixando a ideia central gravada",
+      "sfxCues": [],
+      "focusPrompt": "Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 12 de 12 (blocos 76 a 79) from Capitulo 1: O aprendizado de um cético empírico of \"A Lógica do Cisne Negro\" (Nassim Nicholas Taleb). Percorra rigorosamente na ordem de [BLOCO 01] ate o ultimo bloco, mantendo cada argumento, exemplo e citacao sem inverter a ordem nem omitir pontos. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador principal (voz baritono clara, segura, dinamica e proxima ao microfone) que le o texto integral em ritmo natural e envolvente; segunda voz sutil (timbre mais leve e agudo) reservada apenas para citacoes literais destacadas, tabelas comparativas ou interrupcoes curtas de esclarecimento. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nDo not include constant music in the show. Clean warm studio acoustics with zero distracting background effects; open directly on speech.\n\nKeep the pace brisk and energetic. Keep the tone clear and engaging. Arco desta cena (sintese-energica): encerramento objetivo e vibrante, deixando a ideia central gravada. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (heading, idx 76): Filósofo de limusine...\n- [BLOCO 02] (paragraph, idx 77): A guerra no Líbano e a quebra da Bolsa de 1987 pareciam fenômenos idênticos. Ficou óbvio para m...\n- [BLOCO 03] (paragraph, idx 78): Concluo este prelúdio autobiográfico com a história a seguir. Eu não tinha uma especialidade de...\n- [BLOCO 04] (paragraph, idx 79): Certa vez, em um voo transatlântico, recebi um upgrade para a primeira classe, onde me sentei a...\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 01c164a3-6461-4f1c-b59d-31720cdc3be1 --format immersive --minutes 5 --language pt-BR --show-json @chapters/cisne-negro/show.json --source-ids \"<ID_FONTE_CENA_12>\" --focus \"Make this a step-by-step explainer and faithful narrated reading in pt-BR of ONLY Cena 12 de 12 (blocos 76 a 79) from Capitulo 1: O aprendizado de um cético emp...\" --confirm --json"
+    }
+  ]
+}

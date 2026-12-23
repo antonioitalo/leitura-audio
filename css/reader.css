@@ -456,6 +456,80 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
+.reader-follow-pill {
+  min-height: 30px;
+  padding: 0 9px;
+  margin-left: 2px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--reader-muted);
+  border: 1px solid var(--reader-border);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+.reader-follow-pill[hidden] { display: none; }
+.reader-follow-pill.is-active {
+  background: var(--reader-accent-tint);
+  color: var(--reader-accent);
+  border-color: var(--reader-accent);
+}
+
+.reader-article [data-block] {
+  position: relative;
+  transition: background-color 220ms ease, box-shadow 220ms ease;
+  border-radius: 6px;
+}
+.reader-article [data-block].is-audio-active {
+  background-color: color-mix(in srgb, var(--reader-accent) 7%, transparent);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--reader-accent) 7%, transparent);
+}
+.reader-article [data-block].is-audio-active::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: -6px;
+  bottom: -6px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--reader-accent);
+  pointer-events: none;
+}
+.reader-article [data-block].is-audio-active.is-audio-commentary {
+  background-color: color-mix(in srgb, var(--reader-accent) 4%, transparent);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--reader-accent) 4%, transparent);
+}
+.reader-article [data-block].is-audio-active.is-audio-commentary::before {
+  width: 0;
+  background: transparent;
+  border-left: 2.5px dashed color-mix(in srgb, var(--reader-accent) 55%, transparent);
+}
+
+.reader-sync-return {
+  position: fixed;
+  left: 50%;
+  bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 48;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--reader-accent);
+  color: var(--reader-on-accent);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+}
+.reader-sync-return[hidden] { display: none; }
+.reader-sync-return .icon { width: 15px; height: 15px; }
 
 @media (max-width: 599px) {
   .reader-topbar {

@@ -1,13 +1,12 @@
-"""Comprime audiobooks (.m4a/.mp3/.wav) para voz mono leve otimizada para celular.
+"""Comprime ou masteriza audiobooks (.m4a/.mp3/.wav) com alta clareza para celular.
 
-Reduz cerca de 80% a 85% do tamanho (128 kbps estereo -> 20 kbps mono AAC 22 kHz)
-mantendo voz nitida, seek instantaneo (+faststart) e compatibilidade total em
-Android WebView, Windows Tauri e navegadores.
+Padrao atualizado: AAC mono 56 kbps / 44.1 kHz (+faststart) sem artefatos metalicos.
+Use --master para acionar a cadeia completa de estudio (scripts/masterizar_audio.py).
 
 Uso:
   python scripts/comprimir_audio.py audio/cisne-negro
-  python scripts/comprimir_audio.py audio/cisne-negro/cap-02.m4a --bitrate 20k
-  python scripts/comprimir_audio.py audio/cisne-negro --force
+  python scripts/comprimir_audio.py audio/cisne-negro/cap-02.m4a --bitrate 56k --rate 44100
+  python scripts/comprimir_audio.py audio/ivan-ilitch/cap-01.m4a --master --preset drama
 """
 
 from __future__ import annotations
@@ -68,18 +67,28 @@ def compress_file(
     ffmpeg: str,
     ffprobe: str,
     src: pathlib.Path,
-    bitrate: str = "20k",
-    sample_rate: int = 22050,
+    bitrate: str = "56k",
+    sample_rate: int = 44100,
+    codec: str = "aac",
     force: bool = False,
 ) -> tuple[int, int, bool]:
     before = src.stat().st_size
     cur_br, _ = probe_audio(ffprobe, src)
     target_bps = parse_kbps(bitrate)
-    if not force and cur_br and cur_br <= int(target_bps * 1.35):
+    if not force and cur_br and cur_br <= int(target_bps * 1.2):
         return before, before, True
 
-    dst = src.with_suffix(".m4a")
-    tmp = src.with_name(src.stem + ".tmp.m4a")
+    out_codec = codec.lower()
+    if out_codec == "opus":
+        dst = src.with_suffix(".opus")
+        tmp = src.with_name(src.stem + ".tmp.opus")
+        enc_args = ["-c:a", "libopus", "-b:a", bitrate, "-vbr", "on", "-application", "voip"]
+    else:
+        out_codec = "aac"
+        dst = src.with_suffix(".m4a")
+        tmp = src.with_name(src.stem + ".tmp.m4a")
+        enc_args = ["-c:a", "aac", "-b:a", bitrate, "-movflags", "+faststart"]
+
     cmd = [
         ffmpeg,
         "-y",
@@ -90,12 +99,7 @@ def compress_file(
         "1",
         "-ar",
         str(sample_rate),
-        "-c:a",
-        "aac",
-        "-b:a",
-        bitrate,
-        "-movflags",
-        "+faststart",
+        *enc_args,
         str(tmp),
     ]
     proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
@@ -112,12 +116,39 @@ def compress_file(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Comprime audiobooks para voz mono leve (.m4a).")
+    ap = argparse.ArgumentParser(description="Comprime ou masteriza audiobooks para voz clara e leve.")
     ap.add_argument("target", help="Arquivo de audio ou diretorio com audios.")
-    ap.add_argument("--bitrate", default="20k", help="Bitrate AAC mono (padrao: 20k).")
-    ap.add_argument("--rate", type=int, default=22050, help="Sample rate em Hz (padrao: 22050).")
-    ap.add_argument("--force", action="store_true", help="Recomprime mesmo se ja estiver leve.")
+    ap.add_argument("--codec", choices=["aac", "opus"], default="aac", help="Codec (padrao: aac).")
+    ap.add_argument("--bitrate", default=None, help="Bitrate mono (padrao: 56k aac / 40k opus).")
+    ap.add_argument("--rate", type=int, default=None, help="Sample rate em Hz (padrao: 44100 aac / 48000 opus).")
+    ap.add_argument("--master", action="store_true", help="Roda masterizacao completa via masterizar_audio.py.")
+    ap.add_argument("--preset", choices=["estudo", "drama", "claro"], default="estudo", help="Preset para --master.")
+    ap.add_argument("--tempo", type=float, default=None, help="Override de velocidade para --master.")
+    ap.add_argument("--force", action="store_true", help="Recomprime mesmo se ja estiver na faixa alvo.")
     args = ap.parse_args()
+
+    bitrate = args.bitrate or ("40k" if args.codec == "opus" else "56k")
+    rate = args.rate or (48000 if args.codec == "opus" else 44100)
+
+    if args.master:
+        script = pathlib.Path(__file__).resolve().parent / "masterizar_audio.py"
+        cmd = [
+            sys.executable,
+            str(script),
+            args.target,
+            "--in-place",
+            "--preset",
+            args.preset,
+            "--codec",
+            args.codec,
+            "--bitrate",
+            bitrate,
+            "--rate",
+            str(rate),
+        ]
+        if args.tempo is not None:
+            cmd += ["--tempo", str(args.tempo)]
+        return subprocess.run(cmd).returncode
 
     ffmpeg = find_bin("ffmpeg")
     ffprobe = find_bin("ffprobe")
@@ -131,11 +162,11 @@ def main() -> int:
     tot_before = 0
     tot_after = 0
     for f in files:
-        before, after, skipped = compress_file(ffmpeg, ffprobe, f, args.bitrate, args.rate, args.force)
+        before, after, skipped = compress_file(ffmpeg, ffprobe, f, bitrate, rate, args.codec, args.force)
         tot_before += before
         tot_after += after
         pct = (1 - after / before) * 100 if before else 0.0
-        tag = "ja leve" if skipped else f"-{pct:.0f}%"
+        tag = "ja otimizado" if skipped else f"-{pct:.0f}%"
         print(f"  {f.name:16s} {before/1e6:6.2f} MB -> {after/1e6:5.2f} MB ({tag})")
 
     tot_pct = (1 - tot_after / tot_before) * 100 if tot_before else 0.0

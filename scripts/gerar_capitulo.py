@@ -1,10 +1,10 @@
-"""Pipeline automatizado de geração diária de audiobooks comentados e cartões de revisão.
+"""Pipeline automatizado de geracao de audiobooks dirigidos, masterizados e alinhados.
 
 Uso:
-  python scripts/gerar_capitulo.py                       # Modo automação (buffer inteligente de 1 capítulo)
-  python scripts/gerar_capitulo.py --force               # Gera o próximo capítulo pendente ignorando buffer
-  python scripts/gerar_capitulo.py --book cisne-negro --chapter cap-02 --force
-  python scripts/gerar_capitulo.py --dry-run             # Apenas mostra o que faria
+  python scripts/gerar_capitulo.py                                    # Buffer inteligente de 1 capitulo
+  python scripts/gerar_capitulo.py --force                            # Proximo pendente ignorando buffer
+  python scripts/gerar_capitulo.py --book cisne-negro --chapter cap-08 --strategy chunked --force
+  python scripts/gerar_capitulo.py --dry-run
 """
 
 from __future__ import annotations
@@ -15,8 +15,10 @@ import json
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -25,11 +27,23 @@ sys.stdout.reconfigure(encoding="utf-8")
 sys.stderr.reconfigure(encoding="utf-8")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
 LIBRARY_PATH = ROOT / "data" / "library.json"
 LOG_PATH = ROOT / "logs" / "automacao.log"
-NLM_BIN = pathlib.Path(r"C:\Users\Antonio\.local\bin\nlm.exe")
+WIN_NLM_FALLBACK = pathlib.Path(r"C:\Users\Antonio\.local\bin\nlm.exe")
 REMNOTE_MCP_URL = "http://127.0.0.1:7788/mcp"
-REMNOTE_TOKEN = "rn_mcp_5i_YunA7K7bT5DgiLWvx0EJu5GgGokwPRAspCWC8510"
+
+
+def resolve_nlm_bin() -> str:
+    found = shutil.which("nlm")
+    if found:
+        return found
+    if os.name == "nt" and WIN_NLM_FALLBACK.exists():
+        return str(WIN_NLM_FALLBACK)
+    linux_local = pathlib.Path.home() / ".local" / "bin" / "nlm"
+    if linux_local.exists():
+        return str(linux_local)
+    return str(WIN_NLM_FALLBACK) if os.name == "nt" else "nlm"
 
 
 def log(msg: str) -> None:
@@ -67,7 +81,7 @@ def load_library() -> dict:
 
 def save_library(data: dict) -> None:
     data["updatedAt"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    LIBRARY_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    LIBRARY_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def fetch_gist_progress(gist_id: str, gist_file: str) -> dict:
@@ -76,7 +90,7 @@ def fetch_gist_progress(gist_id: str, gist_file: str) -> dict:
         return empty
     proc = run_cmd(["gh", "api", f"gists/{gist_id}"], timeout=30)
     if proc.returncode != 0:
-        log(f"Aviso: não foi possível ler Gist {gist_id}: {proc.stderr.strip()}")
+        log(f"Aviso: nao foi possivel ler Gist {gist_id}: {proc.stderr.strip()}")
         return empty
     gist = json.loads(proc.stdout)
     files = gist.get("files") or {}
@@ -89,49 +103,12 @@ def fetch_gist_progress(gist_id: str, gist_file: str) -> dict:
         return empty
 
 
-def verify_nlm_auth() -> bool:
-    proc = run_cmd([str(NLM_BIN), "login", "--check"], timeout=30)
+def verify_nlm_auth(nlm_bin: str) -> bool:
+    proc = run_cmd([nlm_bin, "login", "--check"], timeout=30)
     if proc.returncode == 0:
         return True
-    log("ERRO: autenticação do NotebookLM expirada. Execute 'nlm login' no terminal.")
+    log("ERRO: autenticacao do NotebookLM expirada. Execute 'nlm login' no terminal.")
     return False
-
-
-def build_audio_prompt(book: dict, chapter: dict, prev_concepts: list[str]) -> str:
-    ch_label = (
-        f"Prólogo: {chapter['title']}"
-        if chapter["code"] == "prologo"
-        else f"Epílogo: {chapter['title']}"
-        if chapter["code"] == "epilogo"
-        else f"Capítulo {chapter['number']}: {chapter['title']}"
-    )
-    interleaving_block = ""
-    if prev_concepts:
-        joined = ", ".join(prev_concepts[-10:])
-        interleaving_block = (
-            f"  4. Interleaving obrigatório: conecte explicitamente os argumentos deste capítulo com pelo menos "
-            f"1 ou 2 conceitos já estudados nos capítulos anteriores ({joined}), reforçando a retenção cumulativa.\n"
-        )
-
-    return (
-        f'OBJETIVO: Transformar APENAS o [{ch_label}] do livro "{book["title"]}" ({book["author"]}) '
-        "em um episódio imersivo e aprofundado de cerca de 40 minutos. Não resuma o livro inteiro e não antecipe conceitos de capítulos futuros.\n\n"
-        "PARTICIPANTES E DINÂMICA:\n"
-        "- Voz 1 (Expositor Fiel): Tom sério, pausado e claro. Percorre rigorosamente na ordem do capítulo todos os argumentos centrais, "
-        "anedotas, personagens e passagens marcantes do texto original. Use leitura literal apenas em frases curtas marcantes e nunca afirme "
-        "estar lendo literalmente um trecho longo quando estiver expondo ou parafraseando.\n"
-        "- Voz 2 (Comentador Analítico): Tom direto, técnico e objetivo, sem exageros ou dramatizações. Entra após cada bloco central para:\n"
-        "  1. Destrinchar o mecanismo lógico ou conceitual com rigor;\n"
-        "  2. Trazer um exemplo real, histórico ou contemporâneo concreto;\n"
-        "  3. Conectar o ponto com outras fontes presentes neste caderno (outros livros, artigos técnicos e resenhas);\n"
-        f"{interleaving_block}\n"
-        "ESTRUTURA:\n"
-        "1. Abertura com pré-ativação (2 min): contextualize o título e a tese central do capítulo e lance 2 perguntas provocadoras para o ouvinte tentar responder mentalmente ao longo do episódio.\n"
-        "2. Ciclo de exposição e análise (30 min): alterne continuamente entre Voz 1 e Voz 2 cobrindo todas as seções do capítulo.\n"
-        "3. Contraponto crítico (4 min): aponte onde o autor exagera, quais objeções sérias existem de outros pensadores e uma conexão interdisciplinar surpreendente.\n"
-        "4. Fechamento (4 min): responda de forma direta às 2 perguntas da abertura e sintetize os 3 pontos essenciais que o ouvinte precisa reter antes de avançar.\n\n"
-        "ATMOSFERA: Trilha instrumental minimalista e discreta ao fundo, com pausas sutis entre os blocos para facilitar a retenção."
-    )
 
 
 def extract_json_object(raw: str) -> dict:
@@ -157,73 +134,18 @@ def load_chapter_text(book: dict, chapter: dict) -> dict | None:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def find_block_for_quote(text_data: dict | None, quote: str) -> tuple[int | None, str]:
-    if not text_data or not quote:
-        return None, ""
-    blocks = text_data.get("blocks") or []
-    q_norm = re.sub(r"\s+", " ", quote).strip().lower()
-    if len(q_norm) < 12:
-        return None, ""
-    probe = q_norm[:48]
-    current_section = ""
-    for idx, b in enumerate(blocks):
-        if b.get("type") == "heading":
-            current_section = b.get("text", "")
-            continue
-        b_norm = re.sub(r"\s+", " ", b.get("text", "")).strip().lower()
-        if q_norm in b_norm or probe in b_norm:
-            return idx, current_section
-    return None, ""
+def detect_book_preset(book: dict) -> str:
+    genres = " ".join(book.get("genres", [])).lower()
+    if any(k in genres for k in ("ficcao", "ficção", "romance", "literatura", "conto", "drama")):
+        return "drama"
+    return "estudo"
 
 
-def generate_chapter_cards(notebook_id: str, book: dict, chapter: dict, text_data: dict | None) -> dict:
-    prompt = (
-        f'Com base exclusivamente no Capítulo {chapter["number"]} ("{chapter["title"]}") do livro "{book["title"]}" ({book["author"]}), '
-        "devolva APENAS um objeto JSON válido (sem markdown e sem travessão) com as chaves:\n"
-        '- "coreConcepts": lista com 5 conceitos-chave curtos do capítulo.\n'
-        '- "cards": lista com 6 cartões {"type": "passage", "section": "...", "quote": "...", "context": "..."} '
-        "com trechos literais marcantes do capítulo (1 a 3 frases curtas exatas do texto) e um contexto breve de 1 frase."
-    )
-    proc = run_cmd([str(NLM_BIN), "notebook", "query", notebook_id, prompt], timeout=240)
-    if proc.returncode != 0:
-        raise RuntimeError(f"Falha ao gerar cartões: {proc.stderr.strip()}")
-    outer = extract_json_object(proc.stdout)
-    answer_text = outer.get("answer", proc.stdout)
-    parsed = extract_json_object(answer_text)
-
-    cards_out = []
-    for i, raw_card in enumerate(parsed.get("cards", []), start=1):
-        if raw_card.get("quote"):
-            cid = f"{book['id']}:{chapter['code']}:p{i}"
-            section = clean_dashes(raw_card.get("section", ""))
-            quote = clean_dashes(raw_card["quote"])
-            b_idx, found_section = find_block_for_quote(text_data, quote)
-            cards_out.append({
-                "id": cid,
-                "type": "passage",
-                "section": section or found_section,
-                "blockIndex": b_idx,
-                "quote": quote,
-                "context": clean_dashes(raw_card.get("context", "")),
-            })
-
-    return {
-        "bookId": book["id"],
-        "chapterCode": chapter["code"],
-        "number": chapter["number"],
-        "title": chapter["title"],
-        "generatedAt": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "coreConcepts": [clean_dashes(c) for c in parsed.get("coreConcepts", [])],
-        "starterConcepts": [],
-        "cards": cards_out,
-    }
-
-
-def poll_artifact(notebook_id: str, artifact_id: str, timeout_sec: int = 1800, interval_sec: int = 30) -> dict:
+def poll_artifact(nlm_bin: str, notebook_id: str, artifact_id: str, timeout_sec: int = 1800, interval_sec: int = 30) -> dict:
     deadline = time.time() + timeout_sec
     while time.time() < deadline:
         proc = run_cmd(
-            [str(NLM_BIN), "studio", "status", notebook_id, "--artifact-id", artifact_id, "--full", "--json"],
+            [nlm_bin, "studio", "status", notebook_id, "--artifact-id", artifact_id, "--full", "--json"],
             timeout=60,
         )
         if proc.returncode == 0:
@@ -244,33 +166,76 @@ def poll_artifact(notebook_id: str, artifact_id: str, timeout_sec: int = 1800, i
     raise TimeoutError(f"Timeout aguardando artefato {artifact_id}")
 
 
-def save_remnote_export(book: dict, chapter: dict, cards_payload: dict) -> pathlib.Path:
-    out_dir = ROOT / "remnote" / book["id"]
-    out_dir.mkdir(parents=True, exist_ok=True)
-    out_file = out_dir / f"{chapter['code']}.md"
-    lines = [
-        f"- {book['title']} :: Cap {chapter['number']:02d} {chapter['title']}",
-    ]
-    for card in cards_payload.get("cards", []):
-        if card.get("type") == "remnote":
-            lines.append(f"  - {card['front']} >> {card['back']}")
-            if card.get("detail"):
-                lines.append(f"    - {card['detail']} #[[Extra Card Detail]]")
-        elif card.get("type") == "passage":
-            lines.append(f"  - Trecho literal de {book['title']}: {card['quote']} >> {card.get('context') or card.get('section') or 'Passagem do capítulo'}")
-    out_file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+def upload_scene_source(nlm_bin: str, notebook_id: str, md_path: pathlib.Path, title: str) -> str:
+    proc = run_cmd(
+        [nlm_bin, "source", "add", notebook_id, "--file", str(md_path), "--title", title, "--json"],
+        timeout=120,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"Falha ao enviar fonte {md_path.name}: {proc.stderr.strip() or proc.stdout.strip()}")
+    data = extract_json_object(proc.stdout)
+    sid = data.get("source_id") or data.get("id")
+    if not sid:
+        raise RuntimeError(f"source_id ausente ao subir {md_path.name}: {proc.stdout[:200]}")
+    return sid
 
-    try:
-        req = urllib.request.Request(
-            REMNOTE_MCP_URL,
-            method="GET",
-            headers={"Authorization": f"Bearer {REMNOTE_TOKEN}"},
-        )
-        with urllib.request.urlopen(req, timeout=2):
-            log("RemNote MCP detectado localmente (arquivo pronto em remnote/).")
-    except (urllib.error.URLError, TimeoutError, OSError):
-        pass
-    return out_file
+
+def create_and_download_scene(
+    nlm_bin: str,
+    notebook_id: str,
+    book: dict,
+    chapter: dict,
+    scene: dict,
+    show_spec_path: pathlib.Path,
+    out_file: pathlib.Path,
+    source_id: str | None = None,
+) -> tuple[str, dict]:
+    cmd = [
+        nlm_bin, "audio", "create", notebook_id,
+        "--format", "immersive",
+        "--minutes", str(scene["recommendedMinutes"]),
+        "--language", book.get("language", "pt-BR"),
+        "--focus", scene["focusPrompt"],
+        "--confirm", "--json",
+    ]
+    if show_spec_path.exists():
+        cmd += ["--show-json", f"@{show_spec_path}"]
+    if source_id:
+        cmd += ["--source-ids", source_id]
+
+    audio_proc = run_cmd(cmd, timeout=120)
+    if audio_proc.returncode != 0:
+        raise RuntimeError(f"Falha ao criar cena {scene['sceneNumber']}: {audio_proc.stderr.strip() or audio_proc.stdout.strip()}")
+    audio_id = extract_json_object(audio_proc.stdout)["artifact_id"]
+    log(f"Cena {scene['sceneNumber']:02d} enfileirada: {audio_id} ({scene['recommendedMinutes']} min)")
+
+    meta = poll_artifact(nlm_bin, notebook_id, audio_id, timeout_sec=1800, interval_sec=25)
+    ch_tag = f"Cap {chapter['number']:02d}" if chapter["code"].startswith("cap-") else chapter["code"].capitalize()
+    run_cmd([nlm_bin, "studio", "rename", audio_id, f"{ch_tag} C{scene['sceneNumber']:02d} - {chapter['title']}"], timeout=30)
+
+    dl = run_cmd(
+        [nlm_bin, "download", "audio", notebook_id, "--id", audio_id, "--output", str(out_file), "--no-progress"],
+        timeout=300,
+    )
+    if dl.returncode != 0:
+        raise RuntimeError(f"Falha no download da cena {scene['sceneNumber']}: {dl.stderr.strip()}")
+    return audio_id, meta
+
+
+def probe_duration_sec(audio_file: pathlib.Path) -> int:
+    ffprobe = shutil.which("ffprobe")
+    if not ffprobe:
+        return 0
+    proc = subprocess.run(
+        [ffprobe, "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(audio_file)],
+        capture_output=True, text=True,
+    )
+    if proc.returncode == 0 and proc.stdout.strip():
+        try:
+            return int(round(float(proc.stdout.strip())))
+        except ValueError:
+            return 0
+    return 0
 
 
 def select_target(library: dict, gist_state: dict, book_id: str | None, chapter_code: str | None, force: bool):
@@ -278,7 +243,7 @@ def select_target(library: dict, gist_state: dict, book_id: str | None, chapter_
     if book_id:
         books = [b for b in books if b["id"] == book_id]
     if not books:
-        raise ValueError("Nenhum livro encontrado no catálogo.")
+        raise ValueError("Nenhum livro encontrado no catalogo.")
 
     for book in books:
         completed = set(gist_state.get("books", {}).get(book["id"], {}).get("completedChapters", []))
@@ -286,25 +251,25 @@ def select_target(library: dict, gist_state: dict, book_id: str | None, chapter_
         if chapter_code:
             ch = next((c for c in chapters if c["code"] == chapter_code), None)
             if not ch:
-                raise ValueError(f"Capítulo '{chapter_code}' não encontrado em {book['id']}.")
+                raise ValueError(f"Capitulo '{chapter_code}' nao encontrado em {book['id']}.")
             return book, ch
 
         ready_uncompleted = [c for c in chapters if c.get("status") == "ready" and c["code"] not in completed]
         if ready_uncompleted and not force:
             codes = ", ".join(c["code"] for c in ready_uncompleted)
-            log(f"Buffer ativo em {book['title']}: capítulo(s) aguardando conclusão ({codes}). Nada a gerar hoje.")
+            log(f"Buffer ativo em {book['title']}: capitulo(s) aguardando conclusao ({codes}). Nada a gerar hoje.")
             return None, None
 
         next_pending = next((c for c in chapters if c.get("status") == "pending"), None)
         if next_pending:
             return book, next_pending
 
-    log("Todos os capítulos cadastrados já foram gerados.")
+    log("Todos os capitulos cadastrados ja foram gerados.")
     return None, None
 
 
 def git_publish(book: dict, chapter: dict) -> None:
-    msg = f"feat({book['id']}): adiciona {chapter['code']} ({chapter['title']})"
+    msg = f"feat({book['id']}): adiciona audio masterizado e sync de {chapter['code']}"
     for cmd in (["git", "add", "-A"], ["git", "commit", "-m", msg], ["git", "push", "origin", "main"]):
         proc = run_cmd(cmd, timeout=180)
         if proc.returncode != 0:
@@ -313,13 +278,16 @@ def git_publish(book: dict, chapter: dict) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Gerador diário de capítulos em audiobook comentado e cartões FSRS.")
+    parser = argparse.ArgumentParser(description="Gerador dirigido de capitulos (direcao + NotebookLM + auditoria + masterizacao + alinhamento).")
     parser.add_argument("--book", help="Slug do livro em data/library.json")
-    parser.add_argument("--chapter", help="Código específico do capítulo (ex: cap-02)")
-    parser.add_argument("--force", action="store_true", help="Ignora a trava de buffer de 1 capítulo")
-    parser.add_argument("--regen-cards", action="store_true", help="Sobrescreve arquivo de cartões existente")
-    parser.add_argument("--dry-run", action="store_true", help="Simula a seleção sem gerar artefatos")
-    parser.add_argument("--no-push", action="store_true", help="Não faz commit/push automático")
+    parser.add_argument("--chapter", help="Codigo especifico do capitulo (ex: cap-08)")
+    parser.add_argument("--strategy", choices=["auto", "chunked", "single"], default="auto", help="Estrategia de geracao.")
+    parser.add_argument("--preset", choices=["estudo", "drama", "claro"], default=None, help="Preset de masterizacao.")
+    parser.add_argument("--max-retries", type=int, default=1, help="Tentativas extras se cena for reprovada na auditoria.")
+    parser.add_argument("--skip-align", action="store_true", help="Nao roda alinhamento Whisper local.")
+    parser.add_argument("--force", action="store_true", help="Ignora a trava de buffer de 1 capitulo.")
+    parser.add_argument("--dry-run", action="store_true", help="Simula a selecao e gera apenas o roteiro dirigido.")
+    parser.add_argument("--no-push", action="store_true", help="Nao faz commit/push automatico.")
     args = parser.parse_args()
 
     library = load_library()
@@ -328,87 +296,108 @@ def main() -> int:
     if not book or not chapter:
         return 0
 
-    log(f"Capítulo selecionado: {book['title']} -> {chapter['code']} ({chapter['title']})")
+    preset = args.preset or detect_book_preset(book)
+    word_count = int(chapter.get("wordCount") or 0)
+    strategy = args.strategy
+    if strategy == "auto":
+        strategy = "chunked" if word_count > 1100 else "single"
+
+    log(f"Capitulo selecionado: {book['title']} -> {chapter['code']} ({chapter['title']}) | strategy={strategy} | preset={preset}")
+
+    # 1. Prepara roteiro dirigido e fontes por cena via audio_diretor.py
+    prep = run_cmd([sys.executable, str(SCRIPTS_DIR / "audio_diretor.py"), "prepare", "--book", book["id"], "--chapter", chapter["code"]], timeout=120)
+    if prep.returncode != 0:
+        raise RuntimeError(f"Falha em audio_diretor.py prepare: {prep.stderr.strip()}")
+    log(prep.stdout.strip())
+
+    plan_path = ROOT / "chapters" / book["id"] / "audio-script" / f"{chapter['code']}.json"
+    plan = json.loads(plan_path.read_text(encoding="utf-8"))
+    show_spec_path = ROOT / plan["showSpec"]
+
     if args.dry_run:
-        log("Dry-run encerrado sem alterações.")
+        log("Dry-run encerrado com roteiro dirigido pronto (sem acionar NotebookLM).")
         return 0
 
-    if not verify_nlm_auth():
+    nlm_bin = resolve_nlm_bin()
+    if not verify_nlm_auth(nlm_bin):
         return 2
 
     notebook_id = book["notebookId"]
-    prev_concepts: list[str] = []
-    for ch in book.get("chapters", []):
-        if ch["number"] < chapter["number"] and ch.get("coreConcepts"):
-            prev_concepts.extend(ch["coreConcepts"])
-
-    # 1. Dispara Audiobook Imersivo (40 min)
-    audio_prompt = build_audio_prompt(book, chapter, prev_concepts)
-    log("Disparando geração de Audiobook Imersivo (40 min) no NotebookLM...")
-    audio_proc = run_cmd(
-        [
-            str(NLM_BIN), "audio", "create", notebook_id,
-            "--format", "immersive",
-            "--minutes", "40",
-            "--language", book.get("language", "pt-BR"),
-            "--focus", audio_prompt,
-            "--confirm", "--json",
-        ],
-        timeout=120,
-    )
-    if audio_proc.returncode != 0:
-        raise RuntimeError(f"Falha ao iniciar áudio: {audio_proc.stderr.strip() or audio_proc.stdout.strip()}")
-    audio_id = extract_json_object(audio_proc.stdout)["artifact_id"]
-    log(f"Áudio enfileirado: {audio_id}")
-
-    # 2. Gera ou preserva cartões de revisão (RemNote + trechos literais)
-    cards_dir = ROOT / "chapters" / book["id"] / "cards"
-    cards_dir.mkdir(parents=True, exist_ok=True)
-    cards_file = cards_dir / f"{chapter['code']}.json"
-    if cards_file.exists() and not args.regen_cards:
-        log(f"Cartões existentes preservados: {cards_file.name}")
-        cards_payload = json.loads(cards_file.read_text(encoding="utf-8"))
-    else:
-        log("Gerando cartões estilo RemNote e trechos literais...")
-        text_data = load_chapter_text(book, chapter)
-        cards_payload = generate_chapter_cards(notebook_id, book, chapter, text_data)
-        cards_file.write_text(json.dumps(cards_payload, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    # 3. Aguarda conclusão do Áudio
-    audio_meta = poll_artifact(notebook_id, audio_id, timeout_sec=1800, interval_sec=30)
-    log(f"Áudio concluído ({audio_meta.get('duration_seconds')} s).")
-
-    # 4. Renomeia no Estúdio do NotebookLM
-    ch_tag = f"Cap {chapter['number']:02d}" if chapter["code"].startswith("cap-") else chapter["code"].capitalize()
-    run_cmd([str(NLM_BIN), "studio", "rename", audio_id, f"{ch_tag} - {chapter['title']}"], timeout=30)
-
-    # 5. Baixa áudio .m4a
     audio_dir = ROOT / "audio" / book["id"]
     audio_dir.mkdir(parents=True, exist_ok=True)
-    audio_file = audio_dir / f"{chapter['code']}.m4a"
-    dl_audio = run_cmd(
-        [str(NLM_BIN), "download", "audio", notebook_id, "--id", audio_id, "--output", str(audio_file), "--no-progress"],
-        timeout=300,
-    )
-    if dl_audio.returncode != 0:
-        raise RuntimeError(f"Falha no download do áudio: {dl_audio.stderr.strip()}")
+    final_audio = audio_dir / f"{chapter['code']}.m4a"
+    scenes = plan["scenes"] if strategy == "chunked" else [plan["scenes"][0]]
+    artifact_ids: list[str] = []
 
-    # 6. Atualiza catálogo library.json
-    duration_sec = int(audio_meta.get("duration_seconds") or 2400)
-    chapter.update(
-        {
-            "status": "ready",
-            "duration": duration_sec,
-            "audioUrl": f"./audio/{book['id']}/{chapter['code']}.m4a",
-            "cardsUrl": f"./chapters/{book['id']}/cards/{chapter['code']}.json",
-            "audioArtifactId": audio_id,
-            "coreConcepts": cards_payload.get("coreConcepts", []),
-        }
-    )
-    chapter.pop("studyUrl", None)
-    chapter.pop("quizArtifactId", None)
+    with tempfile.TemporaryDirectory() as tmpdir:
+        tmp = pathlib.Path(tmpdir)
+        scene_files: list[pathlib.Path] = []
+        for sc in scenes:
+            md_path = ROOT / sc["file"]
+            sid = None
+            if strategy == "chunked":
+                sid = upload_scene_source(nlm_bin, notebook_id, md_path, f"{chapter['code']} Cena {sc['sceneNumber']:02d}")
+            out_scene = tmp / f"cena-{sc['sceneNumber']:02d}.m4a"
+            attempts = 0
+            while True:
+                attempts += 1
+                aid, _meta = create_and_download_scene(
+                    nlm_bin, notebook_id, book, chapter, sc, show_spec_path, out_scene, source_id=sid
+                )
+                audit_script = SCRIPTS_DIR / "auditar_audio.py"
+                if audit_script.exists():
+                    aud = run_cmd([sys.executable, str(audit_script), str(out_scene), "--json-out", str(tmp / f"audit-{sc['sceneNumber']:02d}.json")], timeout=120)
+                    if aud.returncode == 0 and (tmp / f"audit-{sc['sceneNumber']:02d}.json").exists():
+                        rep = json.loads((tmp / f"audit-{sc['sceneNumber']:02d}.json").read_text(encoding="utf-8"))
+                        verdict = rep.get("verdict", "APROVADO")
+                        log(f"Auditoria cena {sc['sceneNumber']:02d}: score={rep.get('score')} veredito={verdict}")
+                        if verdict == "REGENERAR_CENA" and attempts <= args.max_retries:
+                            log(f"Regenerando cena {sc['sceneNumber']:02d} (tentativa {attempts + 1})...")
+                            continue
+                artifact_ids.append(aid)
+                scene_files.append(out_scene)
+                break
+
+        # 2. Concatena cenas e masteriza em padrao de estudio (56 kbps AAC / 44.1 kHz)
+        stitch_cmd = [
+            sys.executable, str(SCRIPTS_DIR / "audio_diretor.py"), "stitch",
+            "--inputs", *[str(f) for f in scene_files],
+            "--output", str(final_audio),
+            "--gap", "0.65",
+            "--master", "--preset", preset,
+        ]
+        st = run_cmd(stitch_cmd, timeout=600)
+        if st.returncode != 0:
+            raise RuntimeError(f"Falha em stitch/master: {st.stderr.strip()}")
+        log(st.stdout.strip())
+
+    # 3. Alinhamento local texto-audio via faster-whisper
+    sync_url = None
+    if not args.skip_align and chapter.get("textUrl"):
+        align_cmd = [
+            sys.executable, str(SCRIPTS_DIR / "alinhar_audio_texto.py"),
+            "--book", book["id"], "--chapter", chapter["code"], "--audio", str(final_audio),
+        ]
+        al = run_cmd(align_cmd, timeout=900)
+        if al.returncode == 0:
+            log(al.stdout.strip())
+            sync_url = f"./chapters/{book['id']}/sync/{chapter['code']}.json"
+        else:
+            log(f"Aviso: alinhamento falhou ({al.stderr.strip()[-200:]})")
+
+    # 4. Atualiza library.json
+    duration_sec = probe_duration_sec(final_audio) or int(chapter.get("duration") or 0)
+    update_fields = {
+        "status": "ready",
+        "duration": duration_sec,
+        "audioUrl": f"./audio/{book['id']}/{chapter['code']}.m4a",
+        "audioArtifactId": artifact_ids[0] if artifact_ids else chapter.get("audioArtifactId"),
+    }
+    if sync_url:
+        update_fields["syncUrl"] = sync_url
+    chapter.update(update_fields)
     save_library(library)
-    log(f"Catálogo atualizado com {chapter['code']}.")
+    log(f"Catalogo atualizado com {chapter['code']} ({duration_sec}s).")
 
     if not args.no_push:
         git_publish(book, chapter)

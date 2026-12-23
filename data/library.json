@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-17T13:15:00Z",
+  "updatedAt": "2026-12-23T22:01:52Z",
   "gistId": "517544045209b1e8f85026e9d1723665",
   "gistFile": "leitura-progress.json",
   "books": [
@@ -42,7 +42,7 @@
           "part": "Parte I: A Antibiblioteca de Umberto Eco, ou Como Procuramos Validações",
           "title": "O aprendizado de um cético empírico",
           "status": "ready",
-          "duration": 2295,
+          "duration": 2117,
           "audioUrl": "./audio/cisne-negro/cap-01.m4a",
           "audioArtifactId": "7ad950ac-b451-4616-ad41-a092030d42b5",
           "coreConcepts": [
@@ -73,7 +73,8 @@
               "title": "Cético empírico",
               "caption": "Motorista e elite, maldição do aprendizado e observação dos fatos."
             }
-          ]
+          ],
+          "syncUrl": "./chapters/cisne-negro/sync/cap-01.json"
         },
         {
           "number": 2,
@@ -357,8 +358,9 @@
           "readingMinutes": 14,
           "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-01.json",
           "cardsUrl": "./chapters/ivan-ilitch/cards/cap-01.json",
-          "duration": 1923,
+          "duration": 1797,
           "audioUrl": "./audio/ivan-ilitch/cap-01.m4a",
+          "syncUrl": "./chapters/ivan-ilitch/sync/cap-01.json",
           "audioArtifactId": "2e3e9d24-cda3-47c9-adb1-46af7294c788",
           "visualSummary": [
             {

@@ -979,3 +979,88 @@ test('Live map renderer, GistSync rich vocab metadata, new review recall cards, 
   }
 });
 
+test('AudioSync: binary search, commentary state, usability threshold, and block timestamps', async () => {
+  const { isSyncUsable, findActiveSyncSegment, findBlockTimestamp } = await import('../js/audio-sync.js');
+  const sync = {
+    version: 1,
+    duration: 120,
+    segments: [
+      { start: 0, end: 18, blockIndex: 0, kind: 'text', score: 0.62 },
+      { start: 19, end: 36, blockIndex: 1, kind: 'text', score: 0.58 },
+      { start: 37, end: 52, blockIndex: 1, kind: 'commentary', score: 0.12 },
+      { start: 53, end: 78, blockIndex: 2, kind: 'text', score: 0.71 },
+      { start: 79, end: 110, blockIndex: 3, kind: 'text', score: 0.65 },
+    ],
+    blockStart: { '0': 0, '1': 19, '2': 53, '3': 79 },
+    stats: { confidence: 0.61, coverage: 0.8 },
+  };
+  assert.equal(isSyncUsable(sync), true);
+  assert.equal(isSyncUsable({ ...sync, stats: { confidence: 0.15 } }), false);
+  assert.equal(findActiveSyncSegment(sync, 10).blockIndex, 0);
+  assert.equal(findActiveSyncSegment(sync, 44).kind, 'commentary');
+  assert.equal(findActiveSyncSegment(sync, 44).blockIndex, 1);
+  // Gap <= 3.5s keeps previous segment
+  assert.equal(findActiveSyncSegment(sync, 18.5).blockIndex, 0);
+  assert.deepEqual(findBlockTimestamp(sync, 2), { time: 53, blockIndex: 2, exact: true });
+  assert.deepEqual(findBlockTimestamp(sync, 5, { maxDistance: 2 }), { time: 79, blockIndex: 3, exact: false });
+  assert.equal(findBlockTimestamp(sync, 10, { maxDistance: 2 }), null);
+});
+
+test('AudioStudio: catalog propagates syncUrl and show.json specs remain clean without dashes', () => {
+  const mapped = catalogToFolioBooks({
+    books: [{
+      id: 'b1',
+      title: 'Livro',
+      chapters: [{
+        number: 1,
+        code: 'cap-01',
+        title: 'Um',
+        status: 'ready',
+        duration: 120,
+        audioUrl: './audio/b1/cap-01.m4a',
+        textUrl: './chapters/b1/text/cap-01.json',
+        syncUrl: './chapters/b1/sync/cap-01.json',
+      }],
+    }],
+  });
+  assert.equal(mapped[0].tracks[0].syncUrl, './chapters/b1/sync/cap-01.json');
+
+  for (const bid of ['cisne-negro', 'ivan-ilitch']) {
+    const raw = fs.readFileSync(path.join(ROOT, `chapters/${bid}/show.json`), 'utf8');
+    assert.doesNotMatch(raw, /[—–]/, `Forbidden dash in ${bid}/show.json`);
+    const spec = JSON.parse(raw);
+    assert.ok(spec.title && spec.speaker_summary && spec.sound_summary && Array.isArray(spec.preview_spec));
+  }
+});
+
+test('AudioSync: generated chapter sync files keep monotonic timestamps and valid blockIndex bounds', () => {
+  const lib = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library.json'), 'utf8'));
+  for (const [bid, code] of [['ivan-ilitch', 'cap-01'], ['cisne-negro', 'cap-01']]) {
+    const syncPath = path.join(ROOT, `chapters/${bid}/sync/${code}.json`);
+    if (!fs.existsSync(syncPath)) continue;
+    const ch = lib.books.find(b => b.id === bid)?.chapters.find(c => c.code === code);
+    assert.equal(ch?.syncUrl, `./chapters/${bid}/sync/${code}.json`, `Missing syncUrl in library.json for ${bid}/${code}`);
+    const raw = fs.readFileSync(syncPath, 'utf8');
+    assert.doesNotMatch(raw, /[—–]/, `Forbidden dash in ${bid}/sync/${code}.json`);
+    const sync = JSON.parse(raw);
+    const text = JSON.parse(fs.readFileSync(path.join(ROOT, `chapters/${bid}/text/${code}.json`), 'utf8'));
+    const maxIdx = (text.blocks?.length || 1) - 1;
+    assert.ok(Array.isArray(sync.segments) && sync.segments.length > 0);
+    let prevStart = -1;
+    for (const seg of sync.segments) {
+      assert.ok(seg.start >= prevStart, `Non-monotonic start in ${bid}/${code}`);
+      assert.ok(seg.end >= seg.start, `Invalid end < start in ${bid}/${code}`);
+      assert.ok(seg.blockIndex >= 0 && seg.blockIndex <= maxIdx, `Out-of-bounds blockIndex ${seg.blockIndex} in ${bid}/${code}`);
+      assert.ok(seg.kind === 'text' || seg.kind === 'commentary');
+      prevStart = seg.start;
+    }
+    for (const [k, v] of Object.entries(sync.blockStart || {})) {
+      const bi = Number(k);
+      assert.ok(bi >= 0 && bi <= maxIdx, `Out-of-bounds blockStart key ${k} in ${bid}/${code}`);
+      assert.ok(Number.isFinite(Number(v)) && Number(v) >= 0);
+    }
+  }
+});
+
+
+

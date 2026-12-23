@@ -177,6 +177,11 @@ export async function fetchBookGlossary(glossaryUrl, opts) {
   return fetchJsonInstant(glossaryUrl, opts);
 }
 
+export async function fetchChapterSync(syncUrl, opts) {
+  if (!syncUrl) return null;
+  return fetchJsonInstant(syncUrl, opts);
+}
+
 export async function cacheBookExtras(book, { signal } = {}) {
   if (!('caches' in globalThis) || !book) return;
   const cache = await caches.open(OFFLINE_CACHE);
@@ -190,6 +195,7 @@ export async function cacheBookExtras(book, { signal } = {}) {
     if (ch.cardsUrl) urls.add(new URL(ch.cardsUrl, ROOT).href);
     if (ch.textUrl) urls.add(new URL(ch.textUrl, ROOT).href);
     if (ch.annotationsUrl) urls.add(new URL(ch.annotationsUrl, ROOT).href);
+    if (ch.syncUrl) urls.add(new URL(ch.syncUrl, ROOT).href);
     for (const slide of ch.visualSummary || []) {
       if (slide?.src) urls.add(new URL(slide.src, ROOT).href);
     }
@@ -230,7 +236,7 @@ export async function removeBookExtras(book) {
   if (!book) return;
   if (book.glossaryUrl) memCache.delete(new URL(book.glossaryUrl, ROOT).href);
   for (const ch of book.chapters || []) {
-    for (const rel of [ch.cardsUrl, ch.textUrl, ch.annotationsUrl]) {
+    for (const rel of [ch.cardsUrl, ch.textUrl, ch.annotationsUrl, ch.syncUrl]) {
       if (rel) memCache.delete(new URL(rel, ROOT).href);
     }
   }
@@ -243,6 +249,7 @@ export async function removeBookExtras(book) {
       if (ch.cardsUrl) await cache.delete(new URL(ch.cardsUrl, ROOT).href).catch(() => {});
       if (ch.textUrl) await cache.delete(new URL(ch.textUrl, ROOT).href).catch(() => {});
       if (ch.annotationsUrl) await cache.delete(new URL(ch.annotationsUrl, ROOT).href).catch(() => {});
+      if (ch.syncUrl) await cache.delete(new URL(ch.syncUrl, ROOT).href).catch(() => {});
       for (const slide of ch.visualSummary || []) {
         if (slide?.src) await cache.delete(new URL(slide.src, ROOT).href).catch(() => {});
       }
@@ -267,6 +274,7 @@ export function catalogToFolioBooks(catalog) {
       url: ch.audioUrl,
       cardsUrl: ch.cardsUrl || null,
       textUrl: ch.textUrl || null,
+      syncUrl: ch.syncUrl || null,
       coreConcepts: ch.coreConcepts || [],
     }));
     const totalDuration = tracks.reduce((sum, t) => sum + (t.duration || 0), 0);

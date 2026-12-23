@@ -41,23 +41,28 @@ audio/<bookId>/<code>.m4a                  Audiobook comprimido em voz mono leve
    - Cadastrar os conceitos novos em `data/concepts.json` com `general`, `visual` (foto real via `scripts/baixar_visual_wikipedia.py`, mapa via `scripts/gerar_mapa_regiao.py`, ou diagrama SVG geométrico limpo quando esclarecer um conceito técnico) e `drills[]` (3 drills variados prontos caso o usuário salve o conceito).
    - **Regra da fila:** anotações no texto melhoram a leitura, mas só entram na fila de revisão os itens que o usuário salvar expressamente (`isCard: true`).
 
-4. **Áudio do capítulo (opcional: escolha o melhor modo para cada livro)**
-   - **Só texto (sem áudio):** nem todo livro precisa de audiobook. Mantenha `status: "pending"` sem `audioUrl` e foque na curadoria editorial, conceitos, visuais e mapas mentais.
-   - **Áudio pronto do YouTube (quando já existe narração de alta qualidade):** baixe o áudio com `yt-dlp -x --audio-format m4a`, corte/salve em `audio/<bookId>/<code>.m4a` e comprima com `scripts/comprimir_audio.py`.
-   - **Não-ficção no NotebookLM (formato Leitor + Comentador):** gerar áudio imersivo no NotebookLM (Voz 1 Leitor + Voz 2 Comentador Analítico) com duração proporcional ao `wordCount` do capítulo (até 600 palavras: 5 min; até 1.500: 10 min; até 6.500: 20 min; até 10.000: 30 min; acima: 40 min).
-   - **Ficção (elenco completo dramatizado, trilha e efeitos sonoros):**
-     1. Antes do Capítulo 1, criar e travar o arquivo `chapters/<bookId>/show.json` usando `nlm audio preview <notebookId> --language pt-BR --focus "<descrição do elenco, narrador, trilha e atmosfera>" --json` (testando o clipe de 25s com `-o preview.mp3` até o elenco e o clima ficarem exatos).
-     2. Ajustar `speaker_summary` e `sound_summary` (dentro de `preview_spec`) em `chapters/<bookId>/show.json` descrevendo com precisão o narrador e cada personagem recorrente (gênero, faixa etária, altura da voz, timbre, cadência) e a paisagem sonora do livro.
-     3. Gerar cada capítulo sempre reutilizando o mesmo `show.json`, priorizando `--minutes 40` para máxima fidelidade e isolando a fonte do capítulo via `--source-ids`:
+4. **Áudio do capítulo (opcional: pipeline Leitura Audio Studio)**
+   - Consulte a skill `.agents/skills/leitura-audio-studio/SKILL.md` para o protocolo completo.
+   - **Só texto (sem áudio):** mantenha `status: "pending"` sem `audioUrl` e foque na curadoria editorial, conceitos, visuais e mapas mentais.
+   - **Áudio pronto do YouTube:** baixe com `yt-dlp -x --audio-format m4a`, salve em `audio/<bookId>/<code>.m4a` e masterize com `scripts/masterizar_audio.py`.
+   - **NotebookLM Immersive Audio dirigido (ficção ou não-ficção fiel):**
+     1. Travar elenco e atmosfera com `python3 scripts/audio_diretor.py show-init --book <bookId> --mode ficcao|nao-ficcao-fiel`.
+     2. Dividir o capítulo em cenas focadas (550 a 950 palavras) com tags de emoção, ritmo e pausas:
         ```bash
-        nlm audio create <notebookId> --format immersive --minutes 40 --language pt-BR --show-json @chapters/<bookId>/show.json --source-ids "<id_capitulo>,<id_biblia_elenco>" --focus "<instrução de fidelidade integral do capítulo>" --confirm --json
+        python3 scripts/audio_diretor.py prepare --book <bookId> --chapter <code>
         ```
-   - Salvar em `audio/<bookId>/<code>.m4a` e **sempre comprimir antes do commit**:
-     ```bash
-     python scripts/comprimir_audio.py audio/<bookId>/<code>.m4a
-     ```
-   - Isso converte de 128 kbps estéreo para **20 kbps mono AAC (22 kHz, `+faststart`)**, reduzindo cerca de **80% a 85% do tamanho** (20 min cai de ~19 MB para ~3 MB), deixando o download instantâneo no celular e permitindo armazenar dezenas de livros com folga.
-   - Registrar `status: "ready"`, `duration` (em segundos via `ffprobe`), `audioUrl` e `audioArtifactId` em `data/library.json`.
+     3. Gerar cada cena isoladamente no NotebookLM (`--format immersive`, `--minutes 5|10`, `--show-json @chapters/<bookId>/show.json`, `--source-ids "<id_cena>"`), ou rodar direto `python3 scripts/gerar_capitulo.py --book <bookId> --chapter <code> --strategy auto --force`.
+     4. Unir cenas, auditar e masterizar (elimina clipping, reduz pausas mortas, aplica cadeia vocal e sala suave, normaliza em `-16 LUFS / -1.5 dBTP` e codifica em **AAC mono 56 kbps / 44,1 kHz `+faststart`** ou Opus 40 kbps):
+        ```bash
+        python3 scripts/audio_diretor.py stitch --inputs cena-01.m4a cena-02.m4a --output audio/<bookId>/<code>.m4a --master --preset drama
+        python3 scripts/auditar_audio.py audio/<bookId>/<code>.m4a --text chapters/<bookId>/text/<code>.json
+        ```
+     5. Gerar sincronização texto-áudio local (`chapters/<bookId>/sync/<code>.json`) para habilitar Leitura Imersiva no app:
+        ```bash
+        python3 scripts/alinhar_audio_texto.py --book <bookId> --chapter <code> --model base --update-library
+        ```
+   - Nunca publique áudio em `20 kbps` sem masterização: use sempre `scripts/masterizar_audio.py` (ou `scripts/comprimir_audio.py --master`).
+   - Registrar `status: "ready"`, `duration` (em segundos via `ffprobe`), `audioUrl`, `syncUrl` (quando confiável) e `audioArtifactId` em `data/library.json`.
 
 5. **Mapas mentais quadrados (1:1 AMOLED)**
    - Gerar em estilo quadro-negro rabiscado AMOLED `1:1` (1024x1024 `.webp`): 1 mapa até 2.500 palavras, 2 mapas até 5.500 palavras, 3 ou mais acima disso.

@@ -107,9 +107,9 @@ MISSÃO 3 (Curadoria editorial progressiva, 1 capítulo por ciclo ocioso):
   - Adicione os novos conceitos em `data/concepts.json` com `general`, `visual` (real ou diagrama SVG limpo) e `drills[]` prontos caso o usuário decida salvar algum deles.
   - Valide que 100% dos `anchor` existem literalmente no `blockIndex` indicado, commite e dê `git push origin main`.
 
-MISSÃO 4 (NotebookLM: áudios à frente + fontes + alertas no WhatsApp):
+MISSÃO 4 (NotebookLM + Leitura Audio Studio: áudios dirigidos, masterizados e alinhados):
 - Verifique se o livro atual tem áudios gerados pelo menos 2 capítulos à frente do progresso do usuário.
-- Quando faltar áudio e `nlm` estiver autenticado: enfileire o áudio imersivo no NotebookLM (para não-ficção: Voz 1 Leitor fiel + Voz 2 Comentador Analítico com duração proporcional; para ficção: reutilize obrigatoriamente `--show-json @chapters/<bookId>/show.json` com `--minutes 40` e `--source-ids` isolados para manter consistência de elenco, trilha e efeitos entre capítulos, conforme `docs/ADD-BOOK.md`), baixe quando pronto em `audio/<bookId>/<code>.m4a`, **comprima obrigatoriamente com `python3 scripts/comprimir_audio.py audio/<bookId>/<code>.m4a`** (reduz ~80% a 85% do tamanho para 20 kbps mono AAC leve para celular), meça a duração com `ffprobe` e atualize `data/library.json`.
+- Quando faltar áudio e `nlm` estiver autenticado: siga `.agents/skills/leitura-audio-studio/SKILL.md` usando `python3 scripts/audio_diretor.py prepare` (cenas de 550 a 950 palavras com tags e `show.json`), gere cada cena isoladamente via `--source-ids`, una com `audio_diretor.py stitch --master`, audite com `scripts/auditar_audio.py`, garantindo **masterização de estúdio (-16 LUFS, TP <= -1.5 dBTP, AAC 56 kbps / 44,1 kHz `+faststart`)** em vez do antigo `20 kbps` cru. Se houver RAM/CPU livre ou quando rodar no desktop, gere `syncUrl` via `python3 scripts/alinhar_audio_texto.py --update-library` e atualize `data/library.json`.
 - Quando eu pedir ou quando um livro novo for adicionado, pesquise e adicione fontes relevantes (artigos, resenhas, referências) no caderno do NotebookLM via `nlm source add`.
 - Se o `nlm` falhar por sessão/cookie expirado, NÃO trave as Missões 1, 2 e 3: registre o aviso e me mande uma mensagem curta pelo MCP `whatsapp` avisando que o login do NotebookLM precisa ser renovado.
 

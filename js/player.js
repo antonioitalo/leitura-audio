@@ -53,6 +53,7 @@ export class Player extends EventTarget {
       this.listening = true;
       this.playbackStarted = true;
       this.progressChanged = true;
+      this._syncAmbiencePlayback(true);
       void this.prepareNext();
       this.setupMediaSession();
       this.mediaMetadataKey = null;
@@ -68,13 +69,17 @@ export class Player extends EventTarget {
       if (!this.audio.paused) return;
       this.accountListening();
       this.listening = false;
+      this._syncAmbiencePlayback(false);
       if (this.playbackStarted) this.progressChanged = true;
       this.playbackStarted = false;
       if (!this.switching) this.pausedAt = Date.now();
       if (!this.switching) this.persist().catch(e => this.error(e));
       this.emit();
     });
-    this.audio.addEventListener('ended', () => this.ended().catch(e => this.error(e)));
+    this.audio.addEventListener('ended', () => {
+      this._syncAmbiencePlayback(false);
+      this.ended().catch(e => this.error(e));
+    });
     this.audio.addEventListener('error', () => {
       if (this.audio.error) {
         this.requireUserResume();
@@ -529,34 +534,155 @@ export class Player extends EventTarget {
       this.dispatchEvent(new CustomEvent('sleepend'));
     }
   }
+  _ensureAmbienceGraph() {
+    if (!this.context || this.ambienceGain) return;
+    const len = Math.max(1, Math.floor(this.context.sampleRate * 3));
+    const buf = this.context.createBuffer(1, len, this.context.sampleRate);
+    const data = buf.getChannelData(0);
+    // Ruido rosa quente (Paul Kellet) para cama organica sem sibilancia
+    let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      b0 = 0.99886 * b0 + w * 0.0555179;
+      b1 = 0.99332 * b1 + w * 0.0750759;
+      b2 = 0.96900 * b2 + w * 0.1538520;
+      b3 = 0.86650 * b3 + w * 0.3104856;
+      b4 = 0.55000 * b4 + w * 0.5329522;
+      b5 = -0.7616 * b5 - w * 0.0168980;
+      data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.09;
+      b6 = w * 0.115926;
+    }
+    this.ambienceBuffer = buf;
+    this.ambienceHp = this.context.createBiquadFilter();
+    this.ambienceHp.type = 'highpass';
+    this.ambienceHp.frequency.value = 90;
+    this.ambienceLp = this.context.createBiquadFilter();
+    this.ambienceLp.type = 'lowpass';
+    this.ambienceLp.frequency.value = 1400;
+    this.ambienceGain = this.context.createGain();
+    this.ambienceGain.gain.value = 0;
+    this.ambienceHp.connect(this.ambienceLp).connect(this.ambienceGain).connect(this.context.destination);
+    this.ambienceSrc = null;
+    this.ambienceLfo = null;
+    this.ambienceLfoGain = null;
+  }
+  _syncAmbiencePlayback(playing) {
+    if (this.nativeAudioOnly || !this.context || !this.ambienceGain) return;
+    const mode = this.sound?.ambience || 'off';
+    const now = this.context.currentTime;
+    const want = Boolean(playing && mode !== 'off');
+    if (want) {
+      if (this.context.state === 'suspended') this.context.resume().catch(() => {});
+      if (!this.ambienceSrc && this.ambienceBuffer) {
+        const src = this.context.createBufferSource();
+        src.buffer = this.ambienceBuffer;
+        src.loop = true;
+        src.connect(this.ambienceHp);
+        src.start();
+        this.ambienceSrc = src;
+      }
+      if (mode === 'rain') {
+        this.ambienceHp.frequency.setTargetAtTime(250, now, 0.15);
+        this.ambienceLp.frequency.setTargetAtTime(2400, now, 0.15);
+        if (!this.ambienceLfo) {
+          const lfo = this.context.createOscillator();
+          const lg = this.context.createGain();
+          lfo.type = 'sine';
+          lfo.frequency.value = 0.14;
+          lg.gain.value = 420;
+          lfo.connect(lg).connect(this.ambienceLp.frequency);
+          lfo.start();
+          this.ambienceLfo = lfo;
+          this.ambienceLfoGain = lg;
+        }
+        this.ambienceGain.gain.setTargetAtTime(0.022, now, 0.14);
+      } else {
+        this.ambienceHp.frequency.setTargetAtTime(90, now, 0.15);
+        this.ambienceLp.frequency.setTargetAtTime(1400, now, 0.15);
+        if (this.ambienceLfo) {
+          try { this.ambienceLfo.stop(); this.ambienceLfo.disconnect(); } catch {}
+          this.ambienceLfo = null;
+          this.ambienceLfoGain = null;
+        }
+        this.ambienceGain.gain.setTargetAtTime(0.014, now, 0.14);
+      }
+    } else {
+      this.ambienceGain.gain.setTargetAtTime(0, now, 0.12);
+      if (mode === 'off' && this.ambienceSrc) {
+        const old = this.ambienceSrc;
+        this.ambienceSrc = null;
+        setTimeout(() => { try { old.stop(); old.disconnect(); } catch {} }, 420);
+      }
+      if (mode === 'off' && this.ambienceLfo) {
+        try { this.ambienceLfo.stop(); this.ambienceLfo.disconnect(); } catch {}
+        this.ambienceLfo = null;
+        this.ambienceLfoGain = null;
+      }
+    }
+  }
+  applySoundFromSettings() {
+    const preset = this.settings.soundPreset || 'default';
+    const ambience = this.settings.soundAmbience || 'off';
+    const active = preset !== 'default' || ambience !== 'off';
+    this.configureSound({ preset, ambience }, active);
+  }
   configureSound(options = {}, activate = true) {
     // iOS can keep a resumed Web Audio graph silent. Never route its media
     // element through that graph; disconnecting it later cannot restore output.
     if (this.nativeAudioOnly) {
-      this.sound = {voiceBoost: false, bass: 0, treble: 0};
+      this.sound = {voiceBoost: false, bass: 0, treble: 0, preset: 'default', ambience: 'off'};
       if (activate) this.persist({preferencesOnly: true}).catch(e => this.error(e));
       return;
     }
-    this.sound = {voiceBoost: !!options.voiceBoost, bass: Number(options.bass || 0), treble: Number(options.treble || 0)};
-    if (!this.context && activate) {
+    const preset = ['default', 'voice', 'night'].includes(options.preset) ? options.preset : (options.voiceBoost ? 'voice' : (this.sound?.preset || 'default'));
+    const ambience = ['off', 'room', 'rain'].includes(options.ambience) ? options.ambience : (this.sound?.ambience || 'off');
+    this.sound = {
+      voiceBoost: preset !== 'default' || !!options.voiceBoost,
+      bass: Number(options.bass ?? 0),
+      treble: Number(options.treble ?? 0),
+      preset,
+      ambience,
+    };
+    const needGraph = activate && (preset !== 'default' || ambience !== 'off' || this.sound.bass !== 0 || this.sound.treble !== 0);
+    if (!this.context && needGraph) {
       const AudioContext = window.AudioContext || window.webkitAudioContext;
       if (!AudioContext) throw new Error('Equalização indisponível neste navegador.');
       this.context = new AudioContext();
       this.context.addEventListener?.('statechange', () => this.tracePlayback('context-state'));
       const source = this.context.createMediaElementSource(this.audio);
-      this.bass = this.context.createBiquadFilter(); this.bass.type = 'lowshelf'; this.bass.frequency.value = 250;
-      this.treble = this.context.createBiquadFilter(); this.treble.type = 'highshelf'; this.treble.frequency.value = 3000;
+      this.bass = this.context.createBiquadFilter(); this.bass.type = 'lowshelf'; this.bass.frequency.value = 160;
+      this.mid = this.context.createBiquadFilter(); this.mid.type = 'peaking'; this.mid.frequency.value = 3000; this.mid.Q.value = 1.1;
+      this.treble = this.context.createBiquadFilter(); this.treble.type = 'highshelf'; this.treble.frequency.value = 4500;
       this.compressor = this.context.createDynamicsCompressor();
       this.gain = this.context.createGain();
-      source.connect(this.bass).connect(this.treble).connect(this.compressor).connect(this.gain).connect(this.context.destination);
+      source.connect(this.bass).connect(this.mid).connect(this.treble).connect(this.compressor).connect(this.gain).connect(this.context.destination);
+      this._ensureAmbienceGraph();
     }
     if (this.context) {
-      this.bass.gain.value = this.sound.bass;
-      this.treble.gain.value = this.sound.treble;
-      this.compressor.threshold.value = this.sound.voiceBoost ? -28 : 0;
-      this.compressor.ratio.value = this.sound.voiceBoost ? 5 : 1;
-      this.gain.gain.value = this.sound.voiceBoost ? 1.4 : 1;
-      if (activate) this.context.resume().catch(() => {});
+      if (preset === 'voice') {
+        this.bass.gain.value = 1.5;
+        if (this.mid) this.mid.gain.value = 2.0;
+        this.treble.gain.value = 0.8;
+        this.compressor.threshold.value = -24;
+        this.compressor.ratio.value = 3.2;
+        this.gain.gain.value = 1.18;
+      } else if (preset === 'night') {
+        this.bass.gain.value = 0.5;
+        if (this.mid) this.mid.gain.value = 0.8;
+        this.treble.gain.value = -2.2;
+        this.compressor.threshold.value = -30;
+        this.compressor.ratio.value = 5.0;
+        this.gain.gain.value = 1.28;
+      } else {
+        this.bass.gain.value = this.sound.bass;
+        if (this.mid) this.mid.gain.value = 0;
+        this.treble.gain.value = this.sound.treble;
+        this.compressor.threshold.value = 0;
+        this.compressor.ratio.value = 1;
+        this.gain.gain.value = 1;
+      }
+      if (activate && needGraph) this.context.resume().catch(() => {});
+      this._syncAmbiencePlayback(this.playing);
     }
     if (activate) this.persist({preferencesOnly: true}).catch(e => this.error(e));
   }

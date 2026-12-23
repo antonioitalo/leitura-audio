@@ -1,0 +1,309 @@
+{
+  "version": 1,
+  "duration": 2117.21,
+  "segments": [
+    {
+      "start": 5.49,
+      "end": 39.25,
+      "blockIndex": 1,
+      "kind": "commentary",
+      "score": 0.0
+    },
+    {
+      "start": 39.25,
+      "end": 51.61,
+      "blockIndex": 1,
+      "kind": "text",
+      "score": 0.907
+    },
+    {
+      "start": 51.61,
+      "end": 65.09,
+      "blockIndex": 1,
+      "kind": "commentary",
+      "score": 0.0
+    },
+    {
+      "start": 65.09,
+      "end": 76.89,
+      "blockIndex": 1,
+      "kind": "text",
+      "score": 0.364
+    },
+    {
+      "start": 76.89,
+      "end": 84.77,
+      "blockIndex": 1,
+      "kind": "commentary",
+      "score": 0.079
+    },
+    {
+      "start": 84.77,
+      "end": 94.09,
+      "blockIndex": 2,
+      "kind": "text",
+      "score": 0.215
+    },
+    {
+      "start": 94.09,
+      "end": 156.47,
+      "blockIndex": 2,
+      "kind": "commentary",
+      "score": 0.038
+    },
+    {
+      "start": 156.47,
+      "end": 162.71,
+      "blockIndex": 3,
+      "kind": "text",
+      "score": 0.26
+    },
+    {
+      "start": 162.71,
+      "end": 199.51,
+      "blockIndex": 3,
+      "kind": "commentary",
+      "score": 0.0
+    },
+    {
+      "start": 199.51,
+      "end": 242.32,
+      "blockIndex": 3,
+      "kind": "text",
+      "score": 0.43
+    },
+    {
+      "start": 242.32,
+      "end": 265.51,
+      "blockIndex": 3,
+      "kind": "commentary",
+      "score": 0.068
+    },
+    {
+      "start": 265.55,
+      "end": 307.76,
+      "blockIndex": 3,
+      "kind": "text",
+      "score": 0.364
+    },
+    {
+      "start": 307.76,
+      "end": 550.74,
+      "blockIndex": 3,
+      "kind": "commentary",
+      "score": 0.016
+    },
+    {
+      "start": 550.74,
+      "end": 568.31,
+      "blockIndex": 30,
+      "kind": "commentary",
+      "score": 0.19
+    },
+    {
+      "start": 568.31,
+      "end": 590.91,
+      "blockIndex": 30,
+      "kind": "text",
+      "score": 0.275
+    },
+    {
+      "start": 590.91,
+      "end": 675.54,
+      "blockIndex": 31,
+      "kind": "text",
+      "score": 0.44
+    },
+    {
+      "start": 675.54,
+      "end": 682.62,
+      "blockIndex": 30,
+      "kind": "commentary",
+      "score": 0.09
+    },
+    {
+      "start": 682.62,
+      "end": 695.74,
+      "blockIndex": 30,
+      "kind": "text",
+      "score": 0.5
+    },
+    {
+      "start": 695.74,
+      "end": 709.3,
+      "blockIndex": 30,
+      "kind": "commentary",
+      "score": 0.0
+    },
+    {
+      "start": 709.3,
+      "end": 741.82,
+      "blockIndex": 32,
+      "kind": "commentary",
+      "score": 0.118
+    },
+    {
+      "start": 741.86,
+      "end": 840.67,
+      "blockIndex": 33,
+      "kind": "commentary",
+      "score": 0.013
+    },
+    {
+      "start": 840.75,
+      "end": 854.35,
+      "blockIndex": 34,
+      "kind": "commentary",
+      "score": 0.185
+    },
+    {
+      "start": 854.35,
+      "end": 878.19,
+      "blockIndex": 34,
+      "kind": "text",
+      "score": 0.722
+    },
+    {
+      "start": 878.19,
+      "end": 898.67,
+      "blockIndex": 34,
+      "kind": "commentary",
+      "score": 0.064
+    },
+    {
+      "start": 898.67,
+      "end": 918.29,
+      "blockIndex": 34,
+      "kind": "text",
+      "score": 0.297
+    },
+    {
+      "start": 918.29,
+      "end": 932.13,
+      "blockIndex": 34,
+      "kind": "commentary",
+      "score": 0.0
+    },
+    {
+      "start": 932.13,
+      "end": 951.48,
+      "blockIndex": 34,
+      "kind": "text",
+      "score": 0.304
+    },
+    {
+      "start": 951.48,
+      "end": 1122.24,
+      "blockIndex": 34,
+      "kind": "commentary",
+      "score": 0.017
+    },
+    {
+      "start": 1122.24,
+      "end": 1128.92,
+      "blockIndex": 36,
+      "kind": "text",
+      "score": 0.241
+    },
+    {
+      "start": 1128.92,
+      "end": 1139.3,
+      "blockIndex": 37,
+      "kind": "text",
+      "score": 0.707
+    },
+    {
+      "start": 1139.3,
+      "end": 1148.53,
+      "blockIndex": 37,
+      "kind": "commentary",
+      "score": 0.106
+    },
+    {
+      "start": 1148.53,
+      "end": 1163.48,
+      "blockIndex": 37,
+      "kind": "text",
+      "score": 0.359
+    },
+    {
+      "start": 1163.48,
+      "end": 1173.34,
+      "blockIndex": 37,
+      "kind": "commentary",
+      "score": 0.12
+    },
+    {
+      "start": 1173.46,
+      "end": 1222.7,
+      "blockIndex": 37,
+      "kind": "text",
+      "score": 0.519
+    },
+    {
+      "start": 1222.78,
+      "end": 1230.98,
+      "blockIndex": 37,
+      "kind": "commentary",
+      "score": 0.103
+    },
+    {
+      "start": 1230.98,
+      "end": 1253.1,
+      "blockIndex": 37,
+      "kind": "text",
+      "score": 0.615
+    },
+    {
+      "start": 1253.1,
+      "end": 1656.1,
+      "blockIndex": 37,
+      "kind": "commentary",
+      "score": 0.032
+    },
+    {
+      "start": 1657.3,
+      "end": 1664.3,
+      "blockIndex": 75,
+      "kind": "commentary",
+      "score": 0.162
+    },
+    {
+      "start": 1664.3,
+      "end": 1782.34,
+      "blockIndex": 75,
+      "kind": "text",
+      "score": 0.362
+    },
+    {
+      "start": 1782.34,
+      "end": 2109.44,
+      "blockIndex": 75,
+      "kind": "commentary",
+      "score": 0.035
+    }
+  ],
+  "blockStart": {
+    "1": 39.25,
+    "2": 84.77,
+    "3": 156.47,
+    "30": 568.31,
+    "31": 590.91,
+    "34": 854.35,
+    "36": 1122.24,
+    "37": 1128.92,
+    "75": 1664.3
+  },
+  "stats": {
+    "confidence": 0.334,
+    "meanTextScore": 0.438,
+    "coverage": 0.12,
+    "commentaryRatio": 0.748,
+    "anchoredBlocks": 9,
+    "totalBlocks": 75
+  },
+  "bookId": "cisne-negro",
+  "chapterCode": "cap-01",
+  "model": "base",
+  "generatedAt": "2026-12-23T22:01:52Z"
+}

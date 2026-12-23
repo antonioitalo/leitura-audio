@@ -1,5 +1,6 @@
 import { escapeHTML as e } from './utils.js';
-import { fetchChapterText, fetchChapterAnnotations, fetchBookGlossary, peekCachedJson, chapterShortLabel } from './notebooklm-catalog.js';
+import { fetchChapterText, fetchChapterAnnotations, fetchBookGlossary, fetchChapterSync, peekCachedJson, chapterShortLabel } from './notebooklm-catalog.js';
+import { isSyncUsable, findActiveSyncSegment, findBlockTimestamp } from './audio-sync.js';
 import { computePosition, flip, shift, offset } from './vendor/floating-ui-dom.mjs';
 import { haptics } from './haptics.js';
 import { soundscape } from './soundscape.js';
@@ -349,6 +350,14 @@ export class BookReader {
     this.annCache = new Map();
     this.glossaryCache = new Map();
     this.bookGlossary = null;
+    this.syncCache = new Map();
+    this.syncData = null;
+    this.audioFollow = true;
+    this.activeAudioBlock = null;
+    this.activeAudioKind = null;
+    this.manualScrollPaused = false;
+    this._programmaticScrollUntil = 0;
+    this._lastAudioSyncState = null;
     this.openVersion = 0;
     this.lastScrollTop = 0;
     this.maxReadBlock = 0;
@@ -1057,6 +1066,34 @@ export class BookReader {
     } else {
       this.bookGlossary = null;
     }
+    this.syncData = null;
+    this.activeAudioBlock = null;
+    this.activeAudioKind = null;
+    this.manualScrollPaused = false;
+    this.audioFollow = this.getSettings()?.readerAudioFollow !== false;
+    if (chapter.syncUrl) {
+      if (this.syncCache.has(cacheKey)) {
+        this.syncData = this.syncCache.get(cacheKey);
+      } else {
+        const peekS = peekCachedJson(chapter.syncUrl) || null;
+        if (peekS) {
+          this.syncCache.set(cacheKey, peekS);
+          this.syncData = peekS;
+        } else {
+          const targetKey = cacheKey;
+          const targetVersion = version;
+          void fetchChapterSync(chapter.syncUrl).then(sd => {
+            if (sd) {
+              this.syncCache.set(targetKey, sd);
+              if (this.openVersion === targetVersion && this.isOpen && this.loaded) {
+                this.syncData = sd;
+                if (this._lastAudioSyncState) this.updateAudioSync(this._lastAudioSyncState);
+              }
+            }
+          }).catch(() => {});
+        }
+      }
+    }
     this.rebuildConceptIndex({ rerender: false });
     this.maxReadBlock = 0;
     this.renderArticle();
@@ -1200,6 +1237,11 @@ export class BookReader {
     this.rawAnnotations = [];
     this.annotations = [];
     this.conceptIndex = null;
+    this.syncData = null;
+    this.activeAudioBlock = null;
+    this.activeAudioKind = null;
+    this.manualScrollPaused = false;
+    this._lastAudioSyncState = null;
     this.pendingJumpBlock = null;
     this.pendingSelection = null;
     this._hideSelectionBar();
@@ -1264,6 +1306,95 @@ export class BookReader {
     if (spdBtn) {
       const spd = speed ?? state.speed ?? 1;
       spdBtn.textContent = `${spd}×`;
+    }
+    this._refreshFollowButton(playing && state.chapterCode === this.chapter?.code);
+  }
+
+  _refreshFollowButton(sameChapter = false) {
+    const btn = this.root.querySelector('[data-reader-act="audio-follow"]');
+    if (!btn) return;
+    const usable = Boolean(sameChapter && isSyncUsable(this.syncData));
+    btn.hidden = !usable;
+    btn.classList.toggle('is-active', usable && this.audioFollow);
+    btn.setAttribute('aria-pressed', String(Boolean(usable && this.audioFollow)));
+  }
+
+  _clearAudioHighlight() {
+    if (this.activeAudioBlock != null) {
+      const prev = this.root.querySelector(`[data-block="${this.activeAudioBlock}"]`);
+      prev?.classList.remove('is-audio-active', 'is-audio-commentary');
+    }
+    this.activeAudioBlock = null;
+    this.activeAudioKind = null;
+    const ret = this.root.querySelector('#reader-sync-return');
+    if (ret) ret.hidden = true;
+  }
+
+  getBlockTimestamp(blockIndex) {
+    if (!isSyncUsable(this.syncData)) return null;
+    return findBlockTimestamp(this.syncData, blockIndex);
+  }
+
+  setAudioFollow(enabled) {
+    this.audioFollow = Boolean(enabled);
+    this.manualScrollPaused = false;
+    this._refreshFollowButton(
+      Boolean(this._lastAudioSyncState?.playing && this._lastAudioSyncState?.sameBook && this._lastAudioSyncState?.chapterCode === this.chapter?.code)
+    );
+    const ret = this.root.querySelector('#reader-sync-return');
+    if (ret) ret.hidden = true;
+    if (this.audioFollow && this.activeAudioBlock != null) {
+      this.jumpToActiveAudioBlock();
+    }
+  }
+
+  jumpToActiveAudioBlock() {
+    if (this.activeAudioBlock == null || !this.scrollEl) return;
+    const el = this.root.querySelector(`[data-block="${this.activeAudioBlock}"]`);
+    if (!el) return;
+    this.manualScrollPaused = false;
+    const ret = this.root.querySelector('#reader-sync-return');
+    if (ret) ret.hidden = true;
+    this._programmaticScrollUntil = performance.now() + 750;
+    const topTarget = Math.max(0, el.offsetTop - Math.round(this.scrollEl.clientHeight * 0.30));
+    this.scrollEl.scrollTo({ top: topTarget, behavior: 'smooth' });
+  }
+
+  updateAudioSync({ playing = false, sameBook = false, chapterCode = '', position = 0 } = {}) {
+    this._lastAudioSyncState = { playing, sameBook, chapterCode, position };
+    if (!this.isOpen || !this.loaded) return;
+    const sameChapter = Boolean(sameBook && chapterCode && chapterCode === this.chapter?.code);
+    this._refreshFollowButton(playing && sameChapter);
+    if (!playing || !sameChapter || !isSyncUsable(this.syncData)) {
+      this._clearAudioHighlight();
+      return;
+    }
+
+    const seg = findActiveSyncSegment(this.syncData, position);
+    if (!seg) {
+      this._clearAudioHighlight();
+      return;
+    }
+
+    const changed = seg.blockIndex !== this.activeAudioBlock || seg.kind !== this.activeAudioKind;
+    if (changed) {
+      if (this.activeAudioBlock != null) {
+        const prevEl = this.root.querySelector(`[data-block="${this.activeAudioBlock}"]`);
+        prevEl?.classList.remove('is-audio-active', 'is-audio-commentary');
+      }
+      const nextEl = this.root.querySelector(`[data-block="${seg.blockIndex}"]`);
+      if (nextEl) {
+        nextEl.classList.add('is-audio-active');
+        nextEl.classList.toggle('is-audio-commentary', seg.kind === 'commentary');
+      }
+      this.activeAudioBlock = seg.blockIndex;
+      this.activeAudioKind = seg.kind;
+
+      if (this.audioFollow && !this.manualScrollPaused && !this.isScrubbing && !this.popoverOpen && nextEl && this.scrollEl) {
+        this._programmaticScrollUntil = performance.now() + 750;
+        const topTarget = Math.max(0, nextEl.offsetTop - Math.round(this.scrollEl.clientHeight * 0.30));
+        this.scrollEl.scrollTo({ top: topTarget, behavior: 'smooth' });
+      }
     }
   }
 
@@ -1511,6 +1642,11 @@ export class BookReader {
       defBtn.hidden = wordCount > 10;
       defBtn.innerHTML = `${this.icon('search')} ${wordCount <= 1 ? 'Conceito' : 'Salvar termo'}`;
     }
+    const listenBtn = this.root.querySelector('[data-reader-act="hl-listen"]');
+    if (listenBtn) {
+      const hasTrack = Boolean(this.book?.tracks?.some(t => t.chapterCode === this.chapter?.code));
+      listenBtn.hidden = !(hasTrack && this.getBlockTimestamp(blockIndex));
+    }
     bar.hidden = false;
     this._positionSelectionBar(bar, range);
   }
@@ -1741,9 +1877,11 @@ export class BookReader {
       </div>
       <div class="reader-hl-bar" id="reader-hl-bar" hidden>
         <button type="button" data-reader-act="hl-define">${this.icon('search')} Conceito</button>
+        <button type="button" data-reader-act="hl-listen" hidden>${this.icon('headphones')} Ouvir</button>
         <button type="button" data-reader-act="hl-save">${this.icon('highlighter')} Grifar</button>
         <button type="button" class="is-primary" data-reader-act="hl-card">${this.icon('review')} Card</button>
       </div>
+      <button type="button" class="reader-sync-return" id="reader-sync-return" data-reader-act="sync-return" hidden>${this.icon('headphones')} Ir para voz</button>
       <div class="reader-quiet-footer" id="reader-quiet-footer" aria-hidden="true"></div>
       <footer class="reader-bottombar">
         <div class="reader-bottom-left">
@@ -1760,6 +1898,7 @@ export class BookReader {
               <button type="button" class="icon-button" data-reader-act="audio-toggle" aria-label="${audioState.playing && audioState.sameBook ? 'Pausar áudio' : 'Reproduzir áudio'}">${this.icon(audioState.playing && audioState.sameBook ? 'pause' : 'play')}</button>
               <button type="button" class="icon-button" data-reader-act="audio-forward" aria-label="Avançar 30 segundos">${this.icon('forward')}</button>
               <button type="button" class="reader-speed-pill" data-reader-act="audio-speed" aria-label="Velocidade">${audioState.speed || 1}×</button>
+              <button type="button" class="reader-follow-pill" data-reader-act="audio-follow" aria-pressed="${String(this.audioFollow)}" hidden>Seguir</button>
             </div>
           ` : ''}
           <button class="reader-pill-btn" data-reader-act="review" ${hasCards ? '' : 'hidden'}>${this.icon('review')} Revisar</button>
@@ -2057,6 +2196,26 @@ export class BookReader {
       this.root.classList.add('chrome-hidden');
     }
     this.lastScrollTop = st;
+
+    if (
+      this.audioFollow &&
+      this.activeAudioBlock != null &&
+      performance.now() > (this._programmaticScrollUntil || 0) &&
+      Math.abs(delta) > 6
+    ) {
+      const activeEl = this.root.querySelector(`[data-block="${this.activeAudioBlock}"]`);
+      if (activeEl) {
+        const viewTop = st;
+        const viewBot = st + this.scrollEl.clientHeight;
+        const elTop = activeEl.offsetTop;
+        const elBot = elTop + activeEl.offsetHeight;
+        if (elBot < viewTop + 40 || elTop > viewBot - 40) {
+          this.manualScrollPaused = true;
+          const ret = this.root.querySelector('#reader-sync-return');
+          if (ret) ret.hidden = false;
+        }
+      }
+    }
 
     clearTimeout(this.saveTimer);
     this.saveTimer = setTimeout(() => this._persistNow(), 450);
