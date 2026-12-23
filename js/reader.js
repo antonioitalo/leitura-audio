@@ -3,6 +3,7 @@ import { fetchChapterText, fetchChapterAnnotations, peekCachedJson, chapterShort
 import { computePosition, flip, shift, offset } from './vendor/floating-ui-dom.mjs';
 import { haptics } from './haptics.js';
 import { soundscape } from './soundscape.js';
+import { buildChapterConceptIndex, cleanTermText } from './concept-engine.js';
 
 const THEME_BAR = {
   paper: '#F7F6F2',
@@ -16,6 +17,21 @@ const COLUMN_WIDTHS = {
   narrow: 600,
   standard: 690,
   wide: 780,
+};
+
+const CATEGORY_SHORT = {
+  vocabulario: 'Vocabulário',
+  historico: 'História',
+  referencia: 'Referência',
+  conceito: 'Conceito',
+  pessoa: 'Pessoa',
+};
+
+const STATUS_SHORT = {
+  new: 'Novo',
+  learning: 'Aprendendo',
+  known: 'Conhecido',
+  ignored: 'Ignorado',
 };
 
 function normalizeSpaces(str) {
@@ -111,26 +127,46 @@ function computeBlockSelection(range, blockEl, blockText) {
   let offsetCursor = 0;
   let startOffset = null;
   let endOffset = null;
+  let lastIntersectEnd = null;
 
   let node;
   while ((node = walker.nextNode())) {
     const len = node.nodeValue?.length || 0;
+    const intersects = (() => {
+      try { return range.intersectsNode(node); } catch { return false; }
+    })();
+
     if (startOffset === null) {
       if (node === range.startContainer) {
         startOffset = offsetCursor + Math.max(0, Math.min(len, range.startOffset));
-      } else if (range.intersectsNode(node)) {
+      } else if (intersects) {
         startOffset = offsetCursor;
       }
     }
+
     if (node === range.endContainer) {
       endOffset = offsetCursor + Math.max(0, Math.min(len, range.endOffset));
+      break;
+    }
+
+    if (intersects && len > 0) {
+      // Handle Element endContainer accurately (e.g. triple-click or ending at element boundary)
+      let afterEnd = false;
+      try {
+        afterEnd = range.comparePoint(node, 0) === 1;
+      } catch {}
+      if (afterEnd && startOffset !== null) {
+        break;
+      }
+      lastIntersectEnd = offsetCursor + len;
+    } else if (startOffset !== null && lastIntersectEnd !== null) {
       break;
     }
     offsetCursor += len;
   }
 
   if (startOffset === null) return null;
-  if (endOffset === null) endOffset = offsetCursor;
+  if (endOffset === null) endOffset = lastIntersectEnd != null ? lastIntersectEnd : offsetCursor;
 
   startOffset = Math.max(0, Math.min(blockText.length, startOffset));
   endOffset = Math.max(startOffset, Math.min(blockText.length, endOffset));
@@ -140,17 +176,43 @@ function computeBlockSelection(range, blockEl, blockText) {
 
   if (endOffset - startOffset > 600) endOffset = startOffset + 600;
   const quote = blockText.slice(startOffset, endOffset).trim();
-  if (quote.length < 2 || !/[A-Za-zÀ-ÿ0-9]{2}/.test(quote)) return null;
+  if (quote.length < 2 || !/[\p{L}\p{N}]{2}/u.test(quote)) return null;
   return { startOffset, endOffset, quote };
 }
 
-export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = [], annotations = [], getConceptState = null } = {}) {
+function conceptStateClass(st) {
+  if (st === 'known') return 'is-known';
+  if (st === 'learning') return 'is-learning';
+  if (st === 'ignored') return 'is-ignored';
+  return 'is-new';
+}
+
+export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = [], annotations = [], occurrences = null, getConceptState = null } = {}) {
   const text = String(rawText || '');
   if (!text) return '';
 
   const hlRanges = findRanges(text, highlights, h => h.quote, { allowOverlap: true });
-  const rawAnnRanges = findRanges(text, annotations, a => a.anchor, { allowOverlap: false });
-  const annRanges = rawAnnRanges.filter(ar => !hlRanges.some(hr => ar.start < hr.end && ar.end > hr.start));
+  let annRanges;
+  if (Array.isArray(occurrences)) {
+    annRanges = occurrences
+      .map(o => ({
+        start: Math.max(0, Math.min(text.length, Number(o.startOffset) || 0)),
+        end: Math.max(0, Math.min(text.length, Number(o.endOffset) || 0)),
+        item: o,
+      }))
+      .filter(r => r.end > r.start)
+      .sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+    const clean = [];
+    let cursor = 0;
+    for (const r of annRanges) {
+      if (r.start < cursor) continue;
+      clean.push(r);
+      cursor = r.end;
+    }
+    annRanges = clean;
+  } else {
+    annRanges = findRanges(text, annotations, a => a.anchor, { allowOverlap: false });
+  }
 
   const validSpans = (spans || []).filter(s => Number.isFinite(s.start) && Number.isFinite(s.end) && s.end > s.start);
   const fnByOffset = new Map();
@@ -191,6 +253,18 @@ export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = 
       else if (sp.mark === 'italic') chunk = `<em>${chunk}</em>`;
     }
 
+    // Wrap concept term INSIDE highlight so both remain interactive without erasing each other
+    const ann = annRanges.find(r => r.start <= a && r.end >= b);
+    if (ann) {
+      const cid = ann.item.conceptId || ann.item.id;
+      const st = getConceptState ? getConceptState(cid) : 'new';
+      const stateCls = conceptStateClass(st);
+      const isOcc = Array.isArray(occurrences) || Boolean(ann.item.occId);
+      const conceptAttr = isOcc && ann.item.conceptId ? ` data-concept-id="${e(cid)}"` : '';
+      const occAttr = ann.item.occId ? ` data-occ-id="${e(ann.item.occId)}"` : '';
+      chunk = `<span class="reader-term ${stateCls}" data-term-id="${e(ann.item.id)}"${conceptAttr}${occAttr}>${chunk}</span>`;
+    }
+
     const coveringHls = hlRanges.filter(r => r.start <= a && r.end >= b);
     if (coveringHls.length) {
       coveringHls.sort((x, y) =>
@@ -210,14 +284,6 @@ export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = 
         isLastSlice && h.ai && !h.aiSeen ? 'has-new-ai' : '',
       ].filter(Boolean).join(' ');
       chunk = `<mark class="${cls}" data-hl-id="${e(h.id)}">${chunk}</mark>`;
-    } else {
-      const ann = annRanges.find(r => r.start <= a && r.end >= b);
-      if (ann) {
-        const cid = ann.item.conceptId || ann.item.id;
-        const st = getConceptState ? getConceptState(cid) : 'new';
-        const stateCls = st === 'known' ? 'is-known' : st === 'learning' ? 'is-learning' : 'is-new';
-        chunk = `<span class="reader-term ${stateCls}" data-term-id="${e(ann.item.id)}">${chunk}</span>`;
-      }
     }
     out += chunk;
   }
@@ -230,7 +296,27 @@ export function renderBlockWithHighlights(rawText, highlights = []) {
 }
 
 export class BookReader {
-  constructor({ rootEl, icon, gistSync, getSettings, saveSettings, getConceptMap, onHighlightTap, onAnnotationTap, onFootnoteTap, onDefineWord, onChapterOpened }) {
+  constructor({
+    rootEl,
+    icon,
+    gistSync,
+    getSettings,
+    saveSettings,
+    getConceptMap,
+    onHighlightTap,
+    onAnnotationTap,
+    onConceptTap,
+    onWordTap,
+    onPhraseConcept,
+    onFootnoteTap,
+    onDefineWord,
+    onChapterOpened,
+    onToggleBookmark,
+    isBlockBookmarked,
+    onMarkRemainingKnown,
+    onDrawerConceptAction,
+    getAudioState,
+  }) {
     this.root = rootEl;
     this.icon = icon;
     this.gistSync = gistSync;
@@ -239,14 +325,24 @@ export class BookReader {
     this.getConceptMap = getConceptMap || (() => new Map());
     this.onHighlightTap = onHighlightTap;
     this.onAnnotationTap = onAnnotationTap;
+    this.onConceptTap = onConceptTap;
+    this.onWordTap = onWordTap;
+    this.onPhraseConcept = onPhraseConcept;
     this.onFootnoteTap = onFootnoteTap;
     this.onDefineWord = onDefineWord;
     this.onChapterOpened = onChapterOpened;
+    this.onToggleBookmark = onToggleBookmark;
+    this.isBlockBookmarked = isBlockBookmarked || (() => false);
+    this.onMarkRemainingKnown = onMarkRemainingKnown;
+    this.onDrawerConceptAction = onDrawerConceptAction;
+    this.getAudioState = getAudioState || (() => ({ playing: false, speed: 1, sameBook: false }));
 
     this.book = null;
     this.chapter = null;
     this.textData = null;
+    this.rawAnnotations = [];
     this.annotations = [];
+    this.conceptIndex = null;
     this.cache = new Map();
     this.annCache = new Map();
     this.openVersion = 0;
@@ -255,14 +351,16 @@ export class BookReader {
     this.saveTimer = null;
     this.selTimer = null;
     this.hlBarTimer = null;
-    this.tapTimer = null;
     this.chromeIdleTimer = null;
-    this.lastTapAt = 0;
-    this.lastTapPos = { x: 0, y: 0 };
     this.pointerInHlBar = false;
     this.hoverZoneActive = null;
     this.drawerOpen = false;
+    this.drawerTab = 'chapters';
+    this.drawerConceptFilter = 'all';
     this.aaOpen = false;
+    this.popoverOpen = false;
+    this.popoverAnchorEl = null;
+    this.popoverVirtualRect = null;
     this.isScrubbing = false;
     this.pendingSyncRefresh = false;
     this._fsOwned = false;
@@ -280,20 +378,43 @@ export class BookReader {
     };
     document.addEventListener('selectionchange', this._onSelectionChange);
 
-    // Kindle-class desktop hover-edge reveal & outside popover dismiss (registered once)
     this._onPointerMove = ev => this._handleDesktopPointerMove(ev);
     this._onPointerLeaveDoc = () => {
       if (!this.isOpen || !this._isDesktopMode()) return;
       this.hoverZoneActive = null;
-      this._scheduleAutoHide(1800);
+      this._scheduleAutoHide(2200);
     };
     this._onFullscreenChange = () => this.syncFullscreenUI();
+    this._onResize = () => {
+      if (!this.isOpen) return;
+      if (!this._isDesktopMode()) {
+        if (this.aaOpen) this.closeAppearancePopover();
+      } else if (this.aaOpen) {
+        const pop = this.root.querySelector('#reader-aa-popover');
+        const btn = this.root.querySelector('#reader-aa-btn');
+        if (pop && btn && !pop.hidden) this._positionAppearancePopover(btn, pop);
+      }
+      if (this.popoverOpen) {
+        this._repositionConceptPopover();
+      }
+    };
     this._onOutsidePointerDown = ev => {
-      if (!this.isOpen || !this.aaOpen) return;
-      const pop = this.root.querySelector('#reader-aa-popover');
-      const btn = this.root.querySelector('#reader-aa-btn');
-      if (pop && !pop.contains(ev.target) && !btn?.contains(ev.target)) {
-        this.closeAppearancePopover();
+      if (!this.isOpen) return;
+      if (this.aaOpen) {
+        const pop = this.root.querySelector('#reader-aa-popover');
+        const btn = this.root.querySelector('#reader-aa-btn');
+        if (pop && !pop.contains(ev.target) && !btn?.contains(ev.target)) {
+          this.closeAppearancePopover();
+        }
+      }
+      if (this.popoverOpen && this._isDesktopMode()) {
+        const pop = this.root.querySelector('#reader-concept-popover');
+        const inModal = Boolean(ev.target.closest?.('#modal'));
+        const inToast = Boolean(ev.target.closest?.('#toasts'));
+        const onTerm = Boolean(ev.target.closest?.('.reader-term'));
+        if (pop && !pop.contains(ev.target) && !inModal && !inToast && !onTerm) {
+          this.closeConceptPopover({ restoreFocus: false });
+        }
       }
     };
 
@@ -301,6 +422,7 @@ export class BookReader {
     document.documentElement?.addEventListener('mouseleave', this._onPointerLeaveDoc);
     document.addEventListener('fullscreenchange', this._onFullscreenChange);
     document.addEventListener('pointerdown', this._onOutsidePointerDown, true);
+    window.addEventListener('resize', this._onResize, { passive: true });
   }
 
   get prefs() {
@@ -344,17 +466,16 @@ export class BookReader {
     }
   }
 
-  // Kindle-Class Focus Mode & Hover-Edge Reveal
   _canAutoHideChrome() {
     if (!this.isOpen || !this._isDesktopMode()) return false;
-    if (this.drawerOpen || this.aaOpen || this.isScrubbing || this.hoverZoneActive) return false;
+    if (this.drawerOpen || this.aaOpen || this.popoverOpen || this.isScrubbing || this.hoverZoneActive) return false;
     if (document.querySelector('#modal')?.open) return false;
     const hlBar = this.root.querySelector('#reader-hl-bar');
     if (hlBar && !hlBar.hidden) return false;
     return true;
   }
 
-  _scheduleAutoHide(delayMs = 2000) {
+  _scheduleAutoHide(delayMs = 2200) {
     clearTimeout(this.chromeIdleTimer);
     if (!this._isDesktopMode()) return;
     this.chromeIdleTimer = setTimeout(() => {
@@ -370,6 +491,12 @@ export class BookReader {
     if (autoHideMs != null && this._isDesktopMode()) {
       this._scheduleAutoHide(autoHideMs);
     }
+  }
+
+  _restoreScrollFocus() {
+    if (!this.isOpen || !this._isDesktopMode()) return;
+    if (this.drawerOpen || this.aaOpen || this.popoverOpen || document.querySelector('#modal')?.open) return;
+    try { this.scrollEl?.focus({ preventScroll: true }); } catch {}
   }
 
   toggleFocusMode() {
@@ -391,14 +518,15 @@ export class BookReader {
     const inTopZone = ev.clientY <= 64 || Boolean(ev.target.closest?.('.reader-topbar, #reader-aa-popover'));
     const inBottomZone = ev.clientY >= (window.innerHeight - 72) || Boolean(ev.target.closest?.('.reader-bottombar'));
     const inDrawer = Boolean(ev.target.closest?.('#reader-toc-drawer'));
+    const inConceptPop = Boolean(ev.target.closest?.('#reader-concept-popover'));
 
-    if (inTopZone || inBottomZone || inDrawer) {
-      this.hoverZoneActive = inTopZone ? 'top' : inBottomZone ? 'bottom' : 'drawer';
+    if (inTopZone || inBottomZone || inDrawer || inConceptPop) {
+      this.hoverZoneActive = inTopZone ? 'top' : inBottomZone ? 'bottom' : inDrawer ? 'drawer' : 'popover';
       clearTimeout(this.chromeIdleTimer);
       this.root.classList.remove('chrome-hidden');
     } else if (this.hoverZoneActive !== null || !this.root.classList.contains('chrome-hidden')) {
       this.hoverZoneActive = null;
-      if (this._canAutoHideChrome()) this._scheduleAutoHide(1800);
+      if (this._canAutoHideChrome()) this._scheduleAutoHide(2000);
     }
   }
 
@@ -423,8 +551,7 @@ export class BookReader {
     this.syncFullscreenUI();
   }
 
-  async exitFullscreenIfOwned() {
-    if (!this._fsOwned) return;
+  async exitFullscreen() {
     this._fsOwned = false;
     const tauriWin = this._getTauriWindow();
     try {
@@ -436,6 +563,11 @@ export class BookReader {
       }
     } catch {}
     this.syncFullscreenUI();
+  }
+
+  async exitFullscreenIfOwned() {
+    if (!this._fsOwned) return;
+    await this.exitFullscreen();
   }
 
   syncFullscreenUI() {
@@ -451,12 +583,46 @@ export class BookReader {
     }
   }
 
-  _renderChaptersDrawerHTML() {
+  getConceptStats() {
+    const unique = this.conceptIndex?.uniqueConcepts || [];
+    let newCount = 0;
+    let learningCount = 0;
+    let knownCount = 0;
+    let ignoredCount = 0;
+    for (const c of unique) {
+      const st = this.gistSync.getConceptState(c.conceptId);
+      if (st === 'known') knownCount++;
+      else if (st === 'learning') learningCount++;
+      else if (st === 'ignored') ignoredCount++;
+      else newCount++;
+    }
+    return { total: unique.length, newCount, learningCount, knownCount, ignoredCount };
+  }
+
+  _renderDrawerTabsHTML() {
+    const stats = this.getConceptStats();
+    const hlCount = this.book && this.chapter
+      ? this.gistSync.listHighlights(this.book.id, this.chapter.code).length
+      : 0;
+    const tabs = [
+      ['chapters', 'Capítulos'],
+      ['concepts', `Conceitos${stats.total ? ` (${stats.total})` : ''}`],
+      ['highlights', `Grifos${hlCount ? ` (${hlCount})` : ''}`],
+    ];
+    return `
+      <div class="reader-drawer-tabs" role="tablist">
+        ${tabs.map(([id, label]) => `
+          <button type="button" role="tab" aria-selected="${this.drawerTab === id}" class="${this.drawerTab === id ? 'active' : ''}" data-reader-act="drawer-tab" data-tab="${id}">${e(label)}</button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  _renderDrawerBodyChapters() {
     const book = this.book;
     if (!book) return '';
     const doneSet = this.gistSync.completedChapters(book.id);
     const allChapters = (book.chapters || []).filter(c => c.status !== 'skipped');
-    const doneCount = allChapters.filter(c => doneSet.has(c.code)).length;
     let lastPart = '';
     const rows = [];
 
@@ -487,42 +653,145 @@ export class BookReader {
         </button>
       `);
     }
+    return `<div class="reader-toc-list">${rows.join('')}</div>`;
+  }
+
+  _renderDrawerBodyConcepts() {
+    const stats = this.getConceptStats();
+    const unique = this.conceptIndex?.uniqueConcepts || [];
+    const filters = [
+      ['all', `Todos (${stats.total})`],
+      ['new', `Novos (${stats.newCount})`],
+      ['learning', `Aprend. (${stats.learningCount})`],
+      ['known', `Conhec. (${stats.knownCount})`],
+    ];
+    const list = unique.filter(c => {
+      const st = this.gistSync.getConceptState(c.conceptId);
+      if (this.drawerConceptFilter === 'new') return st === 'new';
+      if (this.drawerConceptFilter === 'learning') return st === 'learning';
+      if (this.drawerConceptFilter === 'known') return st === 'known';
+      return true;
+    });
+
+    const rowsHtml = list.length ? list.map(c => {
+      const rec = this.gistSync.getConceptRecord(c.conceptId);
+      const st = rec?.status || 'new';
+      const isCard = Boolean(rec?.isCard);
+      const cat = CATEGORY_SHORT[c.category] || 'Conceito';
+      return `
+        <div class="reader-concept-row">
+          <button type="button" class="reader-concept-main" data-reader-act="drawer-jump-occ" data-occ-id="${e(c.firstOccId)}" data-concept-id="${e(c.conceptId)}">
+            <span class="reader-concept-dot ${conceptStateClass(st)}" aria-hidden="true"></span>
+            <span class="reader-concept-text">
+              <strong>${e(c.title)}</strong>
+              <small>${e(cat)} · ${e(STATUS_SHORT[st] || 'Novo')}${c.count > 1 ? ` · ${c.count}×` : ''}${isCard ? ' · Card' : ''}</small>
+            </span>
+          </button>
+          <div class="reader-concept-quick">
+            <button type="button" class="icon-button ${isCard ? 'is-accent' : ''}" data-reader-act="drawer-toggle-card" data-concept-id="${e(c.conceptId)}" aria-label="${isCard ? 'Remover card' : 'Salvar como card'}" title="${isCard ? 'Remover card' : 'Salvar como card'}">${this.icon('review')}</button>
+            <button type="button" class="icon-button ${st === 'known' ? 'is-accent' : ''}" data-reader-act="drawer-mark-known" data-concept-id="${e(c.conceptId)}" aria-label="Marcar como conhecido" title="Marcar como conhecido">${this.icon('check')}</button>
+          </div>
+        </div>
+      `;
+    }).join('') : '<p class="reader-drawer-empty">Nenhum conceito neste filtro.</p>';
+
+    return `
+      <div class="reader-drawer-filters">
+        ${filters.map(([id, lbl]) => `
+          <button type="button" class="${this.drawerConceptFilter === id ? 'active' : ''}" data-reader-act="drawer-concept-filter" data-filter="${id}">${e(lbl)}</button>
+        `).join('')}
+      </div>
+      <div class="reader-toc-list">${rowsHtml}</div>
+    `;
+  }
+
+  _renderDrawerBodyHighlights() {
+    const hls = this.book && this.chapter
+      ? this.gistSync.listHighlights(this.book.id, this.chapter.code)
+      : [];
+    if (!hls.length) {
+      return '<div class="reader-toc-list"><p class="reader-drawer-empty">Nenhum grifo neste capítulo.</p></div>';
+    }
+    return `
+      <div class="reader-toc-list">
+        ${hls.map(h => `
+          <button type="button" class="reader-hl-drawer-item" data-reader-act="drawer-jump-hl" data-hl-id="${e(h.id)}" data-block="${Number(h.blockIndex) || 0}">
+            <span class="reader-hl-drawer-quote">${e(h.quote)}</span>
+            <small>${h.isCard ? 'Card' : 'Grifo'}${h.userNote ? ' · Com nota' : ''}${h.ai?.explanation ? ' · Explicado' : ''}</small>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  _renderDrawerHTML() {
+    const book = this.book;
+    if (!book) return '';
+    const doneSet = this.gistSync.completedChapters(book.id);
+    const allChapters = (book.chapters || []).filter(c => c.status !== 'skipped');
+    const doneCount = allChapters.filter(c => doneSet.has(c.code)).length;
+    const stats = this.getConceptStats();
+    const subtitle = this.drawerTab === 'chapters'
+      ? `${doneCount}/${allChapters.length}`
+      : this.drawerTab === 'concepts'
+        ? `${stats.newCount} novos · ${stats.learningCount} aprend.`
+        : chapterShortLabel(this.chapter);
+
+    const body = this.drawerTab === 'concepts'
+      ? this._renderDrawerBodyConcepts()
+      : this.drawerTab === 'highlights'
+        ? this._renderDrawerBodyHighlights()
+        : this._renderDrawerBodyChapters();
 
     return `
       <div class="reader-toc-head">
         <div class="reader-toc-head-text">
           <h2>${e(book.title)}</h2>
-          <span>${doneCount}/${allChapters.length}</span>
+          <span>${e(subtitle)}</span>
         </div>
-        <button type="button" class="icon-button" data-reader-act="close-overlays" aria-label="Fechar capítulos">${this.icon('close')}</button>
+        <button type="button" class="icon-button" data-reader-act="close-overlays" aria-label="Fechar painel">${this.icon('close')}</button>
       </div>
-      <div class="reader-toc-list">${rows.join('')}</div>
+      ${this._renderDrawerTabsHTML()}
+      ${body}
     `;
   }
 
-  toggleChaptersDrawer(forceState = null) {
-    if (!this._isDesktopMode()) return;
-    const next = forceState != null ? Boolean(forceState) : !this.drawerOpen;
-    if (next) this.closeAppearancePopover();
+  refreshDrawer() {
+    if (!this.drawerOpen) return;
+    const drawer = this.root.querySelector('#reader-toc-drawer');
+    if (drawer) drawer.innerHTML = this._renderDrawerHTML();
+  }
+
+  toggleChaptersDrawer(forceState = null, tab = null) {
+    if (tab) this.drawerTab = tab;
+    const next = forceState != null ? Boolean(forceState) : (!this.drawerOpen || (tab != null && !this.drawerOpen));
+    if (next) {
+      this.closeAppearancePopover();
+      this.closeConceptPopover({ restoreFocus: false });
+    }
     this.drawerOpen = next;
     const drawer = this.root.querySelector('#reader-toc-drawer');
     const backdrop = this.root.querySelector('#reader-toc-backdrop');
     if (!drawer) return;
 
     if (next) {
-      drawer.innerHTML = this._renderChaptersDrawerHTML();
+      drawer.innerHTML = this._renderDrawerHTML();
       this._revealChrome();
       if (backdrop) backdrop.hidden = false;
       drawer.classList.add('is-open');
       drawer.setAttribute('aria-hidden', 'false');
       requestAnimationFrame(() => {
-        drawer.querySelector('.reader-toc-item.is-current')?.scrollIntoView({ block: 'nearest' });
+        if (this.drawerTab === 'chapters') {
+          drawer.querySelector('.reader-toc-item.is-current')?.scrollIntoView({ block: 'nearest' });
+        }
+        try { drawer.querySelector('button')?.focus({ preventScroll: true }); } catch {}
       });
     } else {
       drawer.classList.remove('is-open');
       drawer.setAttribute('aria-hidden', 'true');
       if (backdrop) backdrop.hidden = true;
-      this._scheduleAutoHide(1800);
+      this._scheduleAutoHide(2000);
+      this._restoreScrollFocus();
     }
   }
 
@@ -533,7 +802,10 @@ export class BookReader {
   toggleAppearancePopover(forceState = null) {
     if (!this._isDesktopMode()) return;
     const next = forceState != null ? Boolean(forceState) : !this.aaOpen;
-    if (next) this.closeChaptersDrawer();
+    if (next) {
+      this.closeChaptersDrawer();
+      this.closeConceptPopover({ restoreFocus: false });
+    }
     this.aaOpen = next;
     const pop = this.root.querySelector('#reader-aa-popover');
     const btn = this.root.querySelector('#reader-aa-btn');
@@ -547,7 +819,8 @@ export class BookReader {
       this._positionAppearancePopover(btn, pop);
     } else {
       pop.hidden = true;
-      this._scheduleAutoHide(1800);
+      this._scheduleAutoHide(2000);
+      this._restoreScrollFocus();
     }
   }
 
@@ -558,7 +831,13 @@ export class BookReader {
   refreshAppearancePopover() {
     if (!this.aaOpen) return;
     const pop = this.root.querySelector('#reader-aa-popover');
-    if (pop) pop.innerHTML = this.renderAppearanceHTML({ includeWidth: true });
+    if (!pop) return;
+    const p = this.prefs;
+    pop.querySelectorAll('[data-act="reader-font"]').forEach(b => b.classList.toggle('active', Math.abs(p.fontSize - Number(b.dataset.value)) < 0.2));
+    pop.querySelectorAll('[data-act="reader-theme"]').forEach(b => b.classList.toggle('active', p.theme === b.dataset.value));
+    pop.querySelectorAll('[data-act="reader-width"]').forEach(b => b.classList.toggle('active', p.width === b.dataset.value));
+    pop.querySelectorAll('[data-act="reader-spacing"]').forEach(b => b.classList.toggle('active', (Number(b.dataset.value) <= 1.75) === (p.lineHeight <= 1.75)));
+    pop.querySelectorAll('[data-act="reader-guides"]').forEach(b => b.classList.toggle('active', (b.dataset.value === '1') === p.guides));
   }
 
   _positionAppearancePopover(btn, pop) {
@@ -574,32 +853,112 @@ export class BookReader {
     }).catch(() => {});
   }
 
+  showConceptPopover(html, { anchorEl = null, rect = null } = {}) {
+    const pop = this.root.querySelector('#reader-concept-popover');
+    const backdrop = this.root.querySelector('#reader-concept-backdrop');
+    if (!pop) return;
+    this.closeAppearancePopover();
+    this.closeChaptersDrawer();
+    this.popoverAnchorEl = anchorEl;
+    this.popoverVirtualRect = rect;
+    this.popoverOpen = true;
+    pop.innerHTML = html;
+    pop.hidden = false;
+    if (this._isDesktopMode()) {
+      pop.classList.add('is-floating');
+      pop.classList.remove('is-sheet');
+      if (backdrop) backdrop.hidden = true;
+      this._revealChrome();
+      this._repositionConceptPopover();
+    } else {
+      pop.classList.add('is-sheet');
+      pop.classList.remove('is-floating');
+      pop.style.left = '';
+      pop.style.top = '';
+      if (backdrop) backdrop.hidden = false;
+    }
+  }
+
+  updateConceptPopover(html) {
+    if (!this.popoverOpen) return;
+    const pop = this.root.querySelector('#reader-concept-popover');
+    if (!pop) return;
+    pop.innerHTML = html;
+    if (this._isDesktopMode()) this._repositionConceptPopover();
+  }
+
+  _repositionConceptPopover() {
+    if (!this.popoverOpen || !this._isDesktopMode()) return;
+    const pop = this.root.querySelector('#reader-concept-popover');
+    if (!pop || pop.hidden) return;
+    let ref = null;
+    if (this.popoverAnchorEl && this.popoverAnchorEl.isConnected) {
+      ref = this.popoverAnchorEl;
+    } else if (this.popoverVirtualRect) {
+      const r = this.popoverVirtualRect;
+      ref = { getBoundingClientRect: () => r };
+    }
+    if (!ref) {
+      pop.style.left = `${Math.max(16, Math.round((window.innerWidth - 360) / 2))}px`;
+      pop.style.top = '92px';
+      return;
+    }
+    computePosition(ref, pop, {
+      strategy: 'fixed',
+      placement: 'bottom-start',
+      middleware: [
+        offset(10),
+        flip({ fallbackPlacements: ['top-start', 'bottom-end', 'top-end', 'right-start'] }),
+        shift({ padding: 16 }),
+      ],
+    }).then(({ x, y }) => {
+      if (this.popoverOpen && !pop.hidden && this._isDesktopMode()) {
+        pop.style.left = `${Math.round(x)}px`;
+        pop.style.top = `${Math.round(y)}px`;
+      }
+    }).catch(() => {});
+  }
+
+  closeConceptPopover({ restoreFocus = true } = {}) {
+    if (!this.popoverOpen) return;
+    this.popoverOpen = false;
+    this.popoverAnchorEl = null;
+    this.popoverVirtualRect = null;
+    const pop = this.root.querySelector('#reader-concept-popover');
+    const backdrop = this.root.querySelector('#reader-concept-backdrop');
+    if (pop) {
+      pop.hidden = true;
+      pop.style.left = '';
+      pop.style.top = '';
+    }
+    if (backdrop) backdrop.hidden = true;
+    this._scheduleAutoHide(2000);
+    if (restoreFocus) this._restoreScrollFocus();
+  }
+
   closeOverlays() {
+    this.closeConceptPopover({ restoreFocus: false });
     this.closeChaptersDrawer();
     this.closeAppearancePopover();
+    this._restoreScrollFocus();
   }
 
   async open(book, chapterCode, { blockIndex = null } = {}) {
     const chapter = (book?.chapters || []).find(c => c.code === chapterCode) || (book?.chapters || []).find(c => c.textUrl);
     if (!chapter?.textUrl) throw new Error('Texto indisponível para este capítulo.');
 
-    const version = ++this.openVersion;
-    this.book = book;
-    this.chapter = chapter;
-    this.pendingJumpBlock = blockIndex != null && Number.isFinite(Number(blockIndex)) ? Number(blockIndex) : null;
-    this.pendingSelection = null;
-    this.drawerOpen = false;
-    this.aaOpen = false;
-    this.isScrubbing = false;
-    this.isOpen = true;
-    this.loaded = false;
-    document.body.classList.add('is-reading');
-    this.root.hidden = false;
-    this.root.classList.remove('chrome-hidden');
-    this.applyAppearance();
+    const hadPrevious = this.isOpen && this.loaded && Boolean(this.book && this.chapter && this.textData);
+    const prev = hadPrevious ? {
+      book: this.book,
+      chapter: this.chapter,
+      textData: this.textData,
+      rawAnnotations: this.rawAnnotations,
+      annotations: this.annotations,
+      conceptIndex: this.conceptIndex,
+    } : null;
 
+    const version = ++this.openVersion;
     const cacheKey = `${book.id}:${chapter.code}`;
-    // Instant L1 hydration from preloader/memCache (0ms, zero flicker!)
     if (!this.cache.has(cacheKey)) {
       const peekT = peekCachedJson(chapter.textUrl);
       if (peekT) this.cache.set(cacheKey, peekT);
@@ -614,9 +973,14 @@ export class BookReader {
 
     if (needText || needAnn) {
       let finished = false;
-      // 80ms deferred spinner: L2 Cache API hits (<2ms) never flash "Carregando..."
-      const spinnerTimer = needText ? setTimeout(() => {
-        if (!finished && version === this.openVersion && this.isOpen) {
+      const spinnerTimer = needText && !hadPrevious ? setTimeout(() => {
+        if (!finished && version === this.openVersion) {
+          this.isOpen = true;
+          document.body.classList.add('is-reading');
+          this.root.hidden = false;
+          this.book = book;
+          this.chapter = chapter;
+          this.applyAppearance();
           this.renderShell('<p class="loading">Carregando capítulo...</p>');
         }
       }, 80) : null;
@@ -627,114 +991,173 @@ export class BookReader {
         ]);
         finished = true;
         clearTimeout(spinnerTimer);
-        if (version !== this.openVersion || !this.isOpen) return;
+        if (version !== this.openVersion) return false;
         this.cache.set(cacheKey, textData);
         this.annCache.set(cacheKey, annData?.annotations || []);
       } catch (err) {
         finished = true;
         clearTimeout(spinnerTimer);
-        if (version === this.openVersion) this.close();
+        if (version === this.openVersion) {
+          if (prev) {
+            this.book = prev.book;
+            this.chapter = prev.chapter;
+            this.textData = prev.textData;
+            this.rawAnnotations = prev.rawAnnotations;
+            this.annotations = prev.annotations;
+            this.conceptIndex = prev.conceptIndex;
+          } else {
+            this.close();
+          }
+        }
         throw err;
       }
     }
+
+    if (version !== this.openVersion) return false;
+    this.book = book;
+    this.chapter = chapter;
+    this.pendingJumpBlock = blockIndex != null && Number.isFinite(Number(blockIndex)) ? Number(blockIndex) : null;
+    this.pendingSelection = null;
+    this.drawerOpen = false;
+    this.aaOpen = false;
+    this.popoverOpen = false;
+    this.popoverAnchorEl = null;
+    this.popoverVirtualRect = null;
+    this.isScrubbing = false;
+    this.isOpen = true;
+    this.loaded = false;
+    document.body.classList.add('is-reading');
+    this.root.hidden = false;
+    this.root.classList.remove('chrome-hidden');
+    this.applyAppearance();
+
     this.textData = this.cache.get(cacheKey);
-    this.annotations = this._resolveChapterAnnotations(this.annCache.get(cacheKey) || []);
+    this.rawAnnotations = this.annCache.get(cacheKey) || [];
+    this.rebuildConceptIndex({ rerender: false });
     this.maxReadBlock = 0;
     this.renderArticle();
-    await this._restoreScroll();
+    await this._restoreScroll(version);
 
+    if (version !== this.openVersion || !this.isOpen) return false;
     if (this._isDesktopMode()) {
-      try { this.scrollEl?.focus({ preventScroll: true }); } catch {}
-      this._scheduleAutoHide(2000);
+      this._restoreScrollFocus();
+      this._scheduleAutoHide(2400);
     }
     this.onChapterOpened?.(book, chapter);
+    return true;
   }
 
-  _resolveChapterAnnotations(rawChapterAnns) {
-    const conceptMap = this.getConceptMap();
-    const resolved = [];
-    const seenConcepts = new Set();
-
-    for (const raw of (rawChapterAnns || [])) {
-      const globalCon = raw.conceptId ? conceptMap.get(raw.conceptId) : null;
-      const cid = raw.conceptId || raw.id;
-      seenConcepts.add(cid);
-      resolved.push({
-        id: raw.id,
-        conceptId: cid,
-        blockIndex: raw.blockIndex,
-        anchor: raw.anchor,
-        title: globalCon?.title || raw.title || raw.anchor,
-        category: globalCon?.category || raw.category || 'conceito',
-        personMeta: globalCon?.personMeta || '',
-        general: globalCon?.general || raw.body || '',
-        bookContext: raw.bookContext || raw.note || '',
-        cardFront: globalCon?.cardFront || '',
-        visual: raw.visual || globalCon?.visual || null,
-      });
+  rebuildConceptIndex({ rerender = true } = {}) {
+    if (!this.book || !this.chapter || !this.textData) return;
+    this.conceptIndex = buildChapterConceptIndex({
+      blocks: this.textData.blocks || [],
+      footnotes: this.textData.footnotes || [],
+      rawAnnotations: this.rawAnnotations || [],
+      conceptMap: this.getConceptMap(),
+      userRecords: this.gistSync.listConceptRecords(),
+      bookId: this.book.id,
+      chapterCode: this.chapter.code,
+    });
+    this.annotations = this.conceptIndex.allOccurrences;
+    if (rerender && this.isOpen && this.loaded) {
+      this.refreshAllBlocks();
+      this._refreshConceptBadges();
+      if (this.drawerOpen) this.refreshDrawer();
     }
+  }
 
-    const blocks = this.textData?.blocks || [];
-    for (const con of conceptMap.values()) {
-      if (seenConcepts.has(con.id)) continue;
-      const aliases = (con.aliases || [con.title]).filter(a => a && a.length >= 4);
-      let found = false;
-      for (let idx = 0; idx < blocks.length && !found; idx++) {
-        const b = blocks[idx];
-        if (!b || !['paragraph', 'list-item', 'quote'].includes(b.type)) continue;
-        const lower = (b.text || '').toLowerCase();
-        for (const alias of aliases) {
-          const escaped = alias.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-          const re = new RegExp(`(?<![A-Za-zÀ-ÿ0-9])${escaped}(?![A-Za-zÀ-ÿ0-9])`, 'i');
-          const m = re.exec(b.text || '');
-          if (m && lower.includes(alias.toLowerCase())) {
-            seenConcepts.add(con.id);
-            resolved.push({
-              id: `auto:${con.id}:${idx}`,
-              conceptId: con.id,
-              blockIndex: idx,
-              anchor: m[0],
-              title: con.title,
-              category: con.category || 'conceito',
-              personMeta: con.personMeta || '',
-              general: con.general || '',
-              bookContext: '',
-              cardFront: con.cardFront || '',
-              visual: con.visual || null,
-            });
-            found = true;
-            break;
-          }
-        }
+  _refreshConceptBadges() {
+    const stats = this.getConceptStats();
+    const btn = this.root.querySelector('#reader-concepts-btn');
+    if (btn) {
+      const badge = btn.querySelector('.reader-concepts-count');
+      if (badge) {
+        badge.textContent = stats.newCount > 0 ? String(stats.newCount) : '';
+        badge.hidden = stats.newCount <= 0;
+      }
+      btn.setAttribute('aria-label', stats.newCount > 0 ? `Conceitos (${stats.newCount} novos)` : 'Conceitos');
+    }
+    const endBtn = this.root.querySelector('[data-reader-act="mark-remaining-known"]');
+    if (endBtn) {
+      if (stats.newCount > 0) {
+        endBtn.hidden = false;
+        endBtn.innerHTML = `${this.icon('check')} Marcar ${stats.newCount} ${stats.newCount === 1 ? 'novo' : 'novos'} como conhecido${stats.newCount === 1 ? '' : 's'}`;
+      } else {
+        endBtn.hidden = true;
       }
     }
-    return resolved;
+  }
+
+  refreshConceptState(conceptId) {
+    if (!this.isOpen || !conceptId) return;
+    const st = this.gistSync.getConceptState(conceptId);
+    const cls = conceptStateClass(st);
+    const selector = `.reader-term[data-concept-id="${CSS.escape ? CSS.escape(conceptId) : conceptId.replace(/"/g, '\\"')}"]`;
+    this.root.querySelectorAll(selector).forEach(el => {
+      el.classList.remove('is-new', 'is-learning', 'is-known', 'is-ignored');
+      el.classList.add(cls);
+    });
+    this._refreshConceptBadges();
+    this.refreshReviewButton();
+    if (this.drawerOpen && this.drawerTab === 'concepts') this.refreshDrawer();
+  }
+
+  jumpToOccurrence(occId) {
+    if (!this.scrollEl || !occId) return false;
+    const occ = this.conceptIndex?.byOccId.get(occId);
+    const selector = `[data-occ-id="${CSS.escape ? CSS.escape(occId) : occId.replace(/"/g, '\\"')}"]`;
+    let el = this.scrollEl.querySelector(selector);
+    if (el) {
+      const details = el.closest('details');
+      if (details) details.open = true;
+      const top = el.getBoundingClientRect().top - this.scrollEl.getBoundingClientRect().top + this.scrollEl.scrollTop;
+      const targetScroll = Math.max(0, Math.round(top - this.scrollEl.clientHeight * 0.32));
+      this.scrollEl.scrollTo({ top: targetScroll, behavior: 'smooth' });
+      this.root.querySelectorAll('.reader-term-flash').forEach(n => n.classList.remove('reader-term-flash'));
+      el.classList.add('reader-term-flash');
+      setTimeout(() => el.classList.remove('reader-term-flash'), 1800);
+      return true;
+    }
+    if (occ && occ.blockIndex >= 0) {
+      const blockEl = this.scrollEl.querySelector(`[data-block="${occ.blockIndex}"]`);
+      if (blockEl) {
+        this.scrollEl.scrollTo({ top: Math.max(0, blockEl.offsetTop - 96), behavior: 'smooth' });
+        blockEl.classList.add('reader-block-flash');
+        setTimeout(() => blockEl.classList.remove('reader-block-flash'), 1800);
+        return true;
+      }
+    }
+    return false;
   }
 
   markAllChapterConceptsPassed() {
-    if (!this.book || !this.annotations?.length) return 0;
-    const ids = this.annotations.map(a => a.conceptId || a.id);
-    return this.gistSync.markConceptsPassed(ids, this.book.id);
+    if (!this.book || !this.conceptIndex?.uniqueConcepts?.length) return 0;
+    const ids = this.conceptIndex.uniqueConcepts
+      .map(c => c.conceptId)
+      .filter(cid => this.gistSync.getConceptState(cid) === 'new');
+    if (!ids.length) return 0;
+    const count = this.gistSync.markConceptsPassed(ids, this.book.id, {
+      source: 'explicit',
+      chapterCode: this.chapter?.code || '',
+      chapterNumber: this.chapter?.number || 0,
+    });
+    for (const cid of ids) this.refreshConceptState(cid);
+    return count;
   }
 
   _flushPassedConcepts() {
-    if (!this.book || !this.annotations?.length || this.maxReadBlock <= 0) return;
-    const passed = this.annotations
-      .filter(a => Number(a.blockIndex) < this.maxReadBlock)
-      .map(a => a.conceptId || a.id);
-    if (passed.length) this.gistSync.markConceptsPassed(passed, this.book.id);
+    // Explicit LingQ model: scrolling past a concept never silently marks it known.
   }
 
   flushBeforeSwitch() {
     if (!this.isOpen || !this.loaded) return;
     this._persistNow();
-    this._flushPassedConcepts();
   }
 
   close() {
     if (!this.isOpen) return;
-    clearTimeout(this.tapTimer);
     clearTimeout(this.selTimer);
+    clearTimeout(this.hlBarTimer);
     clearTimeout(this.chromeIdleTimer);
     this.hoverZoneActive = null;
     this.isScrubbing = false;
@@ -744,12 +1167,15 @@ export class BookReader {
 
     if (this.loaded) {
       this._persistNow();
-      this._flushPassedConcepts();
     }
     this.isOpen = false;
     this.loaded = false;
     this.book = null;
     this.chapter = null;
+    this.textData = null;
+    this.rawAnnotations = [];
+    this.annotations = [];
+    this.conceptIndex = null;
     this.pendingJumpBlock = null;
     this.pendingSelection = null;
     this._hideSelectionBar();
@@ -778,17 +1204,53 @@ export class BookReader {
   }
 
   getAnnotationById(annId) {
-    return (this.annotations || []).find(a => a.id === annId) || null;
+    return (this.annotations || []).find(a => a.id === annId || a.occId === annId) || null;
+  }
+
+  getOccurrenceById(occId) {
+    return this.conceptIndex?.byOccId.get(occId) || null;
   }
 
   getFootnoteById(fnId) {
     return (this.textData?.footnotes || []).find(f => f.id === fnId) || null;
   }
 
-  refreshAudioIndicator(isPlaying) {
+  renderFootnotePara(fnId, paraIdx, para) {
+    const occs = this.conceptIndex?.byFootnotePara.get(`${fnId}:${paraIdx}`) || [];
+    return renderRichText(para?.text || '', {
+      spans: para?.spans || [],
+      occurrences: occs,
+      getConceptState: cid => this.gistSync.getConceptState(cid),
+    });
+  }
+
+  refreshAudioIndicator(isPlaying, { speed = null, sameBook = null } = {}) {
+    const state = this.getAudioState();
+    const activeSame = sameBook != null ? sameBook : state.sameBook;
+    const playing = Boolean(isPlaying && activeSame);
     for (const btn of this.root.querySelectorAll('[data-reader-act="audio"]')) {
-      btn.classList.toggle('is-playing', Boolean(isPlaying));
+      btn.classList.toggle('is-playing', playing);
     }
+    const playBtn = this.root.querySelector('[data-reader-act="audio-toggle"]');
+    if (playBtn) {
+      playBtn.innerHTML = this.icon(playing ? 'pause' : 'play');
+      playBtn.setAttribute('aria-label', playing ? 'Pausar áudio' : 'Reproduzir áudio');
+    }
+    const spdBtn = this.root.querySelector('[data-reader-act="audio-speed"]');
+    if (spdBtn) {
+      const spd = speed ?? state.speed ?? 1;
+      spdBtn.textContent = `${spd}×`;
+    }
+  }
+
+  refreshBookmarkButton() {
+    const btn = this.root.querySelector('#reader-bookmark-btn');
+    if (!btn || !this.book || !this.chapter) return;
+    const blockIdx = this._currentBlockIndex();
+    const saved = Boolean(this.isBlockBookmarked(this.book.id, this.chapter.code, blockIdx));
+    btn.classList.toggle('is-accent', saved);
+    btn.setAttribute('aria-pressed', String(saved));
+    btn.setAttribute('aria-label', saved ? 'Remover marcador' : 'Marcar posição');
   }
 
   refreshDoneButton() {
@@ -798,13 +1260,23 @@ export class BookReader {
     btn.innerHTML = `${this.icon('check')} ${done ? 'Concluído' : 'Concluir'}`;
   }
 
+  refreshReviewButton() {
+    const hasCards = this._hasChapterCards();
+    const bottomBtn = this.root.querySelector('.reader-bottom-right [data-reader-act="review"]');
+    if (bottomBtn) bottomBtn.hidden = !hasCards;
+    const endBtn = this.root.querySelector('.reader-end [data-reader-act="review"]');
+    if (endBtn) endBtn.hidden = !hasCards;
+  }
+
   refreshAllBlocks() {
     if (!this.isOpen || !this.loaded || !this.textData?.blocks) return;
     this.pendingSyncRefresh = false;
     for (let i = 0; i < this.textData.blocks.length; i++) {
-      const b = this.textData.blocks[i];
-      if (b && b.type !== 'synopsis' && b.type !== 'table') this.refreshBlock(i);
+      this.refreshBlock(i);
     }
+    this._refreshConceptBadges();
+    this.refreshReviewButton();
+    if (this.drawerOpen) this.refreshDrawer();
   }
 
   _highlightsByBlock() {
@@ -818,17 +1290,6 @@ export class BookReader {
     return map;
   }
 
-  _annotationsByBlock() {
-    const map = new Map();
-    for (const a of (this.annotations || [])) {
-      const idx = Number(a.blockIndex);
-      if (!Number.isFinite(idx)) continue;
-      if (!map.has(idx)) map.set(idx, []);
-      map.get(idx).push(a);
-    }
-    return map;
-  }
-
   _sectionForBlock(blockIndex) {
     const blocks = this.textData?.blocks || [];
     for (let i = Math.min(blockIndex, blocks.length - 1); i >= 0; i--) {
@@ -837,19 +1298,50 @@ export class BookReader {
     return '';
   }
 
+  _renderTableInner(b, idx) {
+    const getSt = cid => this.gistSync.getConceptState(cid);
+    const capHtml = b.caption ? `<figcaption class="reader-table-cap">${e(b.caption)}</figcaption>` : '';
+    const headHtml = (b.headers || []).length
+      ? `<thead><tr>${b.headers.map((h, c) => `<th>${renderRichText(h, { occurrences: this.conceptIndex?.byTableCell.get(`${idx}:h:${c}`) || [], getConceptState: getSt })}</th>`).join('')}</tr></thead>`
+      : '';
+    const bodyHtml = (b.rows || []).length
+      ? `<tbody>${b.rows.map((row, r) => `<tr>${row.map((cell, c) => `<td>${renderRichText(cell, { occurrences: this.conceptIndex?.byTableCell.get(`${idx}:r:${r}:${c}`) || [], getConceptState: getSt })}</td>`).join('')}</tr>`).join('')}</tbody>`
+      : '';
+    const noteHtml = b.note
+      ? `<p class="reader-table-note">${renderRichText(b.note, { occurrences: this.conceptIndex?.byTableCell.get(`${idx}:note`) || [], getConceptState: getSt })}</p>`
+      : '';
+    return `${capHtml}<div class="reader-table-scroll"><table class="reader-table">${headHtml}${bodyHtml}</table></div>${noteHtml}`;
+  }
+
+  _renderSynopsisInner(b, idx) {
+    const getSt = cid => this.gistSync.getConceptState(cid);
+    const items = (b.items || []).map((it, i) => `<li>${renderRichText(it, { occurrences: this.conceptIndex?.bySynopsisItem.get(`${idx}:${i}`) || [], getConceptState: getSt })}</li>`).join('');
+    return `<summary>Roteiro do capítulo</summary><ul>${items}</ul>`;
+  }
+
   refreshBlock(blockIndex) {
     if (!this.isOpen || !this.textData) return;
     const block = this.textData.blocks?.[blockIndex];
     const el = this.root.querySelector(`[data-block="${blockIndex}"]`);
-    if (!block || !el || block.type === 'synopsis' || block.type === 'table') return;
+    if (!block || !el) return;
+    if (block.type === 'synopsis') {
+      const wasOpen = el.open;
+      el.innerHTML = this._renderSynopsisInner(block, blockIndex);
+      el.open = wasOpen;
+      return;
+    }
+    if (block.type === 'table') {
+      el.innerHTML = this._renderTableInner(block, blockIndex);
+      return;
+    }
     const hls = this.gistSync.listHighlights(this.book.id, this.chapter.code)
       .filter(h => Number(h.blockIndex) === Number(blockIndex));
-    const anns = (this.annotations || []).filter(a => Number(a.blockIndex) === Number(blockIndex));
+    const occs = this.conceptIndex?.byBlock.get(Number(blockIndex)) || [];
     el.innerHTML = renderRichText(block.text, {
       spans: block.spans,
       fnRefs: block.fnRefs,
       highlights: hls,
-      annotations: anns,
+      occurrences: occs,
       getConceptState: cid => this.gistSync.getConceptState(cid),
     });
   }
@@ -874,6 +1366,8 @@ export class BookReader {
     try { window.getSelection?.()?.removeAllRanges(); } catch {}
     this._hideSelectionBar();
     this.refreshBlock(sel.blockIndex);
+    this.refreshReviewButton();
+    if (this.drawerOpen && this.drawerTab === 'highlights') this.refreshDrawer();
     if (this.pendingSyncRefresh) this.refreshAllBlocks();
     return saved;
   }
@@ -965,29 +1459,39 @@ export class BookReader {
     }
 
     const blockIndex = Number(blockEl.dataset.block) || 0;
-    const blockText = this.textData?.blocks?.[blockIndex]?.text || '';
-    const exact = computeBlockSelection(range, blockEl, blockText);
+    const blockObj = this.textData?.blocks?.[blockIndex];
+    if (!blockObj || blockObj.type === 'table' || !blockObj.text) {
+      this.pendingSelection = null;
+      this._hideSelectionBar();
+      return;
+    }
+    const exact = computeBlockSelection(range, blockEl, blockObj.text);
     if (!exact) {
       this.pendingSelection = null;
       this._hideSelectionBar();
       return;
     }
 
+    const rect = range.getBoundingClientRect();
     this.pendingSelection = {
       blockIndex,
       section: this._sectionForBlock(blockIndex),
       quote: exact.quote,
       startOffset: exact.startOffset,
       endOffset: exact.endOffset,
+      rect: rect ? { top: rect.top, left: rect.left, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height } : null,
     };
-    const isSingleWord = exact.quote.split(/\s+/).length === 1;
+    const wordCount = exact.quote.split(/\s+/).filter(Boolean).length;
     const defBtn = this.root.querySelector('[data-reader-act="hl-define"]');
-    if (defBtn) defBtn.hidden = !isSingleWord;
+    if (defBtn) {
+      defBtn.hidden = wordCount > 10;
+      defBtn.innerHTML = `${this.icon('search')} ${wordCount <= 1 ? 'Conceito' : 'Salvar termo'}`;
+    }
     bar.hidden = false;
     this._positionSelectionBar(bar, range);
   }
 
-  _extractWordAtPoint(clientX, clientY) {
+  _extractWordHitAtPoint(clientX, clientY) {
     let range = null;
     if (document.caretRangeFromPoint) {
       range = document.caretRangeFromPoint(clientX, clientY);
@@ -995,56 +1499,123 @@ export class BookReader {
       const pos = document.caretPositionFromPoint(clientX, clientY);
       if (pos) {
         range = document.createRange();
-        range.setStart(pos.offsetNode, pos.offset);
+        try { range.setStart(pos.offsetNode, pos.offset); } catch { return null; }
       }
     }
-    if (!range || range.startContainer?.nodeType !== 3) return '';
-    if (range.startContainer.parentElement?.closest('.reader-fn')) return '';
+    if (!range || range.startContainer?.nodeType !== 3) return null;
+    const parentEl = range.startContainer.parentElement;
+    if (!parentEl || parentEl.closest('.reader-fn, button, a, summary, .reader-end, .reader-chapter-meta, .reader-chapter-title')) return null;
+
     const text = range.startContainer.textContent || '';
-    let start = range.startOffset;
-    let end = range.startOffset;
-    const isWordChar = ch => /[A-Za-zÀ-ÿ-]/.test(ch);
-    while (start > 0 && isWordChar(text[start - 1])) start--;
-    while (end < text.length && isWordChar(text[end])) end++;
-    return text.slice(start, end).trim();
+    const isWordPart = ch => /[\p{L}\p{N}-]/u.test(ch);
+    let start = Math.max(0, Math.min(text.length, range.startOffset));
+    let end = start;
+    if (start > 0 && (start >= text.length || !isWordPart(text[start])) && isWordPart(text[start - 1])) {
+      start--;
+      end = start;
+    }
+    if (!isWordPart(text[start])) return null;
+    while (start > 0 && isWordPart(text[start - 1])) start--;
+    while (end < text.length && isWordPart(text[end])) end++;
+    while (start < end && text[start] === '-') start++;
+    while (end > start && text[end - 1] === '-') end--;
+    if (end <= start) return null;
+
+    const rawWord = text.slice(start, end);
+    const cleaned = cleanTermText(rawWord);
+    if (!cleaned || cleaned.length < 2) return null;
+
+    // Verify actual hit box so clicks on empty right margins never trigger the last word on the line
+    const wordRange = document.createRange();
+    try {
+      wordRange.setStart(range.startContainer, start);
+      wordRange.setEnd(range.startContainer, end);
+    } catch {
+      return null;
+    }
+    const rects = [...wordRange.getClientRects()];
+    if (!rects.length) return null;
+    const hitRect = rects.find(r =>
+      clientX >= r.left - 6 &&
+      clientX <= r.right + 6 &&
+      clientY >= r.top - 5 &&
+      clientY <= r.bottom + 5
+    );
+    if (!hitRect) return null;
+
+    const blockEl = parentEl.closest('[data-block]');
+    const blockIndex = blockEl ? (Number(blockEl.dataset.block) || 0) : 0;
+    return {
+      word: cleaned,
+      surface: rawWord,
+      blockIndex,
+      rect: {
+        top: hitRect.top,
+        left: hitRect.left,
+        right: hitRect.right,
+        bottom: hitRect.bottom,
+        width: hitRect.width,
+        height: hitRect.height,
+      },
+    };
   }
 
   _hasChapterCards() {
     if (!this.book || !this.chapter) return false;
-    if (this.chapter.cardsUrl) return true;
-    return this.gistSync.listHighlights(this.book.id, this.chapter.code).some(h => h.isCard);
+    const bookId = this.book.id;
+    const code = this.chapter.code;
+    const hlCard = this.gistSync.listHighlights(bookId, code).some(h => h.isCard);
+    if (hlCard) return true;
+    for (const rec of this.gistSync.listConceptRecords()) {
+      if (!rec.isCard) continue;
+      const inBook = !(rec.books?.length) || rec.books.includes(bookId);
+      if (!inBook) continue;
+      if (rec.chapterCode === code) return true;
+      if (rec.seenIn?.[bookId]?.chapters?.includes(code)) return true;
+    }
+    return false;
   }
 
   renderShell(articleInnerHtml) {
     const ch = this.chapter;
     const hasAudio = Boolean(this.book?.tracks?.some(t => t.chapterCode === ch?.code));
     const hasCards = this._hasChapterCards();
+    const hasSummary = Boolean(ch?.visualSummary?.length);
+    const stats = this.getConceptStats();
+    const audioState = this.getAudioState();
 
     this.root.innerHTML = `
       <div class="reader-progress-track"><div class="reader-progress-bar" id="reader-progress-bar"></div></div>
       <header class="reader-topbar">
         <button class="icon-button" data-reader-act="back" aria-label="Voltar">${this.icon('chevron-left')}</button>
-        <button class="icon-button reader-desktop-only" data-reader-act="chapters" aria-label="Capítulos" title="Capítulos (T)">${this.icon('list')}</button>
+        <button class="icon-button" data-reader-act="chapters" aria-label="Capítulos" title="Capítulos (T)">${this.icon('list')}</button>
         <span class="reader-top-title">${e(ch?.title || '')}</span>
+        <button class="icon-button reader-concepts-btn" id="reader-concepts-btn" data-reader-act="concepts-drawer" aria-label="${stats.newCount > 0 ? `Conceitos (${stats.newCount} novos)` : 'Conceitos'}" title="Conceitos (C)">
+          ${this.icon('review')}
+          <span class="reader-concepts-count" ${stats.newCount > 0 ? '' : 'hidden'}>${stats.newCount > 0 ? stats.newCount : ''}</span>
+        </button>
+        ${hasSummary ? `<button class="icon-button" data-reader-act="visual-summary" aria-label="Mapas mentais" title="Mapas mentais (M)">${this.icon('layers')}</button>` : ''}
+        <button class="icon-button" id="reader-bookmark-btn" data-reader-act="bookmark" aria-label="Marcar posição" aria-pressed="false" title="Marcar">${this.icon('bookmark')}</button>
         <button class="reader-aa-btn" id="reader-aa-btn" data-reader-act="appearance" aria-label="Aparência" aria-expanded="false" title="Aparência (A)">Aa</button>
         <button class="icon-button reader-desktop-only" id="reader-fs-btn" data-reader-act="fullscreen" aria-label="Tela cheia" aria-pressed="false" title="Tela cheia (F11)">${this.icon(this.isFullscreenActive() ? 'minimize' : 'maximize')}</button>
         ${hasAudio ? `<button class="icon-button" data-reader-act="audio" aria-label="Ouvir capítulo">${this.icon('headphones')}</button>` : ''}
       </header>
       <div class="reader-toc-backdrop" id="reader-toc-backdrop" data-reader-act="close-overlays" hidden></div>
-      <aside class="reader-toc-drawer" id="reader-toc-drawer" aria-label="Capítulos" aria-hidden="true"></aside>
+      <aside class="reader-toc-drawer" id="reader-toc-drawer" aria-label="Capítulos e conceitos" aria-hidden="true"></aside>
       <div class="reader-aa-popover" id="reader-aa-popover" role="dialog" aria-label="Aparência" hidden></div>
+      <div class="reader-concept-backdrop" id="reader-concept-backdrop" data-reader-act="close-concept-popover" hidden></div>
+      <div class="reader-concept-popover" id="reader-concept-popover" role="dialog" aria-label="Conceito" hidden></div>
       <div class="reader-scroll" id="reader-scroll" tabindex="-1">
         <article class="reader-article" id="reader-article">${articleInnerHtml}</article>
       </div>
       <div class="reader-hl-bar" id="reader-hl-bar" hidden>
-        <button type="button" data-reader-act="hl-define" hidden>${this.icon('search')} Definir</button>
+        <button type="button" data-reader-act="hl-define">${this.icon('search')} Conceito</button>
         <button type="button" data-reader-act="hl-save">${this.icon('highlighter')} Grifar</button>
-        <button type="button" class="is-primary" data-reader-act="hl-card">${this.icon('review')} Criar card</button>
+        <button type="button" class="is-primary" data-reader-act="hl-card">${this.icon('review')} Card</button>
       </div>
       <div class="reader-quiet-footer" id="reader-quiet-footer" aria-hidden="true"></div>
       <footer class="reader-bottombar">
         <div class="reader-bottom-left">
-          <button class="icon-button" data-reader-act="chapters" aria-label="Capítulos" title="Capítulos (T)">${this.icon('list')}</button>
           <span class="reader-pct" id="reader-pct">0%</span>
         </div>
         <div class="reader-scrubber-wrap" id="reader-scrubber-wrap">
@@ -1052,8 +1623,15 @@ export class BookReader {
           <span class="reader-remaining" id="reader-remaining"></span>
         </div>
         <div class="reader-bottom-right">
-          ${hasAudio ? `<button class="reader-pill-btn reader-bottom-audio" data-reader-act="audio">${this.icon('headphones')} Ouvir</button>` : ''}
-          ${hasCards ? `<button class="reader-pill-btn" data-reader-act="review">${this.icon('review')} Revisar</button>` : ''}
+          ${hasAudio ? `
+            <div class="reader-inline-audio" aria-label="Áudio">
+              <button type="button" class="icon-button" data-reader-act="audio-back" aria-label="Voltar 15 segundos">${this.icon('back')}</button>
+              <button type="button" class="icon-button" data-reader-act="audio-toggle" aria-label="${audioState.playing && audioState.sameBook ? 'Pausar áudio' : 'Reproduzir áudio'}">${this.icon(audioState.playing && audioState.sameBook ? 'pause' : 'play')}</button>
+              <button type="button" class="icon-button" data-reader-act="audio-forward" aria-label="Avançar 30 segundos">${this.icon('forward')}</button>
+              <button type="button" class="reader-speed-pill" data-reader-act="audio-speed" aria-label="Velocidade">${audioState.speed || 1}×</button>
+            </div>
+          ` : ''}
+          <button class="reader-pill-btn" data-reader-act="review" ${hasCards ? '' : 'hidden'}>${this.icon('review')} Revisar</button>
         </div>
       </footer>
     `;
@@ -1064,9 +1642,19 @@ export class BookReader {
 
     const scrubber = this.root.querySelector('#reader-scrubber');
     if (scrubber) {
-      scrubber.addEventListener('pointerdown', () => {
+      const endScrub = () => {
+        if (!this.isScrubbing) return;
+        this.isScrubbing = false;
+        window.removeEventListener('pointerup', endScrub);
+        window.removeEventListener('pointercancel', endScrub);
+        this._persistNow();
+      };
+      scrubber.addEventListener('pointerdown', ev => {
         this.isScrubbing = true;
         clearTimeout(this.chromeIdleTimer);
+        try { scrubber.setPointerCapture?.(ev.pointerId); } catch {}
+        window.addEventListener('pointerup', endScrub);
+        window.addEventListener('pointercancel', endScrub);
       });
       scrubber.addEventListener('input', () => {
         if (!this.scrollEl) return;
@@ -1075,16 +1663,11 @@ export class BookReader {
         this.scrollEl.scrollTop = Math.round(max * ratio);
         this._updateProgressUI();
       });
-      const endScrub = () => {
-        if (!this.isScrubbing) return;
-        this.isScrubbing = false;
-        this._persistNow();
-      };
-      scrubber.addEventListener('pointerup', endScrub);
       scrubber.addEventListener('change', endScrub);
-      scrubber.addEventListener('pointercancel', endScrub);
     }
     this.syncFullscreenUI();
+    this.refreshAudioIndicator(audioState.playing, { speed: audioState.speed, sameBook: audioState.sameBook });
+    this.refreshBookmarkButton();
 
     const hlBar = this.root.querySelector('#reader-hl-bar');
     const guardBarDown = ev => {
@@ -1110,7 +1693,6 @@ export class BookReader {
       const fnBtn = ev.target.closest('button.reader-fn');
       if (fnBtn?.dataset.fnId) {
         ev.stopPropagation();
-        clearTimeout(this.tapTimer);
         haptics.select();
         soundscape.conceptOpen();
         this.onFootnoteTap?.(fnBtn.dataset.fnId);
@@ -1118,61 +1700,50 @@ export class BookReader {
       }
       if (ev.target.closest('button, a, summary')) return;
 
-      if (ev.altKey && this._isDesktopPointer()) {
-        const w = this._extractWordAtPoint(ev.clientX, ev.clientY);
-        if (w && w.length >= 2) {
-          this._hideSelectionBar();
-          soundscape.conceptOpen();
-          this.onDefineWord?.(w);
-          return;
-        }
-      }
-
       const selText = window.getSelection?.()?.toString().trim();
       if (selText) return;
 
+      const term = ev.target.closest('span.reader-term');
+      if (term && this.prefs.guides) {
+        const cid = term.dataset.conceptId || '';
+        const occId = term.dataset.occId || '';
+        const hlId = term.closest('mark.reader-hl')?.dataset.hlId || '';
+        haptics.select();
+        soundscape.conceptOpen();
+        if (this.onConceptTap) {
+          this.onConceptTap({ conceptId: cid, occId, termId: term.dataset.termId, hlId, anchorEl: term });
+        } else {
+          this.onAnnotationTap?.(term.dataset.termId);
+        }
+        return;
+      }
+
       const mark = ev.target.closest('mark.reader-hl');
       if (mark?.dataset.hlId) {
-        clearTimeout(this.tapTimer);
         haptics.select();
         soundscape.conceptOpen();
         this.onHighlightTap?.(mark.dataset.hlId);
         return;
       }
-      const term = ev.target.closest('span.reader-term');
-      if (term?.dataset.termId && this.prefs.guides) {
-        clearTimeout(this.tapTimer);
-        haptics.select();
-        soundscape.conceptOpen();
-        this.onAnnotationTap?.(term.dataset.termId);
-        return;
-      }
 
-      if (this._isDesktopPointer() && ev.pointerType !== 'touch') return;
-
-      const now = Date.now();
-      const dist = Math.hypot(ev.clientX - this.lastTapPos.x, ev.clientY - this.lastTapPos.y);
-      if (now - this.lastTapAt < 280 && dist < 36) {
-        clearTimeout(this.tapTimer);
-        this.lastTapAt = 0;
-        const word = this._extractWordAtPoint(ev.clientX, ev.clientY);
-        if (word && word.length >= 2) {
-          try { window.getSelection?.()?.removeAllRanges(); } catch {}
+      if (this.prefs.guides) {
+        const hit = this._extractWordHitAtPoint(ev.clientX, ev.clientY);
+        if (hit && hit.word) {
           this._hideSelectionBar();
           haptics.select();
           soundscape.conceptOpen();
-          this.onDefineWord?.(word);
+          if (this.onWordTap) {
+            this.onWordTap(hit);
+          } else {
+            this.onDefineWord?.(hit.word);
+          }
+          return;
         }
-        return;
       }
-      this.lastTapAt = now;
-      this.lastTapPos = { x: ev.clientX, y: ev.clientY };
-      clearTimeout(this.tapTimer);
-      this.tapTimer = setTimeout(() => {
-        if (!window.getSelection?.()?.toString().trim()) {
-          this.root.classList.toggle('chrome-hidden');
-        }
-      }, 240);
+
+      if (!this._isDesktopMode()) {
+        this.root.classList.toggle('chrome-hidden');
+      }
     });
   }
 
@@ -1185,30 +1756,22 @@ export class BookReader {
     const nextCh = curIdx >= 0 ? chapters[curIdx + 1] : null;
     const hasCards = this._hasChapterCards();
     const hlMap = this._highlightsByBlock();
-    const annMap = this._annotationsByBlock();
+    const stats = this.getConceptStats();
+    const getSt = cid => this.gistSync.getConceptState(cid);
 
     const blocksHtml = (d?.blocks || []).map((b, idx) => {
       if (b.type === 'synopsis') {
-        const items = (b.items || []).map(it => `<li>${e(it)}</li>`).join('');
-        return `<details class="reader-synopsis" data-block="${idx}"><summary>Roteiro do capítulo</summary><ul>${items}</ul></details>`;
+        return `<details class="reader-synopsis" data-block="${idx}">${this._renderSynopsisInner(b, idx)}</details>`;
       }
       if (b.type === 'table') {
-        const capHtml = b.caption ? `<figcaption class="reader-table-cap">${e(b.caption)}</figcaption>` : '';
-        const headHtml = (b.headers || []).length
-          ? `<thead><tr>${b.headers.map(h => `<th>${e(h)}</th>`).join('')}</tr></thead>`
-          : '';
-        const bodyHtml = (b.rows || []).length
-          ? `<tbody>${b.rows.map(row => `<tr>${row.map(cell => `<td>${e(cell)}</td>`).join('')}</tr>`).join('')}</tbody>`
-          : '';
-        const noteHtml = b.note ? `<p class="reader-table-note">${e(b.note)}</p>` : '';
-        return `<figure class="reader-table-wrap" data-block="${idx}">${capHtml}<div class="reader-table-scroll"><table class="reader-table">${headHtml}${bodyHtml}</table></div>${noteHtml}</figure>`;
+        return `<figure class="reader-table-wrap" data-block="${idx}">${this._renderTableInner(b, idx)}</figure>`;
       }
       const inner = renderRichText(b.text, {
         spans: b.spans,
         fnRefs: b.fnRefs,
         highlights: hlMap.get(idx) || [],
-        annotations: annMap.get(idx) || [],
-        getConceptState: cid => this.gistSync.getConceptState(cid),
+        occurrences: this.conceptIndex?.byBlock.get(idx) || [],
+        getConceptState: getSt,
       });
       if (b.type === 'heading') return `<h2 data-block="${idx}">${inner}</h2>`;
       if (b.type === 'quote') return `<blockquote data-block="${idx}">${inner}</blockquote>`;
@@ -1229,8 +1792,9 @@ export class BookReader {
       <div class="reader-rule"></div>
       ${blocksHtml}
       <div class="reader-end">
+        <button class="reader-end-secondary" style="width:100%" data-reader-act="mark-remaining-known" ${stats.newCount > 0 ? '' : 'hidden'}>${this.icon('check')} Marcar ${stats.newCount} ${stats.newCount === 1 ? 'novo' : 'novos'} como conhecido${stats.newCount === 1 ? '' : 's'}</button>
         ${hasSummary ? `<button class="reader-end-primary" data-reader-act="visual-summary">${this.icon('layers')} Mapas mentais (${ch.visualSummary.length})</button>` : ''}
-        ${hasCards ? `<button class="${hasSummary ? 'reader-end-secondary' : 'reader-end-primary'}" style="width:100%" data-reader-act="review">${this.icon('review')} Revisar capítulo</button>` : ''}
+        <button class="${hasSummary ? 'reader-end-secondary' : 'reader-end-primary'}" style="width:100%" data-reader-act="review" ${hasCards ? '' : 'hidden'}>${this.icon('review')} Revisar capítulo</button>
         <div class="reader-end-row">
           <button class="reader-end-secondary" data-reader-act="done">${this.icon('check')} ${done ? 'Concluído' : 'Concluir'}</button>
           ${nextCh ? `<button class="reader-end-secondary" data-reader-act="next" data-chapter="${e(nextCh.code)}">Próximo ${this.icon('chevron-right')}</button>` : `<button class="reader-end-secondary" data-reader-act="back">Biblioteca</button>`}
@@ -1240,14 +1804,17 @@ export class BookReader {
     this.renderShell(html);
   }
 
-  _restoreScroll() {
+  _restoreScroll(version) {
     if (!this.scrollEl || !this.book || !this.chapter) return Promise.resolve();
     const jumpBlock = this.pendingJumpBlock;
     this.pendingJumpBlock = null;
     const saved = this.gistSync.getReaderPosition(this.book.id, this.chapter.code);
     return new Promise(resolve => {
       requestAnimationFrame(() => {
-        if (!this.scrollEl) { resolve(); return; }
+        if (version !== this.openVersion || !this.isOpen || !this.scrollEl) {
+          resolve();
+          return;
+        }
         if (jumpBlock != null) {
           const target = this.scrollEl.querySelector(`[data-block="${jumpBlock}"]`);
           if (target) {
@@ -1257,23 +1824,22 @@ export class BookReader {
             setTimeout(() => target.classList.remove('reader-block-flash'), 1800);
             this._updateProgressUI();
             this.loaded = true;
+            this.refreshBookmarkButton();
             resolve();
             return;
           }
         }
-        if (saved?.blockIndex > 0) {
+        const max = Math.max(0, this.scrollEl.scrollHeight - this.scrollEl.clientHeight);
+        if (saved?.ratio >= 0.94 && max > 0) {
+          this.scrollEl.scrollTop = Math.round(max * saved.ratio);
+        } else if (saved?.blockIndex > 0) {
           const el = this.scrollEl.querySelector(`[data-block="${saved.blockIndex}"]`);
           if (el) {
             this.scrollEl.scrollTop = Math.max(0, el.offsetTop - 88);
-            this.lastScrollTop = this.scrollEl.scrollTop;
-            this._updateProgressUI();
-            this.loaded = true;
-            resolve();
-            return;
+          } else if (saved?.ratio > 0) {
+            this.scrollEl.scrollTop = Math.round(max * saved.ratio);
           }
-        }
-        if (saved?.ratio > 0) {
-          const max = Math.max(0, this.scrollEl.scrollHeight - this.scrollEl.clientHeight);
+        } else if (saved?.ratio > 0) {
           this.scrollEl.scrollTop = Math.round(max * saved.ratio);
         } else {
           this.scrollEl.scrollTop = 0;
@@ -1281,6 +1847,7 @@ export class BookReader {
         this.lastScrollTop = this.scrollEl.scrollTop;
         this._updateProgressUI();
         this.loaded = true;
+        this.refreshBookmarkButton();
         resolve();
       });
     });
@@ -1371,6 +1938,7 @@ export class BookReader {
     const blockIndex = this._currentBlockIndex();
     if (blockIndex > this.maxReadBlock) this.maxReadBlock = blockIndex;
     this.gistSync.saveReaderPosition(this.book.id, this.chapter.code, { ratio, blockIndex });
+    this.refreshBookmarkButton();
   }
 
   renderAppearanceHTML({ includeWidth = false } = {}) {

@@ -18,6 +18,7 @@ const { renderRichText, renderBlockWithHighlights } = await import('../js/reader
 const { cleanWord } = await import('../js/dictionary.js');
 const { formatStudyTime, computeStreak, last7DaysActivity } = await import('../js/telemetry.js');
 const { catalogToFolioBooks, chapterLabel } = await import('../js/notebooklm-catalog.js');
+const { buildLexicon, buildChapterConceptIndex, resolveTermInLexicon } = await import('../js/concept-engine.js');
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
@@ -417,3 +418,189 @@ test('Review deck renders delete button for removing unwanted cards', () => {
   assert.ok(html.includes('data-act="review-delete"'));
   assert.ok(html.includes('data-concept-id="vocab:teste"'));
 });
+
+test('All library books: text files, wired annotations, block bounds, and unique concept IDs are valid', () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library.json'), 'utf8'));
+  const conceptsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concepts.json'), 'utf8'));
+  const ids = conceptsJson.concepts.map(c => c.id);
+  assert.equal(new Set(ids).size, ids.length, 'Duplicate concept IDs detected in data/concepts.json');
+  const conceptMap = new Map(conceptsJson.concepts.map(c => [c.id, c]));
+
+  for (const book of catalog.books) {
+    assert.ok(book.id && book.title, 'Every book needs id and title');
+    for (const ch of book.chapters || []) {
+      if (!ch.textUrl) continue;
+      const textPath = path.join(ROOT, ch.textUrl.replace(/^\.\//, ''));
+      assert.ok(fs.existsSync(textPath), `Missing text file ${textPath}`);
+      const textJson = JSON.parse(fs.readFileSync(textPath, 'utf8'));
+      assert.ok(Array.isArray(textJson.blocks) && textJson.blocks.length > 0);
+      if (ch.annotationsUrl) {
+        const annPath = path.join(ROOT, ch.annotationsUrl.replace(/^\.\//, ''));
+        assert.ok(fs.existsSync(annPath), `Missing annotations file ${annPath}`);
+        const annJson = JSON.parse(fs.readFileSync(annPath, 'utf8'));
+        for (const ann of annJson.annotations || []) {
+          assert.ok(conceptMap.has(ann.conceptId), `Unknown conceptId ${ann.conceptId} in ${book.id}/${ch.code}`);
+          assert.ok(ann.blockIndex >= 0 && ann.blockIndex < textJson.blocks.length, `Out-of-bounds blockIndex ${ann.blockIndex} in ${book.id}/${ch.code}`);
+        }
+      }
+    }
+  }
+});
+
+test('Concept Engine: multi-occurrence matching, word boundaries, book scoping, redirects, user terms, and table indexing', () => {
+  const conceptsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concepts.json'), 'utf8'));
+  const conceptMap = new Map(conceptsJson.concepts.map(c => [c.id, c]));
+  const cap01 = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapters/cisne-negro/text/cap-01.json'), 'utf8'));
+  const ann01 = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapters/cisne-negro/annotations/cap-01.json'), 'utf8')).annotations;
+
+  const userRecords = [
+    { id: 'vocab:libano', title: 'Líbano', definition: 'País no Levante', category: 'vocabulario', status: 'learning', isCard: true },
+    { id: 'custom:distorcao-retrospectiva', title: 'distorção retrospectiva', definition: 'Ilusão após o fato', category: 'conceito', status: 'learning', isCard: false },
+  ];
+
+  const idx = buildChapterConceptIndex({
+    blocks: cap01.blocks,
+    footnotes: cap01.footnotes,
+    rawAnnotations: ann01,
+    conceptMap,
+    userRecords,
+    bookId: 'cisne-negro',
+    chapterCode: 'cap-01',
+  });
+
+  // Multi-occurrence matching for curated concepts in cisne-negro/cap-01
+  const quantOccs = idx.byConcept.get('quant') || [];
+  assert.ok(quantOccs.length >= 2, `Expected >=2 occurrences of quant, got ${quantOccs.length}`);
+  const b70Quant = quantOccs.filter(o => o.blockIndex === 70);
+  assert.ok(b70Quant.length >= 1, 'Expected quant in block 70');
+  for (const o of b70Quant) {
+    const matched = cap01.blocks[70].text.slice(o.startOffset, o.endOffset);
+    assert.equal(o.surface, matched);
+    assert.match(matched, /^quants?$/i, `quant matched substring "${matched}" instead of standalone word`);
+  }
+  assert.ok((idx.byConcept.get('monte-libano') || []).length >= 2);
+  assert.ok((idx.byConcept.get('flaneur') || []).length >= 1);
+
+  // Cross-book scoping blocks ivan-ilitch-only concepts from leaking into cisne-negro
+  for (const forbidden of ['icone-ortodoxo', 'secretaria-escrivaninha', 'comunhao-ortodoxa', 'ilusao-movimento-trem', 'tribunal-da-consciencia']) {
+    assert.equal((idx.byConcept.get(forbidden) || []).length, 0, `${forbidden} leaked into cisne-negro`);
+  }
+
+  // User vocab:* and multi-word custom:* highlight ALL occurrences across chapter
+  assert.ok((idx.byConcept.get('vocab:libano') || []).length >= 2, 'Expected user vocab word to highlight multiple occurrences');
+  assert.ok((idx.byConcept.get('custom:distorcao-retrospectiva') || []).length >= 1, 'Expected custom multi-word term to match');
+
+  // Inside ivan-ilitch, scoped concepts DO match
+  const ivanIdx = buildChapterConceptIndex({
+    blocks: [{ type: 'paragraph', text: 'Ele olhou para o ícone, sentou-se à escrivaninha e lembrou do julgamento.' }],
+    footnotes: [],
+    rawAnnotations: [{ conceptId: 'tribunal-da-consciencia', blockIndex: 0, anchor: 'julgamento' }],
+    conceptMap,
+    userRecords: [],
+    bookId: 'ivan-ilitch',
+    chapterCode: 'cap-01',
+  });
+  assert.ok((ivanIdx.byConcept.get('icone-ortodoxo') || []).length >= 1);
+  assert.ok((ivanIdx.byConcept.get('secretaria-escrivaninha') || []).length >= 1);
+  assert.ok((ivanIdx.byConcept.get('tribunal-da-consciencia') || []).length >= 1);
+
+  // Redirect IDs resolve transparently
+  const lex = buildLexicon({ conceptMap, userRecords: [], bookId: 'ivan-ilitch' });
+  assert.equal(lex.canonicalId('ceco-anatomia'), 'ceco-intestino');
+  assert.ok(resolveTermInLexicon('quants', lex));
+
+  // Table note indexing (cap-03 C. F. Gauss) and table cell indexing (cap-17 dobra platônica)
+  const cap03 = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapters/cisne-negro/text/cap-03.json'), 'utf8'));
+  const ann03 = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapters/cisne-negro/annotations/cap-03.json'), 'utf8')).annotations;
+  const idx03 = buildChapterConceptIndex({ blocks: cap03.blocks, rawAnnotations: ann03, conceptMap, bookId: 'cisne-negro', chapterCode: 'cap-03' });
+  assert.ok(idx03.byTableCell.has('56:note'), 'Expected table note at block 56 to be indexed');
+
+  const cap17 = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapters/cisne-negro/text/cap-17.json'), 'utf8'));
+  const ann17 = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapters/cisne-negro/annotations/cap-17.json'), 'utf8')).annotations;
+  const idx17 = buildChapterConceptIndex({ blocks: cap17.blocks, rawAnnotations: ann17, conceptMap, bookId: 'cisne-negro', chapterCode: 'cap-17' });
+  const cellHits = Array.from(idx17.byTableCell.entries()).filter(([k, occs]) => k.startsWith('45:') && occs.some(o => o.conceptId === 'dobra-platonica'));
+  assert.ok(cellHits.length >= 1, 'Expected dobra-platonica inside cap-17 table row at block 45');
+});
+
+test('Reader: renderRichText nests .reader-term INSIDE <mark class="reader-hl"> without dropping concepts', () => {
+  const raw = 'O conceito de Cisne Negro mudou tudo.';
+  const html = renderRichText(raw, {
+    occurrences: [{ occId: 'occ:1', id: 'auto:cisne-negro:0:14', conceptId: 'cisne-negro', startOffset: 14, endOffset: 25 }],
+    highlights: [{ id: 'hl:1', quote: 'Cisne Negro mudou', startOffset: 14, endOffset: 31, isCard: false }],
+    getConceptState: () => 'learning',
+  });
+  assert.match(html, /<mark class="reader-hl is-first is-mid-right" data-hl-id="hl:1"><span class="reader-term is-learning"[^>]*data-concept-id="cisne-negro"[^>]*data-occ-id="occ:1"[^>]*>Cisne Negro<\/span><\/mark><mark class="reader-hl is-mid-left is-last" data-hl-id="hl:1"> mudou<\/mark>/);
+});
+
+test('GistSync regressions: preserves vocab metadata, ignored state, seenIn, userNote merge, enrichmentUpdatedAt, and non-starving scheduleSync', () => {
+  store.clear();
+  const sync = new GistSync();
+  sync.saveVocabWord('Estratagema', { definition: 'Artifício hábil', bookId: 'cisne-negro', chapterCode: 'cap-01', chapterNumber: 1 });
+  sync.state.concepts['vocab:estratagema'].cards = [{ type: 'qa', front: 'Q', back: 'A' }];
+  sync.saveConceptState('vocab:estratagema', { status: 'ignored', bookId: 'cisne-negro', chapterCode: 'cap-01', chapterNumber: 1, userNote: 'Nota local' });
+
+  const localRec = sync.getConceptRecord('vocab:estratagema');
+  assert.equal(localRec.status, 'ignored');
+  assert.equal(localRec.definition, 'Artifício hábil');
+  assert.equal(localRec.cards.length, 1);
+  assert.equal(localRec.userNote, 'Nota local');
+  assert.ok(localRec.seenIn?.['cisne-negro']?.chapters?.includes('cap-01'), 'Expected seenIn map entry for cisne-negro/cap-01');
+
+  sync._mergeRemote({
+    concepts: {
+      'vocab:estratagema': {
+        id: 'vocab:estratagema',
+        status: 'known',
+        updatedAt: '2020-01-01T00:00:00Z',
+        userNote: 'Nota remota mais nova',
+        userNoteUpdatedAt: '2099-01-01T00:00:00Z',
+        seenIn: { 'ivan-ilitch': { chapters: ['cap-02'], firstChapter: 'cap-02', firstChapterNumber: 2, firstBlock: null } },
+        enrichmentUpdatedAt: '2099-01-01T00:00:00Z',
+        drills: [{ format: 'cloze', prompt: 'x', options: ['a', 'b'], answer: 0 }],
+        conceptId: 'estratagema',
+      },
+    },
+  });
+  const merged = sync.getConceptRecord('vocab:estratagema');
+  assert.equal(merged.status, 'ignored', 'Newer local status must win');
+  assert.equal(merged.userNote, 'Nota remota mais nova', 'Independent userNoteUpdatedAt must win');
+  assert.equal(merged.cards.length, 1, 'Existing cards must be preserved');
+  assert.equal(merged.drills.length, 1, 'Newer enrichment drills must merge in');
+  assert.equal(merged.conceptId, 'estratagema');
+  assert.ok(
+    merged.seenIn['cisne-negro']?.chapters?.includes('cap-01') && merged.seenIn['ivan-ilitch']?.chapters?.includes('cap-02'),
+    'seenIn must union across devices'
+  );
+
+  // scheduleSync must not starve pushDueAt on repeated calls
+  sync.config.token = 'tok';
+  sync.config.gistId = 'gist';
+  sync.scheduleSync(500);
+  const firstDue = sync.pushDueAt;
+  sync.scheduleSync(500);
+  assert.equal(sync.pushDueAt, firstDue, 'Repeated scheduleSync calls must not push deadline forward indefinitely');
+  clearTimeout(sync.pushTimer);
+  sync.pushTimer = null;
+});
+
+test('Dictionary cleanWord trims trailing hyphens and Review cloze without options renders reveal fallback', () => {
+  assert.equal(cleanWord('palavra-'), 'palavra');
+  assert.equal(cleanWord('“auto-referência”,'), 'auto-referência');
+
+  const card = {
+    id: 'concept:vocab:sem-opcoes',
+    conceptId: 'vocab:sem-opcoes',
+    type: 'drill',
+    bookTitle: 'Vocabulário',
+    conceptTitle: 'Sem Opções',
+    drill: {
+      format: 'cloze',
+      prompt: 'Texto com ___ lacuna.',
+      options: [],
+      explain: 'Explicação direta.',
+    },
+  };
+  const html = renderReviewDeck({ cards: [card], dueCards: [card], revealed: false, icon: () => '' });
+  assert.ok(html.includes('data-act="review-reveal"'), 'Expected reveal fallback when drill has no options');
+});
+

@@ -156,10 +156,10 @@ export class DownloadManager extends EventTarget {
 
   async download(book) {
     await this.ready;
-    if (!book?.id || !book.tracks?.length) throw new Error('This book has no playable audio files.');
+    if (!book?.id || !book.tracks?.length) throw new Error('Este livro ainda não possui áudios.');
     const key = String(book.id);
     if (this.jobs.has(key)) return db.get('downloads', book.id);
-    if (!('caches' in globalThis)) throw new Error('Offline downloads require HTTPS or localhost in a supported browser.');
+    if (!('caches' in globalThis)) throw new Error('Downloads offline exigem HTTPS ou localhost.');
     const previous = await db.get('downloads', book.id);
     if (previous?.backgroundId && previous.status === 'downloading') return previous;
     let finish;
@@ -273,8 +273,8 @@ export class DownloadManager extends EventTarget {
           if (record) {
             const aborted = job.controller.signal.aborted || error.name === 'AbortError';
             const message = error.name === 'QuotaExceededError'
-              ? 'Device storage is full. Remove a download or free space, then resume.'
-              : (error.message || 'Download failed. Reconnect to your server and resume.');
+              ? 'Armazenamento cheio. Remova um download para liberar espaço.'
+              : (error.message || 'Falha no download. Reconecte e tente novamente.');
             await this._save({ ...record, status: aborted ? 'paused' : 'error', error: aborted ? null : message });
           }
         } finally {
@@ -292,6 +292,7 @@ export class DownloadManager extends EventTarget {
     const { signal } = controller;
     const cache = await caches.open(MEDIA_CACHE);
     const record = await db.get('downloads', book.id);
+    if (!record) return;
     record.status = 'downloading';
     record.bytes = 0;
     record.completedTracks = 0;
@@ -303,7 +304,7 @@ export class DownloadManager extends EventTarget {
     let server;
     const getServer = async () => {
       if (!server) server = await this.getServer(book.serverId);
-      if (!server) throw new Error('Reconnect to this book’s server to resume its download.');
+      if (!server) throw new Error('Servidor indisponível para retomar o download.');
       return server;
     };
 
@@ -324,11 +325,11 @@ export class DownloadManager extends EventTarget {
       const response = await fetch(mediaURL, { signal, cache: 'no-store', credentials: 'omit' });
       const contentType = response.headers.get('Content-Type') || track.mime || 'audio/mpeg';
       if (response.status !== 200 || !response.body || response.type === 'opaque') {
-        throw new Error(`Could not download ${track.title || 'audio file'} (${response.status || 'server unavailable'}).`);
+        throw new Error(`Falha ao baixar ${track.title || 'áudio'} (${response.status || 'indisponível'}).`);
       }
       if (/^(text\/(html|xml)|application\/(json|xml))/i.test(contentType)) {
         await response.body.cancel();
-        throw new Error('The server returned a login page or error instead of audio. Reconnect to your server and resume.');
+        throw new Error('Resposta inválida no lugar do áudio.');
       }
       const expected = positive(response.headers.get('Content-Length'));
       if (expected) sizes.set(String(track.id), expected);
@@ -351,8 +352,8 @@ export class DownloadManager extends EventTarget {
             if (signal.aborted) throw abortError();
             const { done, value } = await reader.read();
             if (done) {
-              if (verifyLength && received !== expected) throw new Error('The server returned an incomplete audio file. Resume to retry.');
-              if (!received) throw new Error('The server returned an empty audio file.');
+              if (verifyLength && received !== expected) throw new Error('Arquivo de áudio incompleto. Tente retomar.');
+              if (!received) throw new Error('Arquivo de áudio vazio.');
               streamController.close();
               return;
             }
@@ -376,7 +377,7 @@ export class DownloadManager extends EventTarget {
         await cache.put(url, new Response(stream, { status: 200, headers }));
         await progressWrite;
         if (signal.aborted) throw abortError();
-        if (!isComplete(await cache.match(url))) throw new Error('The browser could not save this audio file.');
+        if (!isComplete(await cache.match(url))) throw new Error('Não foi possível salvar este áudio.');
       } catch (error) {
         await cache.delete(url);
         await progressWrite.catch(() => {});
@@ -395,7 +396,7 @@ export class DownloadManager extends EventTarget {
     if (signal.aborted) throw abortError();
     for (const track of book.tracks) {
       if (!isComplete(await cache.match(this.audioURL(book.id, track.id)))) {
-        throw new Error('An audio file is missing. Resume to finish downloading this book.');
+        throw new Error('Falta um arquivo de áudio. Retome o download.');
       }
     }
     // Artwork failures must not discard successfully downloaded audio.

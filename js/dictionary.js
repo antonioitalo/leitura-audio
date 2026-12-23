@@ -33,12 +33,13 @@ function saveCache(cache) {
 export function cleanWord(raw) {
   return String(raw || '')
     .trim()
-    .replace(/^[^A-Za-zÀ-ÿ]+|[^A-Za-zÀ-ÿ-]+$/g, '')
+    .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
     .toLowerCase();
 }
 
 function normalizeDefText(text) {
   return String(text || '')
+    .replace(/_([^_]+)_/g, '$1')
     .replace(/\s+/g, ' ')
     .replace(/\s+([,.;:!?])/g, '$1')
     .trim();

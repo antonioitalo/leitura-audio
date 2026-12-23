@@ -278,6 +278,15 @@ h1 {
   color: var(--accent);
   border: 1px solid var(--line-strong);
 }
+.button.danger {
+  background: var(--danger);
+  color: #FFFFFF;
+}
+.button.outline.danger {
+  background: var(--surface);
+  color: var(--danger);
+  border-color: color-mix(in srgb, var(--danger) 42%, var(--line-strong));
+}
 .button .icon { width: 18px; height: 18px; }
 .button .icon.fill-icon { fill: currentColor; stroke-width: 0; }
 
@@ -416,7 +425,7 @@ h1 {
 .book-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px 14px;
+  gap: 20px 16px;
 }
 .book-card { min-width: 0; }
 .book-card-btn {
@@ -528,6 +537,23 @@ h1 {
   background: var(--accent-tint);
 }
 .bottom-tabs .icon { width: 21px; height: 21px; }
+.tab-badge {
+  position: absolute;
+  top: 4px;
+  right: calc(50% - 26px);
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.tab-badge[hidden] { display: none; }
 
 /* ================= FLOATING MINI-PLAYER ================= */
 .mini-player {
@@ -951,6 +977,25 @@ h1 {
   margin-top: -6px;
   box-shadow: var(--shadow-xs);
 }
+.scrubber input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--seek-pct, 0%),
+    var(--line-strong) var(--seek-pct, 0%),
+    var(--line-strong) 100%
+  );
+}
+.scrubber input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: var(--shadow-xs);
+}
 .scrubber-times {
   display: flex;
   justify-content: space-between;
@@ -1309,7 +1354,7 @@ select {
   gap: 12px;
 }
 .toast.error-toast {
-  background: var(--danger);
+  background: #8E2D1E;
   color: #FFFFFF;
 }
 .toast button {
@@ -1319,6 +1364,103 @@ select {
   padding: 0 10px;
   flex-shrink: 0;
 }
+.toast .toast-close {
+  color: rgba(255, 255, 255, 0.78);
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 8px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.toast .toast-close:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.14);
+}
+.toast .toast-close .icon { width: 16px; height: 16px; }
+
+@media (max-width: 899px) {
+  .toasts,
+  .toasts:popover-open {
+    top: calc(var(--top-h, 56px) + 8px + env(safe-area-inset-top, 0px));
+    inset: calc(var(--top-h, 56px) + 8px + env(safe-area-inset-top, 0px)) 12px auto;
+    width: calc(100% - 24px);
+  }
+}
+
+.chapter-num-btn {
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.chapter-num-btn:hover {
+  background: var(--accent-tint);
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  color: var(--accent);
+}
+.chapter-num-btn.is-done {
+  background: var(--accent-tint);
+  color: var(--accent);
+}
+
+.concept-book-filters {
+  margin: -4px 0 12px;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  padding-bottom: 2px;
+}
+
+.note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0;
+}
+.note-form textarea {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.note-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+.note-form .button {
+  align-self: flex-end;
+  min-height: 38px;
+  padding: 0 14px;
+}
+
+.summary-img-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 13.5px;
+  color: #C7CFC9;
+  background: #111413;
+}
+
 
 /* ================= TACTILE POLISH & THEMED BROWSER SURFACES ================= */
 * {

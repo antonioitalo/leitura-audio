@@ -78,14 +78,14 @@ export class Player extends EventTarget {
     this.audio.addEventListener('error', () => {
       if (this.audio.error) {
         this.requireUserResume();
-        this.error(new Error(navigator.onLine ? 'Não foi possível reproduzir este áudio. Tente novamente.' : 'Áudio não disponível offline. Baixe o livro antes de desconectar.'));
+        this.error(new Error(navigator.onLine ? 'Áudio indisponível no momento.' : 'Áudio não disponível offline.'));
       }
     });
     this.audio.addEventListener('waiting', () => { this.accountListening(); this.listening = false; this.emit(); });
     for (const event of ['play', 'playing', 'pause', 'waiting', 'stalled', 'error', 'loadstart', 'loadedmetadata', 'seeking', 'seeked', 'emptied']) {
       this.audio.addEventListener(event, () => this.tracePlayback(event));
     }
-    this.timer = setInterval(() => this.checkSleep(), 500);
+    this.timer = null;
     this.setupMediaSession();
     document.addEventListener('visibilitychange', () => {
       this.tracePlayback('visibility');
@@ -390,13 +390,23 @@ export class Player extends EventTarget {
     }
     if (this.pausedAt && Date.now() - this.pausedAt > 30000 && this.settings.smartRewind !== false) {
       this.pendingSeek = Math.max(0, this.position - Number(this.settings.rewindSeconds || 10));
+    }
+    if (this.pendingSeek != null) {
       this.applyPendingSeek();
     }
     this.pausedAt = 0;
     if (!this.context && (this.sound?.voiceBoost || this.sound?.bass || this.sound?.treble)) {
       try { this.configureSound(this.sound); } catch (error) { this.error(error); }
     }
-    await this.startAudio();
+    try {
+      await this.startAudio();
+    } catch (error) {
+      const msg = String(error?.message || '');
+      if (/supported source|NotSupportedError/i.test(msg)) {
+        throw new Error('Áudio indisponível no momento.');
+      }
+      throw error;
+    }
     await this.persist();
   }
   async toggle() { if (this.playing) this.audio.pause(); else await this.play(); }
@@ -440,7 +450,7 @@ export class Player extends EventTarget {
     const updatedAt = Date.now();
     const remoteProgress = book.serverId !== 'demo' && !book.localProgress;
     const progress = {id: book.id, trackIndex: this.index, position: this.position, elapsed: this.elapsed, duration: sumDuration(book), ...preferences, completed: !!this.completed, updatedAt, localChangedAt: updatedAt, source: 'local', dirty: remoteProgress};
-    const sync = {id: book.id, serverId: book.serverId, track: this.track, position: progress.position, duration: this.track.duration, state: this.playing ? 'playing' : 'stopped', updatedAt: progress.updatedAt};
+    const sync = {id: book.id, serverId: book.serverId, track: this.track, position: progress.position, duration: this.track?.duration || 0, state: this.playing ? 'playing' : 'stopped', updatedAt: progress.updatedAt};
     const saving = this.saves.catch(() => {}).then(async () => {
       const current = await db.get('progress', book.id);
       if (!changed) {
@@ -498,9 +508,15 @@ export class Player extends EventTarget {
       this.sleep = {type: 'chapter', end: next?.absolute ?? sumDuration(this.book)};
     } else this.sleep = {type: 'time', end: Date.now() + Number(minutes) * 60000};
     this.sleepStart = {bookId: this.book.id, position: this.elapsed};
+    if (!this.timer) this.timer = setInterval(() => this.checkSleep(), 500);
     this.emit();
   }
-  clearSleep() { this.sleep = null; this.audio.volume = this.settings.volume ?? 1; this.emit(); }
+  clearSleep() {
+    this.sleep = null;
+    if (this.timer) { clearInterval(this.timer); this.timer = null; }
+    this.audio.volume = this.settings.volume ?? 1;
+    this.emit();
+  }
   checkSleep() {
     if (!this.sleep || !this.book) return;
     const remaining = this.sleep.type === 'time' ? (this.sleep.end - Date.now()) / 1000 : this.sleep.end - this.elapsed;
@@ -552,6 +568,7 @@ export class Player extends EventTarget {
     const isSvg = /\.svg(\?|$)/i.test(rawCover) || /\.svg(\?|$)/i.test(this.book.cover || '');
     const mediaCover = isSvg ? './assets/icon-512.png' : rawCover;
     const src = new URL(mediaCover, location.href).href;
+    const mime = /\.webp(\?|$)/i.test(mediaCover) ? 'image/webp' : /\.jpe?g(\?|$)/i.test(mediaCover) ? 'image/jpeg' : 'image/png';
     const key = JSON.stringify([this.book.id, this.book.title, this.book.author, album, src]);
     if (key === this.mediaMetadataKey) return;
     try {
@@ -559,7 +576,7 @@ export class Player extends EventTarget {
         title: this.book.title,
         artist: this.book.author,
         album,
-        artwork: [{src, sizes: '512x512', type: 'image/png'}],
+        artwork: [{src, sizes: '512x512', type: mime}],
       });
       this.mediaMetadataKey = key;
     } catch {}

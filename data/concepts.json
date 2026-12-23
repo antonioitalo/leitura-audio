@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "maps": {
     "levante": {
       "id": "levante",
@@ -497,8 +497,8 @@
       "title": "Diário de Berlim",
       "category": "historico",
       "aliases": [
-        "Diário de Berlim, 1934-1941",
-        "William Shirer"
+        "Diário de Berlim",
+        "Diário de Berlim, 1934-1941"
       ],
       "general": "Relato escrito em tempo real pelo jornalista americano William Shirer enquanto cobria a ascensão do nazismo em Berlim para a rádio CBS entre 1934 e 1941, sem o filtro do desfecho da Segunda Guerra.",
       "visual": {
@@ -689,7 +689,8 @@
       "title": "Quant",
       "category": "conceito",
       "aliases": [
-        "quant"
+        "quant",
+        "quants"
       ],
       "general": "Abreviação de analista quantitativo no mercado financeiro: profissional que usa matemática avançada, estatística e programação para precificar ativos, derivativos e risco.",
       "visual": null,
@@ -706,7 +707,10 @@
           "answer": 0,
           "explain": "Abreviação de analista quantitativo. Taleb dizia atuar como um quant ao contrário, caçando falhas nos modelos."
         }
-      ]
+      ],
+      "match": {
+        "inflect": "plural"
+      }
     },
     {
       "id": "flaneur",
@@ -1537,7 +1541,12 @@
           "answer": 0,
           "explain": "O canto dos ícones (krasny ugol) era o ponto de referência devocional de quase todo lar ortodoxo."
         }
-      ]
+      ],
+      "match": {
+        "books": [
+          "ivan-ilitch"
+        ]
+      }
     },
     {
       "id": "exequias",
@@ -2522,8 +2531,7 @@
       "title": "Virtuose",
       "category": "vocabulario",
       "aliases": [
-        "virtuose",
-        "virtuoso"
+        "virtuose"
       ],
       "general": "Artista, especialmente músico instrumentista, que domina a técnica de sua arte com perfeição extraordinária e aparente facilidade. Em sentido figurado, aplica-se a qualquer profissional que executa um ofício com destreza mecânica impecável.",
       "visual": null,
@@ -2925,7 +2933,12 @@
           "answer": 0,
           "explain": "Trata-se do móvel escrivaninha, sentido ainda corrente em Portugal e habitual em traduções clássicas."
         }
-      ]
+      ],
+      "match": {
+        "books": [
+          "ivan-ilitch"
+        ]
+      }
     },
     {
       "id": "baco",
@@ -3080,6 +3093,9 @@
           "answer": 0,
           "explain": "Na medicina do século XIX, afecções do ceco (chamadas então de tiflite) disputavam explicações clínicas com o rim flutuante."
         }
+      ],
+      "redirectIds": [
+        "ceco-anatomia"
       ]
     },
     {
@@ -5146,7 +5162,13 @@
           "answer": 0,
           "explain": "A correção formal perante a lei não impede a condenação no foro íntimo."
         }
-      ]
+      ],
+      "match": {
+        "books": [
+          "ivan-ilitch"
+        ],
+        "mode": "curated-only"
+      }
     },
     {
       "id": "amiudadamente",
@@ -5248,61 +5270,6 @@
           ],
           "answer": 0,
           "explain": "O mesmo móvel escolhido para impressionar visitas torna-se o limite físico da solidão diante da parede."
-        }
-      ]
-    },
-    {
-      "id": "ceco-anatomia",
-      "title": "Ceco",
-      "category": "vocabulario",
-      "aliases": [
-        "ceco"
-      ],
-      "general": "Porção inicial do intestino grosso, em forma de bolsa, localizada no lado inferior direito do abdômen, onde o intestino delgado se conecta ao cólon e onde se insere o apêndice. Foi foco frequente de diagnósticos incertos na medicina do século XIX.",
-      "visual": {
-        "src": "./assets/visuals/ivan-ilitch/ceco-anatomia.webp",
-        "caption": "Posição anatômica do ceco (destacado em coral) na entrada do intestino grosso.",
-        "credit": "Wikimedia Commons · Diagrama anatômico",
-        "kind": "portrait"
-      },
-      "drills": [
-        {
-          "format": "image-identify",
-          "image": "./assets/visuals/ivan-ilitch/ceco-anatomia.webp",
-          "imageKind": "portrait",
-          "prompt": "Qual estrutura do sistema digestório está destacada em vermelho-coral no canto inferior esquerdo do diagrama?",
-          "options": [
-            "Ceco",
-            "Duodeno",
-            "Esôfago",
-            "Reto"
-          ],
-          "answer": 0,
-          "explain": "O ceco é a bolsa inicial do intestino grosso, ligada ao apêndice vermiforme na fossa ilíaca direita."
-        },
-        {
-          "format": "cloze",
-          "prompt": "Na anatomia humana, o ___ marca a entrada do intestino grosso, recebendo o conteúdo do intestino delgado próximo ao apêndice.",
-          "options": [
-            "ceco",
-            "pâncreas",
-            "baço",
-            "piloro"
-          ],
-          "answer": 0,
-          "explain": "Seu nome vem do latim caecus (cego), por formar uma bolsa fechada em uma das extremidades."
-        },
-        {
-          "format": "scenario",
-          "prompt": "Antes dos exames de imagem modernos, médicos divergiam se uma dor abdominal persistente no flanco direito vinha do rim flutuante ou do ceco. O que esse debate clínico revela sobre a época?",
-          "options": [
-            "Os limites do diagnóstico por palpação e a facilidade de transformar jargão médico em falsa esperança",
-            "Que o ceco era um órgão desconhecido pela anatomia do século XIX",
-            "Que cirurgias abdominais eram rotineiras e sem risco desde 1850",
-            "Que a medicina russa proibia consultas com especialistas"
-          ],
-          "answer": 0,
-          "explain": "Sem tomografia ou ultrassom, hipóteses anatômicas concorrentes alimentavam debates eruditos sem aliviar a angústia real."
         }
       ]
     },
@@ -5725,7 +5692,12 @@
           "answer": 0,
           "explain": "Tolstói critica a religiosidade reduzida a etiqueta social: sem verdade interior, o consolo externo desmorona rápido."
         }
-      ]
+      ],
+      "match": {
+        "books": [
+          "ivan-ilitch"
+        ]
+      }
     },
     {
       "id": "empulhacao",
@@ -5876,7 +5848,12 @@
           "answer": 0,
           "explain": "O referencial externo enganava o olhar; mudar o ponto de referência revela instantaneamente o sentido real."
         }
-      ]
+      ],
+      "match": {
+        "books": [
+          "ivan-ilitch"
+        ]
+      }
     },
     {
       "id": "compaixao-redentora-tolstoi",

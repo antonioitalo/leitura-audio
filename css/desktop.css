@@ -93,6 +93,9 @@
   justify-content: center;
   touch-action: none;
 }
+.summary-stage:has(.summary-img-fallback) {
+  min-height: 220px;
+}
 .summary-panzoom {
   display: flex;
   align-items: center;
@@ -118,27 +121,33 @@
 }
 .summary-zoom-bar {
   position: absolute;
-  top: 8px;
-  right: 8px;
+  bottom: 10px;
+  right: 10px;
   display: flex;
   gap: 4px;
   z-index: 4;
 }
 .summary-zoom-btn {
-  min-width: 28px;
-  min-height: 28px;
-  padding: 0 8px;
-  border-radius: 8px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
   background: rgba(17, 20, 19, 0.78);
   color: #F2F0E8;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
   backdrop-filter: blur(8px);
+}
+@media (max-width: 899px) {
+  .summary-zoom-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 .summary-meta {
   display: flex;
@@ -185,15 +194,21 @@
 }
 .summary-dots {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
 }
 .summary-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 999px;
   background: var(--line-strong);
   padding: 0;
+}
+.summary-dot::after {
+  content: '';
+  position: absolute;
+  inset: -14px -8px;
 }
 .summary-dot.active {
   width: 22px;
@@ -302,6 +317,7 @@
     text-align: left;
   }
   .bottom-tabs > button[data-view] {
+    position: relative;
     flex: 0 0 auto;
     flex-direction: row;
     justify-content: flex-start;
@@ -313,6 +329,12 @@
     font-weight: 500;
     color: var(--muted);
     text-align: left;
+  }
+  .bottom-tabs > button[data-view] .tab-badge {
+    top: 50%;
+    right: 12px;
+    left: auto;
+    transform: translateY(-50%);
   }
   .bottom-tabs > button[data-view].active {
     background: var(--accent-tint);
@@ -328,6 +350,9 @@
   .bottom-tabs .icon {
     width: 19px;
     height: 19px;
+  }
+  body.has-mini-player #content {
+    padding-bottom: 112px;
   }
   .bottom-tabs > .sidebar-footer {
     display: flex;
@@ -724,9 +749,9 @@
     left: 0;
     right: 0;
     bottom: 0;
-    height: 44px;
-    padding-top: 10px;
-    background: linear-gradient(to top, var(--reader-bg) 66%, transparent);
+    height: 52px;
+    padding-top: 12px;
+    background: linear-gradient(to top, var(--reader-bg) 78%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -742,7 +767,7 @@
     transition: opacity 260ms var(--ease-out);
   }
   .reader-view.chrome-hidden .reader-quiet-footer {
-    opacity: 0.52;
+    opacity: 0.78;
   }
 
   /* Kindle-Style Interactive Bottom Scrubber */
@@ -784,8 +809,29 @@
     margin-top: -4px;
     transition: transform 140ms var(--ease-out);
   }
+  .reader-scrubber::-moz-range-track {
+    height: 3px;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--reader-accent) 0%,
+      var(--reader-accent) var(--scrub-pct, 0%),
+      var(--reader-line) var(--scrub-pct, 0%),
+      var(--reader-line) 100%
+    );
+  }
+  .reader-scrubber::-moz-range-thumb {
+    width: 11px;
+    height: 11px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--reader-accent);
+    transition: transform 140ms var(--ease-out);
+  }
   .reader-scrubber:hover::-webkit-slider-thumb,
-  .reader-scrubber:active::-webkit-slider-thumb {
+  .reader-scrubber:active::-webkit-slider-thumb,
+  .reader-scrubber:hover::-moz-range-thumb,
+  .reader-scrubber:active::-moz-range-thumb {
     transform: scale(1.25);
   }
   .reader-remaining {
@@ -1031,15 +1077,23 @@
   button,
   .book-card,
   .resume-card,
-  .chapter-row,
-  .list-row {
+  .chapter-item,
+  .hl-card,
+  .download-row,
+  .history-row,
+  .bookmark-row,
+  .more-item {
     transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease, color 140ms ease;
   }
   .bottom-tabs > button[data-view]:hover:not(.active),
   .sidebar-sync-btn:hover,
   .icon-button:hover,
-  .list-row:hover,
-  .chapter-row:hover {
+  .chapter-item:hover,
+  .hl-card:hover,
+  .download-row:hover,
+  .history-row:hover,
+  .bookmark-row:hover,
+  .more-item:hover {
     background: var(--surface-subtle);
   }
   .book-card:hover {

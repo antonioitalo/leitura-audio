@@ -168,10 +168,7 @@ export class PredictivePreloader {
         }
       }
 
-      // 2. Warm ALL chapter review cards so tapping Revisão is 0ms instant
-      this.warmAllReviewCards(books, { priority: 'low' });
-
-      // 3. Warm active chapter + next chapter for latest book
+      // 2. Warm active chapter + next chapter for latest book
       const latest = getLatestBook?.() || books[0];
       if (latest) {
         const readable = (latest.chapters || []).filter(c => c.textUrl);
@@ -233,7 +230,7 @@ export class PredictivePreloader {
     rootEl.addEventListener('pointerover', ev => {
       if (ev.pointerType !== 'mouse') return;
       const target = ev.target.closest?.(
-        '[data-act="detail"][data-id], [data-act="play-book"][data-id], [data-act="open-reader"], [data-act="open-chapter-review"], [data-view="review"], [data-reader-act="next"], [data-reader-act="visual-summary"], [data-reader-act="jump-chapter"]'
+        '[data-act="detail"][data-id], [data-act="play-book"][data-id], [data-act="open-reader"], [data-act="open-chapter-review"], [data-reader-act="next"], [data-reader-act="visual-summary"], [data-reader-act="jump-chapter"]'
       );
       if (!target || target === hoveredEl) return;
       clearHover();
@@ -242,9 +239,7 @@ export class PredictivePreloader {
         const books = getBooks?.() || [];
         const act = target.dataset.act;
         const rAct = target.dataset.readerAct;
-        if (target.dataset.view === 'review') {
-          this.warmAllReviewCards(books, { priority: 'high' });
-        } else if (act === 'detail' || act === 'play-book') {
+        if (act === 'detail' || act === 'play-book') {
           const b = books.find(x => x.id === target.dataset.id);
           if (b) this.warmBook(b, { getActiveChapter, priority: 'high' });
         } else if (act === 'open-reader' || act === 'open-chapter-review') {
@@ -263,7 +258,7 @@ export class PredictivePreloader {
     }, { passive: true });
 
     rootEl.addEventListener('pointerout', ev => {
-      if (hoveredEl && ev.target === hoveredEl) clearHover();
+      if (hoveredEl && (!ev.relatedTarget || !hoveredEl.contains(ev.relatedTarget))) clearHover();
     }, { passive: true });
   }
 }

@@ -263,7 +263,7 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
       cardBody = `
         <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>
         <p class="rc-prompt">${e(d.prompt)}</p>
-        <div class="drill-media ${cls}"><img src="${e(imgSrc)}" alt="Imagem do cartão" data-act="zoom-img" data-src="${e(imgSrc)}" data-title="${e(card.title || fmtLabel)}"></div>
+        <div class="drill-media ${cls}"><img src="${e(imgSrc)}" alt="Imagem do cartão" data-act="zoom-img" data-src="${e(imgSrc)}" data-title="${e(card.conceptTitle || fmtLabel)}"></div>
         ${renderOptionsGrid(d.options || [], d.answer, seedStr, picked, revealed)}
         ${revealed && d.explain ? `<p class="rc-explain ${answeredRight === false ? 'is-miss' : ''}">${e(d.explain)}</p>` : ''}
       `;
@@ -344,7 +344,7 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
         <button class="button ${answeredRight === false ? 'outline' : ''} review-btn-good" data-act="review-grade" data-card-id="${e(card.id)}" data-value="1">
           <span>Lembrei</span><small>${e(intervals.good)}</small>
         </button>
-      ` : card.type === 'drill' ? '' : `
+      ` : (card.type === 'drill' && (card.drill?.options?.length || (card.drill?.format === 'map-tap' && mapCatalog.get(card.drill.mapId) && card.drill?.pins?.length))) ? '' : `
         <button class="button review-btn-reveal" data-act="review-reveal">Mostrar resposta</button>
       `}
     </div>

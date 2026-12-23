@@ -1,15 +1,16 @@
-﻿import { ServerClient } from './servers.js';
+import { ServerClient } from './servers.js';
 import { db } from './db.js';
 import { DownloadManager } from './downloads.js';
 import { Player } from './player.js';
 import { bindBookSheet } from './book-sheet.js';
 import { bindPortraitMode } from './portrait.js';
 import { escapeHTML as e, clock, duration, bytes, sumDuration, playbackChapter } from './utils.js';
-import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFolioBooks, fetchChapterCards, peekCachedJson, cacheBookExtras, removeBookExtras, chapterShortLabel } from './notebooklm-catalog.js';
+import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFolioBooks, chapterShortLabel } from './notebooklm-catalog.js';
 import { GistSync, SYNCED_PREF_KEYS } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
-import { BookReader, renderRichText } from './reader.js';
-import { lookupWord } from './dictionary.js';
+import { BookReader } from './reader.js';
+import { lookupWord, cleanWord } from './dictionary.js';
+import { cleanTermText } from './concept-engine.js';
 import { ReadingTelemetry, formatStudyTime, computeStreak, last7DaysActivity, todayKey } from './telemetry.js';
 import { haptics } from './haptics.js';
 import { soundscape } from './soundscape.js';
@@ -81,6 +82,16 @@ function parseViewFromHash() {
   return labels[raw] ? raw : 'library';
 }
 
+function parseReadHash() {
+  const m = /^#read\/([^/]+)\/([^/]+)/.exec(location.hash || '');
+  if (!m) return null;
+  try {
+    return { bookId: decodeURIComponent(m[1]), chapterCode: decodeURIComponent(m[2]) };
+  } catch {
+    return null;
+  }
+}
+
 const $ = (selector, root = document) => root.querySelector(selector);
 const content = $('#content');
 const modal = $('#modal');
@@ -115,6 +126,10 @@ let books = [];
 let conceptMap = new Map();
 let mapCatalog = new Map();
 let conceptFilter = 'all';
+let conceptBookFilter = 'all';
+let conceptPopoverState = null;
+let conceptPopoverVersion = 0;
+let bootComplete = false;
 let progress = new Map();
 let downloadRecords = new Map();
 let bookmarks = [];
@@ -127,9 +142,7 @@ let detailBook = null;
 let workerRegistration;
 
 // Minimalist FSRS review state
-const cardsCache = new Map();
 let reviewState = { mode: 'due', index: 0, revealed: false, picked: null, reviewedToday: 0, filterBookId: null, filterChapterCode: null };
-let reviewLoadVersion = 0;
 
 const workerReady = prepareWorker();
 const player = new Player({ plex: mediaAPI, downloads, getServer, artworkURL: cover, settings });
@@ -139,13 +152,91 @@ let summaryModalState = null;
 let summaryPanzoom = null;
 let userRequestedUpdate = false;
 let modalBackdropDown = false;
-let lastForegroundSyncAt = 0;
 
-const preloader = new PredictivePreloader({
-  onCardsLoaded: (bookId, chapterCode, data) => {
-    if (data) cardsCache.set(`${bookId}:${chapterCode}`, data);
-  },
-});
+const preloader = new PredictivePreloader();
+
+function activeReaderProvenance(blockIndex = null) {
+  if (!reader.isOpen || !reader.book) return {};
+  return {
+    bookId: reader.book.id,
+    chapterCode: reader.chapter?.code || '',
+    chapterNumber: reader.chapter?.number || 0,
+    blockIndex: blockIndex != null ? Number(blockIndex) : reader._currentBlockIndex(),
+  };
+}
+
+function syncReaderAudioUI() {
+  if (!reader.isOpen) return;
+  const sameBook = Boolean(player.book && reader.book && player.book.id === reader.book.id);
+  reader.refreshAudioIndicator(player.playing, {
+    speed: player.book ? player.speed : (settings.speed || 1),
+    sameBook,
+  });
+}
+
+function stepReaderFontSize(delta) {
+  const sizes = [17, 18.5, 20, 22];
+  const cur = Number(settings.readerFontSize) || 18.5;
+  let idx = sizes.findIndex(s => Math.abs(s - cur) < 0.25);
+  if (idx < 0) idx = 1;
+  const next = Math.max(0, Math.min(sizes.length - 1, idx + delta));
+  if (next === idx) return;
+  settings.readerFontSize = sizes[next];
+  void saveSettings();
+  reader.applyAppearance();
+  reader.refreshAppearancePopover();
+  toast(`Fonte ${['P', 'M', 'G', 'GG'][next]}.`);
+}
+
+async function switchReaderChapter(code) {
+  if (!code || !reader.book) return;
+  reader.closeOverlays();
+  reader.flushBeforeSwitch();
+  telemetry.onReaderClose();
+  await openReaderView(reader.book.id, code, { pushHistory: false });
+}
+
+function isReaderBlockBookmarked(bookId, chapterCode, blockIndex) {
+  return bookmarks.some(b => b.kind === 'reader' && b.bookId === bookId && b.chapterCode === chapterCode && Number(b.blockIndex) === Number(blockIndex));
+}
+
+async function toggleReaderBookmark() {
+  if (!reader.isOpen || !reader.book || !reader.chapter) return;
+  const bookId = reader.book.id;
+  const chapterCode = reader.chapter.code;
+  const blockIndex = reader._currentBlockIndex();
+  const existing = bookmarks.find(b => b.kind === 'reader' && b.bookId === bookId && b.chapterCode === chapterCode && Number(b.blockIndex) === Number(blockIndex));
+  if (existing) {
+    await db.delete('bookmarks', existing.id);
+    gistSync.deleteBookmark(existing.id);
+    bookmarks = bookmarks.filter(b => b.id !== existing.id);
+    reader.refreshBookmarkButton();
+    haptics.tap();
+    toast('Marcador removido.');
+    return;
+  }
+  const blockText = String(reader.textData?.blocks?.[blockIndex]?.text || '').trim();
+  const snippet = blockText.length > 90 ? `${blockText.slice(0, 90).trim()}...` : blockText;
+  const bm = {
+    id: crypto.randomUUID(),
+    kind: 'reader',
+    bookId,
+    chapterCode,
+    chapterNumber: reader.chapter.number || 0,
+    blockIndex,
+    title: `${reader.book.title} · ${chapterShortLabel(reader.chapter)}`,
+    note: snippet || 'Trecho marcado',
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+  };
+  await db.put('bookmarks', bm);
+  gistSync.saveBookmark(bm);
+  bookmarks = await db.all('bookmarks');
+  reader.refreshBookmarkButton();
+  haptics.success();
+  soundscape.highlight();
+  toast('Posição marcada.');
+}
 
 const reader = new BookReader({
   rootEl: $('#reader'),
@@ -156,8 +247,16 @@ const reader = new BookReader({
   getConceptMap: () => conceptMap,
   onHighlightTap: hlId => showHighlightSheet(hlId),
   onAnnotationTap: annId => showAnnotationSheet(annId),
+  onConceptTap: info => openReaderConceptPopover(info),
+  onWordTap: hit => openReaderWordLookup(hit.word, { blockIndex: hit.blockIndex, rect: hit.rect }),
   onFootnoteTap: fnId => showFootnoteSheet(fnId),
   onDefineWord: word => { void showDictionarySheet(word); },
+  isBlockBookmarked: (bookId, chapterCode, blockIndex) => isReaderBlockBookmarked(bookId, chapterCode, blockIndex),
+  getAudioState: () => ({
+    playing: player.playing,
+    speed: player.book ? player.speed : (settings.speed || 1),
+    sameBook: Boolean(player.book && reader.book && player.book.id === reader.book.id),
+  }),
   onChapterOpened: (book, chapter) => {
     const readable = (book?.chapters || []).filter(c => c.textUrl);
     const idx = readable.findIndex(c => c.code === chapter?.code);
@@ -180,13 +279,20 @@ telemetry.start();
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = I(el.dataset.icon); });
 
 function cover(book) {
-  if (downloadRecords.get(book.id)?.status === 'complete') return downloads.artworkURL(book.id);
+  if (downloadRecords.get(book.id)?.status === 'complete' && navigator.serviceWorker?.controller) {
+    return downloads.artworkURL(book.id);
+  }
   return book.cover || './assets/icon.svg';
 }
 
 function toast(message, error = false, action) {
+  const existing = [...toastsEl.children].find(node => node.dataset.msg === message);
+  if (existing) {
+    existing.remove();
+  }
   const el = document.createElement('div');
   el.className = `toast${error ? ' error-toast' : ''}`;
+  el.dataset.msg = message;
   const span = document.createElement('span');
   span.textContent = message;
   el.append(span);
@@ -196,9 +302,18 @@ function toast(message, error = false, action) {
     button.onclick = () => { action.run(); el.remove(); syncToastPopover(); };
     el.append(button);
   }
+  if (error) {
+    const closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'toast-close';
+    closeBtn.setAttribute('aria-label', 'Fechar aviso');
+    closeBtn.innerHTML = I('close');
+    closeBtn.onclick = () => { el.remove(); syncToastPopover(); };
+    el.append(closeBtn);
+  }
   toastsEl.append(el);
   syncToastPopover(true);
-  const ttl = action ? 14000 : error ? 9000 : 4500;
+  const ttl = action ? 14000 : error ? 7500 : 4000;
   setTimeout(() => { el.remove(); syncToastPopover(); }, ttl);
 }
 
@@ -220,15 +335,35 @@ function image(book, className = '') {
 
 document.addEventListener('error', event => {
   const img = event.target;
-  if (img.tagName === 'IMG' && !img.src.endsWith('/assets/icon.svg')) img.src = './assets/icon.svg';
+  if (img.tagName !== 'IMG') return;
+  if (img.closest('.ann-visual')) {
+    const fig = img.closest('.ann-visual');
+    if (fig) fig.hidden = true;
+    return;
+  }
+  if (img.id === 'summary-img') {
+    img.hidden = true;
+    const stage = img.closest('#summary-stage');
+    if (stage && !stage.querySelector('.summary-img-fallback')) {
+      const msg = document.createElement('div');
+      msg.className = 'summary-img-fallback';
+      msg.textContent = 'Imagem indisponível.';
+      stage.append(msg);
+    }
+    return;
+  }
+  const isCover = Boolean(img.closest('.cover-wrap, .now-artwork, .detail-hero, .download-row') || img.classList.contains('resume-cover') || img.id === 'mini-cover');
+  if (isCover && !img.src.endsWith('/assets/icon.svg')) {
+    img.src = './assets/icon.svg';
+  }
 }, true);
 
 function heading(title, count = '', action = '') {
-  return `<div class="page-heading"><div class="page-heading-left"><h1>${title}</h1>${count ? `<span class="heading-count">${e(count)}</span>` : ''}</div>${action}</div>`;
+  return `<div class="page-heading"><div class="page-heading-left"><h1>${e(title)}</h1>${count ? `<span class="heading-count">${e(count)}</span>` : ''}</div>${action}</div>`;
 }
 
 function empty(title, text, icon = 'review', action = '') {
-  return `<div class="empty-state">${I(icon)}<h2>${title}</h2><p>${text}</p>${action}</div>`;
+  return `<div class="empty-state">${I(icon)}<h2>${e(title)}</h2><p>${e(text)}</p>${action}</div>`;
 }
 
 function bookCompletionStats(book) {
@@ -246,18 +381,43 @@ function hasMissingDownloadTracks(book, record) {
   return (book?.tracks || []).some(t => !cachedIds.has(t.id));
 }
 
+function latestReaderActivityForBook(bookId) {
+  const map = gistSync.state.readerPositions?.[bookId] || {};
+  let best = null;
+  let bestTs = 0;
+  for (const [code, pos] of Object.entries(map)) {
+    const ts = Date.parse(pos?.updatedAt || '') || 0;
+    if (ts >= bestTs && (pos?.ratio > 0 || pos?.blockIndex > 0 || ts > 0)) {
+      bestTs = ts;
+      best = { code, ...pos, ts };
+    }
+  }
+  return best;
+}
+
 function ratio(book) {
   const stats = bookCompletionStats(book);
   if (stats.totalChapters > 0 && stats.doneCount >= stats.totalChapters) return 100;
   const p = progress.get(book.id);
   const total = sumDuration(book);
-  if (!total) return 0;
-  return Math.min(100, ((p?.elapsed || 0) / total) * 100);
+  if (total > 0 && p?.elapsed > 0) return Math.min(100, (p.elapsed / total) * 100);
+  if (stats.totalChapters > 0 && stats.doneCount > 0) {
+    return Math.min(100, (stats.doneCount / stats.totalChapters) * 100);
+  }
+  const rp = latestReaderActivityForBook(book.id);
+  if (rp && stats.totalChapters > 0) {
+    return Math.min(99, Math.max(1, ((rp.ratio || 0) / stats.totalChapters) * 100));
+  }
+  return 0;
 }
 
 function latestBook() {
   if (!books.length) return null;
-  return [...books].sort((a, b) => (progress.get(b.id)?.updatedAt || 0) - (progress.get(a.id)?.updatedAt || 0))[0];
+  const activityTs = b => Math.max(
+    progress.get(b.id)?.updatedAt || 0,
+    latestReaderActivityForBook(b.id)?.ts || 0
+  );
+  return [...books].sort((a, b) => activityTs(b) - activityTs(a))[0];
 }
 
 function activeChapterForBook(book) {
@@ -268,6 +428,11 @@ function activeChapterForBook(book) {
 }
 
 function defaultReadChapterForBook(book) {
+  const rp = latestReaderActivityForBook(book.id);
+  if (rp?.code) {
+    const match = (book.chapters || []).find(c => c.code === rp.code && c.textUrl);
+    if (match) return match;
+  }
   const active = activeChapterForBook(book);
   if (active) {
     const match = (book.chapters || []).find(c => c.code === active.chapterCode && c.textUrl);
@@ -279,11 +444,13 @@ function defaultReadChapterForBook(book) {
 function visibleBooks() {
   return books.filter(book => {
     const p = progress.get(book.id);
+    const rp = latestReaderActivityForBook(book.id);
     const stats = bookCompletionStats(book);
     const allDone = stats.totalChapters > 0 && stats.doneCount >= stats.totalChapters;
-    if (filter === 'progress' && (!p?.elapsed || allDone)) return false;
+    const started = Boolean(p?.elapsed || rp || stats.doneCount > 0);
+    if (filter === 'progress' && (!started || allDone)) return false;
     if (filter === 'finished' && !allDone) return false;
-    if (filter === 'unread' && (p?.elapsed || stats.doneCount > 0)) return false;
+    if (filter === 'unread' && started) return false;
     const haystack = foldSearch(`${book.title} ${book.author} ${(book.genres || []).join(' ')} ${(book.chapters || []).map(c => c.title).join(' ')}`);
     return haystack.includes(foldSearch(query));
   });
@@ -294,11 +461,15 @@ function bookCard(book) {
   const missing = hasMissingDownloadTracks(book, d);
   const stats = bookCompletionStats(book);
   const pct = ratio(book);
+  const hasAudio = stats.readyChapters > 0;
   const badge = d?.status === 'complete' && !missing
     ? `<span class="cover-badge" title="Offline">${I('download')}</span>`
     : stats.doneCount > 0
       ? `<span class="cover-badge">${stats.doneCount}/${stats.totalChapters}</span>`
       : '';
+  const metaLine = hasAudio
+    ? `${stats.readyChapters}/${stats.totalChapters} áudios · ${duration(sumDuration(book))}`
+    : `${stats.doneCount}/${stats.totalChapters} cap`;
 
   return `
     <article class="book-card">
@@ -307,7 +478,7 @@ function bookCard(book) {
         <div class="book-meta">
           <h3>${e(book.title)}</h3>
           <p>${e(book.author)}</p>
-          <small>${stats.readyChapters}/${stats.totalChapters} cap · ${duration(sumDuration(book))}</small>
+          <small>${e(metaLine)}</small>
         </div>
       </button>
       ${pct > 0 ? `<div class="progress-line"><span style="width:${pct}%"></span></div>` : ''}
@@ -322,7 +493,12 @@ function renderShelf() {
   const activeTrack = latest && activeChapterForBook(latest);
   const readCh = latest && defaultReadChapterForBook(latest);
   const stats = latest && bookCompletionStats(latest);
+  const hasAudio = Boolean(latest?.tracks?.length);
   const showHero = !query && latest;
+  const heroSub = readCh ? chapterShortLabel(readCh) : (activeTrack ? activeTrack.title : latest?.author || '');
+  const heroRight = hasAudio
+    ? duration(Math.max(0, sumDuration(latest) - (p?.elapsed || 0)))
+    : `${Math.round(ratio(latest))}%`;
 
   content.innerHTML =
     heading('Biblioteca', `${books.length}`) +
@@ -332,17 +508,17 @@ function renderShelf() {
           ${image(latest, 'resume-cover')}
           <div class="resume-info">
             <h2>${e(latest.title)}</h2>
-            <p>${e(activeTrack ? activeTrack.title : latest.author)}</p>
+            <p>${e(heroSub)}</p>
           </div>
         </button>
         <div class="progress-line"><span style="width:${ratio(latest)}%"></span></div>
         <div class="progress-meta">
           <span>${stats.doneCount}/${stats.totalChapters} concluídos</span>
-          <span>${duration(Math.max(0, sumDuration(latest) - (p?.elapsed || 0)))}</span>
+          <span>${e(heroRight)}</span>
         </div>
         <div class="resume-actions">
-          <button class="button" data-act="play-book" data-id="${e(latest.id)}">${I('play')} ${p?.elapsed ? 'Continuar' : 'Ouvir'}</button>
-          ${readCh ? `<button class="button secondary" data-act="open-reader" data-book-id="${e(latest.id)}" data-chapter="${e(readCh.code)}">${I('book-open')} Ler</button>` : ''}
+          ${hasAudio ? `<button class="button" data-act="play-book" data-id="${e(latest.id)}">${I('play')} ${p?.elapsed ? 'Continuar' : 'Ouvir'}</button>` : ''}
+          ${readCh ? `<button class="button ${hasAudio ? 'secondary' : ''}" data-act="open-reader" data-book-id="${e(latest.id)}" data-chapter="${e(readCh.code)}">${I('book-open')} Ler</button>` : ''}
         </div>
       </article>` : '') +
     `<div class="shelf-toolbar">
@@ -357,22 +533,24 @@ function renderShelf() {
       : empty('Nenhum livro', 'Ajuste a busca ou o filtro.', 'library'));
 }
 
-// ================= REVISÃO (FSRS + REMNOTE + TRECHOS LITERAIS) =================
-async function loadAllChapterCards() {
-  const jobs = [];
-  for (const book of books) {
-    for (const ch of (book.chapters || [])) {
-      if (!ch.cardsUrl) continue;
-      const key = `${book.id}:${ch.code}`;
-      if (cardsCache.has(key)) continue;
-      jobs.push(
-        fetchChapterCards(ch.cardsUrl)
-          .then(data => { cardsCache.set(key, data); })
-          .catch(() => {})
-      );
-    }
+// ================= REVISÃO (FSRS + FILA 100% EXPLÍCITA) =================
+function lookupChapterMeta(bookId, chapterCode) {
+  const b = books.find(x => x.id === bookId);
+  if (!b) return { bookTitle: '', chapterNumber: 0 };
+  const ch = (b.chapters || []).find(c => c.code === chapterCode);
+  return {
+    bookTitle: b.title || '',
+    chapterNumber: ch?.number ?? 0,
+  };
+}
+
+function getConceptCanonicalId(cid) {
+  if (!cid) return cid;
+  if (conceptMap.has(cid)) return cid;
+  for (const c of conceptMap.values()) {
+    if ((c.redirectIds || []).includes(cid)) return c.id;
   }
-  if (jobs.length) await Promise.all(jobs);
+  return cid;
 }
 
 function assembleReviewCards() {
@@ -381,32 +559,70 @@ function assembleReviewCards() {
   const passageCards = [];
   const addedConcepts = new Set();
 
-  const pushConcept = (cid, fallbackBookTitle = 'Conceitos', bookId = '') => {
+  const resolveProvenance = (rec, preferredBookId = '') => {
+    const bookId = preferredBookId && (!rec?.books?.length || rec.books.includes(preferredBookId))
+      ? preferredBookId
+      : (rec?.books || [])[0] || '';
+    const seen = bookId ? rec?.seenIn?.[bookId] : null;
+    const chapterCode = seen?.firstChapter || rec?.chapterCode || '';
+    const meta = lookupChapterMeta(bookId, chapterCode);
+    const chapterNumber = meta.chapterNumber || rec?.chapterNumber || 0;
+    const blockIndex = seen?.firstBlock != null ? seen.firstBlock : (rec?.blockIndex != null ? rec.blockIndex : null);
+    return {
+      bookId,
+      bookTitle: meta.bookTitle || (rec?.kind === 'vocab' ? 'Vocabulário' : 'Conceitos'),
+      chapterCode,
+      chapterNumber,
+      blockIndex,
+    };
+  };
+
+  const pushConcept = (rawCid, rec = null, preferredBookId = '') => {
+    const cid = getConceptCanonicalId(rawCid);
     if (!cid || addedConcepts.has(cid)) return;
     const con = conceptMap.get(cid);
     if (!con) return;
+    const prov = resolveProvenance(rec, preferredBookId);
     const cardId = `concept:${con.id}`;
     const drill = pickConceptDrill(con, fsrsMap[cardId]);
-    if (!drill) return;
     addedConcepts.add(cid);
-    conceptCards.push({
-      id: cardId,
-      type: 'drill',
-      conceptId: con.id,
-      bookId,
-      bookTitle: fallbackBookTitle,
-      chapterCode: '',
-      chapterNumber: 0,
-      section: ANN_CATEGORY_LABELS[con.category] || 'Conceito',
-      conceptTitle: con.title,
-      blockIndex: null,
-      drill,
-      drillCount: (con.drills || []).length,
-    });
+    if (drill) {
+      conceptCards.push({
+        id: cardId,
+        type: 'drill',
+        conceptId: con.id,
+        bookId: prov.bookId,
+        bookTitle: prov.bookTitle,
+        chapterCode: prov.chapterCode,
+        chapterNumber: prov.chapterNumber,
+        section: ANN_CATEGORY_LABELS[con.category] || 'Conceito',
+        conceptTitle: con.title,
+        blockIndex: prov.blockIndex,
+        drill,
+        drillCount: (con.drills || []).length,
+      });
+    } else {
+      conceptCards.push({
+        id: cardId,
+        type: 'qa',
+        conceptId: con.id,
+        bookId: prov.bookId,
+        bookTitle: prov.bookTitle,
+        chapterCode: prov.chapterCode,
+        chapterNumber: prov.chapterNumber,
+        section: ANN_CATEGORY_LABELS[con.category] || 'Conceito',
+        conceptTitle: con.title,
+        blockIndex: prov.blockIndex,
+        front: con.title,
+        back: con.general || rec?.definition || rec?.userNote || con.title,
+        detail: rec?.userNote && con.general ? rec.userNote : '',
+      });
+    }
   };
 
-  const pushInlineDrills = (id, title, drills, fallbackBookTitle = 'Conceitos', bookId = '', section = 'Conceito', chapterCode = '', blockIndex = null) => {
+  const pushInlineDrills = (id, title, drills, rec, section = 'Conceito') => {
     if (!id || addedConcepts.has(id) || !(drills || []).length) return;
+    const prov = resolveProvenance(rec, reviewState.filterBookId || '');
     const cardId = `concept:${id}`;
     const drill = pickConceptDrill({ drills }, fsrsMap[cardId]);
     if (!drill) return;
@@ -415,52 +631,83 @@ function assembleReviewCards() {
       id: cardId,
       type: 'drill',
       conceptId: id,
-      bookId,
-      bookTitle: fallbackBookTitle,
-      chapterCode,
-      chapterNumber: 0,
+      bookId: prov.bookId,
+      bookTitle: prov.bookTitle,
+      chapterCode: prov.chapterCode,
+      chapterNumber: prov.chapterNumber,
       section,
       conceptTitle: title,
-      blockIndex,
+      blockIndex: prov.blockIndex,
       drill,
       drillCount: drills.length,
     });
   };
 
-  // 1. Explicitly user-saved concepts and vocabulary words (only items with isCard === true)
+  // 1. Explicitly user-saved concepts, vocabulary words, and custom terms
   for (const rec of gistSync.listConceptRecords()) {
     if (!rec.isCard) continue;
     if (reviewState.filterBookId && !(rec.books || []).includes(reviewState.filterBookId)) continue;
-    const bookId = (rec.books || [])[0] || '';
-    const bookTitle = books.find(b => b.id === bookId)?.title || (rec.kind === 'vocab' ? 'Vocabulário' : 'Conceitos');
-    if (rec.kind === 'vocab') {
-      const linkedId = rec.conceptId || rec.id;
-      if (conceptMap.has(linkedId) && (conceptMap.get(linkedId).drills || []).length) {
-        pushConcept(linkedId, bookTitle, bookId);
+    if (reviewState.filterChapterCode) {
+      const targetBook = reviewState.filterBookId || (rec.books || [])[0] || '';
+      const inSeen = Boolean(targetBook && rec.seenIn?.[targetBook]?.chapters?.includes(reviewState.filterChapterCode));
+      const inCh = rec.chapterCode === reviewState.filterChapterCode;
+      if (!inSeen && !inCh) continue;
+    }
+
+    const prov = resolveProvenance(rec, reviewState.filterBookId || '');
+    if (rec.kind === 'vocab' || rec.kind === 'custom' || rec.id.startsWith('vocab:') || rec.id.startsWith('custom:')) {
+      const linkedId = getConceptCanonicalId(rec.conceptId || rec.id);
+      if (conceptMap.has(linkedId)) {
+        pushConcept(linkedId, rec, reviewState.filterBookId || '');
         continue;
       }
       if (rec.drills?.length) {
-        pushInlineDrills(rec.id, rec.word || rec.id, rec.drills, bookTitle, bookId, 'Vocabulário', rec.chapterCode || '');
+        pushInlineDrills(rec.id, rec.word || rec.title || rec.id, rec.drills, rec, rec.kind === 'vocab' ? 'Vocabulário' : 'Conceito');
         continue;
       }
-      const list = rec.cards?.length ? rec.cards : [{ type: 'qa', front: rec.word, back: rec.definition || rec.word }];
+      if (addedConcepts.has(rec.id)) continue;
+      addedConcepts.add(rec.id);
+      const list = rec.cards?.length
+        ? rec.cards
+        : [{ type: 'qa', front: rec.word || rec.title || rec.id, back: rec.definition || rec.userNote || rec.word || rec.title || rec.id, detail: rec.userNote && rec.definition ? rec.userNote : '' }];
       list.forEach((c, i) => conceptCards.push({
         ...c,
         type: c.type || 'qa',
         id: `${rec.id}:${i}`,
-        bookId,
-        bookTitle: 'Vocabulário',
-        chapterCode: rec.chapterCode || '',
-        chapterNumber: 0,
-        section: 'Palavra',
-        blockIndex: null,
+        conceptId: rec.id,
+        conceptTitle: rec.word || rec.title || rec.id,
+        bookId: prov.bookId,
+        bookTitle: prov.bookTitle,
+        chapterCode: prov.chapterCode,
+        chapterNumber: prov.chapterNumber,
+        section: rec.kind === 'vocab' ? 'Palavra' : 'Termo',
+        blockIndex: prov.blockIndex,
       }));
       continue;
     }
-    if (conceptMap.has(rec.id) && (conceptMap.get(rec.id).drills || []).length) {
-      pushConcept(rec.id, bookTitle, bookId);
+
+    const canonical = getConceptCanonicalId(rec.id);
+    if (conceptMap.has(canonical)) {
+      pushConcept(canonical, rec, reviewState.filterBookId || '');
     } else if (rec.drills?.length) {
-      pushInlineDrills(rec.id, rec.title || rec.id, rec.drills, bookTitle, bookId);
+      pushInlineDrills(rec.id, rec.title || rec.id, rec.drills, rec);
+    } else if (!addedConcepts.has(rec.id)) {
+      addedConcepts.add(rec.id);
+      conceptCards.push({
+        id: `concept:${rec.id}`,
+        type: 'qa',
+        conceptId: rec.id,
+        conceptTitle: rec.title || rec.id,
+        bookId: prov.bookId,
+        bookTitle: prov.bookTitle,
+        chapterCode: prov.chapterCode,
+        chapterNumber: prov.chapterNumber,
+        section: 'Conceito',
+        blockIndex: prov.blockIndex,
+        front: rec.title || rec.id,
+        back: rec.definition || rec.userNote || rec.id,
+        detail: rec.userNote && rec.definition ? rec.userNote : '',
+      });
     }
   }
 
@@ -469,9 +716,11 @@ function assembleReviewCards() {
     if (!h.isCard) continue;
     if (reviewState.filterBookId && h.bookId !== reviewState.filterBookId) continue;
     if (reviewState.filterChapterCode && h.chapterCode !== reviewState.filterChapterCode) continue;
-    const bookTitle = h.bookTitle || books.find(b => b.id === h.bookId)?.title || '';
-    if (h.conceptId && conceptMap.has(h.conceptId) && (conceptMap.get(h.conceptId).drills || []).length) {
-      pushConcept(h.conceptId, bookTitle, h.bookId);
+    const meta = lookupChapterMeta(h.bookId, h.chapterCode);
+    const bookTitle = h.bookTitle || meta.bookTitle || '';
+    if (h.conceptId && conceptMap.has(getConceptCanonicalId(h.conceptId))) {
+      const cid = getConceptCanonicalId(h.conceptId);
+      pushConcept(cid, gistSync.getConceptRecord(cid) || { books: [h.bookId], chapterCode: h.chapterCode, chapterNumber: h.chapterNumber || meta.chapterNumber, blockIndex: h.blockIndex }, h.bookId);
       continue;
     }
     const base = {
@@ -479,7 +728,7 @@ function assembleReviewCards() {
       bookId: h.bookId,
       bookTitle,
       chapterCode: h.chapterCode,
-      chapterNumber: h.chapterNumber || 0,
+      chapterNumber: h.chapterNumber || meta.chapterNumber || 0,
       section: h.section || '',
       blockIndex: h.blockIndex,
     };
@@ -489,19 +738,44 @@ function assembleReviewCards() {
         type: 'qa',
         front: h.cardFront,
         back: h.cardBack,
-        detail: h.cardDetail || '',
+        detail: h.cardDetail || h.userNote || '',
       });
     } else {
       passageCards.push({
         ...base,
         type: 'passage',
         quote: h.quote,
-        context: h.ai?.explanation || '',
+        context: [h.userNote, h.ai?.explanation].filter(Boolean).join(' · '),
       });
     }
   }
 
   return [...conceptCards, ...passageCards];
+}
+
+function updateReviewBadge() {
+  const badge = $('#review-badge');
+  if (!badge) return;
+  const savedFilterBook = reviewState.filterBookId;
+  const savedFilterCh = reviewState.filterChapterCode;
+  reviewState.filterBookId = null;
+  reviewState.filterChapterCode = null;
+  const cards = assembleReviewCards();
+  reviewState.filterBookId = savedFilterBook;
+  reviewState.filterChapterCode = savedFilterCh;
+  const fsrsMap = gistSync.getFsrsMap();
+  const now = new Date();
+  const count = cards.filter(c => isCardDue(fsrsMap[c.id], now)).length;
+  badge.hidden = count <= 0;
+  badge.textContent = count > 99 ? '99+' : String(count);
+}
+
+function scrollReviewActionsIntoView() {
+  if (window.innerWidth >= 900 || !document.body.classList.contains('has-mini-player')) return;
+  requestAnimationFrame(() => {
+    const el = content.querySelector('.review-actions');
+    if (el) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  });
 }
 
 function drawReviewView() {
@@ -511,8 +785,8 @@ function drawReviewView() {
   const dueCards = cards.filter(c => isCardDue(fsrsMap[c.id], now));
   const activePool = reviewState.mode === 'due' ? dueCards : cards;
   if (reviewState.index < 0) reviewState.index = 0;
-  if (activePool.length > 0 && reviewState.index >= activePool.length && reviewState.mode === 'all') {
-    reviewState.index = activePool.length - 1;
+  if (activePool.length > 0 && reviewState.index > activePool.length && reviewState.mode === 'all') {
+    reviewState.index = activePool.length;
   }
 
   let filterAction = '';
@@ -539,51 +813,30 @@ function drawReviewView() {
       reviewedToday: Number(gistSync.getStats().daily?.[todayKey()]?.cardsReviewed) || reviewState.reviewedToday,
       icon: I,
     });
+  updateReviewBadge();
   preloader.warmReviewLookahead(activePool, reviewState.index, mapCatalog);
 }
 
-async function renderReviewPage() {
-  // Hydrate synchronously from L1 memCache first -> 0ms instant render!
-  for (const b of books) {
-    for (const c of (b.chapters || [])) {
-      if (c.cardsUrl && !cardsCache.has(`${b.id}:${c.code}`)) {
-        const peek = peekCachedJson(c.cardsUrl);
-        if (peek) cardsCache.set(`${b.id}:${c.code}`, peek);
-      }
-    }
-  }
-  const hasUncached = books.some(b => (b.chapters || []).some(c => c.cardsUrl && !cardsCache.has(`${b.id}:${c.code}`)));
-  if (!hasUncached) {
-    drawReviewView();
-    return;
-  }
-  const version = ++reviewLoadVersion;
-  let loaded = false;
-  const spinner = setTimeout(() => {
-    if (!loaded && version === reviewLoadVersion && view === 'review') {
-      content.innerHTML = heading('Revisão') + '<p class="loading">Carregando...</p>';
-    }
-  }, 80);
-  await loadAllChapterCards();
-  loaded = true;
-  clearTimeout(spinner);
-  if (version !== reviewLoadVersion || view !== 'review') return;
+function renderReviewPage() {
   drawReviewView();
 }
 
-function closeReaderView({ popHistory = false } = {}) {
+function closeReaderView({ popHistory = false, clearHash = true } = {}) {
   if (!reader.isOpen) return;
+  conceptPopoverState = null;
   telemetry.onReaderClose();
   reader.close();
   if (popHistory && history.state?.layer === 'reader') {
     ignoreNextPop = true;
     history.back();
+  } else if (clearHash && /^#read\//.test(location.hash || '')) {
+    history.replaceState(null, '', `#${view}`);
   }
 }
 
 function openReviewFor(bookId = null, chapterCode = null) {
   const hadOverlay = reader.isOpen || modal.open || ['modal', 'reader'].includes(history.state?.layer);
-  closeReaderView();
+  closeReaderView({ clearHash: false });
   if (modal.open) { modalReturn = null; modal.close(); }
   reviewState.filterBookId = bookId;
   reviewState.filterChapterCode = chapterCode;
@@ -598,7 +851,7 @@ function openReviewFor(bookId = null, chapterCode = null) {
   window.scrollTo(0, 0);
 }
 
-// ================= ANOTAÇÕES, RODAPÉS E GRIFOS =================
+// ================= ANOTAÇÕES, CONCEITOS LINGQ, RODAPÉS E GRIFOS =================
 const ANN_CATEGORY_LABELS = {
   vocabulario: 'Vocabulário',
   historico: 'História',
@@ -607,18 +860,11 @@ const ANN_CATEGORY_LABELS = {
   pessoa: 'Pessoa',
 };
 
-function showFootnoteSheet(fnId) {
-  const fn = reader.getFootnoteById(fnId);
-  if (!fn) return;
-  const label = fn.kind === 'translator' ? `Nota ${fn.marker} · Tradutor` : `Nota ${fn.marker} · Autor`;
-  const body = (fn.paragraphs || []).map(p => `<p class="ann-body">${renderRichText(p.text, { spans: p.spans })}</p>`).join('');
-  showModal(label, body, '', { pushHistory: true });
-}
-
 const CONCEPT_STATUS_LABELS = {
   new: 'Novo',
   learning: 'Aprendendo',
   known: 'Conhecido',
+  ignored: 'Ignorado',
 };
 
 function renderConceptVisual(visual, fallbackAlt) {
@@ -629,141 +875,445 @@ function renderConceptVisual(visual, fallbackAlt) {
   return `<figure class="ann-visual ${kindCls}"><img src="${e(visual.src)}" alt="${e(visual.caption || fallbackAlt)}" loading="lazy">${caption || credit ? `<figcaption>${caption}${credit}</figcaption>` : ''}</figure>`;
 }
 
+function showFootnoteSheet(fnId) {
+  const fn = reader.getFootnoteById(fnId);
+  if (!fn) return;
+  const label = fn.kind === 'translator' ? `Nota ${fn.marker} · Tradutor` : `Nota ${fn.marker} · Autor`;
+  const body = (fn.paragraphs || []).map((p, i) => `<p class="ann-body">${reader.renderFootnotePara(fn.id, i, p)}</p>`).join('');
+  showModal(label, body, '', { pushHistory: true });
+}
+
+function getMergedConceptsList() {
+  const seen = new Set();
+  const list = [];
+  for (const con of conceptMap.values()) {
+    seen.add(con.id);
+    const rec = gistSync.getConceptRecord(con.id);
+    const booksSet = new Set([...(con.match?.books || []), ...(rec?.books || [])]);
+    list.push({
+      id: con.id,
+      title: con.title || con.id,
+      category: con.category || 'conceito',
+      personMeta: con.personMeta || '',
+      general: con.general || '',
+      aliases: con.aliases || [],
+      visual: con.visual || null,
+      status: rec?.status || 'new',
+      level: rec?.level || 0,
+      isCard: Boolean(rec?.isCard),
+      source: rec?.source || '',
+      userNote: rec?.userNote || '',
+      books: [...booksSet],
+      seenIn: rec?.seenIn || {},
+      chapterCode: rec?.chapterCode || '',
+      blockIndex: rec?.blockIndex ?? null,
+      isUserTerm: false,
+      drills: con.drills || [],
+    });
+  }
+  for (const rec of gistSync.listConceptRecords()) {
+    if (!rec?.id) continue;
+    const canonical = getConceptCanonicalId(rec.conceptId || rec.id);
+    if (seen.has(rec.id) || (rec.conceptId && seen.has(canonical))) continue;
+    seen.add(rec.id);
+    const isVocab = rec.kind === 'vocab' || rec.id.startsWith('vocab:');
+    list.push({
+      id: rec.id,
+      title: rec.word || rec.title || rec.id.replace(/^(vocab|custom):/, ''),
+      category: rec.category || (isVocab ? 'vocabulario' : 'conceito'),
+      personMeta: '',
+      general: rec.definition || rec.general || '',
+      aliases: rec.aliases || [],
+      visual: rec.visual || null,
+      status: rec.status || 'learning',
+      level: rec.level || 1,
+      isCard: Boolean(rec.isCard),
+      source: rec.source || 'explicit',
+      userNote: rec.userNote || '',
+      books: rec.books || [],
+      seenIn: rec.seenIn || {},
+      chapterCode: rec.chapterCode || '',
+      blockIndex: rec.blockIndex ?? null,
+      isUserTerm: true,
+      drills: rec.drills || [],
+    });
+  }
+  return list;
+}
+
+function getConceptJumpLocation(item) {
+  const bookIds = Object.keys(item.seenIn || {});
+  const bookId = bookIds[0] || (item.books || [])[0] || '';
+  if (!bookId) return null;
+  const seen = item.seenIn?.[bookId];
+  const chapterCode = seen?.firstChapter || item.chapterCode || '';
+  if (!chapterCode) return null;
+  const blockIndex = seen?.firstBlock != null ? seen.firstBlock : (item.blockIndex != null ? item.blockIndex : 0);
+  return { bookId, chapterCode, blockIndex };
+}
+
+function ensurePopoverConceptSaved(patch = {}) {
+  if (!conceptPopoverState) return null;
+  const st = conceptPopoverState;
+  const prov = activeReaderProvenance(st.blockIndex);
+  if (st.conceptId && !st.isNewCustom) {
+    const rec = gistSync.saveConceptState(st.conceptId, {
+      ...patch,
+      source: 'explicit',
+      ...prov,
+    });
+    reader.refreshConceptState(st.conceptId);
+    return rec;
+  }
+  const clean = cleanTermText(st.term);
+  if (!clean) return null;
+  const def = st.dictResult?.senses?.[0]?.def || '';
+  const isSingle = !clean.includes(' ');
+  const rec = isSingle
+    ? gistSync.saveVocabWord(clean, {
+        definition: def,
+        status: patch.status || 'learning',
+        isCard: patch.isCard ?? false,
+        userNote: patch.userNote,
+        ...prov,
+      })
+    : gistSync.saveCustomConcept({
+        title: clean,
+        definition: def,
+        status: patch.status || 'learning',
+        isCard: patch.isCard ?? false,
+        userNote: patch.userNote,
+        ...prov,
+      });
+  if (rec) {
+    st.conceptId = rec.id;
+    st.isNewCustom = false;
+    reader.rebuildConceptIndex({ rerender: true });
+  }
+  return rec;
+}
+
+function renderActiveConceptPopover() {
+  if (!conceptPopoverState || !reader.popoverOpen) return;
+  const st = conceptPopoverState;
+  const cid = st.conceptId;
+  const conEntry = cid ? reader.conceptIndex?.lexicon?.byId.get(cid) : null;
+  const rec = cid ? gistSync.getConceptRecord(cid) : null;
+  const occs = cid ? (reader.conceptIndex?.byConcept.get(cid) || []) : [];
+  const curOcc = occs[st.occIdx] || occs[0] || null;
+
+  const title = conEntry?.title || rec?.word || rec?.title || st.term;
+  const category = conEntry?.category || rec?.category || (st.term?.includes(' ') ? 'conceito' : 'vocabulario');
+  const catLabel = ANN_CATEGORY_LABELS[category] || 'Conceito';
+  const status = rec?.status || 'new';
+  const isCard = Boolean(rec?.isCard);
+  const general = conEntry?.general || rec?.definition || '';
+  const bookContext = curOcc?.bookContext || '';
+  const visualHtml = renderConceptVisual(curOcc?.visual || conEntry?.visual, title);
+  const userNote = rec?.userNote || '';
+
+  const occStepperHtml = occs.length > 1
+    ? `
+      <div class="pop-occ-nav" aria-label="Ocorrências">
+        <button type="button" class="pop-occ-btn" data-reader-act="pop-occ-step" data-value="-1" aria-label="Anterior">${I('chevron-left')}</button>
+        <span>${st.occIdx + 1}/${occs.length}</span>
+        <button type="button" class="pop-occ-btn" data-reader-act="pop-occ-step" data-value="1" aria-label="Próxima">${I('chevron-right')}</button>
+      </div>
+    `
+    : '';
+
+  let bodyHtml = '';
+  if (st.loadingDict) {
+    bodyHtml = '<p class="pop-muted">Buscando definição...</p>';
+  } else if (st.isNewCustom && !st.dictResult) {
+    const isMulti = st.term.includes(' ');
+    bodyHtml = `
+      <p class="pop-muted">${isMulti ? 'Expressão personalizada.' : 'Sem definição no dicionário.'}</p>
+      <form id="pop-custom-form" class="pop-custom-form">
+        <input type="text" name="definition" placeholder="Definição curta (opcional)" autocomplete="off">
+        <textarea name="userNote" rows="2" placeholder="Nota pessoal (opcional)"></textarea>
+        <button type="submit" class="button" style="width:100%">${I('review')} Salvar conceito</button>
+      </form>
+    `;
+  } else if (st.dictResult && !general) {
+    bodyHtml = st.dictResult.senses.slice(0, 3).map(s => `
+      <div class="dict-sense">
+        ${s.pos ? `<span class="dict-pos">${e(s.pos)}</span>` : ''}
+        <p class="dict-def">${e(s.def)}</p>
+      </div>
+    `).join('') + `<p class="dict-source">Fonte: ${e(st.dictResult.source)}</p>`;
+  } else {
+    bodyHtml = `
+      ${general ? `<p class="pop-body">${e(general)}</p>` : ''}
+      ${visualHtml}
+      ${bookContext ? `<div class="hl-ai-box pop-context"><h4>Neste livro</h4><p>${e(bookContext)}</p></div>` : ''}
+      ${st.hlId ? `<button type="button" class="pop-hl-chip" data-reader-act="pop-open-hl" data-hl-id="${e(st.hlId)}">${I('highlighter')} Ver grifo</button>` : ''}
+      ${userNote ? `<div class="pop-user-note"><strong>Nota:</strong> ${e(userNote)}</div>` : ''}
+      <form id="pop-note-form" class="pop-note-form" hidden>
+        <textarea name="note" rows="2" placeholder="Sua nota pessoal...">${e(userNote)}</textarea>
+        <button type="submit" class="button secondary">Salvar nota</button>
+      </form>
+    `;
+  }
+
+  const statesBar = (!st.isNewCustom || st.dictResult) ? `
+    <div class="pop-footer">
+      <div class="pop-state-group" role="group" aria-label="Estado">
+        ${[
+          ['new', 'Novo'],
+          ['learning', 'Aprend.'],
+          ['known', 'Sei'],
+          ['ignored', 'Ignorar'],
+        ].map(([id, lbl]) => `
+          <button type="button" class="pop-state-btn is-${id} ${status === id ? 'active' : ''}" data-reader-act="pop-status" data-status="${id}">${lbl}</button>
+        `).join('')}
+      </div>
+      <div class="pop-footer-row">
+        <button type="button" class="pop-card-btn ${isCard ? 'active' : ''}" data-reader-act="pop-toggle-card">${I('review')} ${isCard ? 'Na revisão' : 'Card'}</button>
+        ${!st.isNewCustom ? `<button type="button" class="pop-note-toggle" data-reader-act="pop-toggle-note">${userNote ? 'Editar nota' : 'Nota'}</button>` : ''}
+      </div>
+    </div>
+  ` : '';
+
+  const html = `
+    <div class="pop-handle" aria-hidden="true"></div>
+    <div class="pop-head">
+      <div class="pop-head-info">
+        <h3>${e(title)}</h3>
+        <div class="pop-meta">
+          <span class="ann-cat">${e(catLabel)}</span>
+          ${conEntry?.personMeta ? `<span class="pop-person-meta">${e(conEntry.personMeta)}</span>` : ''}
+        </div>
+      </div>
+      ${occStepperHtml}
+      <button type="button" class="icon-button pop-close" data-reader-act="close-concept-popover" aria-label="Fechar">${I('close')}</button>
+    </div>
+    <div class="pop-scroll">${bodyHtml}</div>
+    ${statesBar}
+  `;
+
+  reader.updateConceptPopover(html);
+}
+
+function openReaderConceptPopover({ conceptId, occId = '', hlId = '', anchorEl = null, rect = null } = {}) {
+  const cid = getConceptCanonicalId(conceptId);
+  if (!cid) return;
+  const occs = reader.conceptIndex?.byConcept.get(cid) || [];
+  let occIdx = occId ? occs.findIndex(o => o.occId === occId) : 0;
+  if (occIdx < 0) occIdx = 0;
+  conceptPopoverVersion++;
+  conceptPopoverState = {
+    conceptId: cid,
+    term: occs[occIdx]?.surface || cid,
+    occIdx,
+    hlId,
+    blockIndex: occs[occIdx]?.blockIndex ?? 0,
+    isNewCustom: false,
+    loadingDict: false,
+    dictResult: null,
+  };
+  reader.showConceptPopover('<p class="pop-muted">Carregando...</p>', { anchorEl, rect });
+  renderActiveConceptPopover();
+}
+
+function openReaderWordLookup(rawTerm, { blockIndex = 0, rect = null, anchorEl = null } = {}) {
+  const cleaned = cleanTermText(rawTerm);
+  if (!cleaned) return;
+  const hit = reader.conceptIndex?.resolveTerm(cleaned);
+  if (hit) {
+    const occs = reader.conceptIndex.byConcept.get(hit.id) || [];
+    const nearOcc = occs.find(o => o.blockIndex === blockIndex) || occs[0];
+    openReaderConceptPopover({ conceptId: hit.id, occId: nearOcc?.occId || '', anchorEl, rect });
+    return;
+  }
+
+  const isSingleWord = !cleaned.includes(' ');
+  const version = ++conceptPopoverVersion;
+  conceptPopoverState = {
+    conceptId: '',
+    term: cleaned,
+    occIdx: 0,
+    hlId: '',
+    blockIndex,
+    isNewCustom: true,
+    loadingDict: isSingleWord,
+    dictResult: null,
+  };
+  reader.showConceptPopover('<p class="pop-muted">Carregando...</p>', { anchorEl, rect });
+  renderActiveConceptPopover();
+
+  if (isSingleWord) {
+    void lookupWord(cleaned).then(res => {
+      if (version !== conceptPopoverVersion || !reader.popoverOpen || !conceptPopoverState) return;
+      if (res?.lemma) {
+        const lemmaHit = reader.conceptIndex?.resolveTerm(res.lemma);
+        if (lemmaHit) {
+          openReaderConceptPopover({ conceptId: lemmaHit.id, anchorEl, rect });
+          return;
+        }
+      }
+      conceptPopoverState.loadingDict = false;
+      conceptPopoverState.dictResult = res || null;
+      renderActiveConceptPopover();
+    });
+  }
+}
+
 function showAnnotationSheet(annId) {
   const ann = reader.getAnnotationById(annId);
   if (!ann) return;
-  const cid = ann.conceptId || ann.id;
-  const rec = gistSync.getConceptRecord(cid);
-  const status = rec?.status || 'new';
-  const isCard = Boolean(rec?.isCard);
-  const catLabel = ANN_CATEGORY_LABELS[ann.category] || 'Conceito';
-  const statusLabel = CONCEPT_STATUS_LABELS[status] || 'Novo';
-  const visualHtml = renderConceptVisual(ann.visual, ann.title);
-  const contextHtml = ann.bookContext
-    ? `<div class="hl-ai-box"><h4>Neste livro</h4><p>${e(ann.bookContext)}</p></div>`
-    : '';
-
-  const actionsHtml = isCard
-    ? `
-      <button class="button secondary" data-act="mark-concept-known" data-id="${e(cid)}" data-block="${ann.blockIndex}">${I('check')} Já dominei</button>
-      <button class="button outline" data-act="remove-concept-card" data-id="${e(cid)}" data-block="${ann.blockIndex}">Remover card</button>
-    `
-    : `
-      <button class="button" data-act="save-concept-card" data-id="${e(cid)}" data-block="${ann.blockIndex}">${I('review')} Salvar como card</button>
-      ${status !== 'known' ? `<button class="button outline" data-act="mark-concept-known" data-id="${e(cid)}" data-block="${ann.blockIndex}">${I('check')} Já sei</button>` : ''}
-    `;
-
-  showModal(ann.title, `
-    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
-      <span class="ann-cat" style="margin:0">${e(catLabel)}</span>
-      <span class="chip">${e(statusLabel)}</span>
-      ${ann.personMeta ? `<span style="font-size:12px;color:var(--muted)">${e(ann.personMeta)}</span>` : ''}
-    </div>
-    <p class="ann-body">${e(ann.general)}</p>
-    ${visualHtml}
-    ${contextHtml}
-    <div class="modal-actions">${actionsHtml}</div>
-  `, '', { pushHistory: true });
+  openReaderConceptPopover({ conceptId: ann.conceptId || ann.id, occId: ann.occId || '' });
 }
 
 function showConceptDetailSheet(conceptId) {
-  const con = conceptMap.get(conceptId);
-  if (!con) return;
-  const rec = gistSync.getConceptRecord(conceptId);
-  const status = rec?.status || 'new';
-  const isCard = Boolean(rec?.isCard);
-  const catLabel = ANN_CATEGORY_LABELS[con.category] || 'Conceito';
-  const statusLabel = CONCEPT_STATUS_LABELS[status] || 'Novo';
-  const visualHtml = renderConceptVisual(con.visual, con.title);
+  const all = getMergedConceptsList();
+  const c = all.find(x => x.id === conceptId || x.id === getConceptCanonicalId(conceptId));
+  if (!c) return;
+  const catLabel = ANN_CATEGORY_LABELS[c.category] || 'Conceito';
+  const statusLabel = CONCEPT_STATUS_LABELS[c.status] || 'Novo';
+  const visualHtml = renderConceptVisual(c.visual, c.title);
+  const loc = getConceptJumpLocation(c);
 
-  showModal(con.title, `
+  showModal(c.title, `
     <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
       <span class="ann-cat" style="margin:0">${e(catLabel)}</span>
       <span class="chip">${e(statusLabel)}</span>
-      ${con.personMeta ? `<span style="font-size:12px;color:var(--muted)">${e(con.personMeta)}</span>` : ''}
+      ${c.personMeta ? `<span style="font-size:12px;color:var(--muted)">${e(c.personMeta)}</span>` : ''}
     </div>
-    <p class="ann-body">${e(con.general)}</p>
+    ${c.general ? `<p class="ann-body">${e(c.general)}</p>` : ''}
     ${visualHtml}
-    <div class="modal-actions">
-      ${isCard
-        ? `<button class="button secondary" data-act="mark-concept-known" data-id="${e(con.id)}">${I('check')} Já dominei</button><button class="button outline" data-act="remove-concept-card" data-id="${e(con.id)}">Remover card</button>`
-        : `<button class="button" data-act="save-concept-card" data-id="${e(con.id)}">${I('review')} Salvar como card</button>${status !== 'known' ? `<button class="button outline" data-act="mark-concept-known" data-id="${e(con.id)}">${I('check')} Já sei</button>` : ''}`
+    <form id="concept-note-form" class="note-form">
+      <input type="hidden" name="conceptId" value="${e(c.id)}">
+      <label class="field">Nota pessoal<textarea name="note" rows="2" placeholder="Adicione uma observação">${e(c.userNote || '')}</textarea></label>
+      <button type="submit" class="button secondary">Salvar nota</button>
+    </form>
+    <div class="modal-actions" style="flex-wrap:wrap">
+      ${c.isCard
+        ? `<button class="button outline" data-act="remove-concept-card" data-id="${e(c.id)}">Remover card</button>`
+        : `<button class="button" data-act="save-concept-card" data-id="${e(c.id)}">${I('review')} Salvar card</button>`
       }
+      ${c.status !== 'known'
+        ? `<button class="button outline" data-act="mark-concept-known" data-id="${e(c.id)}">${I('check')} Conhecido</button>`
+        : ''
+      }
+      ${c.status !== 'ignored'
+        ? `<button class="button outline" data-act="mark-concept-ignored" data-id="${e(c.id)}">Ignorar</button>`
+        : ''
+      }
+      ${loc ? `<button class="button secondary" data-act="open-reader-block" data-book-id="${e(loc.bookId)}" data-chapter="${e(loc.chapterCode)}" data-block="${loc.blockIndex}">${I('book-open')} Texto</button>` : ''}
     </div>
   `, '', { pushHistory: true });
 }
 
 function renderConcepts() {
-  const all = [...conceptMap.values()].map(con => {
-    const rec = gistSync.getConceptRecord(con.id);
-    return { ...con, status: rec?.status || 'new', isCard: Boolean(rec?.isCard), source: rec?.source || '' };
-  });
+  const all = getMergedConceptsList();
+  const bookScoped = conceptBookFilter === 'all'
+    ? all
+    : all.filter(c => c.books.includes(conceptBookFilter));
   const counts = {
-    all: all.length,
-    learning: all.filter(c => c.status === 'learning').length,
-    known: all.filter(c => c.status === 'known').length,
+    all: bookScoped.length,
+    new: bookScoped.filter(c => c.status === 'new').length,
+    learning: bookScoped.filter(c => c.status === 'learning').length,
+    known: bookScoped.filter(c => c.status === 'known').length,
+    ignored: bookScoped.filter(c => c.status === 'ignored').length,
+    cards: bookScoped.filter(c => c.isCard).length,
   };
-  const visible = all.filter(c => {
+  const visible = bookScoped.filter(c => {
+    if (conceptFilter === 'new' && c.status !== 'new') return false;
     if (conceptFilter === 'learning' && c.status !== 'learning') return false;
     if (conceptFilter === 'known' && c.status !== 'known') return false;
+    if (conceptFilter === 'ignored' && c.status !== 'ignored') return false;
+    if (conceptFilter === 'cards' && !c.isCard) return false;
     if (query) {
-      const hay = foldSearch(`${c.title} ${c.general} ${(c.aliases || []).join(' ')}`);
+      const hay = foldSearch(`${c.title} ${c.general} ${c.userNote} ${(c.aliases || []).join(' ')}`);
       if (!hay.includes(foldSearch(query))) return false;
     }
     return true;
   });
 
+  const bookFiltersHtml = books.length > 1
+    ? `<div class="filters concept-book-filters" role="group" aria-label="Livro">
+        <button data-act="concept-book-filter" data-value="all" class="${conceptBookFilter === 'all' ? 'active' : ''}">Todos os livros</button>
+        ${books.map(b => `<button data-act="concept-book-filter" data-value="${e(b.id)}" class="${conceptBookFilter === b.id ? 'active' : ''}">${e(b.title)}</button>`).join('')}
+      </div>`
+    : '';
+
   content.innerHTML =
     heading('Conceitos', `${counts.known + counts.learning}/${counts.all}`) +
-    `<div class="shelf-toolbar">
+    `<div class="shelf-toolbar" style="flex-direction:column;align-items:flex-start;gap:8px">
+      ${bookFiltersHtml}
       <div class="filters" role="group" aria-label="Filtro">
-        ${[['all', `Todos (${counts.all})`], ['learning', `Aprendendo (${counts.learning})`], ['known', `Conhecidos (${counts.known})`]].map(([id, lbl]) =>
+        ${[
+          ['all', `Todos (${counts.all})`],
+          ['new', `Novos (${counts.new})`],
+          ['learning', `Aprendendo (${counts.learning})`],
+          ['known', `Conhecidos (${counts.known})`],
+          ['cards', `Cards (${counts.cards})`],
+          ['ignored', `Ignorados (${counts.ignored})`],
+        ].map(([id, lbl]) =>
           `<button data-act="concept-filter" data-value="${id}" class="${conceptFilter === id ? 'active' : ''}" aria-pressed="${conceptFilter === id}">${lbl}</button>`
         ).join('')}
       </div>
     </div>` +
     (visible.length
-      ? visible.map(c => `
-        <article class="hl-card">
-          <button style="text-align:left;width:100%;padding:0" data-act="open-concept-sheet" data-id="${e(c.id)}">
-            <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:17px">${e(c.title)}</h3>
-            <p style="margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted)">${e(c.general)}</p>
-          </button>
-          <div class="hl-footer">
-            <span>${e(ANN_CATEGORY_LABELS[c.category] || 'Conceito')} · ${e(CONCEPT_STATUS_LABELS[c.status])}${c.isCard ? ' · Card' : ''}</span>
-          </div>
-        </article>
-      `).join('')
-      : empty('Sem conceitos', 'Conforme você lê os capítulos, os conceitos aprendidos e conhecidos aparecem aqui.', 'review'));
+      ? visible.map(c => {
+        const loc = getConceptJumpLocation(c);
+        return `
+          <article class="hl-card">
+            <button style="text-align:left;width:100%;padding:0" data-act="open-concept-sheet" data-id="${e(c.id)}">
+              <h3 style="margin:0 0 6px;font-family:var(--font-serif);font-size:17px">${e(c.title)}</h3>
+              ${c.general ? `<p style="margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted)">${e(c.general)}</p>` : ''}
+            </button>
+            <div class="hl-footer">
+              <span>${e(ANN_CATEGORY_LABELS[c.category] || 'Conceito')} · ${e(CONCEPT_STATUS_LABELS[c.status] || 'Novo')}${c.isCard ? ' · Card' : ''}${c.userNote ? ' · Nota' : ''}</span>
+              <div class="hl-footer-actions">
+                ${loc ? `<button class="icon-button" data-act="open-reader-block" data-book-id="${e(loc.bookId)}" data-chapter="${e(loc.chapterCode)}" data-block="${loc.blockIndex}" aria-label="Abrir no texto">${I('book-open')}</button>` : ''}
+                <button class="icon-button ${c.isCard ? 'is-accent' : ''}" data-act="quick-concept-card" data-id="${e(c.id)}" aria-label="${c.isCard ? 'Remover card' : 'Salvar como card'}">${I('review')}</button>
+                <button class="icon-button ${c.status === 'known' ? 'is-accent' : ''}" data-act="quick-concept-known" data-id="${e(c.id)}" aria-label="Alternar conhecido">${I('check')}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('')
+      : empty('Sem conceitos', 'Ajuste o filtro ou leia um capítulo para adicionar conceitos e palavras.', 'review'));
 }
 
 async function showDictionarySheet(rawWord) {
-  const word = String(rawWord || '').trim();
-  if (!word) return;
-  showModal(word, '<p class="loading">Buscando definição...</p>', '', { pushHistory: true });
-  const version = modalVersion;
-  const res = await lookupWord(word);
-  if (version !== modalVersion || !modal.open) return;
-  if (!res) {
-    showModal(word, '<p class="ann-body">Definição não encontrada nos dicionários públicos. Você pode grifar a palavra para consultar depois.</p>', '', { pushHistory: false });
+  const cleaned = cleanWord(rawWord) || cleanTermText(rawWord);
+  if (!cleaned) return;
+  if (reader.isOpen) {
+    openReaderWordLookup(cleaned, { blockIndex: reader._currentBlockIndex() });
     return;
   }
-  const title = res.lemma ? `${res.word}` : (res.word || word);
+  showModal(cleaned, '<p class="loading">Buscando definição...</p>', '', { pushHistory: true });
+  const version = modalVersion;
+  const res = await lookupWord(cleaned);
+  if (version !== modalVersion || !modal.open) return;
+  if (!res) {
+    showModal(cleaned, `
+      <p class="ann-body">Definição não encontrada agora.</p>
+      <div class="modal-actions">
+        <button class="button" data-act="save-vocab" data-word="${e(cleaned)}" data-def="">${I('review')} Salvar palavra</button>
+      </div>
+    `, '', { pushHistory: false });
+    return;
+  }
+  const title = res.word || cleaned;
   const sensesHtml = res.senses.map(s => `
     <div class="dict-sense">
       ${s.pos ? `<span class="dict-pos">${e(s.pos)}</span>` : ''}
       <p class="dict-def">${e(s.def)}</p>
     </div>
   `).join('');
-  const saved = Boolean(gistSync.getConceptRecord(GistSync.vocabId(word))?.isCard);
+  const saved = Boolean(gistSync.getConceptRecord(GistSync.vocabId(cleaned))?.isCard);
   const firstDef = res.senses[0]?.def || '';
   showModal(title, `
     ${sensesHtml}
     <p class="dict-source">Fonte: ${e(res.source)}</p>
     <div class="modal-actions">
       ${saved
-        ? `<button class="button outline" data-act="remove-vocab" data-word="${e(word)}">Remover palavra</button>`
-        : `<button class="button" data-act="save-vocab" data-word="${e(word)}" data-def="${e(firstDef)}">${I('review')} Salvar palavra</button>`}
+        ? `<button class="button outline" data-act="remove-vocab" data-word="${e(cleaned)}">Remover palavra</button>`
+        : `<button class="button" data-act="save-vocab" data-word="${e(cleaned)}" data-def="${e(firstDef)}">${I('review')} Salvar palavra</button>`}
     </div>
   `, '', { pushHistory: false });
 }
@@ -806,7 +1356,6 @@ function bindSummaryPanzoom() {
     if (pz.getScale() > 1.15) pz.reset({ animate: true });
     else pz.zoom(2.1, { animate: true });
   });
-  // Native 1-thumb horizontal swipe between Mind Map parts when not zoomed in
   let swipeX = null;
   let swipeY = null;
   stage.addEventListener('touchstart', ev => {
@@ -843,8 +1392,11 @@ function updateSummaryModalInPlace(newIdx) {
 
   const headerTitle = $('#modal-content .modal-header h2');
   if (headerTitle) headerTitle.textContent = slides.length > 1 ? `${title} · ${idx + 1}/${slides.length}` : title;
+  const stage = $('#summary-stage');
+  stage?.querySelector('.summary-img-fallback')?.remove();
   const img = $('#summary-img');
   if (img) {
+    img.hidden = false;
     img.classList.remove('is-swapping');
     void img.offsetWidth;
     img.src = slide.src;
@@ -873,7 +1425,6 @@ function showVisualSummaryModal(slides, startIdx = 0, title = 'Mapas mentais', {
     updateSummaryModalInPlace(idx);
     return;
   }
-  summaryModalState = { slides, idx, title };
   const slide = slides[idx];
   const partsHtml = slides.length > 1
     ? `<div class="summary-parts">${slides.map((s, i) => `<button type="button" class="summary-part-pill ${i === idx ? 'active' : ''}" data-act="summary-goto" data-index="${i}">Parte ${i + 1}</button>`).join('')}</div>`
@@ -910,6 +1461,7 @@ function showVisualSummaryModal(slides, startIdx = 0, title = 'Mapas mentais', {
       </div>
     </div>
   `, 'summary-modal', { pushHistory });
+  summaryModalState = { slides, idx, title };
   soundscape.pageTurn();
   bindSummaryPanzoom();
   preloader.warmSummaryLookahead(slides, idx);
@@ -923,7 +1475,7 @@ function showHighlightSheet(hlId) {
     if (reader.isOpen) reader.refreshBlock(h.blockIndex);
   }
 
-  let aiHtml = '<p class="hl-ai-pending">Sem explicação da IA ainda. Rode o enriquecimento no PC quando quiser detalhar este grifo.</p>';
+  let aiHtml = '';
   if (h.ai?.explanation) {
     const connHtml = (h.ai.connections || []).length
       ? `<p><strong>Conexões:</strong> ${e(h.ai.connections.join(' · '))}</p>`
@@ -948,6 +1500,8 @@ function showHighlightSheet(hlId) {
         ${sugHtml}
       </div>
     `;
+  } else if (!h.userNote) {
+    aiHtml = '<p class="hl-ai-pending">Explicação pendente.</p>';
   }
 
   const isSingleWord = h.quote && h.quote.split(/\s+/).length === 1;
@@ -955,6 +1509,11 @@ function showHighlightSheet(hlId) {
     <blockquote class="rc-passage" style="margin-bottom:16px;font-size:16px">${e(h.quote)}</blockquote>
     <div id="hl-dict-slot"></div>
     ${aiHtml}
+    <form id="hl-note-form" class="note-form">
+      <input type="hidden" name="hlId" value="${e(h.id)}">
+      <label class="field">Nota pessoal<textarea name="note" rows="2" placeholder="Sua anotação sobre este trecho">${e(h.userNote || '')}</textarea></label>
+      <button type="submit" class="button secondary">Salvar nota</button>
+    </form>
     <div class="modal-actions" style="flex-direction:column;align-items:stretch">
       <button class="button secondary" data-act="toggle-hl-card" data-id="${e(h.id)}">${I('review')} ${h.isCard ? 'Remover da revisão' : 'Criar card literal'}</button>
       <button class="button outline danger" data-act="delete-hl" data-id="${e(h.id)}">${I('trash')} Remover grifo</button>
@@ -1046,7 +1605,12 @@ async function renderDownloads() {
             : d.status === 'error'
               ? d.error || 'Falha no download'
               : 'Pausado';
-    bar.style.width = `${d.status === 'complete' && !missing ? 100 : Math.min(100, (d.bytes / (d.totalBytes || 1)) * 100)}%`;
+    const pct = d.status === 'complete' && !missing
+      ? 100
+      : d.totalBytes > 0
+        ? Math.min(100, (d.bytes / d.totalBytes) * 100)
+        : Math.min(100, ((d.completedTracks || 0) / Math.max(1, d.totalTracks || 1)) * 100);
+    bar.style.width = `${pct}%`;
     size.textContent = `${bytes(d.bytes)}${d.totalBytes ? ` / ${bytes(d.totalBytes)}` : ''} · ${d.completedTracks || 0}/${d.totalTracks} arquivos`;
     const act = d.status === 'complete' && !missing
       ? 'play-book'
@@ -1074,11 +1638,15 @@ async function renderDownloads() {
 function renderBookmarks() {
   const rows = bookmarks.filter(b => foldSearch(`${b.title} ${b.note}`).includes(foldSearch(query))).sort((a, b) => b.createdAt - a.createdAt);
   content.innerHTML = heading('Marcadores', `${rows.length}`) +
-    (rows.length ? rows.map(bookmarkRow).join('') : empty('Sem marcadores', 'Toque em Marcar no player para salvar uma passagem.', 'bookmark'));
+    (rows.length ? rows.map(bookmarkRow).join('') : empty('Sem marcadores', 'Use Marcar no leitor ou no player.', 'bookmark'));
 }
 
 function bookmarkRow(b) {
-  return `<article class="bookmark-row">${I('bookmark')}<div class="row-body"><h3>${e(b.title)}</h3><p>${e(b.note || 'Marcador salvo')}<br>${clock(b.absolute || 0)} · ${new Date(b.createdAt).toLocaleDateString('pt-BR')}</p></div><div class="row-actions"><button class="button outline" data-act="jump-bookmark" data-id="${e(b.id)}">Ouvir</button><button class="icon-button" data-act="delete-bookmark" data-id="${e(b.id)}" aria-label="Excluir marcador">${I('trash')}</button></div></article>`;
+  const isReaderBm = b.kind === 'reader';
+  const meta = isReaderBm
+    ? `${e(b.note || 'Trecho marcado')}<br>${e(chapterShortLabel({ code: b.chapterCode, number: b.chapterNumber }))} · ${new Date(b.createdAt).toLocaleDateString('pt-BR')}`
+    : `${e(b.note || 'Marcador salvo')}<br>${clock(b.absolute || 0)} · ${new Date(b.createdAt).toLocaleDateString('pt-BR')}`;
+  return `<article class="bookmark-row">${I('bookmark')}<div class="row-body"><h3>${e(b.title)}</h3><p>${meta}</p></div><div class="row-actions"><button class="button outline" data-act="jump-bookmark" data-id="${e(b.id)}">${isReaderBm ? 'Ler' : 'Ouvir'}</button><button class="icon-button" data-act="delete-bookmark" data-id="${e(b.id)}" aria-label="Excluir marcador">${I('trash')}</button></div></article>`;
 }
 
 async function renderHistory() {
@@ -1112,7 +1680,7 @@ function renderProfile() {
   const days = last7DaysActivity(stats.daily);
   const maxDaySec = Math.max(60, ...days.map(d => d.totalSec));
   const hlCount = gistSync.listHighlights().length;
-  const knownCount = gistSync.listConceptRecords().length;
+  const conceptTotal = getMergedConceptsList().filter(c => c.status !== 'new' || c.isUserTerm).length;
 
   content.innerHTML = heading('Perfil') + `
     <div class="profile-grid">
@@ -1137,7 +1705,7 @@ function renderProfile() {
         </div>
       </section>
       <div class="more-menu">
-        <button class="more-item" data-view="concepts"><span class="more-item-icon">${I('review')}</span><strong>Conceitos${knownCount ? ` (${knownCount})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
+        <button class="more-item" data-view="concepts"><span class="more-item-icon">${I('review')}</span><strong>Conceitos${conceptTotal ? ` (${conceptTotal})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
         <button class="more-item" data-view="highlights"><span class="more-item-icon">${I('highlighter')}</span><strong>Grifos${hlCount ? ` (${hlCount})` : ''}</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
         <button class="more-item" data-view="bookmarks"><span class="more-item-icon">${I('bookmark')}</span><strong>Marcadores</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
         <button class="more-item" data-view="history"><span class="more-item-icon">${I('history')}</span><strong>Histórico</strong><span class="more-item-arrow">${I('chevron-right')}</span></button>
@@ -1174,7 +1742,7 @@ function renderSettings() {
     <section class="settings-card">
       <h2>Player</h2>
       <label class="setting-line">Velocidade
-        <select data-setting="speed">${[0.75, 1, 1.1, 1.25, 1.5, 1.75, 2].map(n => `<option value="${n}" ${settings.speed === n ? 'selected' : ''}>${n}×</option>`).join('')}</select>
+        <select data-setting="speed">${[0.75, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5].map(n => `<option value="${n}" ${settings.speed === n ? 'selected' : ''}>${n}×</option>`).join('')}</select>
       </label>
       <label class="setting-line">Retorno automático
         <input type="checkbox" data-setting="smartRewind" ${settings.smartRewind !== false ? 'checked' : ''}>
@@ -1265,6 +1833,12 @@ function syncSearchBar() {
   $('#topbar-main').hidden = searchOpen;
   $('#search-wrap').hidden = !searchOpen;
   $('#search-open').hidden = !searchable;
+  const searchInput = $('#search');
+  if (searchInput) {
+    searchInput.placeholder = view === 'concepts'
+      ? 'Conceitos, definições, notas'
+      : 'Livros, autores, capítulos';
+  }
   const topbar = $('.topbar');
   if (topbar) topbar.classList.toggle('is-empty', !searchable && navigator.onLine);
 }
@@ -1274,6 +1848,7 @@ function render() {
   document.title = `${title} · Leitura`;
   syncSearchBar();
   updateSidebarSyncUI();
+  updateReviewBadge();
 
   document.querySelectorAll('.bottom-tabs [data-view]:not(.sidebar-brand)').forEach(el => {
     const tab = ['concepts', 'highlights', 'bookmarks', 'history', 'settings'].includes(view) ? 'profile' : view;
@@ -1325,14 +1900,16 @@ function navigate(target) {
 
 function showModal(title, html, className = '', { pushHistory = true, returnTo = null } = {}) {
   modalVersion++;
+  destroySummaryPanzoom();
+  summaryModalState = null;
   resetBookSheet();
   modalReturn = returnTo;
   modal.className = `modal ${className}`;
   modal.setAttribute('aria-label', title || 'Detalhes');
-  const handle = className === 'book-modal' ? '<button type="button" class="modal-handle" data-act="close" aria-label="Fechar"></button>' : '';
+  const handle = className === 'book-modal' ? '<div class="modal-handle" aria-hidden="true"></div>' : '';
   const header = className === 'player-modal'
     ? ''
-    : `<div class="modal-header">${title ? `<h2>${title}</h2>` : '<span></span>'}<button class="icon-button" data-act="close" aria-label="Fechar">${I('close')}</button></div>`;
+    : `<div class="modal-header">${title ? `<h2>${e(title)}</h2>` : '<span></span>'}<button class="icon-button" data-act="close" aria-label="Fechar">${I('close')}</button></div>`;
   $('#modal-content').innerHTML = `<div class="modal-content">${handle}${header}${html}</div>`;
   if (!modal.open) {
     modal.showModal();
@@ -1364,14 +1941,30 @@ async function openReaderView(bookId, chapterCode, { pushHistory = true, blockIn
   if (!book) throw new Error('Livro não encontrado.');
   const replacingOverlay = modal.open || ['modal', 'reader'].includes(history.state?.layer);
   if (modal.open) { modalReturn = null; modal.close(); }
-  await reader.open(book, chapterCode, { blockIndex });
+  const opened = await reader.open(book, chapterCode, { blockIndex });
+  if (!opened) return;
   soundscape.pageTurn();
   telemetry.onReaderOpen();
-  reader.refreshAudioIndicator(player.playing && player.book?.id === book.id);
+  syncReaderAudioUI();
+  const nextHash = `#read/${encodeURIComponent(book.id)}/${encodeURIComponent(reader.chapter?.code || chapterCode)}`;
   if (pushHistory) {
-    if (replacingOverlay) history.replaceState({ layer: 'reader', bookId, chapterCode }, '');
-    else history.pushState({ layer: 'reader', bookId, chapterCode }, '');
+    if (replacingOverlay) history.replaceState({ layer: 'reader', bookId: book.id, chapterCode: reader.chapter?.code || chapterCode }, '', nextHash);
+    else history.pushState({ layer: 'reader', bookId: book.id, chapterCode: reader.chapter?.code || chapterCode }, '', nextHash);
+  } else {
+    history.replaceState({ layer: 'reader', bookId: book.id, chapterCode: reader.chapter?.code || chapterCode }, '', nextHash);
   }
+}
+
+function chapterHasSavedCards(bookId, chapterCode) {
+  if (gistSync.listHighlights(bookId, chapterCode).some(h => h.isCard)) return true;
+  for (const rec of gistSync.listConceptRecords()) {
+    if (!rec.isCard) continue;
+    const inBook = !(rec.books?.length) || rec.books.includes(bookId);
+    if (!inBook) continue;
+    if (rec.chapterCode === chapterCode) return true;
+    if (rec.seenIn?.[bookId]?.chapters?.includes(chapterCode)) return true;
+  }
+  return false;
 }
 
 async function playBook(id, options) {
@@ -1400,7 +1993,7 @@ async function showDetail(id, tab = 'chapters') {
 
   let tabBody = '';
   if (tab === 'chapters') {
-    const trackIndexByCode = new Map(book.tracks.map((t, i) => [t.chapterCode, i]));
+    const trackIndexByCode = new Map((book.tracks || []).map((t, i) => [t.chapterCode, i]));
     let lastPart = '';
     const partsHtml = [];
 
@@ -1413,34 +2006,43 @@ async function showDetail(id, tab = 'chapters') {
       const isReady = tIdx != null;
       const isDone = doneSet.has(ch.code);
       const isPlaying = isReady && player.book?.id === id && player.index === tIdx;
+      const hasSummary = Boolean(ch.visualSummary?.length);
+      const hasCards = chapterHasSavedCards(id, ch.code);
       const numLabel = ch.code === 'prologo' ? 'PR' : ch.code === 'epilogo' ? 'EP' : String(ch.number).padStart(2, '0');
       const metaText = [
         isReady && ch.duration ? clock(ch.duration) : '',
         ch.readingMinutes ? `${ch.readingMinutes} min leitura` : '',
       ].filter(Boolean).join(' · ');
 
+      const numBtn = `<button type="button" class="chapter-num chapter-num-btn ${isDone ? 'is-done' : ''}" data-act="toggle-chapter-done" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="${isDone ? 'Marcar como pendente' : 'Marcar como concluído'}" title="${isDone ? 'Concluído' : 'Marcar concluído'}">${isDone ? I('check') : numLabel}</button>`;
+      const summaryBtn = hasSummary ? `<button class="icon-button" data-act="open-chapter-summary" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Mapas mentais de ${e(ch.title)}" title="Mapas mentais">${I('layers')}</button>` : '';
+      const reviewBtn = hasCards ? `<button class="icon-button" data-act="open-chapter-review" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Revisar ${e(ch.title)}" title="Revisar">${I('review')}</button>` : '';
+
       if (!isReady) {
         partsHtml.push(`
           <div class="chapter-row-wrap">
+            ${numBtn}
             <button class="chapter-item is-pending ${isDone ? 'is-done' : ''}" ${ch.textUrl ? `data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(ch.code)}"` : 'disabled'}>
-              <span class="chapter-num">${isDone ? I('check') : numLabel}</span>
               <span class="chapter-text"><strong>${e(ch.title)}</strong>${metaText ? `<small>${e(metaText)}</small>` : ''}</span>
             </button>
             <div class="chapter-actions">
-              ${ch.textUrl ? `<button class="icon-button" data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Ler ${e(ch.title)}">${I('book-open')}</button>` : '<span class="chapter-pill">Na fila</span>'}
+              ${summaryBtn}
+              ${reviewBtn}
+              ${ch.textUrl ? '' : '<span class="chapter-pill">Na fila</span>'}
             </div>
           </div>
         `);
       } else {
         partsHtml.push(`
           <div class="chapter-row-wrap">
+            ${numBtn}
             <button class="chapter-item ${isPlaying ? 'active' : ''} ${isDone ? 'is-done' : ''}" data-act="play-chapter" data-id="${e(id)}" data-index="${tIdx}" data-position="0">
-              <span class="chapter-num">${isDone ? I('check') : numLabel}</span>
               <span class="chapter-text"><strong>${e(ch.title)}</strong>${metaText ? `<small>${e(metaText)}</small>` : ''}</span>
             </button>
             <div class="chapter-actions">
-              ${ch.textUrl ? `<button class="icon-button" data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Ler ${e(ch.title)}">${I('book-open')}</button>` : ''}
-              ${ch.cardsUrl ? `<button class="icon-button" data-act="open-chapter-review" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Revisar ${e(ch.title)}">${I('review')}</button>` : ''}
+              ${summaryBtn}
+              ${ch.textUrl ? `<button class="icon-button" data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(ch.code)}" aria-label="Ler ${e(ch.title)}" title="Ler">${I('book-open')}</button>` : ''}
+              ${reviewBtn}
             </div>
           </div>
         `);
@@ -1455,6 +2057,7 @@ async function showDetail(id, tab = 'chapters') {
   const dlAction = d?.status === 'complete' && !missing ? 'remove-download' : 'download';
   const dlLabel = d?.status === 'complete' && !missing ? 'Remover offline' : d?.status === 'paused' ? 'Retomar download' : missing ? 'Baixar novos capítulos' : 'Baixar offline';
   const dlActive = d?.status === 'complete' && !missing;
+  const hasAudio = Boolean(book.tracks?.length);
 
   showModal('', `
     <div class="detail-hero">
@@ -1462,13 +2065,13 @@ async function showDetail(id, tab = 'chapters') {
       <div>
         <h3>${e(book.title)}</h3>
         <p>${e(book.author)}${book.year ? ` · ${book.year}` : ''}</p>
-        <p>${stats.readyChapters}/${stats.totalChapters} áudios · ${stats.doneCount} concluídos</p>
+        <p>${hasAudio ? `${stats.readyChapters}/${stats.totalChapters} áudios · ` : ''}${stats.doneCount}/${stats.totalChapters} concluídos</p>
       </div>
     </div>
     <div class="detail-actions">
-      <button class="button" data-act="play-book" data-id="${e(id)}">${I('play')} ${p?.elapsed ? 'Continuar' : 'Ouvir'}</button>
-      ${readCh ? `<button class="button secondary" data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(readCh.code)}">${I('book-open')} Ler</button>` : '<span></span>'}
-      <button class="icon-button ${dlActive ? 'is-accent' : ''}" data-act="${dlAction}" data-id="${e(id)}" aria-label="${e(dlLabel)}" title="${e(dlLabel)}">${I('download')}</button>
+      ${hasAudio ? `<button class="button" data-act="play-book" data-id="${e(id)}">${I('play')} ${p?.elapsed ? 'Continuar' : 'Ouvir'}</button>` : (readCh ? `<button class="button" data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(readCh.code)}">${I('book-open')} Ler</button>` : '<span></span>')}
+      ${hasAudio && readCh ? `<button class="button secondary" data-act="open-reader" data-book-id="${e(id)}" data-chapter="${e(readCh.code)}">${I('book-open')} Ler</button>` : '<span></span>'}
+      ${hasAudio ? `<button class="icon-button ${dlActive ? 'is-accent' : ''}" data-act="${dlAction}" data-id="${e(id)}" aria-label="${e(dlLabel)}" title="${e(dlLabel)}">${I('download')}</button>` : '<span></span>'}
     </div>
     ${book.summary ? `<p class="detail-summary" data-act="toggle-summary">${e(book.summary)}</p>` : ''}
     ${book.genres?.length ? `<div class="chips">${book.genres.map(g => `<span class="chip">${e(g)}</span>`).join('')}</div>` : ''}
@@ -1529,14 +2132,14 @@ function updatePlayer() {
   if (!player.book) {
     $('#mini-player').hidden = true;
     document.body.classList.remove('has-mini-player');
-    reader.refreshAudioIndicator(false);
+    syncReaderAudioUI();
     return;
   }
   const b = player.book;
   const chapter = playbackChapter(b, player.index, player.pendingSeek ?? player.position);
   $('#mini-player').hidden = false;
   document.body.classList.add('has-mini-player');
-  reader.refreshAudioIndicator(player.playing);
+  syncReaderAudioUI();
 
   $('#mini-title').textContent = chapter.title || b.title;
   $('#mini-author').textContent = b.title;
@@ -1702,6 +2305,17 @@ async function updateWakeLock() {
 
 async function prepareWorker() {
   if (!('serviceWorker' in navigator)) return;
+  if (location.search.includes('nosw=1')) {
+    try {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.filter(k => k.startsWith('leitura-shell-')).map(k => caches.delete(k)));
+      }
+    } catch {}
+    return;
+  }
   try {
     let reloading = false;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
@@ -1722,7 +2336,7 @@ async function prepareWorker() {
       });
     }
     if (workerRegistration.waiting) {
-      if (!reader.isOpen && !player.playing) {
+      if (bootComplete && !reader.isOpen && !player.playing) {
         userRequestedUpdate = true;
         workerRegistration.waiting.postMessage({ type: 'SKIP_WAITING' });
       } else {
@@ -1766,10 +2380,13 @@ async function applyRemotePositions() {
       const p = { id: b.id, trackIndex: idx, position: remotePos.position || 0, elapsed, duration: sumDuration(b), completed: false, updatedAt: rTime };
       await db.put('progress', p);
       progress.set(b.id, p);
-      // Sync paused player so pressing Play resumes at the newer remote position
+      // Sync paused player so pressing Play resumes at the newer remote chapter/position
       if (player.book?.id === b.id && !player.playing && !player.switching) {
-        player.index = idx;
-        player.pendingSeek = remotePos.position || 0;
+        if (idx !== player.index) {
+          await player.open(b, { index: idx, position: remotePos.position || 0, autoplay: false });
+        } else {
+          player.pendingSeek = remotePos.position || 0;
+        }
         updatePlayer();
       }
     }
@@ -1784,7 +2401,9 @@ async function applyRemotePositions() {
     }
     bookmarks = await db.all('bookmarks');
   }
-  if (reader.isOpen) reader.refreshAllBlocks();
+  if (reader.isOpen) {
+    reader.refreshBookmarkButton();
+  }
   updateSidebarSyncUI();
 }
 
@@ -1828,10 +2447,14 @@ async function handleSyncChange({ changedKeys = [] } = {}) {
   if (keys.has('positions') || keys.has('bookmarks')) await applyRemotePositions();
   if (keys.has('history')) await applyRemoteHistory();
   if (keys.has('preferences')) await applyRemotePreferences();
+  if (keys.has('concepts') || keys.has('highlights') || keys.has('fsrs')) updateReviewBadge();
 
   if (reader.isOpen) {
     const selecting = Boolean(reader.pendingSelection || !window.getSelection?.()?.isCollapsed);
-    if (keys.has('highlights') || keys.has('concepts')) {
+    if (keys.has('concepts')) {
+      if (selecting) reader.pendingSyncRefresh = true;
+      else reader.rebuildConceptIndex({ rerender: true });
+    } else if (keys.has('highlights')) {
       if (selecting) reader.pendingSyncRefresh = true;
       else reader.refreshAllBlocks();
     }
@@ -1868,7 +2491,7 @@ async function handleSyncChange({ changedKeys = [] } = {}) {
     return;
   }
 
-  if (view === 'library' && (keys.has('books') || keys.has('positions'))) {
+  if (view === 'library' && (keys.has('books') || keys.has('positions') || keys.has('readerPositions'))) {
     const y = window.scrollY;
     renderShelf();
     window.scrollTo(0, y);
@@ -1905,7 +2528,8 @@ function networkState({ sync = true } = {}) {
       updateSidebarSyncUI();
       if (!ok) return;
       await applyRemotePositions();
-      if (!isUserTyping()) render();
+      if (reader.isOpen) reader.rebuildConceptIndex({ rerender: true });
+      else if (!isUserTyping()) render();
     });
   }
 }
@@ -1930,12 +2554,18 @@ async function syncFromCatalog({ quiet = false, fresh = false } = {}) {
     const refreshed = books.find(b => b.id === player.book.id);
     if (refreshed) player.book = refreshed;
   }
+  if (reader.isOpen) {
+    const refreshedBook = books.find(b => b.id === reader.book?.id);
+    if (refreshedBook) reader.book = refreshedBook;
+    reader.rebuildConceptIndex({ rerender: true });
+  }
   if (gistSync.isConfigured() && navigator.onLine) {
     const ok = await gistSync.sync();
     if (ok) await applyRemotePositions();
   }
+  updateReviewBadge();
   if (!quiet) toast('Catálogo atualizado.');
-  render();
+  if (!reader.isOpen && !isUserTyping() && !modal.open) render();
 }
 
 // Reader actions
@@ -1963,8 +2593,31 @@ $('#reader').addEventListener('click', async event => {
       if (idx >= 0) {
         if (player.book?.id === b.id && player.index === idx) await player.toggle();
         else await playBook(b.id, { index: idx, position: 0 });
-        reader.refreshAudioIndicator(player.playing);
+        syncReaderAudioUI();
       }
+    } else if (act === 'audio-toggle') {
+      const b = reader.book;
+      const ch = reader.chapter;
+      const idx = b?.tracks?.findIndex(t => t.chapterCode === ch?.code);
+      if (player.book?.id === b?.id && idx >= 0 && player.index === idx) await player.toggle();
+      else if (idx >= 0) await playBook(b.id, { index: idx, position: 0 });
+      syncReaderAudioUI();
+    } else if (act === 'audio-back') {
+      haptics.tap();
+      await player.skip(-15);
+    } else if (act === 'audio-forward') {
+      haptics.tap();
+      await player.skip(30);
+    } else if (act === 'audio-speed') {
+      haptics.tap();
+      const speeds = [1, 1.25, 1.5, 1.75, 2, 2.5, 0.75];
+      const cur = Number(player.book ? player.speed : (settings.speed || 1));
+      const idx = speeds.findIndex(s => Math.abs(s - cur) < 0.05);
+      const next = speeds[(idx + 1) % speeds.length];
+      settings.speed = next;
+      if (player.audio) player.setSpeed(next);
+      await saveSettings();
+      syncReaderAudioUI();
     } else if (act === 'visual-summary') {
       const ch = reader.chapter;
       if (ch?.visualSummary?.length) showVisualSummaryModal(ch.visualSummary, 0, ch.title);
@@ -1973,14 +2626,86 @@ $('#reader').addEventListener('click', async event => {
     } else if (act === 'chapters') {
       haptics.tap();
       soundscape.tap();
-      if (reader._isDesktopMode()) {
-        reader.toggleChaptersDrawer();
-      } else {
-        const bId = reader.book.id;
-        closeReaderView();
-        if (history.state?.layer === 'reader') history.replaceState({ layer: 'modal' }, '');
-        await showDetail(bId, 'chapters');
+      reader.toggleChaptersDrawer(null, 'chapters');
+    } else if (act === 'concepts-drawer') {
+      haptics.tap();
+      soundscape.tap();
+      reader.toggleChaptersDrawer(null, 'concepts');
+    } else if (act === 'drawer-tab') {
+      haptics.tap();
+      reader.drawerTab = btn.dataset.tab || 'chapters';
+      reader.refreshDrawer();
+    } else if (act === 'drawer-concept-filter') {
+      haptics.tap();
+      reader.drawerConceptFilter = btn.dataset.filter || 'all';
+      reader.refreshDrawer();
+    } else if (act === 'drawer-jump-occ') {
+      haptics.tap();
+      const occId = btn.dataset.occId;
+      const cid = btn.dataset.conceptId;
+      reader.closeChaptersDrawer();
+      if (occId) reader.jumpToOccurrence(occId);
+      if (cid) openReaderConceptPopover({ conceptId: cid, occId });
+    } else if (act === 'drawer-toggle-card') {
+      const cid = btn.dataset.conceptId;
+      if (!cid) return;
+      const rec = gistSync.getConceptRecord(cid);
+      const nextIsCard = !rec?.isCard;
+      const nextStatus = nextIsCard && (!rec?.status || rec.status === 'new') ? 'learning' : (rec?.status || 'learning');
+      gistSync.saveConceptState(cid, {
+        status: nextStatus,
+        isCard: nextIsCard,
+        source: 'explicit',
+        ...activeReaderProvenance(),
+      });
+      reader.refreshConceptState(cid);
+      updateReviewBadge();
+      haptics.tap();
+      toast(nextIsCard ? 'Salvo na revisão.' : 'Removido da revisão.');
+    } else if (act === 'drawer-mark-known') {
+      const cid = btn.dataset.conceptId;
+      if (!cid) return;
+      const rec = gistSync.getConceptRecord(cid);
+      const nextStatus = rec?.status === 'known' ? 'learning' : 'known';
+      gistSync.saveConceptState(cid, {
+        status: nextStatus,
+        source: 'explicit',
+        ...activeReaderProvenance(),
+      });
+      reader.refreshConceptState(cid);
+      haptics.tap();
+    } else if (act === 'drawer-jump-hl') {
+      haptics.tap();
+      const blockIdx = Number(btn.dataset.block) || 0;
+      const hlId = btn.dataset.hlId;
+      reader.closeChaptersDrawer();
+      const el = reader.scrollEl?.querySelector(`[data-block="${blockIdx}"]`);
+      if (el) {
+        reader.scrollEl.scrollTo({ top: Math.max(0, el.offsetTop - 96), behavior: 'smooth' });
+        el.classList.add('reader-block-flash');
+        setTimeout(() => el.classList.remove('reader-block-flash'), 1800);
       }
+      if (hlId) showHighlightSheet(hlId);
+    } else if (act === 'bookmark') {
+      await toggleReaderBookmark();
+    } else if (act === 'mark-remaining-known') {
+      const unique = reader.conceptIndex?.uniqueConcepts || [];
+      const newIds = unique.map(c => c.conceptId).filter(cid => gistSync.getConceptState(cid) === 'new');
+      if (!newIds.length) return;
+      const snapshots = newIds.map(cid => [cid, gistSync.getConceptRecord(cid) ? { ...gistSync.getConceptRecord(cid) } : null]);
+      const count = reader.markAllChapterConceptsPassed();
+      haptics.success();
+      soundscape.chapterDone();
+      toast(`${count} ${count === 1 ? 'conceito marcado' : 'conceitos marcados'} como conhecidos.`, false, {
+        label: 'Desfazer',
+        run: () => {
+          for (const [cid, snap] of snapshots) {
+            gistSync.restoreConceptSnapshot(cid, snap);
+            reader.refreshConceptState(cid);
+          }
+          updateReviewBadge();
+        },
+      });
     } else if (act === 'jump-chapter') {
       const code = btn.dataset.chapter;
       if (!code || code === reader.chapter?.code) {
@@ -1988,36 +2713,95 @@ $('#reader').addEventListener('click', async event => {
         return;
       }
       haptics.tap();
-      reader.closeOverlays();
-      reader.flushBeforeSwitch();
-      telemetry.onReaderClose();
-      await openReaderView(reader.book.id, code, { pushHistory: false });
+      await switchReaderChapter(code);
     } else if (act === 'close-overlays') {
       reader.closeOverlays();
+    } else if (act === 'close-concept-popover') {
+      reader.closeConceptPopover();
     } else if (act === 'done') {
       const done = !gistSync.isChapterCompleted(reader.book.id, reader.chapter.code);
       gistSync.setChapterCompleted(reader.book.id, reader.chapter.code, done);
-      if (done) { reader.markAllChapterConceptsPassed(); haptics.success(); soundscape.chapterDone(); } else { haptics.tap(); soundscape.tap(); }
+      if (done) { haptics.success(); soundscape.chapterDone(); } else { haptics.tap(); soundscape.tap(); }
       reader.refreshDoneButton();
       toast(done ? 'Capítulo concluído.' : 'Marcado como pendente.');
     } else if (act === 'next') {
       haptics.tap();
-      reader.flushBeforeSwitch();
-      telemetry.onReaderClose();
-      await openReaderView(reader.book.id, btn.dataset.chapter, { pushHistory: false });
+      await switchReaderChapter(btn.dataset.chapter);
     } else if (act === 'hl-define') {
       haptics.tap();
       soundscape.conceptOpen();
-      const word = reader.pendingSelection?.quote;
+      const sel = reader.pendingSelection;
+      const word = sel?.quote;
+      const rect = sel?.rect || null;
+      const blockIdx = sel?.blockIndex ?? 0;
       try { window.getSelection?.()?.removeAllRanges(); } catch {}
       reader._hideSelectionBar();
-      if (word) void showDictionarySheet(word);
+      if (word) openReaderWordLookup(word, { blockIndex: blockIdx, rect });
     } else if (act === 'hl-save') {
       const saved = reader.savePendingHighlight({ isCard: false });
       if (saved) { haptics.select(); soundscape.highlight(); toast('Grifo salvo.'); }
     } else if (act === 'hl-card') {
       const saved = reader.savePendingHighlight({ isCard: true });
-      if (saved) { haptics.success(); soundscape.highlight(); toast('Card criado na revisão.'); }
+      if (saved) { haptics.success(); soundscape.highlight(); updateReviewBadge(); toast('Card criado na revisão.'); }
+    } else if (act === 'pop-occ-step') {
+      if (!conceptPopoverState) return;
+      const occs = reader.conceptIndex?.byConcept.get(conceptPopoverState.conceptId) || [];
+      if (occs.length < 2) return;
+      const delta = Number(btn.dataset.value) || 0;
+      const nextIdx = (conceptPopoverState.occIdx + delta + occs.length) % occs.length;
+      conceptPopoverState.occIdx = nextIdx;
+      const targetOcc = occs[nextIdx];
+      reader.jumpToOccurrence(targetOcc.occId);
+      renderActiveConceptPopover();
+    } else if (act === 'pop-status') {
+      if (!conceptPopoverState) return;
+      const nextStatus = btn.dataset.status;
+      haptics.tap();
+      ensurePopoverConceptSaved({ status: nextStatus });
+      renderActiveConceptPopover();
+    } else if (act === 'pop-toggle-card') {
+      if (!conceptPopoverState) return;
+      haptics.select();
+      const cid = conceptPopoverState.conceptId;
+      const rec = cid ? gistSync.getConceptRecord(cid) : null;
+      const nextIsCard = !rec?.isCard;
+      const nextStatus = nextIsCard && (!rec?.status || rec.status === 'new' || rec.status === 'ignored') ? 'learning' : (rec?.status || 'learning');
+      ensurePopoverConceptSaved({ status: nextStatus, isCard: nextIsCard });
+      updateReviewBadge();
+      toast(nextIsCard ? 'Salvo na revisão.' : 'Removido da revisão.');
+      renderActiveConceptPopover();
+    } else if (act === 'pop-open-hl') {
+      const hlId = btn.dataset.hlId;
+      if (hlId) showHighlightSheet(hlId);
+    } else if (act === 'pop-toggle-note') {
+      const box = reader.root.querySelector('#pop-note-form');
+      if (box) {
+        box.hidden = !box.hidden;
+        if (!box.hidden) box.querySelector('textarea')?.focus();
+      }
+    } else if (act === 'pop-save-new') {
+      if (!conceptPopoverState) return;
+      const form = reader.root.querySelector('#pop-custom-form');
+      const def = form?.querySelector('[name="definition"]')?.value?.trim() || '';
+      const note = form?.querySelector('[name="userNote"]')?.value?.trim() || '';
+      const saved = gistSync.saveCustomConcept({
+        title: conceptPopoverState.term,
+        definition: def,
+        userNote: note,
+        status: 'learning',
+        isCard: true,
+        ...activeReaderProvenance(conceptPopoverState.blockIndex),
+      });
+      if (saved) {
+        conceptPopoverState.conceptId = saved.id;
+        conceptPopoverState.isNewCustom = false;
+        reader.rebuildConceptIndex({ rerender: true });
+        updateReviewBadge();
+        haptics.success();
+        soundscape.correct();
+        toast('Conceito salvo.');
+        renderActiveConceptPopover();
+      }
     }
   } catch (err) {
     toast(err.message || 'Erro no leitor.', true);
@@ -2041,6 +2825,24 @@ document.addEventListener('click', async event => {
       case 'play-chapter': await playBook(id, { index: Number(index), position: Number(position) }); break;
       case 'detail': await showDetail(id); break;
       case 'detail-tab': haptics.tap(); soundscape.tap(); await showDetail(detailBook, value); break;
+      case 'toggle-chapter-done': {
+        event.stopPropagation();
+        const done = !gistSync.isChapterCompleted(bookId, chapter);
+        gistSync.setChapterCompleted(bookId, chapter, done);
+        haptics.tap();
+        soundscape.tap();
+        if (detailBook === bookId && modal.open) await showDetail(bookId, 'chapters');
+        if (view === 'library') renderShelf();
+        toast(done ? 'Capítulo concluído.' : 'Marcado como pendente.');
+        break;
+      }
+      case 'open-chapter-summary': {
+        event.stopPropagation();
+        const b = books.find(x => x.id === bookId);
+        const ch = b?.chapters?.find(c => c.code === chapter);
+        if (ch?.visualSummary?.length) showVisualSummaryModal(ch.visualSummary, 0, ch.title);
+        break;
+      }
       case 'open-reader': await openReaderView(bookId, chapter); break;
       case 'open-reader-block': await openReaderView(bookId, chapter, { blockIndex: Number(block) }); break;
       case 'open-current-reader': {
@@ -2066,7 +2868,8 @@ document.addEventListener('click', async event => {
         player.setSpeed(spd);
         settings.speed = spd;
         await saveSettings();
-        showSpeed();
+        syncReaderAudioUI();
+        closeModalClean();
         break;
       }
       case 'zoom-img': {
@@ -2098,7 +2901,7 @@ document.addEventListener('click', async event => {
         const ok = await gistSync.sync({ forcePush: true });
         if (ok) await applyRemotePositions();
         updateSidebarSyncUI();
-        render();
+        if (!reader.isOpen) render();
         toast(ok ? 'Sincronizado.' : (gistSync.lastError || 'Falha na sincronização.'), !ok);
         break;
       }
@@ -2114,8 +2917,36 @@ document.addEventListener('click', async event => {
         break;
       }
       case 'add-bookmark': bookmarkEditor(); break;
-      case 'delete-bookmark': await db.delete('bookmarks', id); gistSync.deleteBookmark(id); bookmarks = bookmarks.filter(b => b.id !== id); render(); if (detailBook && modal.open) showDetail(detailBook, 'bookmarks'); toast('Marcador removido.'); break;
-      case 'jump-bookmark': { const b = bookmarks.find(x => x.id === id); if (b) await playBook(b.bookId, { index: b.trackIndex, position: b.position }); break; }
+      case 'delete-bookmark': {
+        const snap = bookmarks.find(b => b.id === id) || null;
+        await db.delete('bookmarks', id);
+        gistSync.deleteBookmark(id);
+        bookmarks = bookmarks.filter(b => b.id !== id);
+        render();
+        if (detailBook && modal.open) showDetail(detailBook, 'bookmarks');
+        if (reader.isOpen) reader.refreshBookmarkButton();
+        toast('Marcador removido.', false, snap ? {
+          label: 'Desfazer',
+          run: async () => {
+            await db.put('bookmarks', snap);
+            gistSync.saveBookmark(snap);
+            bookmarks = await db.all('bookmarks');
+            if (reader.isOpen) reader.refreshBookmarkButton();
+            render();
+          },
+        } : undefined);
+        break;
+      }
+      case 'jump-bookmark': {
+        const b = bookmarks.find(x => x.id === id);
+        if (!b) break;
+        if (b.kind === 'reader' && b.chapterCode) {
+          await openReaderView(b.bookId, b.chapterCode, { blockIndex: b.blockIndex ?? 0 });
+        } else {
+          await playBook(b.bookId, { index: b.trackIndex, position: b.position });
+        }
+        break;
+      }
       case 'download': target.disabled = true; await downloadBook(id); break;
       case 'pause-download': await downloads.cancel(id); break;
       case 'remove-download': showModal('Remover offline', `<p>Remover arquivos offline de ${e(books.find(b => b.id === id)?.title || 'este livro')}? Seu progresso permanece salvo.</p><div class="modal-actions"><button class="button outline" data-act="close">Manter</button><button class="button" data-act="confirm-remove" data-id="${e(id)}">Remover</button></div>`); break;
@@ -2174,12 +3005,14 @@ document.addEventListener('click', async event => {
         soundscape.cardFlip();
         reviewState.revealed = true;
         drawReviewView();
+        scrollReviewActionsIntoView();
         break;
       case 'drill-pick':
         if (reviewState.revealed) break;
         reviewState.picked = value;
         reviewState.revealed = true;
         drawReviewView();
+        scrollReviewActionsIntoView();
         if (content.querySelector('.rc-explain.is-miss')) { haptics.softWarn(); soundscape.softMiss(); }
         else { haptics.success(); soundscape.correct(); }
         break;
@@ -2187,31 +3020,52 @@ document.addEventListener('click', async event => {
         haptics.tap();
         soundscape.tap();
         const cid = target.dataset.conceptId || '';
+        const conceptSnaps = [];
+        const hlSnaps = [];
+        const clearConcept = key => {
+          const rec = gistSync.getConceptRecord(key);
+          if (!rec || !rec.isCard) return;
+          conceptSnaps.push([key, { ...rec }]);
+          gistSync.saveConceptState(key, { isCard: false, source: 'explicit' });
+        };
         if (cid) {
-          const rec = gistSync.getConceptRecord(cid);
-          if (rec) {
-            gistSync.saveConceptState(cid, {
-              status: rec.status || 'known',
-              isCard: false,
-              source: 'explicit',
-              bookId: (rec.books || [])[0] || '',
-            });
-          } else {
-            // Highlight upgraded to a concept drill
-            const linkedHl = gistSync.listHighlights().find(h => h.conceptId === cid && h.isCard);
-            if (linkedHl) gistSync.setHighlightCard(linkedHl.id, false);
+          clearConcept(cid);
+          for (const rec of gistSync.listConceptRecords()) {
+            if (rec.isCard && rec.conceptId === cid) clearConcept(rec.id);
           }
-        } else if (cardId && cardId.startsWith('vocab:')) {
+          for (const h of gistSync.listHighlights()) {
+            if (h.isCard && h.conceptId === cid) {
+              hlSnaps.push({ ...h });
+              gistSync.setHighlightCard(h.id, false);
+            }
+          }
+        }
+        if (cardId && cardId.startsWith('vocab:')) {
           const baseVocabId = cardId.replace(/:\d+$/, '');
-          const rec = gistSync.getConceptRecord(baseVocabId);
-          if (rec) gistSync.removeVocabWord(rec.word || baseVocabId.replace(/^vocab:/, ''));
-        } else if (cardId) {
-          gistSync.setHighlightCard(cardId, false);
+          clearConcept(baseVocabId);
+        } else if (cardId && cardId.startsWith('hl:')) {
+          const h = gistSync.state.highlights?.[cardId];
+          if (h && !h.deleted && h.isCard) {
+            hlSnaps.push({ ...h });
+            gistSync.setHighlightCard(cardId, false);
+          }
+        } else if (cardId && cardId.startsWith('concept:')) {
+          const rawId = cardId.slice('concept:'.length);
+          clearConcept(rawId);
         }
         reviewState.revealed = false;
         reviewState.picked = null;
+        updateReviewBadge();
         drawReviewView();
-        toast('Cartão excluído.');
+        toast('Cartão excluído.', false, (conceptSnaps.length || hlSnaps.length) ? {
+          label: 'Desfazer',
+          run: () => {
+            for (const [k, snap] of conceptSnaps) gistSync.restoreConceptSnapshot(k, snap);
+            for (const snap of hlSnaps) gistSync.restoreHighlight(snap);
+            updateReviewBadge();
+            if (view === 'review') drawReviewView();
+          },
+        } : undefined);
         break;
       }
       case 'review-grade': {
@@ -2220,6 +3074,21 @@ document.addEventListener('click', async event => {
         const next = gradeCard(saved, remembered);
         gistSync.saveFsrsCard(cardId, next);
         gistSync.recordCardReview();
+        // FSRS graduation bridge to LingQ concept status/level
+        if (remembered && cardId?.startsWith('concept:')) {
+          const rawCid = cardId.slice('concept:'.length);
+          const rec = gistSync.getConceptRecord(rawCid);
+          if (rec) {
+            const level = next.stability >= 21 ? 4 : next.stability >= 7 ? 3 : next.reps >= 1 ? 2 : 1;
+            const promote = next.reps >= 3 && next.stability >= 30;
+            gistSync.saveConceptState(rawCid, {
+              level,
+              status: promote ? 'known' : rec.status,
+              isCard: rec.isCard,
+              source: 'explicit',
+            });
+          }
+        }
         reviewState.reviewedToday++;
         reviewState.revealed = false;
         reviewState.picked = null;
@@ -2232,6 +3101,7 @@ document.addEventListener('click', async event => {
         if (queueDone) { haptics.success(); soundscape.chapterDone(); }
         else if (remembered) { haptics.success(); soundscape.correct(); }
         else { haptics.softWarn(); soundscape.softMiss(); }
+        updateReviewBadge();
         drawReviewView();
         break;
       }
@@ -2257,23 +3127,46 @@ document.addEventListener('click', async event => {
       case 'open-hl-sheet': haptics.select(); soundscape.conceptOpen(); showHighlightSheet(id); break;
       case 'open-concept-sheet': haptics.select(); soundscape.conceptOpen(); showConceptDetailSheet(id); break;
       case 'concept-filter': haptics.tap(); soundscape.tap(); conceptFilter = value; renderConcepts(); break;
+      case 'concept-book-filter': haptics.tap(); soundscape.tap(); conceptBookFilter = value; renderConcepts(); break;
+      case 'quick-concept-card': {
+        const rec = gistSync.getConceptRecord(id);
+        const nextIsCard = !rec?.isCard;
+        const nextStatus = nextIsCard && (!rec?.status || rec.status === 'new' || rec.status === 'ignored') ? 'learning' : (rec?.status || 'learning');
+        gistSync.saveConceptState(id, { status: nextStatus, isCard: nextIsCard, source: 'explicit' });
+        updateReviewBadge();
+        haptics.tap();
+        renderConcepts();
+        toast(nextIsCard ? 'Salvo como card.' : 'Card removido.');
+        break;
+      }
+      case 'quick-concept-known': {
+        const rec = gistSync.getConceptRecord(id);
+        const nextStatus = rec?.status === 'known' ? 'learning' : 'known';
+        gistSync.saveConceptState(id, { status: nextStatus, source: 'explicit' });
+        haptics.tap();
+        renderConcepts();
+        break;
+      }
       case 'save-vocab': {
         haptics.success();
         soundscape.correct();
         gistSync.saveVocabWord(target.dataset.word, {
           definition: target.dataset.def || '',
-          bookId: reader.book?.id || '',
-          chapterCode: reader.chapter?.code || '',
+          ...activeReaderProvenance(),
         });
+        if (reader.isOpen) reader.rebuildConceptIndex({ rerender: true });
+        updateReviewBadge();
         closeModalClean();
-        if (view === 'review') render();
+        if (view === 'review' || view === 'concepts') render();
         toast('Palavra salva.');
         break;
       }
       case 'remove-vocab': {
         gistSync.removeVocabWord(target.dataset.word);
+        if (reader.isOpen) reader.refreshConceptState(GistSync.vocabId(target.dataset.word));
+        updateReviewBadge();
         closeModalClean();
-        if (view === 'review') render();
+        if (view === 'review' || view === 'concepts') render();
         toast('Palavra removida.');
         break;
       }
@@ -2284,9 +3177,10 @@ document.addEventListener('click', async event => {
           status: 'learning',
           isCard: true,
           source: 'explicit',
-          bookId: reader.book?.id || '',
+          ...activeReaderProvenance(block != null ? Number(block) : null),
         });
-        if (reader.isOpen && block != null) reader.refreshBlock(Number(block));
+        if (reader.isOpen) reader.refreshConceptState(id);
+        updateReviewBadge();
         closeModalClean();
         if (view === 'concepts' || view === 'review') render();
         toast('Conceito salvo como card.');
@@ -2297,24 +3191,39 @@ document.addEventListener('click', async event => {
         soundscape.tap();
         gistSync.saveConceptState(id, {
           status: 'known',
-          isCard: false,
           source: 'explicit',
-          bookId: reader.book?.id || '',
+          ...activeReaderProvenance(block != null ? Number(block) : null),
         });
-        if (reader.isOpen && block != null) reader.refreshBlock(Number(block));
+        if (reader.isOpen) reader.refreshConceptState(id);
+        updateReviewBadge();
         closeModalClean();
         if (view === 'concepts' || view === 'review') render();
         toast('Marcado como conhecido.');
         break;
       }
-      case 'remove-concept-card': {
+      case 'mark-concept-ignored': {
+        haptics.tap();
+        soundscape.tap();
         gistSync.saveConceptState(id, {
-          status: 'known',
+          status: 'ignored',
           isCard: false,
           source: 'explicit',
-          bookId: reader.book?.id || '',
+          ...activeReaderProvenance(block != null ? Number(block) : null),
         });
-        if (reader.isOpen && block != null) reader.refreshBlock(Number(block));
+        if (reader.isOpen) reader.refreshConceptState(id);
+        updateReviewBadge();
+        closeModalClean();
+        if (view === 'concepts' || view === 'review') render();
+        toast('Conceito ignorado.');
+        break;
+      }
+      case 'remove-concept-card': {
+        gistSync.saveConceptState(id, {
+          isCard: false,
+          source: 'explicit',
+        });
+        if (reader.isOpen) reader.refreshConceptState(id);
+        updateReviewBadge();
         closeModalClean();
         if (view === 'concepts' || view === 'review') render();
         toast('Card removido da revisão.');
@@ -2328,9 +3237,10 @@ document.addEventListener('click', async event => {
         soundscape.correct();
         gistSync.applyHighlightCard(id, { front: sug.front, back: sug.back, detail: h.quote });
         if (reader.isOpen) reader.refreshBlock(h.blockIndex);
+        updateReviewBadge();
         closeModalClean();
         if (view === 'highlights' || view === 'review') render();
-        toast('Card da IA adicionado à revisão.');
+        toast('Card adicionado à revisão.');
         break;
       }
       case 'toggle-hl-card': {
@@ -2338,7 +3248,8 @@ document.addEventListener('click', async event => {
         if (!h || h.deleted) break;
         const nextIsCard = !h.isCard;
         gistSync.setHighlightCard(id, nextIsCard);
-        if (reader.isOpen) reader.refreshBlock(h.blockIndex);
+        if (reader.isOpen) { reader.refreshBlock(h.blockIndex); reader.refreshReviewButton(); }
+        updateReviewBadge();
         if (modal.open) closeModalClean();
         if (view === 'highlights' || view === 'review') render();
         toast(nextIsCard ? 'Adicionado à revisão.' : 'Removido da revisão.');
@@ -2347,12 +3258,22 @@ document.addEventListener('click', async event => {
       case 'delete-hl': {
         const h = gistSync.state.highlights?.[id];
         if (!h) break;
+        const snap = { ...h };
         const bIdx = h.blockIndex;
         gistSync.deleteHighlight(id);
-        if (reader.isOpen) reader.refreshBlock(bIdx);
+        if (reader.isOpen) { reader.refreshBlock(bIdx); reader.refreshReviewButton(); if (reader.drawerOpen) reader.refreshDrawer(); }
+        updateReviewBadge();
         if (modal.open) closeModalClean();
         if (view === 'highlights' || view === 'review' || view === 'settings') render();
-        toast('Grifo removido.');
+        toast('Grifo removido.', false, {
+          label: 'Desfazer',
+          run: () => {
+            gistSync.restoreHighlight(snap);
+            if (reader.isOpen) { reader.refreshBlock(bIdx); reader.refreshReviewButton(); if (reader.drawerOpen) reader.refreshDrawer(); }
+            updateReviewBadge();
+            if (view === 'highlights' || view === 'review') render();
+          },
+        });
         break;
       }
     }
@@ -2381,6 +3302,52 @@ document.addEventListener('submit', async event => {
       closeModalClean();
       render();
       toast('Marcador salvo.');
+    } else if (form.id === 'hl-note-form') {
+      const hlId = String(data.get('hlId') || '');
+      const note = String(data.get('note') || '').trim();
+      gistSync.updateHighlightNote(hlId, note);
+      if (reader.isOpen && reader.drawerOpen) reader.refreshDrawer();
+      if (view === 'highlights') renderHighlights();
+      haptics.select();
+      toast('Nota salva.');
+    } else if (form.id === 'concept-note-form') {
+      const cid = String(data.get('conceptId') || '');
+      const note = String(data.get('note') || '').trim();
+      if (cid) {
+        gistSync.updateConceptNote(cid, note, activeReaderProvenance());
+        haptics.select();
+        toast('Nota salva.');
+        if (view === 'concepts') renderConcepts();
+      }
+    } else if (form.id === 'pop-note-form') {
+      if (!conceptPopoverState) return;
+      const note = String(data.get('note') || '').trim();
+      ensurePopoverConceptSaved({ userNote: note });
+      haptics.select();
+      toast('Nota salva.');
+      renderActiveConceptPopover();
+    } else if (form.id === 'pop-custom-form') {
+      if (!conceptPopoverState) return;
+      const def = String(data.get('definition') || '').trim();
+      const note = String(data.get('userNote') || '').trim();
+      const saved = gistSync.saveCustomConcept({
+        title: conceptPopoverState.term,
+        definition: def,
+        userNote: note,
+        status: 'learning',
+        isCard: true,
+        ...activeReaderProvenance(conceptPopoverState.blockIndex),
+      });
+      if (saved) {
+        conceptPopoverState.conceptId = saved.id;
+        conceptPopoverState.isNewCustom = false;
+        reader.rebuildConceptIndex({ rerender: true });
+        updateReviewBadge();
+        haptics.success();
+        soundscape.correct();
+        toast('Conceito salvo.');
+        renderActiveConceptPopover();
+      }
     } else if (form.id === 'gist-sync-form') {
       gistSync.setCredentials({ gistId: data.get('gistId'), token: data.get('token') });
       const ok = await gistSync.sync({ forcePush: true });
@@ -2435,9 +3402,15 @@ document.addEventListener('change', async event => {
       try { await seekChapter(el, target); } finally { updatePlayer(); }
     }
     if (el.dataset.setting) {
-      settings[el.dataset.setting] = el.type === 'checkbox' ? el.checked : Number(el.value);
+      const k = el.dataset.setting;
+      settings[k] = el.type === 'checkbox' ? el.checked : Number(el.value);
+      if (k === 'speed' && player.audio) player.setSpeed(settings.speed);
+      if (k === 'darkMode' && settings.readerTheme !== 'sepia') {
+        settings.readerTheme = settings.darkMode ? 'amoled' : 'paper';
+      }
       await saveSettings();
       await updateWakeLock();
+      if (reader.isOpen) reader.applyAppearance();
       if (el.type === 'checkbox') {
         haptics.tap();
         soundscape.tap();
@@ -2448,7 +3421,10 @@ document.addEventListener('change', async event => {
       player.setVolume(el.value);
       await saveSettings();
     }
-    if (el.id === 'backup-file') await restoreBackup(el.files[0]);
+    if (el.id === 'backup-file') {
+      try { await restoreBackup(el.files[0]); }
+      finally { el.value = ''; }
+    }
   } catch (err) {
     toast(err.message, true);
   }
@@ -2480,6 +3456,9 @@ modal.addEventListener('click', event => {
 });
 
 document.addEventListener('pointerdown', () => document.documentElement.classList.remove('keyboard-navigation'), true);
+document.addEventListener('keydown', ev => {
+  if (ev.key === 'Tab') document.documentElement.classList.add('keyboard-navigation');
+}, true);
 
 // Clean modifier-safe desktop keyboard shortcuts powered by open-source tinykeys
 const isInteractiveFocused = () => Boolean(document.activeElement?.matches('button, a, summary, input, textarea, select'));
@@ -2505,6 +3484,11 @@ tinykeys(window, {
       return;
     }
     if (!modal.open && reader.isOpen) {
+      if (reader.popoverOpen) {
+        event.preventDefault();
+        reader.closeConceptPopover();
+        return;
+      }
       if (reader.drawerOpen || reader.aaOpen) {
         event.preventDefault();
         reader.closeOverlays();
@@ -2512,7 +3496,7 @@ tinykeys(window, {
       }
       if (reader.isFullscreenActive()) {
         event.preventDefault();
-        void reader.exitFullscreenIfOwned();
+        void reader.exitFullscreen();
         return;
       }
       closeReaderView({ popHistory: true });
@@ -2525,9 +3509,49 @@ tinykeys(window, {
     reader.toggleFocusMode();
   },
   KeyT: event => {
-    if (isUserTyping() || modal.open || !reader.isOpen || !reader._isDesktopMode()) return;
+    if (isUserTyping() || modal.open || !reader.isOpen) return;
     event.preventDefault();
-    reader.toggleChaptersDrawer();
+    reader.toggleChaptersDrawer(null, 'chapters');
+  },
+  KeyC: event => {
+    if (isUserTyping() || modal.open || !reader.isOpen) return;
+    event.preventDefault();
+    reader.toggleChaptersDrawer(null, 'concepts');
+  },
+  KeyM: event => {
+    if (isUserTyping() || modal.open || !reader.isOpen) return;
+    if (reader.chapter?.visualSummary?.length) {
+      event.preventDefault();
+      showVisualSummaryModal(reader.chapter.visualSummary, 0, reader.chapter.title);
+    }
+  },
+  BracketLeft: event => {
+    if (isUserTyping() || modal.open || !reader.isOpen) return;
+    const readable = (reader.book?.chapters || []).filter(c => c.textUrl);
+    const idx = readable.findIndex(c => c.code === reader.chapter?.code);
+    if (idx > 0) {
+      event.preventDefault();
+      void switchReaderChapter(readable[idx - 1].code);
+    }
+  },
+  BracketRight: event => {
+    if (isUserTyping() || modal.open || !reader.isOpen) return;
+    const readable = (reader.book?.chapters || []).filter(c => c.textUrl);
+    const idx = readable.findIndex(c => c.code === reader.chapter?.code);
+    if (idx >= 0 && idx < readable.length - 1) {
+      event.preventDefault();
+      void switchReaderChapter(readable[idx + 1].code);
+    }
+  },
+  Equal: event => {
+    if (isUserTyping() || modal.open || !reader.isOpen) return;
+    event.preventDefault();
+    stepReaderFontSize(1);
+  },
+  Minus: event => {
+    if (isUserTyping() || modal.open || !reader.isOpen) return;
+    event.preventDefault();
+    stepReaderFontSize(-1);
   },
   F11: event => {
     if (isUserTyping() || modal.open || !reader.isOpen) return;
@@ -2561,12 +3585,12 @@ tinykeys(window, {
     void player.toggle();
   },
   'Shift+ArrowLeft': event => {
-    if (isUserTyping() || !player.book) return;
+    if (isUserTyping() || reader.isOpen || !player.book) return;
     event.preventDefault();
     void player.skip(-15);
   },
   'Shift+ArrowRight': event => {
-    if (isUserTyping() || !player.book) return;
+    if (isUserTyping() || reader.isOpen || !player.book) return;
     event.preventDefault();
     void player.skip(30);
   },
@@ -2593,7 +3617,12 @@ tinykeys(window, {
   Enter: event => {
     if (isUserTyping() || modal.open || reader.isOpen || view !== 'review' || isInteractiveFocused()) return;
     const rev = content.querySelector('[data-act="review-reveal"]');
-    if (rev) { event.preventDefault(); rev.click(); }
+    if (rev) { event.preventDefault(); rev.click(); return; }
+    if (reviewState.revealed) {
+      const missed = Boolean(content.querySelector('.rc-explain.is-miss'));
+      const btn = content.querySelector(missed ? '.review-btn-again' : '.review-btn-good');
+      if (btn) { event.preventDefault(); btn.click(); }
+    }
   },
   Space: event => {
     if (isUserTyping() || isInteractiveFocused()) return;
@@ -2602,7 +3631,12 @@ tinykeys(window, {
       void player.toggle();
     } else if (!modal.open && !reader.isOpen && view === 'review') {
       const rev = content.querySelector('[data-act="review-reveal"]');
-      if (rev) { event.preventDefault(); rev.click(); }
+      if (rev) { event.preventDefault(); rev.click(); return; }
+      if (reviewState.revealed) {
+        const missed = Boolean(content.querySelector('.rc-explain.is-miss'));
+        const btn = content.querySelector(missed ? '.review-btn-again' : '.review-btn-good');
+        if (btn) { event.preventDefault(); btn.click(); }
+      }
     }
   },
 });
@@ -2620,8 +3654,17 @@ function triggerReviewChoice(idx) {
 window.addEventListener('popstate', () => {
   if (ignoreNextPop) { ignoreNextPop = false; return; }
   if (modal.open) { closeModalClean({ fromPopState: true }); return; }
-  if (reader.isOpen) { closeReaderView(); render(); return; }
+  if (reader.popoverOpen) { reader.closeConceptPopover(); return; }
+  if (reader.isOpen) {
+    const readRoute = parseReadHash();
+    if (readRoute) { void openReaderView(readRoute.bookId, readRoute.chapterCode, { pushHistory: false }); return; }
+    closeReaderView({ clearHash: false });
+    render();
+    return;
+  }
   if (searchOpen) { searchOpen = false; query = ''; const s = $('#search'); if (s) s.value = ''; syncSearchBar(); render(); return; }
+  const readRoute = parseReadHash();
+  if (readRoute && books.length) { void openReaderView(readRoute.bookId, readRoute.chapterCode, { pushHistory: false }); return; }
   const next = parseViewFromHash();
   if (next !== view) { view = next; render(); }
 });
@@ -2631,8 +3674,15 @@ window.addEventListener('hashchange', () => {
     void gistSync.sync().then(async ok => { if (ok) { await applyRemotePositions(); render(); } });
     return;
   }
+  const readRoute = parseReadHash();
+  if (readRoute && books.length) {
+    if (!reader.isOpen || reader.book?.id !== readRoute.bookId || reader.chapter?.code !== readRoute.chapterCode) {
+      void openReaderView(readRoute.bookId, readRoute.chapterCode, { pushHistory: false });
+    }
+    return;
+  }
   if (modal.open) { modalReturn = null; modal.close(); }
-  if (reader.isOpen) closeReaderView();
+  if (reader.isOpen) closeReaderView({ clearHash: false });
   const next = parseViewFromHash();
   if (next !== view) { view = next; render(); }
 });
@@ -2668,7 +3718,7 @@ player.addEventListener('chaptercomplete', event => {
       run: () => { openReviewFor(book.id, track.chapterCode); },
     });
   }
-  if (!isUserTyping()) render();
+  if (!isUserTyping() && !reader.isOpen) render();
 });
 
 let downloadRender;
@@ -2682,10 +3732,10 @@ downloads.addEventListener('change', event => {
   if (record.status === 'complete') toast(`Pronto offline: ${record.title}.`);
   if (record.status === 'error') toast(record.error || 'Download interrompido.', true);
   clearTimeout(downloadRender);
-  downloadRender = setTimeout(() => { if (view === 'downloads' || view === 'library') render(); }, 150);
+  downloadRender = setTimeout(() => { if (!reader.isOpen && (view === 'downloads' || view === 'library')) render(); }, 150);
 });
 
-window.addEventListener('online', () => networkState({ sync: true }));
+window.addEventListener('online', () => networkState({ sync: false }));
 window.addEventListener('offline', () => networkState({ sync: false }));
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
@@ -2725,7 +3775,6 @@ async function boot() {
     const paired = gistSync.checkPairingHash();
     await downloads.ready;
     await reloadState();
-    // Bind hover-intent preload & live cloud sync early
     preloader.bindIntentPreload(document, {
       getBooks: () => books,
       getActiveChapter: b => defaultReadChapterForBook(b),
@@ -2741,6 +3790,7 @@ async function boot() {
       render();
       toast('Modo offline: usando biblioteca salva.');
     }
+    updateReviewBadge();
     gistSync.startLiveSync();
     preloader.warmStartup({
       books,
@@ -2750,12 +3800,19 @@ async function boot() {
     });
     networkState({ sync: false });
     if (paired) toast('Sincronização pareada.');
+
+    const readRoute = parseReadHash();
+    if (readRoute && books.some(b => b.id === readRoute.bookId)) {
+      await openReaderView(readRoute.bookId, readRoute.chapterCode, { pushHistory: false });
+    }
+
     const latest = latestBook();
     if (latest?.tracks?.length && progress.get(latest.id)?.elapsed > 0) {
-      await workerReady;
+      if (!location.search.includes('nosw=1')) await workerReady;
       await player.open(latest, { autoplay: false });
       updatePlayer();
     }
+    bootComplete = true;
   } catch (err) {
     content.innerHTML = empty('Erro ao abrir', e(err.message), 'library');
   }

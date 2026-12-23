@@ -1,5 +1,5 @@
 importScripts('js/background-downloads-sw.js');
-const SHELL_CACHE = 'leitura-shell-v23';
+const SHELL_CACHE = 'leitura-shell-v26';
 const MEDIA_CACHE = 'folio-media-v1';
 const DATA_CACHE = 'leitura-data-v3';
 const OFFLINE_CACHE = 'leitura-offline-v1';
@@ -11,7 +11,7 @@ const SHELL = [
   'js/review.js', 'js/vendor/ts-fsrs.mjs', 'js/vendor/panzoom.mjs', 'js/vendor/tinykeys.mjs',
   'js/vendor/floating-ui-dom.mjs', 'js/vendor/floating-ui-core.mjs',
   'js/vendor/floating-ui-utils.mjs', 'js/vendor/floating-ui-utils-dom.mjs',
-  'js/reader.js', 'js/dictionary.js', 'js/telemetry.js', 'js/haptics.js', 'js/soundscape.js', 'js/preloader.js',
+  'js/concept-engine.js', 'js/reader.js', 'js/dictionary.js', 'js/telemetry.js', 'js/haptics.js', 'js/soundscape.js', 'js/preloader.js',
   'js/portrait.js', 'js/book-sheet.js',
   'js/player.js', 'js/db.js', 'js/downloads.js', 'js/utils.js',
   'js/servers.js', 'js/background-downloads-sw.js',
@@ -119,6 +119,7 @@ async function networkFirstWithTimeout(request, timeoutMs = 4000) {
   try {
     const res = await fetch(request, { signal: controller.signal });
     clearTimeout(timer);
+    if (res.status === 304) return res;
     if (res.ok) {
       const cache = await caches.open(DATA_CACHE);
       await cache.put(request, res.clone());
@@ -133,7 +134,7 @@ async function networkFirstWithTimeout(request, timeoutMs = 4000) {
   }
 }
 
-async function staleWhileRevalidate(request) {
+async function staleWhileRevalidate(event, request) {
   const cached = await matchDataCaches(request);
   const netPromise = fetch(request).then(async res => {
     if (res.ok) {
@@ -142,7 +143,10 @@ async function staleWhileRevalidate(request) {
     }
     return res;
   }).catch(() => null);
-  if (cached) return cached;
+  if (cached) {
+    event.waitUntil(netPromise);
+    return cached;
+  }
   const fresh = await netPromise;
   return fresh || new Response('Offline', { status: 503 });
 }
@@ -161,7 +165,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET') return;
 
   if (path.startsWith('assets/visuals/') || path.startsWith('assets/covers/')) {
-    event.respondWith(staleWhileRevalidate(request));
+    event.respondWith(staleWhileRevalidate(event, request));
     return;
   }
   if (path.startsWith('data/') || path.startsWith('chapters/')) {

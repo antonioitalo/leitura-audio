@@ -1,3 +1,5 @@
+import { cleanTermText, slugifyTerm } from './concept-engine.js';
+
 const STORAGE_KEY = 'leitura.sync.config.v1';
 const STATE_KEY = 'leitura.study.state.v1';
 const DIRTY_KEY = 'leitura.sync.dirty.v1';
@@ -7,6 +9,46 @@ const CHANNEL_NAME = 'leitura-sync-v1';
 
 const POLL_INTERVAL_MS = 25_000;
 const MIN_FOCUS_SYNC_GAP_MS = 4_000;
+
+function normalizeConceptStatus(status) {
+  if (status === 'known' || status === 'learning' || status === 'ignored' || status === 'new') return status;
+  return 'learning';
+}
+
+function updateSeenIn(existingSeenIn, { bookId, chapterCode, chapterNumber, blockIndex } = {}) {
+  const out = existingSeenIn && typeof existingSeenIn === 'object'
+    ? JSON.parse(JSON.stringify(existingSeenIn))
+    : {};
+  if (!bookId || !chapterCode) return out;
+  const cur = out[bookId] || { chapters: [], firstChapter: chapterCode, firstChapterNumber: chapterNumber ?? 0, firstBlock: blockIndex ?? null };
+  const chapters = new Set(cur.chapters || []);
+  chapters.add(chapterCode);
+  out[bookId] = {
+    chapters: [...chapters],
+    firstChapter: cur.firstChapter || chapterCode,
+    firstChapterNumber: cur.firstChapterNumber ?? (chapterNumber ?? 0),
+    firstBlock: cur.firstBlock != null ? cur.firstBlock : (blockIndex != null ? Number(blockIndex) : null),
+  };
+  return out;
+}
+
+function mergeSeenIn(a, b) {
+  const out = {};
+  const allBooks = new Set([...Object.keys(a || {}), ...Object.keys(b || {})]);
+  for (const bid of allBooks) {
+    const la = a?.[bid] || {};
+    const rb = b?.[bid] || {};
+    const chapters = [...new Set([...(la.chapters || []), ...(rb.chapters || [])])];
+    const firstBlock = la.firstBlock != null ? la.firstBlock : (rb.firstBlock != null ? rb.firstBlock : null);
+    out[bid] = {
+      chapters,
+      firstChapter: la.firstChapter || rb.firstChapter || chapters[0] || '',
+      firstChapterNumber: la.firstChapterNumber ?? rb.firstChapterNumber ?? 0,
+      firstBlock,
+    };
+  }
+  return out;
+}
 const BACKOFF_STEPS_MS = [5_000, 15_000, 45_000];
 const HISTORY_LIMIT = 100;
 
@@ -133,6 +175,7 @@ export class GistSync extends EventTarget {
     this.localRevision = this.dirty ? 1 : 0;
     this.syncedRevision = 0;
     this.pushTimer = null;
+    this.pushDueAt = 0;
     this.retryTimer = null;
     this.pollTimer = null;
     this.activeSync = null;
@@ -704,6 +747,21 @@ export class GistSync extends EventTarget {
     this.scheduleSync(800);
   }
 
+  updateHighlightNote(hlId, note) {
+    const h = this.state.highlights?.[hlId];
+    if (!h || h.deleted) return null;
+    const now = new Date().toISOString();
+    h.userNote = String(note || '').trim();
+    h.noteUpdatedAt = now;
+    h.updatedAt = now;
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this._broadcast({ type: 'state-mutated', state: this.state, keys: ['highlights'] });
+    this.scheduleSync(800);
+    return h;
+  }
+
   deleteHighlight(hlId) {
     const h = this.state.highlights?.[hlId];
     if (!h) return;
@@ -718,7 +776,24 @@ export class GistSync extends EventTarget {
     this.scheduleSync(800);
   }
 
-  // LingQ-style Concept Knowledge Base (new -> learning | known)
+  restoreHighlight(snapshot) {
+    if (!snapshot?.id) return null;
+    const now = new Date().toISOString();
+    this.state.highlights ||= {};
+    this.state.highlights[snapshot.id] = {
+      ...snapshot,
+      deleted: false,
+      updatedAt: now,
+    };
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this._broadcast({ type: 'state-mutated', state: this.state, keys: ['highlights'] });
+    this.scheduleSync(800);
+    return this.state.highlights[snapshot.id];
+  }
+
+  // LingQ-style Concept Knowledge Base (new | learning | known | ignored)
   getConceptRecord(conceptId) {
     return this.state.concepts?.[conceptId] || null;
   }
@@ -731,38 +806,93 @@ export class GistSync extends EventTarget {
     return Object.values(this.state.concepts || {}).filter(Boolean);
   }
 
-  saveConceptState(conceptId, { status = 'learning', isCard = false, source = 'explicit', bookId = '' } = {}) {
+  saveConceptState(conceptId, opts = {}) {
     if (!conceptId) return null;
     const now = new Date().toISOString();
     this.state.concepts ||= {};
-    const existing = this.state.concepts[conceptId];
+    const existing = this.state.concepts[conceptId] || null;
     const books = new Set(existing?.books || []);
-    if (bookId) books.add(bookId);
-    this.state.concepts[conceptId] = {
+    if (opts.bookId) books.add(opts.bookId);
+
+    const nextStatus = opts.status !== undefined
+      ? normalizeConceptStatus(opts.status)
+      : (existing?.status ? normalizeConceptStatus(existing.status) : 'learning');
+    const nextIsCard = opts.isCard !== undefined
+      ? Boolean(opts.isCard)
+      : Boolean(existing?.isCard);
+    const nextLevel = opts.level !== undefined
+      ? Math.max(0, Math.min(4, Number(opts.level) || 0))
+      : (existing?.level != null ? existing.level : (nextStatus === 'known' ? 4 : nextStatus === 'learning' ? 1 : 0));
+    const nextSource = opts.source !== undefined ? opts.source : (existing?.source || 'explicit');
+    const seenIn = updateSeenIn(existing?.seenIn, {
+      bookId: opts.bookId,
+      chapterCode: opts.chapterCode,
+      chapterNumber: opts.chapterNumber,
+      blockIndex: opts.blockIndex,
+    });
+
+    const next = {
+      ...(existing || {}),
       id: conceptId,
-      status: status === 'known' ? 'known' : 'learning',
-      isCard: Boolean(isCard),
-      source,
+      status: nextStatus,
+      level: nextLevel,
+      isCard: nextIsCard,
+      source: nextSource,
       books: [...books],
+      seenIn,
+      chapterCode: existing?.chapterCode || opts.chapterCode || '',
+      chapterNumber: existing?.chapterNumber ?? (opts.chapterNumber ?? undefined),
+      blockIndex: existing?.blockIndex != null ? existing.blockIndex : (opts.blockIndex != null ? Number(opts.blockIndex) : undefined),
       createdAt: existing?.createdAt || now,
       updatedAt: now,
     };
+    if (opts.userNote !== undefined) {
+      next.userNote = String(opts.userNote || '').trim();
+      next.userNoteUpdatedAt = now;
+    }
+    this.state.concepts[conceptId] = next;
     this.state.updatedAt = now;
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['concepts'] });
     this.scheduleSync(800);
-    return this.state.concepts[conceptId];
+    return next;
+  }
+
+  restoreConceptSnapshot(conceptId, snapshot) {
+    if (!conceptId) return;
+    const now = new Date().toISOString();
+    this.state.concepts ||= {};
+    if (snapshot) {
+      this.state.concepts[conceptId] = { ...snapshot, updatedAt: now };
+    } else {
+      delete this.state.concepts[conceptId];
+    }
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this._broadcast({ type: 'state-mutated', state: this.state, keys: ['concepts'] });
+    this.scheduleSync(800);
+  }
+
+  updateConceptNote(conceptId, note, meta = {}) {
+    if (!conceptId) return null;
+    return this.saveConceptState(conceptId, { ...meta, source: 'explicit', userNote: note });
   }
 
   // Vocabulary words saved explicitly by the user. Stored in the concepts map with id "vocab:<word>".
-  // A server agent may append richer cards to `cards` ([{type:'qa', front, back, detail}]).
   static vocabId(word) {
-    return `vocab:${String(word || '').trim().toLowerCase()}`;
+    const clean = cleanTermText(word) || String(word || '').trim();
+    return `vocab:${clean.toLowerCase()}`;
   }
 
-  saveVocabWord(word, { definition = '', bookId = '', chapterCode = '' } = {}) {
-    const clean = String(word || '').trim();
+  static customConceptId(phrase) {
+    const slug = slugifyTerm(phrase);
+    return slug ? `custom:${slug}` : `custom:${Date.now().toString(36)}`;
+  }
+
+  saveVocabWord(word, { definition = '', bookId = '', chapterCode = '', chapterNumber = 0, blockIndex = null, status = 'learning', isCard = true, userNote, aliases } = {}) {
+    const clean = cleanTermText(word);
     if (!clean) return null;
     const id = GistSync.vocabId(clean);
     const now = new Date().toISOString();
@@ -770,27 +900,89 @@ export class GistSync extends EventTarget {
     const existing = this.state.concepts[id];
     const books = new Set(existing?.books || []);
     if (bookId) books.add(bookId);
-    this.state.concepts[id] = {
+    const seenIn = updateSeenIn(existing?.seenIn, { bookId, chapterCode, chapterNumber, blockIndex });
+    const mergedAliases = [...new Set([...(existing?.aliases || []), ...(aliases || []), clean])];
+    const next = {
       ...(existing || {}),
       id,
       kind: 'vocab',
       word: clean,
+      title: existing?.title || clean,
       definition: definition || existing?.definition || '',
+      aliases: mergedAliases,
       chapterCode: chapterCode || existing?.chapterCode || '',
-      status: 'learning',
-      isCard: true,
+      chapterNumber: chapterNumber || existing?.chapterNumber || 0,
+      blockIndex: existing?.blockIndex != null ? existing.blockIndex : (blockIndex != null ? Number(blockIndex) : null),
+      status: normalizeConceptStatus(status),
+      level: existing?.level ?? (status === 'known' ? 4 : 1),
+      isCard: Boolean(isCard),
       source: 'explicit',
       books: [...books],
+      seenIn,
       cards: existing?.cards || [],
+      drills: existing?.drills || [],
       createdAt: existing?.createdAt || now,
       updatedAt: now,
     };
+    if (userNote !== undefined) {
+      next.userNote = String(userNote || '').trim();
+      next.userNoteUpdatedAt = now;
+    }
+    this.state.concepts[id] = next;
     this.state.updatedAt = now;
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['concepts'] });
     this.scheduleSync(800);
-    return this.state.concepts[id];
+    return next;
+  }
+
+  saveCustomConcept({ id = '', title = '', definition = '', category = 'conceito', aliases = [], status = 'learning', isCard = true, bookId = '', chapterCode = '', chapterNumber = 0, blockIndex = null, userNote } = {}) {
+    const cleanTitle = cleanTermText(title) || String(title || '').trim();
+    if (!cleanTitle) return null;
+    const isSingle = !cleanTitle.includes(' ');
+    const targetId = id || (isSingle ? GistSync.vocabId(cleanTitle) : GistSync.customConceptId(cleanTitle));
+    const now = new Date().toISOString();
+    this.state.concepts ||= {};
+    const existing = this.state.concepts[targetId];
+    const books = new Set(existing?.books || []);
+    if (bookId) books.add(bookId);
+    const seenIn = updateSeenIn(existing?.seenIn, { bookId, chapterCode, chapterNumber, blockIndex });
+    const mergedAliases = [...new Set([...(existing?.aliases || []), ...(aliases || []), cleanTitle])];
+    const next = {
+      ...(existing || {}),
+      id: targetId,
+      kind: isSingle && targetId.startsWith('vocab:') ? 'vocab' : 'custom',
+      word: isSingle ? cleanTitle : (existing?.word || cleanTitle),
+      title: cleanTitle,
+      category: category || existing?.category || 'conceito',
+      definition: definition !== '' ? String(definition).trim() : (existing?.definition || ''),
+      aliases: mergedAliases,
+      chapterCode: existing?.chapterCode || chapterCode || '',
+      chapterNumber: existing?.chapterNumber || chapterNumber || 0,
+      blockIndex: existing?.blockIndex != null ? existing.blockIndex : (blockIndex != null ? Number(blockIndex) : null),
+      status: normalizeConceptStatus(status),
+      level: existing?.level ?? (status === 'known' ? 4 : 1),
+      isCard: Boolean(isCard),
+      source: 'explicit',
+      books: [...books],
+      seenIn,
+      cards: existing?.cards || [],
+      drills: existing?.drills || [],
+      createdAt: existing?.createdAt || now,
+      updatedAt: now,
+    };
+    if (userNote !== undefined) {
+      next.userNote = String(userNote || '').trim();
+      next.userNoteUpdatedAt = now;
+    }
+    this.state.concepts[targetId] = next;
+    this.state.updatedAt = now;
+    this._saveState();
+    this._markDirty();
+    this._broadcast({ type: 'state-mutated', state: this.state, keys: ['concepts'] });
+    this.scheduleSync(800);
+    return next;
   }
 
   removeVocabWord(word) {
@@ -806,18 +998,27 @@ export class GistSync extends EventTarget {
     this.scheduleSync(800);
   }
 
-  markConceptsPassed(conceptIds = [], bookId = '') {
+  markConceptsPassed(conceptIds = [], bookId = '', { source = 'implicit', chapterCode = '', chapterNumber = 0 } = {}) {
     if (!conceptIds.length) return 0;
     const now = new Date().toISOString();
     this.state.concepts ||= {};
     let changed = 0;
+    const updatedIds = [];
     for (const cid of conceptIds) {
       if (!cid) continue;
       const existing = this.state.concepts[cid];
       if (existing) {
-        if (bookId && !(existing.books || []).includes(bookId)) {
-          existing.books = [...(existing.books || []), bookId];
+        const needBook = bookId && !(existing.books || []).includes(bookId);
+        const needStatus = source === 'explicit' && existing.status === 'new';
+        if (needBook || needStatus) {
+          existing.books = [...new Set([...(existing.books || []), ...(bookId ? [bookId] : [])])];
+          if (chapterCode) existing.seenIn = updateSeenIn(existing.seenIn, { bookId, chapterCode, chapterNumber });
+          if (needStatus) {
+            existing.status = 'known';
+            existing.source = 'explicit';
+          }
           existing.updatedAt = now;
+          updatedIds.push(cid);
           changed++;
         }
         continue;
@@ -825,12 +1026,15 @@ export class GistSync extends EventTarget {
       this.state.concepts[cid] = {
         id: cid,
         status: 'known',
+        level: 4,
         isCard: false,
-        source: 'implicit',
+        source,
         books: bookId ? [bookId] : [],
+        seenIn: updateSeenIn({}, { bookId, chapterCode, chapterNumber }),
         createdAt: now,
         updatedAt: now,
       };
+      updatedIds.push(cid);
       changed++;
     }
     if (changed > 0) {
@@ -1067,6 +1271,18 @@ export class GistSync extends EventTarget {
       } else {
         base.aiSeen = Boolean(lHl.aiSeen || rHl.aiSeen);
       }
+      const rNoteTs = Date.parse(rHl?.noteUpdatedAt || '') || 0;
+      const lNoteTs = Date.parse(lHl?.noteUpdatedAt || '') || 0;
+      if (rNoteTs > lNoteTs) {
+        base.userNote = rHl.userNote || '';
+        base.noteUpdatedAt = rHl.noteUpdatedAt;
+        changedKeys.add('highlights');
+      } else if (lNoteTs > rNoteTs) {
+        base.userNote = lHl.userNote || '';
+        base.noteUpdatedAt = lHl.noteUpdatedAt;
+      } else if (rHl.userNote && !lHl.userNote) {
+        base.userNote = rHl.userNote;
+      }
       merged.highlights[hlId] = base;
     }
     for (const hlId of Object.keys(this.state.highlights || {})) {
@@ -1110,6 +1326,48 @@ export class GistSync extends EventTarget {
         base = rt > lt ? { ...lCon, ...rCon } : { ...rCon, ...lCon };
       }
       base.books = [...new Set([...(lCon.books || []), ...(rCon.books || [])])];
+      base.seenIn = mergeSeenIn(lCon.seenIn, rCon.seenIn);
+      if (lCon.aliases?.length || rCon.aliases?.length) {
+        base.aliases = [...new Set([...(lCon.aliases || []), ...(rCon.aliases || [])])];
+      }
+      // Preserve independent userNote LWW
+      const rNoteTs = Date.parse(rCon?.userNoteUpdatedAt || '') || 0;
+      const lNoteTs = Date.parse(lCon?.userNoteUpdatedAt || '') || 0;
+      if (rNoteTs > lNoteTs) {
+        base.userNote = rCon.userNote || '';
+        base.userNoteUpdatedAt = rCon.userNoteUpdatedAt;
+        changedKeys.add('concepts');
+      } else if (lNoteTs > rNoteTs) {
+        base.userNote = lCon.userNote || '';
+        base.userNoteUpdatedAt = lCon.userNoteUpdatedAt;
+      }
+      // Preserve server-agent enrichment (cards, drills, conceptId) independently
+      const rEnrTs = Date.parse(rCon?.enrichmentUpdatedAt || '') || 0;
+      const lEnrTs = Date.parse(lCon?.enrichmentUpdatedAt || '') || 0;
+      if (rEnrTs > lEnrTs) {
+        if (Array.isArray(rCon.cards) && rCon.cards.length) base.cards = rCon.cards;
+        if (Array.isArray(rCon.drills) && rCon.drills.length) base.drills = rCon.drills;
+        if (rCon.conceptId) base.conceptId = rCon.conceptId;
+        base.enrichmentUpdatedAt = rCon.enrichmentUpdatedAt;
+        changedKeys.add('concepts');
+      } else if (lEnrTs > rEnrTs) {
+        if (Array.isArray(lCon.cards) && lCon.cards.length) base.cards = lCon.cards;
+        if (Array.isArray(lCon.drills) && lCon.drills.length) base.drills = lCon.drills;
+        if (lCon.conceptId) base.conceptId = lCon.conceptId;
+        base.enrichmentUpdatedAt = lCon.enrichmentUpdatedAt;
+      } else {
+        if ((!base.cards || !base.cards.length) && (rCon.cards?.length || lCon.cards?.length)) {
+          base.cards = rCon.cards?.length ? rCon.cards : lCon.cards;
+          if (rCon.cards?.length) changedKeys.add('concepts');
+        }
+        if ((!base.drills || !base.drills.length) && (rCon.drills?.length || lCon.drills?.length)) {
+          base.drills = rCon.drills?.length ? rCon.drills : lCon.drills;
+          if (rCon.drills?.length) changedKeys.add('concepts');
+        }
+        if (!base.conceptId && (rCon.conceptId || lCon.conceptId)) {
+          base.conceptId = rCon.conceptId || lCon.conceptId;
+        }
+      }
       merged.concepts[cid] = base;
     }
     for (const cid of Object.keys(this.state.concepts || {})) {
@@ -1258,8 +1516,15 @@ export class GistSync extends EventTarget {
     if (this.retryAttempt > 0 && this.nextRetryAt > Date.now()) {
       effective = Math.max(delayMs, this.nextRetryAt - Date.now());
     }
+    const targetDue = Date.now() + effective;
+    if (this.pushTimer && this.pushDueAt > 0 && this.pushDueAt <= targetDue) return;
     clearTimeout(this.pushTimer);
-    this.pushTimer = setTimeout(() => { void this.sync({ reason: 'mutation' }); }, effective);
+    this.pushDueAt = targetDue;
+    this.pushTimer = setTimeout(() => {
+      this.pushTimer = null;
+      this.pushDueAt = 0;
+      void this.sync({ reason: 'mutation' });
+    }, effective);
   }
 
   async pull({ bypassEtag = false } = {}) {
@@ -1362,7 +1627,8 @@ export class GistSync extends EventTarget {
         body: bodyStr,
         signal: ctrl.signal,
       };
-      if (keepalive && bodyStr.length < 60_000) opts.keepalive = true;
+      const byteLen = typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(bodyStr).length : bodyStr.length * 2;
+      if (keepalive && byteLen < 60_000) opts.keepalive = true;
       const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(this.config.gistId)}`, opts);
       clearTimeout(timer);
       if (!res.ok) {
@@ -1400,7 +1666,10 @@ export class GistSync extends EventTarget {
 
   flushKeepalive() {
     if (!this.dirty || !this.isConfigured() || this.fatalError) return;
+    if (this.activeSync || !this.lastSyncAt) return;
     clearTimeout(this.pushTimer);
+    this.pushTimer = null;
+    this.pushDueAt = 0;
     void this.push({ keepalive: true });
   }
 
