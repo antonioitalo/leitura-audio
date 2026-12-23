@@ -1,0 +1,48 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-11",
+  "number": 11,
+  "title": "O pedido de casamento e o último golpe",
+  "part": "Clímax existencial",
+  "starterConcepts": [
+    "dor-moral-existencial",
+    "vida-autentica-tolstoi",
+    "morte-como-espelho",
+    "extrema-uncao-ortodoxa",
+    "comunhao-ortodoxa"
+  ],
+  "cards": [
+    {
+      "id": "ivan-ilitch:cap-11:p1",
+      "type": "passage",
+      "section": "A dor moral",
+      "blockIndex": 11,
+      "quote": "Não mentia o doutor, mas as dores morais de Ivan Ilitch eram infinitamente piores do que as físicas.",
+      "context": "O sofrimento ético de encarar uma vida desperdiçada supera qualquer dor orgânica tratável com ópio."
+    },
+    {
+      "id": "ivan-ilitch:cap-11:p2",
+      "type": "passage",
+      "section": "Os impulsos sufocados",
+      "blockIndex": 12,
+      "quote": "Considerou que as pequeninas tentativas que fizera, tentativas quase imperceptíveis e que logo sufocava, para lutar contra o que era considerado acertado pelas pessoas mais altamente instaladas na sociedade, podiam representar o lado autêntico das coisas, sendo falso tudo o mais.",
+      "context": "Virada intelectual decisiva: o que ele sempre reprimiu para se adaptar era justamente a semente de sua autenticidade."
+    },
+    {
+      "id": "ivan-ilitch:cap-11:p3",
+      "type": "passage",
+      "section": "A morte como espelho",
+      "blockIndex": 14,
+      "quote": "Reviu-se em cada um — sua existência fora precisamente o que era a deles. E viu de forma espantosamente clara que não passava ela dum imenso e horrendo embuste, que escondia a vida e a morte.",
+      "context": "Ao olhar família e médico sem filtros, reconhece a própria imagem na farsa coletiva que oculta a finitude."
+    },
+    {
+      "id": "ivan-ilitch:cap-11:p4",
+      "type": "passage",
+      "section": "Depois da comunhão",
+      "blockIndex": 28,
+      "quote": "Tudo aquilo pelo que você viveu, e ainda vive, é falsidade, empulhação, que esconde de você a vida e a morte",
+      "context": "O alívio do sacramento desmorona diante da encenação polida da esposa, desencadeando a crise final."
+    }
+  ]
+}

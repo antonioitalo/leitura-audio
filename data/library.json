@@ -326,6 +326,199 @@
           "readingMinutes": 2
         }
       ]
+    },
+    {
+      "id": "ivan-ilitch",
+      "notebookId": "6d20775c-30a4-4c3e-9dbc-bd8d4e8d6c06",
+      "title": "A Morte de Ivan Ilitch",
+      "subtitle": "Novela sobre a finitude e a vida autêntica",
+      "author": "Liev Tolstói",
+      "year": 1886,
+      "language": "pt-BR",
+      "genres": [
+        "Ficção",
+        "Literatura Russa",
+        "Filosofia"
+      ],
+      "summary": "A trajetória de um juiz russo do século XIX confrontado pela doença e pela descoberta tardia do sentido da própria vida.",
+      "cover": "./assets/covers/ivan-ilitch.webp",
+      "accent": "#2a3832",
+      "chapters": [
+        {
+          "number": 1,
+          "code": "cap-01",
+          "part": "A Morte de Ivan Ilitch",
+          "title": "O velório e os colegas do tribunal",
+          "status": "ready",
+          "textUrl": "./chapters/ivan-ilitch/text/cap-01.json",
+          "wordCount": 3032,
+          "readingMinutes": 14,
+          "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-01.json",
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-01.json",
+          "duration": 1923,
+          "audioUrl": "./audio/ivan-ilitch/cap-01.m4a",
+          "audioArtifactId": "2e3e9d24-cda3-47c9-adb1-46af7294c788",
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/ivan-ilitch/summary/cap-01-01.webp",
+              "title": "O velório",
+              "caption": "Os colegas do tribunal, o corpo no caixão, a viúva Praskóvia e a fuga para o uíste."
+            }
+          ]
+        },
+        {
+          "number": 2,
+          "code": "cap-02",
+          "part": "A Morte de Ivan Ilitch",
+          "title": "A vida simples, comum e terrível",
+          "status": "ready",
+          "textUrl": "./chapters/ivan-ilitch/text/cap-02.json",
+          "wordCount": 2718,
+          "readingMinutes": 12,
+          "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-02.json",
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-02.json",
+          "duration": 1679,
+          "audioUrl": "./audio/ivan-ilitch/cap-02.m4a",
+          "audioArtifactId": "f8e654cd-5b0c-45aa-a292-90feccb86d84",
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/ivan-ilitch/summary/cap-02-01.webp",
+              "title": "A vida comum",
+              "caption": "Comme il faut, casamento por status, refúgio no trabalho e vazio interior."
+            }
+          ]
+        },
+        {
+          "number": 3,
+          "code": "cap-03",
+          "part": "A Morte de Ivan Ilitch",
+          "title": "A casa nova em São Petersburgo",
+          "status": "ready",
+          "textUrl": "./chapters/ivan-ilitch/text/cap-03.json",
+          "wordCount": 2459,
+          "readingMinutes": 11,
+          "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-03.json",
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-03.json",
+          "duration": 1524,
+          "audioUrl": "./audio/ivan-ilitch/cap-03.m4a",
+          "audioArtifactId": "50206b50-f737-423e-8133-9e0176a5e6b6",
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/ivan-ilitch/summary/cap-03-01.webp",
+              "title": "A casa nova",
+              "caption": "Promoção em São Petersburgo, obsessão pela decoração e a queda banal na escada."
+            }
+          ]
+        },
+        {
+          "number": 4,
+          "code": "cap-04",
+          "part": "A Morte de Ivan Ilitch",
+          "title": "A dor no lado e o célebre médico",
+          "status": "pending",
+          "textUrl": "./chapters/ivan-ilitch/text/cap-04.json",
+          "wordCount": 2500,
+          "readingMinutes": 11,
+          "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-04.json",
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-04.json"
+        },
+        {
+          "number": 5,
+          "code": "cap-05",
+          "part": "A Morte de Ivan Ilitch",
+          "title": "O espelho do cunhado e a verdade oculta",
+          "status": "pending",
+          "textUrl": "./chapters/ivan-ilitch/text/cap-05.json",
+          "wordCount": 1401,
+          "readingMinutes": 6,
+          "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-05.json",
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-05.json"
+        },
+        {
+          "number": 6,
+          "code": "cap-06",
+          "part": "A Morte de Ivan Ilitch",
+          "title": "Caio é mortal",
+          "status": "pending",
+          "textUrl": "./chapters/ivan-ilitch/text/cap-06.json",
+          "wordCount": 1006,
+          "readingMinutes": 5,
+          "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-06.json",
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-06.json"
+        },
+        {
+          "number": 7,
+          "code": "cap-07",
+          "part": "A Morte de Ivan Ilitch",
+          "title": "A mentira e a compaixão de Guerássim",
+          "status": "pending",
+          "textUrl": "./chapters/ivan-ilitch/text/cap-07.json",
+          "wordCount": 1488,
+          "readingMinutes": 7,
+          "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-07.json",
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-07.json"
+        },
+        {
+          "number": 8,
+          "code": "cap-08",
+          "part": "A Morte de Ivan Ilitch",
+          "title": "A manhã, os médicos e a ida ao teatro",
+          "status": "pending",
+          "textUrl": "./chapters/ivan-ilitch/text/cap-08.json",
+          "wordCount": 2234,
+          "readingMinutes": 10,
+          "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-08.json",
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-08.json"
+        },
+        {
+          "number": 9,
+          "code": "cap-09",
+          "part": "A Morte de Ivan Ilitch",
+          "title": "O julgamento interior e a infância",
+          "status": "pending",
+          "textUrl": "./chapters/ivan-ilitch/text/cap-09.json",
+          "wordCount": 853,
+          "readingMinutes": 4,
+          "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-09.json",
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-09.json"
+        },
+        {
+          "number": 10,
+          "code": "cap-10",
+          "part": "A Morte de Ivan Ilitch",
+          "title": "A solidão no divã e as ameixas secas",
+          "status": "pending",
+          "textUrl": "./chapters/ivan-ilitch/text/cap-10.json",
+          "wordCount": 683,
+          "readingMinutes": 3,
+          "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-10.json",
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-10.json"
+        },
+        {
+          "number": 11,
+          "code": "cap-11",
+          "part": "A Morte de Ivan Ilitch",
+          "title": "O pedido de casamento e o último golpe",
+          "status": "pending",
+          "textUrl": "./chapters/ivan-ilitch/text/cap-11.json",
+          "wordCount": 891,
+          "readingMinutes": 4,
+          "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-11.json",
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-11.json"
+        },
+        {
+          "number": 12,
+          "code": "cap-12",
+          "part": "A Morte de Ivan Ilitch",
+          "title": "Três dias no saco preto e a luz",
+          "status": "pending",
+          "textUrl": "./chapters/ivan-ilitch/text/cap-12.json",
+          "wordCount": 719,
+          "readingMinutes": 3,
+          "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-12.json",
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-12.json"
+        }
+      ]
     }
   ]
 }

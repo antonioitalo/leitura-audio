@@ -1,0 +1,57 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-02",
+  "number": 2,
+  "title": "A vida simples, comum e terrível",
+  "part": "A Morte de Ivan Ilitch",
+  "starterConcepts": [
+    "sao-petersburgo",
+    "tabela-de-patentes",
+    "respice-finem",
+    "guarda-imperial-russa",
+    "reforma-judicial-1864",
+    "igreja-ortodoxa-russa"
+  ],
+  "cards": [
+    {
+      "id": "ivan-ilitch:cap-02:p1",
+      "type": "passage",
+      "section": "A sentença de abertura",
+      "blockIndex": 0,
+      "quote": "A vida de Ivan Ilitch era das mais simples, das mais vulgares e, contudo, das mais terríveis.",
+      "context": "Em uma frase célebre, Tolstói anuncia que o horror da história está justamente na banalidade respeitável dessa biografia."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:p2",
+      "type": "passage",
+      "section": "Como mariposas pela luz",
+      "blockIndex": 2,
+      "quote": "desde a infância, sentira-se naturalmente atraído pelas pessoas que ocupavam posição elevada na sociedade, tal como as mariposas pela luz, e assimilava-lhes as maneiras e as opiniões, forçando ainda relações amistosas com elas.",
+      "context": "A bússola moral de Ivan Ilitch não vem da consciência própria, mas da imitação automática das pessoas altamente colocadas."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:p3",
+      "type": "passage",
+      "section": "O verniz da boa sociedade",
+      "blockIndex": 7,
+      "quote": "Tudo era feito com as mãos limpas, com camisas limpas, com frases francesas e, principalmente, no seio da melhor sociedade, por conseguinte com a plena aprovação das pessoas altamente colocadas.",
+      "context": "A limpeza exterior e o bom tom em francês servem para absolver qualquer vaidade ou interesse mesquinho."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:p4",
+      "type": "passage",
+      "section": "O casamento aprovado",
+      "blockIndex": 16,
+      "quote": "Esposou-a movido por suas próprias razões: o casamento lhe proporcionava particular satisfação e era visto como uma boa solução pelos seus amigos mais altamente colocados.",
+      "context": "Até a escolha da esposa combina conveniência pessoal com o selo de aprovação do círculo social."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:p5",
+      "type": "passage",
+      "section": "Ilhas no mar de ódio latente",
+      "blockIndex": 29,
+      "quote": "Restavam apenas uns esporádicos períodos de atração amorosa, de curta duração. Eram pequenas ilhas em que ancoravam por diminuto lapso de tempo, para depois novamente se lançarem ao mar de ódio latente que lhes inundava a alma, revelado no afastamento que guardavam entre eles.",
+      "context": "Por trás da fachada decente do lar, a vida conjugal reduz-se a tréguas breves cercadas de hostilidade fria."
+    }
+  ]
+}

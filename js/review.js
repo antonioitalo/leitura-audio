@@ -329,7 +329,10 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
     <article class="review-card">
       <div class="rc-meta">
         <span>${e(meta)}</span>
-        ${card.blockIndex != null ? `<button class="rc-jump" data-act="open-reader-block" data-book-id="${e(card.bookId)}" data-chapter="${e(card.chapterCode)}" data-block="${card.blockIndex}">${icon('book-open')} Texto</button>` : ''}
+        <div class="rc-meta-actions">
+          ${card.blockIndex != null ? `<button class="rc-jump" data-act="open-reader-block" data-book-id="${e(card.bookId)}" data-chapter="${e(card.chapterCode)}" data-block="${card.blockIndex}">${icon('book-open')} Texto</button>` : ''}
+          <button class="rc-delete" data-act="review-delete" data-card-id="${e(card.id)}" data-concept-id="${e(card.conceptId || '')}" aria-label="Excluir cartão" title="Excluir cartão">${icon('trash')}</button>
+        </div>
       </div>
       <div class="rc-content">${cardBody}</div>
     </article>

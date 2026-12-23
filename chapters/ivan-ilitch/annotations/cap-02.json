@@ -1,0 +1,76 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-02",
+  "annotations": [
+    {
+      "id": "ivan-ilitch:cap-02:a01",
+      "conceptId": "sao-petersburgo",
+      "blockIndex": 1,
+      "anchor": "Petersburgo",
+      "bookContext": "A carreira do pai nos ministérios da capital imperial inaugura o modelo burocrático de estabilidade e aparências em que Ivan Ilitch cresce."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:a02",
+      "conceptId": "tabela-de-patentes",
+      "blockIndex": 2,
+      "anchor": "conselheiro privado",
+      "bookContext": "O alto título na hierarquia civil russa mostra que o pai alcançou prestígio formal e salário elevado mesmo sendo considerado inútil em suas repartições."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:a03",
+      "conceptId": "sinecura",
+      "blockIndex": 2,
+      "anchor": "sinecura",
+      "bookContext": "O irmão mais velho segue a mesma trilha do pai rumo a um cargo cômodo e bem pago sem trabalho real, retratando a burocracia czarista por dentro."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:a04",
+      "conceptId": "respice-finem",
+      "blockIndex": 4,
+      "anchor": "Respice Finem",
+      "bookContext": "Ivan Ilitch prende a medalha latina no relógio como mero adereço elegante de recém-formado, sem imaginar o peso literal que o lema 'olha para o fim' guarda."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:a05",
+      "conceptId": "guarda-imperial-russa",
+      "blockIndex": 7,
+      "anchor": "guarda pessoal do czar",
+      "bookContext": "Participar de farras com oficiais da elite militar dava a Ivan Ilitch a sensação de que até seus desvios juvenis eram elegantes e aprovados pela alta roda."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:a06",
+      "conceptId": "il-faut-que-jeunesse-se-passe",
+      "blockIndex": 7,
+      "anchor": "il faut que Jeunesse se passe",
+      "bookContext": "O ditado francês serve de verniz moral para justificar aventuras e bajulações, desde que tudo ocorra com boas maneiras e camisas limpas."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:a07",
+      "conceptId": "juiz-de-instrucao",
+      "blockIndex": 9,
+      "anchor": "juiz de instrução",
+      "bookContext": "O novo cargo na magistratura seduz Ivan Ilitch pela consciência do poder sobre qualquer cidadão e pelo prazer frio de abrandá-lo com elegância."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:a08",
+      "conceptId": "igreja-ortodoxa-russa",
+      "blockIndex": 11,
+      "anchor": "Igreja Ortodoxa Oficial",
+      "bookContext": "Em seu cargo anterior na província, o poder de Ivan Ilitch sobre dissidentes religiosos perseguidos pelo Estado já revelava seu gosto pela autoridade bem-educada."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:a09",
+      "conceptId": "reforma-judicial-1864",
+      "blockIndex": 11,
+      "anchor": "Código de 1864",
+      "bookContext": "Ivan Ilitch adere com destreza às novas leis liberais de 1864, transformando a inovação jurídica em método impessoal e estritamente formal."
+    },
+    {
+      "id": "ivan-ilitch:cap-02:a10",
+      "conceptId": "de-gaite-de-coeur",
+      "blockIndex": 19,
+      "anchor": "de gaité de coeur",
+      "bookContext": "Ao encarar as crises da esposa grávida como capricho gratuito, Ivan Ilitch decide se blindar no trabalho, selando o afastamento emocional do casamento."
+    }
+  ]
+}

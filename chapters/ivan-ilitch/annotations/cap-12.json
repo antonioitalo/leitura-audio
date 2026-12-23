@@ -1,0 +1,55 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-12",
+  "annotations": [
+    {
+      "id": "ivan-ilitch:cap-12:a01",
+      "conceptId": "saco-negro-tolstoi",
+      "blockIndex": 2,
+      "anchor": "saco negro",
+      "bookContext": "Tolstói finalmente revela o segredo da imagem iniciada no capítulo 9: o que prendia Ivan Ilitch na entrada do saco negro era a convicção teimosa de que sua vida tinha sido boa."
+    },
+    {
+      "id": "ivan-ilitch:cap-12:a02",
+      "conceptId": "ilusao-movimento-trem",
+      "blockIndex": 4,
+      "anchor": "num trem",
+      "bookContext": "O instante em que ele atravessa o saco negro e vê a luz equivale à súbita lucidez ferroviária: enfim percebe em que direção real sua existência caminhou."
+    },
+    {
+      "id": "ivan-ilitch:cap-12:a03",
+      "conceptId": "compaixao-redentora-tolstoi",
+      "blockIndex": 8,
+      "anchor": "teve pena dele",
+      "bookContext": "O beijo silencioso do filho rompe a couraça do ódio: ao sentir compaixão genuína pelo menino e pela esposa, Ivan Ilitch descobre como reparar sua vida no último ato."
+    },
+    {
+      "id": "ivan-ilitch:cap-12:a04",
+      "conceptId": "prosti-propusti-tolstoi",
+      "blockIndex": 9,
+      "anchor": "Passe bem",
+      "bookContext": "No original russo, tenta dizer prosti (perdoe-me) e sai propusti (deixe passar), condensando em um lapso comovente o pedido de perdão e a entrega serena."
+    },
+    {
+      "id": "ivan-ilitch:cap-12:a05",
+      "conceptId": "luz-epifania-morte",
+      "blockIndex": 12,
+      "anchor": "via luz",
+      "bookContext": "Clímax filosófico da obra: quando cessa a defesa do ego e nasce a piedade pelos outros, o medo habitual desaparece e a morte cede lugar à luz e à alegria."
+    },
+    {
+      "id": "ivan-ilitch:cap-12:a06",
+      "conceptId": "estertor",
+      "blockIndex": 13,
+      "anchor": "estertores",
+      "bookContext": "Separa com precisão clínica o instante interior de paz, fora do relógio, das duas horas externas de agonia observadas por quem está ao redor da cama."
+    },
+    {
+      "id": "ivan-ilitch:cap-12:a07",
+      "conceptId": "inteiricar",
+      "blockIndex": 15,
+      "anchor": "inteiriçou-se",
+      "bookContext": "Depois de ouvir 'Acabou!' e traduzi-lo intimamente como o fim da própria morte, o corpo cumpre com sobriedade absoluta seu último movimento."
+    }
+  ]
+}

@@ -2183,6 +2183,37 @@ document.addEventListener('click', async event => {
         if (content.querySelector('.rc-explain.is-miss')) { haptics.softWarn(); soundscape.softMiss(); }
         else { haptics.success(); soundscape.correct(); }
         break;
+      case 'review-delete': {
+        haptics.tap();
+        soundscape.tap();
+        const cid = target.dataset.conceptId || '';
+        if (cid) {
+          const rec = gistSync.getConceptRecord(cid);
+          if (rec) {
+            gistSync.saveConceptState(cid, {
+              status: rec.status || 'known',
+              isCard: false,
+              source: 'explicit',
+              bookId: (rec.books || [])[0] || '',
+            });
+          } else {
+            // Highlight upgraded to a concept drill
+            const linkedHl = gistSync.listHighlights().find(h => h.conceptId === cid && h.isCard);
+            if (linkedHl) gistSync.setHighlightCard(linkedHl.id, false);
+          }
+        } else if (cardId && cardId.startsWith('vocab:')) {
+          const baseVocabId = cardId.replace(/:\d+$/, '');
+          const rec = gistSync.getConceptRecord(baseVocabId);
+          if (rec) gistSync.removeVocabWord(rec.word || baseVocabId.replace(/^vocab:/, ''));
+        } else if (cardId) {
+          gistSync.setHighlightCard(cardId, false);
+        }
+        reviewState.revealed = false;
+        reviewState.picked = null;
+        drawReviewView();
+        toast('Cartão excluído.');
+        break;
+      }
       case 'review-grade': {
         const remembered = value === '1';
         const saved = gistSync.getFsrsMap()[cardId] || null;

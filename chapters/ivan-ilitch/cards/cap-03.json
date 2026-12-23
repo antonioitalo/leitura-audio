@@ -1,0 +1,57 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-03",
+  "number": 3,
+  "title": "A casa nova em São Petersburgo",
+  "part": "A Morte de Ivan Ilitch",
+  "starterConcepts": [
+    "imperatriz-maria",
+    "kursk",
+    "moscou",
+    "sanefa",
+    "virtuose",
+    "troica"
+  ],
+  "cards": [
+    {
+      "id": "ivan-ilitch:cap-03:p1",
+      "type": "passage",
+      "section": "A crise do ócio",
+      "blockIndex": 3,
+      "quote": "Lá, ocioso, Ivan Ilitch sentiu, pela primeira vez, o que era tédio e, mais que tédio, uma insuportável angústia.",
+      "context": "Longe da rotina burocrática e ferido na ambição, surge o primeiro sinal de vazio existencial."
+    },
+    {
+      "id": "ivan-ilitch:cap-03:p2",
+      "type": "passage",
+      "section": "O preço da vocação",
+      "blockIndex": 5,
+      "quote": "Tudo quanto queria era um lugar de cinco mil rublos, fosse numa administração qualquer, num banco, na estrada de ferro, nas instituições de caridade da imperatriz Maria, até na alfândega, contanto que desse cinco mil rublos e não dependesse do ministério onde não souberam recompensar o seu valor.",
+      "context": "A indiferença ao tipo de ofício revela que o dinheiro e o status passaram a definir integralmente o sentido do trabalho."
+    },
+    {
+      "id": "ivan-ilitch:cap-03:p3",
+      "type": "passage",
+      "section": "A originalidade em série",
+      "blockIndex": 18,
+      "quote": "Na verdade, havia ali o mesmo que se encontra nas casas de gente remediada, mas que pretende aparentar opulência e apenas consegue que se pareçam extraordinariamente umas com as outras: tapeçarias, ébano, plantas, pesados bronzes, cores escuras ou vivas, enfim, tudo aquilo que as pessoas de certa classe possuem para se parecer com as pessoas da mesma classe. A casa de Ivan Ilitch era uma perfeita imitação, mas ele a achava absolutamente original.",
+      "context": "Sátira precisa da ilusão burguesa de distinção: ao imitar a aristocracia, todos acabam vivendo em cenários idênticos."
+    },
+    {
+      "id": "ivan-ilitch:cap-03:p4",
+      "type": "passage",
+      "section": "O isolamento burocrático",
+      "blockIndex": 22,
+      "quote": "Ivan Ilitch possuía no mais alto grau a capacidade de isolar o lado funcional, não o confundindo jamais com a vida real.",
+      "context": "A frieza profissional de quem filtra todo drama humano pelas molduras do papel timbrado."
+    },
+    {
+      "id": "ivan-ilitch:cap-03:p5",
+      "type": "passage",
+      "section": "As três alegrias de Ivan Ilitch",
+      "blockIndex": 26,
+      "quote": "A alegria que Ivan Ilitch encontrava no trabalho era a alegria da ambição; as alegrias da vida social eram as da vaidade; mas as verdadeiras alegrias eram as proporcionadas pelo uíste.",
+      "context": "Resumo implacável das motivações que sustentavam o equilíbrio aparente de Ivan Ilitch antes da doença."
+    }
+  ]
+}

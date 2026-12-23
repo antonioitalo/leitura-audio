@@ -1,0 +1,57 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-07",
+  "number": 7,
+  "title": "A mentira e a compaixão de Guerássim",
+  "part": "A Morte de Ivan Ilitch",
+  "starterConcepts": [
+    "mujique",
+    "opio-seculo-xix",
+    "morfina-hipodermica",
+    "singeleza",
+    "esturjao",
+    "acordao"
+  ],
+  "cards": [
+    {
+      "id": "ivan-ilitch:cap-07:p1",
+      "type": "passage",
+      "section": "A vitalidade que acalma",
+      "blockIndex": 37,
+      "quote": "A saúde, a força, a vitalidade de outros ofendiam Ivan Ilitch, mas o vigor e a energia de Guerássim, longe de mortificá-lo, acalmavam-no.",
+      "context": "O contraste decisivo: a vitalidade da família fere porque é egoísta e falsa, enquanto a de Guerássim conforta porque é generosa."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:p2",
+      "type": "passage",
+      "section": "O suplício da mentira",
+      "blockIndex": 38,
+      "quote": "O que mais fazia Ivan Ilitch sofrer era a mentira, aquela mentira aceita por todos, não sabia por quê, de que ele se encontrava apenas doente e não moribundo, e que seria suficiente repousar e seguir à risca O tratamento para arribar.",
+      "context": "O diagnóstico moral do capítulo: mais dolorosa que a doença física é a farsa coletiva que proíbe nomear a morte."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:p3",
+      "type": "passage",
+      "section": "A decência contra a piedade",
+      "blockIndex": 39,
+      "quote": "Via que ninguém tinha piedade dele, porque ninguém tentava sequer compreender a sua situação. Somente Guerássim compreendeu-o e compadeceu-se.",
+      "context": "A compaixão exige olhar a verdade de frente; sem verdade, restam apenas boas maneiras vazias."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:p4",
+      "type": "passage",
+      "section": "A franqueza de Guerássim",
+      "blockIndex": 40,
+      "quote": "Todos nós temos de morrer um dia. Por que não me sacrificar um pouco agora?",
+      "context": "A ética serena do camponês: aceitar a mortalidade comum transforma o cuidado com o outro em dever humano natural."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:p5",
+      "type": "passage",
+      "section": "A falsidade por dentro e por fora",
+      "blockIndex": 41,
+      "quote": "A falsidade à sua volta e dentro dele envenenou mais do que tudo os seus derradeiros dias.",
+      "context": "Ivan Ilitch reconhece que ele próprio ainda reproduz a máscara de dignidade social que o impede de pedir consolo."
+    }
+  ]
+}

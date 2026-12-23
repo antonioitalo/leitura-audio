@@ -1,0 +1,55 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-09",
+  "annotations": [
+    {
+      "id": "ivan-ilitch:cap-09:a01",
+      "conceptId": "opio-seculo-xix",
+      "blockIndex": 4,
+      "anchor": "ópio",
+      "bookContext": "A poção de ópio oferecida pela esposa mergulha Ivan Ilitch no entorpecimento noturno em que emergem suas visões mais agudas e seu diálogo interior."
+    },
+    {
+      "id": "ivan-ilitch:cap-09:a02",
+      "conceptId": "saco-negro-tolstoi",
+      "blockIndex": 6,
+      "anchor": "saco preto",
+      "bookContext": "Primeira aparição da imagem central da agonia de Ivan Ilitch: um túnel estreito que mistura pavor, resistência física e o desejo paradoxal de cair para cessar a dor."
+    },
+    {
+      "id": "ivan-ilitch:cap-09:a03",
+      "conceptId": "teodiceia-sofrimento",
+      "blockIndex": 11,
+      "anchor": "crueldade de Deus",
+      "bookContext": "Sozinho após dispensar Guerássim, Ivan Ilitch revive o clamor clássico de Jó: exige de Deus uma razão para o martírio quando acredita não ter culpa."
+    },
+    {
+      "id": "ivan-ilitch:cap-09:a04",
+      "conceptId": "reminiscencia",
+      "blockIndex": 20,
+      "anchor": "reminiscência",
+      "bookContext": "Ao revisar o passado em busca de alegrias genuínas, apenas a infância sobrevive ao escrutínio, mas já distante como a lembrança de uma outra pessoa."
+    },
+    {
+      "id": "ivan-ilitch:cap-09:a05",
+      "conceptId": "vida-autentica-tolstoi",
+      "blockIndex": 22,
+      "anchor": "opinião pública",
+      "bookContext": "Ivan Ilitch formula pela primeira vez o paradoxo de sua carreira: enquanto subia aos olhos da sociedade, afundava em uma existência cada vez mais oca."
+    },
+    {
+      "id": "ivan-ilitch:cap-09:a06",
+      "conceptId": "tribunal-da-consciencia",
+      "blockIndex": 25,
+      "anchor": "Está aberta a sessão!",
+      "bookContext": "A fórmula solene do tribunal onde ele sempre julgou os outros vira agora o anúncio de seu próprio julgamento interior, do qual tenta se declarar inocente."
+    },
+    {
+      "id": "ivan-ilitch:cap-09:a07",
+      "conceptId": "amiudadamente",
+      "blockIndex": 26,
+      "anchor": "amiudadamente",
+      "bookContext": "Sublinha a insistência implacável da dúvida proibida: por mais que invoque a correção de sua conduta, a suspeita de ter vivido mal retorna sem parar."
+    }
+  ]
+}

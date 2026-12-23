@@ -1,0 +1,57 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-06",
+  "number": 6,
+  "title": "Caio é mortal",
+  "part": "A Morte de Ivan Ilitch",
+  "starterConcepts": [
+    "silogismo-de-caio",
+    "kiesewetter",
+    "livido",
+    "claudicar",
+    "verrumar",
+    "finar-se"
+  ],
+  "cards": [
+    {
+      "id": "ivan-ilitch:cap-06:p1",
+      "type": "passage",
+      "section": "O homem abstrato",
+      "blockIndex": 1,
+      "quote": "Que Caio, o homem abstrato, fosse mortal, era perfeitamente certo; ele, porém, não era Caio, não era um homem abstrato, era um ser completa e absolutamente distinto de todos os demais.",
+      "context": "O núcleo filosófico do livro: a distância intransponível entre saber em tese que todos morrem e aceitar a própria morte."
+    },
+    {
+      "id": "ivan-ilitch:cap-06:p2",
+      "type": "passage",
+      "section": "A memória do pequeno Vánia",
+      "blockIndex": 1,
+      "quote": "Porventura conheceu Caio o cheiro da pequena bola de couro listrado de que Vánia tanto gostava? Por acaso Caio beijava a mão da mãe como Vánia?",
+      "context": "Tolstói ancora a recusa da morte nas memórias sensoriais únicas da infância, impossíveis de reduzir a uma fórmula lógica."
+    },
+    {
+      "id": "ivan-ilitch:cap-06:p3",
+      "type": "passage",
+      "section": "O fracasso do ofício",
+      "blockIndex": 7,
+      "quote": "regressava a casa com a dolorosa certeza de que as suas funções de magistrado não podiam mais esconder, como outrora, aquilo que não desejava ver, nem tinham méritos bastante para pô-lo a salvo dela.",
+      "context": "O trabalho no tribunal, antes refúgio perfeito contra a realidade, perde o poder de ocultar a presença da morte."
+    },
+    {
+      "id": "ivan-ilitch:cap-06:p4",
+      "type": "passage",
+      "section": "Tapumes transparentes",
+      "blockIndex": 8,
+      "quote": "E, para escapar a tal opressão, Ivan Ilitch buscava outras consolações, outros tapumes, atrás dos quais conseguisse se resguardar; mas pouco duravam, desmoronando-se ou se tornando transparentes e assim permitindo que ela os atravessasse e nada pudesse encobri-la.",
+      "context": "Metáfora central do capítulo: toda distração mundana se torna translúcida diante da finitude."
+    },
+    {
+      "id": "ivan-ilitch:cap-06:p5",
+      "type": "passage",
+      "section": "A cortina e a fortaleza",
+      "blockIndex": 13,
+      "quote": "Será que, perto daquela cortina, eu perdi realmente a vida como num assalto a uma fortaleza? Será mesmo? Como é terrível e estúpido! Não pode ser. Não pode ser, mas é.",
+      "context": "A ironia amarga de descobrir que a vida foi trocada por um incidente trivial na decoração da sala."
+    }
+  ]
+}

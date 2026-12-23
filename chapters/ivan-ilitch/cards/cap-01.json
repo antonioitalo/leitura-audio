@@ -1,0 +1,57 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-01",
+  "number": 1,
+  "title": "O velório e os colegas do tribunal",
+  "part": "A Morte de Ivan Ilitch",
+  "starterConcepts": [
+    "kaluga",
+    "fiacre",
+    "uiste",
+    "suicas-a-inglesa",
+    "icone-ortodoxo",
+    "mujique"
+  ],
+  "cards": [
+    {
+      "id": "ivan-ilitch:cap-01:p1",
+      "type": "passage",
+      "section": "A notícia no tribunal",
+      "blockIndex": 5,
+      "quote": "Assim sendo, ao tomarem conhecimento da morte do colega, o que primeiramente ocorreu a cada um foi a possibilidade própria ou dos amigos nas promoções e transferência que ela iria provocar.",
+      "context": "A primeira reação dos colegas diante da morte é o cálculo imediato de vagas, promoções e vantagens pessoais."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:p2",
+      "type": "passage",
+      "section": "O alívio secreto dos vivos",
+      "blockIndex": 19,
+      "quote": "Além das considerações sobre as prováveis promoções e transferências que a morte de Ivan Ilitch acarretaria, a própria morte de pessoa tão próxima deles despertou, como de costume, em cada um dos membros do tribunal a tranquilizadora sensação de que escapara.",
+      "context": "Tolstói expõe o alívio egoísta de quem vê o outro morrer e se sente momentaneamente poupado."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:p3",
+      "type": "passage",
+      "section": "A advertência no rosto do morto",
+      "blockIndex": 32,
+      "quote": "No seu semblante lia-se que fora feito tudo quanto se devia fazer, e com a máxima correção. Além disso, parecia traduzir uma censura ou uma advertência aos que ficavam.",
+      "context": "O rosto de Ivan Ilitch no caixão incomoda Piotr Ivánovitch por parecer confrontar a superficialidade dos vivos."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:p4",
+      "type": "passage",
+      "section": "A negação da própria morte",
+      "blockIndex": 60,
+      "quote": "“Aquilo acontecera a Ivan Ilitch e não a ele; não lhe teria acontecido, nem poderia acontecer, e pensar de outra maneira seria cair num desgraçado estado de espírito que se fazia premente evitar, como a fisionomia de Schwarz era o melhor exemplo”.",
+      "context": "Depois de um lampejo de terror, Piotr Ivánovitch reconstrói o escudo mental que empurra a morte para longe de si."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:p5",
+      "type": "passage",
+      "section": "A serenidade de Guerássim",
+      "blockIndex": 72,
+      "quote": "Fez-se a vontade de Deus. Todos nós teremos de passar por isso",
+      "context": "A frase simples do criado camponês contrasta com toda a encenação polida do velório burguês."
+    }
+  ]
+}

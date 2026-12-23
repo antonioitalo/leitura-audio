@@ -1,0 +1,55 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-11",
+  "annotations": [
+    {
+      "id": "ivan-ilitch:cap-11:a01",
+      "conceptId": "dor-moral-existencial",
+      "blockIndex": 11,
+      "anchor": "dores morais",
+      "bookContext": "Diante do rosto bondoso de Guerássim, o tormento físico fica em segundo plano perto da suspeita devastadora de que toda a vida consciente de Ivan Ilitch tenha sido errada."
+    },
+    {
+      "id": "ivan-ilitch:cap-11:a02",
+      "conceptId": "vida-autentica-tolstoi",
+      "blockIndex": 12,
+      "anchor": "lado autêntico",
+      "bookContext": "Pela primeira vez ele admite que os pequenos impulsos contra as convenções da alta sociedade, sempre sufocados às pressas, talvez fossem a única parte verdadeira de sua existência."
+    },
+    {
+      "id": "ivan-ilitch:cap-11:a03",
+      "conceptId": "morte-como-espelho",
+      "blockIndex": 14,
+      "anchor": "embuste",
+      "bookContext": "Ao rever a si mesmo na mulher, na filha e no médico, Ivan Ilitch enxerga sua própria biografia como parte de uma farsa coletiva que encobre tanto a vida quanto a morte."
+    },
+    {
+      "id": "ivan-ilitch:cap-11:a04",
+      "conceptId": "extrema-uncao-ortodoxa",
+      "blockIndex": 19,
+      "anchor": "extrema-unção",
+      "bookContext": "Praskóvia sugere o sacramento com eufemismos para não pronunciar a morte; mesmo hesitante, Ivan Ilitch cede ao chamado do padre em meio ao desespero."
+    },
+    {
+      "id": "ivan-ilitch:cap-11:a05",
+      "conceptId": "comunhao-ortodoxa",
+      "blockIndex": 23,
+      "anchor": "Comungou",
+      "bookContext": "A confissão e a comunhão produzem um alívio fugaz e reavivam o desejo de operar o ceco e viver, mostrando como o apego à vida resiste até o limite."
+    },
+    {
+      "id": "ivan-ilitch:cap-11:a06",
+      "conceptId": "empulhacao",
+      "blockIndex": 28,
+      "anchor": "empulhação",
+      "bookContext": "Basta o porte e o tom protocolar da esposa ao felicitá-lo para desfazer o consolo da comunhão e reacender a revolta contra a encenação que o cerca."
+    },
+    {
+      "id": "ivan-ilitch:cap-11:a07",
+      "conceptId": "depauperamento",
+      "blockIndex": 29,
+      "anchor": "depauperamento",
+      "bookContext": "O contraste entre o esgotamento físico extremo e o movimento brusco de virar-se de bruços mede a violência da dor moral que o leva a expulsar todos do quarto."
+    }
+  ]
+}

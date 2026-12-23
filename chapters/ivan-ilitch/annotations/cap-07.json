@@ -1,0 +1,76 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-07",
+  "annotations": [
+    {
+      "id": "ivan-ilitch:cap-07:a01",
+      "conceptId": "opio-seculo-xix",
+      "blockIndex": 1,
+      "anchor": "ópio",
+      "bookContext": "No terceiro mês de doença, o tratamento abandona qualquer ilusão de cura rápida e recorre aos narcóticos mais fortes da época para tentar aplacar a insônia."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:a02",
+      "conceptId": "morfina-hipodermica",
+      "blockIndex": 1,
+      "anchor": "injeções hipodérmicas de morfina",
+      "bookContext": "Mesmo o recurso analgésico mais avançado da medicina da década de 1880 falha em aliviar a angústia de Ivan Ilitch, trocando a dor aguda por uma sonolência opressiva."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:a03",
+      "conceptId": "camareiro",
+      "blockIndex": 5,
+      "anchor": "camareiro",
+      "bookContext": "É justamente na tarefa mais humilhante do quarto, sob os cuidados do criado Guerássim, que Ivan Ilitch encontra seu primeiro consolo verdadeiro."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:a04",
+      "conceptId": "mujique",
+      "blockIndex": 6,
+      "anchor": "mujique",
+      "bookContext": "A origem camponesa de Guerássim marca a entrada da autenticidade popular no apartamento burguês: sua saúde não ofende Ivan Ilitch porque vem acompanhada de compaixão sincera."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:a05",
+      "conceptId": "alcatrao-botas",
+      "blockIndex": 7,
+      "anchor": "alcatrão",
+      "bookContext": "O cheiro das botas engraxadas de Guerássim traz o frescor do inverno e da vida simples para dentro do quarto sufocante de remédios e fingimentos."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:a06",
+      "conceptId": "imberbe",
+      "blockIndex": 9,
+      "anchor": "imberbe",
+      "bookContext": "O rosto muito jovem e limpo do criado contrasta com o corpo descarnado do patrão, mas sem o nojo nem a frieza que Ivan Ilitch percebe na própria família."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:a07",
+      "conceptId": "singeleza",
+      "blockIndex": 37,
+      "anchor": "singeleza",
+      "bookContext": "A naturalidade sem teatro com que Guerássim segura as pernas do patrão nos ombros comove Ivan Ilitch porque desarma o artificialismo de toda a casa."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:a08",
+      "conceptId": "arribar",
+      "blockIndex": 38,
+      "anchor": "arribar",
+      "bookContext": "A promessa falsa de que bastaria repousar para 'arribar' sintetiza a mentira coletiva da família e dos médicos, que mais atormenta Ivan Ilitch."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:a09",
+      "conceptId": "esturjao",
+      "blockIndex": 39,
+      "anchor": "esturjão",
+      "bookContext": "Tolstói coloca o esturjão do jantar ao lado das visitas e cortinas para mostrar como a hipocrisia social rebaixa o drama solene da morte a um contratempo banal."
+    },
+    {
+      "id": "ivan-ilitch:cap-07:a10",
+      "conceptId": "acordao",
+      "blockIndex": 41,
+      "anchor": "acórdão",
+      "bookContext": "Mesmo ansiando por carinho e lágrimas, Ivan Ilitch veste automaticamente a máscara de juiz diante do colega Chebek, provando que a falsidade também habita dentro dele."
+    }
+  ]
+}

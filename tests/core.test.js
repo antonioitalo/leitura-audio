@@ -410,3 +410,10 @@ test('Editorial tables: cap-03 Tabela 1 is structured as a native table block', 
   assert.ok(tbl.rows.length >= 15);
   assert.ok(tbl.note && tbl.note.includes('distribuição de probabilidade'));
 });
+
+test('Review deck renders delete button for removing unwanted cards', () => {
+  const card = { id: 'concept:vocab:teste', conceptId: 'vocab:teste', type: 'qa', front: 'A', back: 'B', bookTitle: 'Vocabulário' };
+  const html = renderReviewDeck({ cards: [card], dueCards: [card], revealed: false, icon: () => '<i></i>' });
+  assert.ok(html.includes('data-act="review-delete"'));
+  assert.ok(html.includes('data-concept-id="vocab:teste"'));
+});

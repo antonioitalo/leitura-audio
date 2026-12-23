@@ -1,0 +1,76 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-04",
+  "annotations": [
+    {
+      "id": "ivan-ilitch:cap-04:a01",
+      "conceptId": "percussao-medica",
+      "blockIndex": 4,
+      "anchor": "percussão",
+      "bookContext": "Na consulta com a celebridade médica, o ritual de bater sobre o corpo lembra imediatamente a Ivan Ilitch a encenação solene que ele mesmo pratica no tribunal."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:a02",
+      "conceptId": "auscultacao",
+      "blockIndex": 4,
+      "anchor": "auscultação",
+      "bookContext": "Os gestos técnicos do exame físico reforçam a distância fria entre o especialista satisfeito com o próprio saber e o paciente aflito."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:a03",
+      "conceptId": "rim-flutuante",
+      "blockIndex": 6,
+      "anchor": "rim flutuante",
+      "bookContext": "Para o médico, o dilema técnico entre rim flutuante e ceco importa muito mais do que a pergunta direta de Ivan Ilitch sobre se sua vida corre perigo."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:a04",
+      "conceptId": "ceco-intestino",
+      "blockIndex": 6,
+      "anchor": "ceco",
+      "bookContext": "O diagnóstico brilhante em favor do ceco replica a postura de Ivan Ilitch diante dos réus: um triunfo retórico que ignora a angústia de quem está sendo examinado."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:a05",
+      "conceptId": "comiseracao",
+      "blockIndex": 7,
+      "anchor": "comiseração",
+      "bookContext": "Pela primeira vez, a indiferença do especialista desperta em Ivan Ilitch uma pena profunda de si mesmo e a percepção de que ninguém compartilha seu susto."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:a06",
+      "conceptId": "treno-russo",
+      "blockIndex": 12,
+      "anchor": "trenó",
+      "bookContext": "No trajeto solitário de trenó de volta para casa, as ruas conhecidas parecem repentinamente tristes enquanto a dor ganha um peso ameaçador."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:a07",
+      "conceptId": "homeopatia-alopatia",
+      "blockIndex": 21,
+      "anchor": "homeopata",
+      "bookContext": "Recorrer às escondidas a um homeopata e até ouvir falar de ícones milagrosos mede o avanço do medo diante dos diagnósticos contraditórios."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:a08",
+      "conceptId": "esturjao",
+      "blockIndex": 24,
+      "anchor": "esturjão",
+      "bookContext": "Praskóvia Fiódorovna usa pequenos deslizes à mesa, como comer esse peixe proibido na dieta, para culpar o próprio Ivan Ilitch pela doença."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:a09",
+      "conceptId": "hipocondria",
+      "blockIndex": 31,
+      "anchor": "hipocondria",
+      "bookContext": "No tribunal, os colegas transformam a deterioração de Ivan Ilitch em tema de brincadeiras, incapazes de admitir a gravidade do que ocorre dentro dele."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:a10",
+      "conceptId": "vaza-cartas",
+      "blockIndex": 35,
+      "anchor": "vaza",
+      "bookContext": "Quando nem mesmo uma boa jogada de uíste desperta prazer, Ivan Ilitch descobre com horror que seu último refúgio de alegria foi envenenado."
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-04",
+  "number": 4,
+  "title": "A dor no lado e o célebre médico",
+  "part": "A Morte de Ivan Ilitch",
+  "starterConcepts": [
+    "percussao-medica",
+    "auscultacao",
+    "rim-flutuante",
+    "ceco-intestino",
+    "treno-russo",
+    "hipocondria"
+  ],
+  "cards": [
+    {
+      "id": "ivan-ilitch:cap-04:p1",
+      "type": "passage",
+      "section": "O espelho do tribunal",
+      "blockIndex": 5,
+      "quote": "Exatamente como no tribunal. Assim como representava uma farsa diante dos acusados, o famoso médico representava para ele.",
+      "context": "Na cadeira de paciente, Ivan Ilitch experimenta pela primeira vez o peso do ritual técnico que ele próprio impunha aos réus."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:p2",
+      "type": "passage",
+      "section": "O rim ou o ceco",
+      "blockIndex": 6,
+      "quote": "Não estava em pauta a vida de Ivan Ilitch, mas sim decidir pelo rim ou pelo ceco.",
+      "context": "A medicina reduz o drama vital do paciente a um duelo abstrato entre hipóteses anatômicas."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:p3",
+      "type": "passage",
+      "section": "O que só ele percebia",
+      "blockIndex": 23,
+      "quote": "Não tinha ilusões: algo terrível e novo, e mais importante do que tudo quanto lhe acontecera na vida, se desenvOlvia dentro dele e somente ele percebia. Todos os que o cercavam não compreendiam ou não queriam compreender, cuidando que o mundo tudo continuaria como de costume.",
+      "context": "Nasce a fratura definitiva entre a experiência íntima da doença e a rotina indiferente da família."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:p4",
+      "type": "passage",
+      "section": "O veneno silencioso",
+      "blockIndex": 36,
+      "quote": "Ivan Ilitch ficou solitário, com a consciência de que sua vida está envenenada e que envenenava a dos outros e que o veneno não iria ser eliminado, mas sim penetrar cada dia mais fundamente no seu ser.",
+      "context": "Nem o uíste com os amigos consegue mais disfarçar a presença constante da dor e do isolamento."
+    },
+    {
+      "id": "ivan-ilitch:cap-04:p5",
+      "type": "passage",
+      "section": "À beira do abismo",
+      "blockIndex": 37,
+      "quote": "E sozinho tinha de viver assim à beira do abismo, sem ninguém que o compreendesse e tivesse pena dele.",
+      "context": "O encerramento do capítulo sintetiza o desamparo de quem continua cumprindo a rotina enquanto encara o abismo sozinho."
+    }
+  ]
+}

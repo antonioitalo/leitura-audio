@@ -39,8 +39,10 @@ audio/<bookId>/<code>.m4a                  Audiobook comprimido em voz mono leve
    - Cadastrar os conceitos novos em `data/concepts.json` com `general`, `visual` (foto real via `scripts/baixar_visual_wikipedia.py`, mapa via `scripts/gerar_mapa_regiao.py`, ou diagrama SVG geométrico limpo quando esclarecer um conceito técnico) e `drills[]` (3 drills variados prontos caso o usuário salve o conceito).
    - **Regra da fila:** anotações no texto melhoram a leitura, mas só entram na fila de revisão os itens que o usuário salvar expressamente (`isCard: true`).
 
-4. **Gerar e comprimir o áudio do capítulo (obrigatório antes de commitar)**
-   - **Não-ficção (formato Leitor + Comentador):** gerar áudio imersivo no NotebookLM (Voz 1 Leitor + Voz 2 Comentador Analítico) com duração proporcional ao `wordCount` do capítulo (até 600 palavras: 5 min; até 1.500: 10 min; até 6.500: 20 min; até 10.000: 30 min; acima: 40 min).
+4. **Áudio do capítulo (opcional: escolha o melhor modo para cada livro)**
+   - **Só texto (sem áudio):** nem todo livro precisa de audiobook. Mantenha `status: "pending"` sem `audioUrl` e foque na curadoria editorial, conceitos, visuais e mapas mentais.
+   - **Áudio pronto do YouTube (quando já existe narração de alta qualidade):** baixe o áudio com `yt-dlp -x --audio-format m4a`, corte/salve em `audio/<bookId>/<code>.m4a` e comprima com `scripts/comprimir_audio.py`.
+   - **Não-ficção no NotebookLM (formato Leitor + Comentador):** gerar áudio imersivo no NotebookLM (Voz 1 Leitor + Voz 2 Comentador Analítico) com duração proporcional ao `wordCount` do capítulo (até 600 palavras: 5 min; até 1.500: 10 min; até 6.500: 20 min; até 10.000: 30 min; acima: 40 min).
    - **Ficção (elenco completo dramatizado, trilha e efeitos sonoros):**
      1. Antes do Capítulo 1, criar e travar o arquivo `chapters/<bookId>/show.json` usando `nlm audio preview <notebookId> --language pt-BR --focus "<descrição do elenco, narrador, trilha e atmosfera>" --json` (testando o clipe de 25s com `-o preview.mp3` até o elenco e o clima ficarem exatos).
      2. Ajustar `speaker_summary` e `sound_summary` (dentro de `preview_spec`) em `chapters/<bookId>/show.json` descrevendo com precisão o narrador e cada personagem recorrente (gênero, faixa etária, altura da voz, timbre, cadência) e a paisagem sonora do livro.

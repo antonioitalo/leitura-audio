@@ -1,0 +1,57 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-05",
+  "number": 5,
+  "title": "O espelho do cunhado e a verdade oculta",
+  "part": "A Morte de Ivan Ilitch",
+  "starterConcepts": [
+    "ceco-intestino",
+    "rim-flutuante",
+    "emile-zola",
+    "secretaria-escrivaninha",
+    "juiz-de-instrucao",
+    "ilharga"
+  ],
+  "cards": [
+    {
+      "id": "ivan-ilitch:cap-05:p1",
+      "type": "passage",
+      "section": "O olhar do cunhado",
+      "blockIndex": 0,
+      "quote": "Ouvindo os passos de Ivan Ilitch, ergueu a cabeça e olhou-o um instante, sem dizer nada. Ivan Hitch leu tudo naquele olhar. O cunhado abriu a boca para uma exclamação de surpresa, mas se conteve. Esse movimento confirmava tudo.",
+      "context": "O susto contido do cunhado quebra o autoengano de meses e funciona como espelho involuntário da deterioração física."
+    },
+    {
+      "id": "ivan-ilitch:cap-05:p2",
+      "type": "passage",
+      "section": "O diagnóstico do ceco",
+      "blockIndex": 13,
+      "quote": "Havia uma coisinha no ceco, de fácil resolução. Bastava estimular a energia de um órgão e reduzir a de um outro, para que a reabsorção se processasse e tudo ficaria em ordem.",
+      "context": "A sedução da linguagem médica: reduzir a finitude humana a um ajuste mecânico entre órgãos."
+    },
+    {
+      "id": "ivan-ilitch:cap-05:p3",
+      "type": "passage",
+      "section": "A revelação no escuro",
+      "blockIndex": 16,
+      "quote": "Trata-se é da vida e... da morte. Sim, a vida era uma coisa minha e agora ela se esvai, se esvai, sem que possa impedir.",
+      "context": "O ponto de virada do capítulo: cai a cortina dos diagnósticos técnicos e emerge a consciência nua da morte."
+    },
+    {
+      "id": "ivan-ilitch:cap-05:p4",
+      "type": "passage",
+      "section": "Luz e trevas",
+      "blockIndex": 17,
+      "quote": "Havia luz na minha frente, mas agora só há trevas. Eu estava no mundo e vou abandoná-lo! Para onde irei?",
+      "context": "O horror metafísico de deixar de existir atinge Ivan Ilitch pela primeira vez de modo direto."
+    },
+    {
+      "id": "ivan-ilitch:cap-05:p5",
+      "type": "passage",
+      "section": "A ilusão do ceco",
+      "blockIndex": 18,
+      "quote": "A morte está na minha frente e eu só penso no ceco. Penso em curar o ceco e é a morte que vem!",
+      "context": "A lucidez desesperada de quem percebe que se distraiu com detalhes técnicos enquanto a vida se encerrava."
+    }
+  ]
+}

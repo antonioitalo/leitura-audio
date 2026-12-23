@@ -1,0 +1,69 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-06",
+  "annotations": [
+    {
+      "id": "ivan-ilitch:cap-06:a01",
+      "conceptId": "finar-se",
+      "blockIndex": 0,
+      "anchor": "finando",
+      "bookContext": "A abertura do capítulo fixa o novo patamar da narrativa: Ivan Ilitch já enxerga o próprio definhamento, mas sua mente se recusa a assimilá-lo."
+    },
+    {
+      "id": "ivan-ilitch:cap-06:a02",
+      "conceptId": "silogismo-de-caio",
+      "blockIndex": 1,
+      "anchor": "silogismo",
+      "bookContext": "Tolstói usa a fórmula escolar para expor o choque existencial de Ivan Ilitch: a lógica aceita a morte do homem abstrato, mas não do indivíduo concreto cheio de memórias."
+    },
+    {
+      "id": "ivan-ilitch:cap-06:a03",
+      "conceptId": "kiesewetter",
+      "blockIndex": 1,
+      "anchor": "Kiesewetter",
+      "bookContext": "A lembrança do manual escolar de Kiesewetter devolve Ivan Ilitch aos tempos de estudante, acentuando a distância entre a lógica aprendida na sala de aula e o terror real."
+    },
+    {
+      "id": "ivan-ilitch:cap-06:a04",
+      "conceptId": "cocheiro",
+      "blockIndex": 1,
+      "anchor": "cocheiro",
+      "bookContext": "Entre os brinquedos, a ama e o cocheiro, Ivan Ilitch evoca detalhes íntimos da infância do pequeno Vánia para provar a si mesmo que não é um simples 'Caio' abstrato."
+    },
+    {
+      "id": "ivan-ilitch:cap-06:a05",
+      "conceptId": "frufru",
+      "blockIndex": 1,
+      "anchor": "frufru",
+      "bookContext": "O som sensorial do vestido de seda da mãe simboliza a singularidade viva da infância, algo que nenhuma proposição lógica consegue traduzir."
+    },
+    {
+      "id": "ivan-ilitch:cap-06:a06",
+      "conceptId": "livido",
+      "blockIndex": 7,
+      "anchor": "lívido",
+      "bookContext": "No meio do julgamento, a palidez mortal toma o rosto de Ivan Ilitch quando a dor lateral rompe o escudo de suas funções de juiz."
+    },
+    {
+      "id": "ivan-ilitch:cap-06:a07",
+      "conceptId": "claudicar",
+      "blockIndex": 7,
+      "anchor": "claudicava",
+      "bookContext": "O juiz antes brilhante começa a tropeçar na condução da audiência, revelando aos colegas que o ofício já não consegue protegê-lo da consciência da morte."
+    },
+    {
+      "id": "ivan-ilitch:cap-06:a08",
+      "conceptId": "desmazelo",
+      "blockIndex": 9,
+      "anchor": "desmazelo",
+      "bookContext": "Ao irritar-se com o descuido da filha com os álbuns de bronze, Ivan Ilitch usa a obsessão pela decoração da sala como um tapume temporário para não encarar a morte."
+    },
+    {
+      "id": "ivan-ilitch:cap-06:a09",
+      "conceptId": "verrumar",
+      "blockIndex": 12,
+      "anchor": "verrumá-lo",
+      "bookContext": "Basta uma frase casual da esposa sobre se machucar novamente para a dor perfurante destruir o último disfarce doméstico e recolocá-lo frente a frente com a morte."
+    }
+  ]
+}

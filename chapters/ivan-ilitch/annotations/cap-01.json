@@ -1,0 +1,76 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-01",
+  "annotations": [
+    {
+      "id": "ivan-ilitch:cap-01:a01",
+      "conceptId": "feretro",
+      "blockIndex": 4,
+      "anchor": "féretro",
+      "bookContext": "O anúncio de jornal com tarja preta inaugura a novela já pelo desfecho, reduzindo a morte de Ivan Ilitch a um aviso burocrático de horário e protocolo."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:a02",
+      "conceptId": "kaluga",
+      "blockIndex": 7,
+      "anchor": "Kaluga",
+      "bookContext": "Mal sabe da morte do amigo, Piotr Ivánovitch já calcula como usar a vaga aberta para transferir o cunhado dessa cidade provincial para a capital."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:a03",
+      "conceptId": "fiacre",
+      "blockIndex": 23,
+      "anchor": "fiacres",
+      "bookContext": "Os dois carros de aluguel parados ao lado de uma carruagem particular à porta do prédio desenham o retrato discreto da posição social da família Golovin."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:a04",
+      "conceptId": "suicas-a-inglesa",
+      "blockIndex": 25,
+      "anchor": "suíças à inglesa",
+      "bookContext": "O detalhe da barba impecável de Schwarz sublinha a elegância mundana de quem transforma até um velório em palco de pose social."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:a05",
+      "conceptId": "uiste",
+      "blockIndex": 25,
+      "anchor": "uíste",
+      "bookContext": "Mesmo no patamar da escada do velório, Schwarz já articula a partida de cartas daquela noite, mostrando que a morte do colega não interrompe a rotina."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:a06",
+      "conceptId": "chantre",
+      "blockIndex": 29,
+      "anchor": "chantre",
+      "bookContext": "A leitura mecânica e peremptória do chantre compõe o pano de fundo solene do quarto, em contraste com o desconforto íntimo de Piotr Ivánovitch."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:a07",
+      "conceptId": "icone-ortodoxo",
+      "blockIndex": 30,
+      "anchor": "ícones",
+      "bookContext": "Piotr Ivánovitch distribui sinais-da-cruz indistintamente ao caixão, ao chantre e aos ícones, cumprindo o rito por convenção sem saber o que sentir."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:a08",
+      "conceptId": "exequias",
+      "blockIndex": 33,
+      "anchor": "exéquias",
+      "bookContext": "Na postura leve de Schwarz, as cerimônias fúnebres aparecem como um incidente passageiro incapaz de perturbar o serão agradável dos vivos."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:a09",
+      "conceptId": "cretone",
+      "blockIndex": 43,
+      "anchor": "cretone",
+      "bookContext": "O tecido cor-de-rosa com folhagens verdes lembra a Piotr Ivánovitch o orgulho que Ivan Ilitch sentia pela decoração da sala, agora cenário da conversa interesseira da viúva."
+    },
+    {
+      "id": "ivan-ilitch:cap-01:a10",
+      "conceptId": "mujique",
+      "blockIndex": 72,
+      "anchor": "mujique",
+      "bookContext": "Ao contrário da hipocrisia polida dos colegas e da viúva, o jovem camponês Guerássim encara a morte com naturalidade serena e sem fingimento."
+    }
+  ]
+}

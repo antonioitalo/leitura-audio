@@ -1,0 +1,48 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-09",
+  "number": 9,
+  "title": "O julgamento interior e a infância",
+  "part": "Clímax existencial",
+  "starterConcepts": [
+    "opio-seculo-xix",
+    "saco-negro-tolstoi",
+    "teodiceia-sofrimento",
+    "vida-autentica-tolstoi",
+    "tribunal-da-consciencia"
+  ],
+  "cards": [
+    {
+      "id": "ivan-ilitch:cap-09:p1",
+      "type": "passage",
+      "section": "O saco preto",
+      "blockIndex": 6,
+      "quote": "Parecia-lhe que o empurravam dolorosamente para dentro de um saco preto, estreito e fundo; forçam-no, mas não consegue passar pela boca do saco; está apavorado, porém, quer cair lá dentro, como para se livrar da terrível dor que sente",
+      "context": "Primeira formulação da metáfora central da agonia: o terror físico misturado ao impasse de não conseguir ceder."
+    },
+    {
+      "id": "ivan-ilitch:cap-09:p2",
+      "type": "passage",
+      "section": "A descida pela montanha",
+      "blockIndex": 22,
+      "quote": "É como se eu estivesse descendo uma montanha, pensando que a galgava. Exatamente isso. Perante a opinião pública, eu subia, mas, na verdade, afundava.",
+      "context": "Síntese lúcida da inversão entre ascensão social externa e esvaziamento interior ao longo da vida adulta."
+    },
+    {
+      "id": "ivan-ilitch:cap-09:p3",
+      "type": "passage",
+      "section": "A hipótese recusada",
+      "blockIndex": 24,
+      "quote": "“Talvez eu não tenha vivido como deveria”, acudiu-lhe de súbito. “Mas de que sorte, se eu sempre procedi como era preciso?”",
+      "context": "Nasce a pergunta decisiva da novela, imediatamente bloqueada pelo orgulho de ter cumprido todas as convenções."
+    },
+    {
+      "id": "ivan-ilitch:cap-09:p4",
+      "type": "passage",
+      "section": "O tribunal interior",
+      "blockIndex": 25,
+      "quote": "“Está aberta a sessão!”, repetiu. “O julgamento vai começar. Mas eu não sou culpado!”, exclamou, indignado.",
+      "context": "A fórmula cotidiana do magistrado volta-se contra ele mesmo, transformando o juiz em réu da própria consciência."
+    }
+  ]
+}

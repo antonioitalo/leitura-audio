@@ -1,0 +1,57 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-12",
+  "number": 12,
+  "title": "Três dias no saco preto e a luz",
+  "part": "Desfecho",
+  "starterConcepts": [
+    "saco-negro-tolstoi",
+    "ilusao-movimento-trem",
+    "compaixao-redentora-tolstoi",
+    "prosti-propusti-tolstoi",
+    "luz-epifania-morte",
+    "estertor"
+  ],
+  "cards": [
+    {
+      "id": "ivan-ilitch:cap-12:p1",
+      "type": "passage",
+      "section": "O obstáculo final",
+      "blockIndex": 3,
+      "quote": "era a convicção de que a sua existência tinha sido boa. E tal justificativa o retinha, impedia de ir para a frente, e o torturava mais que tudo.",
+      "context": "Revelação definitiva do sentido do saco negro: o apego orgulhoso à própria autojustificativa era a fonte do tormento."
+    },
+    {
+      "id": "ivan-ilitch:cap-12:p2",
+      "type": "passage",
+      "section": "A ilusão do trem",
+      "blockIndex": 4,
+      "quote": "Experimentou, então, o que antes já experimentara num trem — quando pensava que estava andando para a frente, e o trem recuava, bruscamente verificara a verdadeira direção da marcha.",
+      "context": "A imagem ferroviária cristaliza o instante em que a ilusão de toda uma vida se inverte em lucidez."
+    },
+    {
+      "id": "ivan-ilitch:cap-12:p3",
+      "type": "passage",
+      "section": "Compaixão e libertação",
+      "blockIndex": 11,
+      "quote": "“E a dor?”, perguntou em seu íntimo. “Que fim levou? Onde estás, minha dor?” E prestou atenção. “Ah, ei-la! E daí? É deixá-la doer. E a morte? Onde está?”",
+      "context": "A compaixão pelo filho e pela esposa dissocia a dor física do pavor existencial, desarmando o medo da morte."
+    },
+    {
+      "id": "ivan-ilitch:cap-12:p4",
+      "type": "passage",
+      "section": "A luz",
+      "blockIndex": 12,
+      "quote": "Não tinha mais medo, porque também a Morte desaparecera de sua frente. Em lugar dela, via luz. “Então é isso!”, exclamou de repente em voz alta. “Que alegria!”",
+      "context": "Clímax espiritual da novela: superado o cárcere do ego, o fim deixa de ser terror e se converte em claridade."
+    },
+    {
+      "id": "ivan-ilitch:cap-12:p5",
+      "type": "passage",
+      "section": "O último instante",
+      "blockIndex": 15,
+      "quote": "“Acabou a morte. A Morte já não mais existe!”, ainda pensou. Aspirou profundamente, deteve-se a meio, inteiriçou-se e morreu.",
+      "context": "Encerramento seco e luminoso que sintetiza a vitória interior sobre o medo diante da sobriedade do corpo."
+    }
+  ]
+}

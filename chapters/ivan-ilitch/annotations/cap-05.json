@@ -1,0 +1,69 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-05",
+  "annotations": [
+    {
+      "id": "ivan-ilitch:cap-05:a01",
+      "conceptId": "secretaria-escrivaninha",
+      "blockIndex": 4,
+      "anchor": "secretária",
+      "bookContext": "Atordoado ao se ver no espelho, Ivan Ilitch tenta se refugiar na rotina do trabalho abrindo um processo sobre a escrivaninha, mas já não consegue se concentrar."
+    },
+    {
+      "id": "ivan-ilitch:cap-05:a02",
+      "conceptId": "baco",
+      "blockIndex": 6,
+      "anchor": "baços",
+      "bookContext": "O cunhado, sem saber que está sendo ouvido através da porta, aponta o olhar apagado de Ivan Ilitch como prova visível de que ele já parece um cadáver."
+    },
+    {
+      "id": "ivan-ilitch:cap-05:a03",
+      "conceptId": "rim-flutuante",
+      "blockIndex": 8,
+      "anchor": "rim flutuante",
+      "bookContext": "Ivan Ilitch tenta se agarrar à explicação mecânica dos médicos, imaginando que bastaria 'fixar' o órgão rebelde para tudo voltar à normalidade."
+    },
+    {
+      "id": "ivan-ilitch:cap-05:a04",
+      "conceptId": "ceco-intestino",
+      "blockIndex": 13,
+      "anchor": "ceco",
+      "bookContext": "O novo especialista substitui a hipótese do rim por um problema no ceco, dando a Ivan Ilitch uma última noite de esperança ilusória na cura técnica."
+    },
+    {
+      "id": "ivan-ilitch:cap-05:a05",
+      "conceptId": "argucia",
+      "blockIndex": 14,
+      "anchor": "argúcia",
+      "bookContext": "A antiga perspicácia de magistrado ainda funciona sobre os autos, mas não consegue mais afastar a preocupação íntima e constante com o próprio corpo."
+    },
+    {
+      "id": "ivan-ilitch:cap-05:a06",
+      "conceptId": "juiz-de-instrucao",
+      "blockIndex": 14,
+      "anchor": "Juiz de instrução",
+      "bookContext": "O pretendente da filha ocupa o mesmo degrau respeitável da magistratura que Ivan Ilitch percorreu na juventude, reforçando o contraste entre a vida que continua e a dele que se apaga."
+    },
+    {
+      "id": "ivan-ilitch:cap-05:a07",
+      "conceptId": "emile-zola",
+      "blockIndex": 15,
+      "anchor": "Zola",
+      "bookContext": "Pegar um romance de Zola antes de dormir mostra o hábito refinado de Ivan Ilitch, mas nem a literatura realista da moda consegue distraí-lo da angústia crescente."
+    },
+    {
+      "id": "ivan-ilitch:cap-05:a08",
+      "conceptId": "perscrutar",
+      "blockIndex": 18,
+      "anchor": "perscrutava",
+      "bookContext": "Com a vela derrubada no chão, Ivan Ilitch sonda o escuro de olhos arregalados ao compreender pela primeira vez que não se trata do ceco nem do rim, mas da morte."
+    },
+    {
+      "id": "ivan-ilitch:cap-05:a09",
+      "conceptId": "ilharga",
+      "blockIndex": 18,
+      "anchor": "ilharga",
+      "bookContext": "Ao recapitular o início de tudo no escuro, ele retorna à pancada lateral sofrida na escada ao arrumar a cortina, ponto de partida de sua derrocada física."
+    }
+  ]
+}

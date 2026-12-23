@@ -1,0 +1,62 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-03",
+  "annotations": [
+    {
+      "id": "ivan-ilitch:cap-03:a01",
+      "conceptId": "imperatriz-maria",
+      "blockIndex": 5,
+      "anchor": "instituições de caridade da imperatriz Maria",
+      "bookContext": "Ao listar o departamento filantrópico ao lado de bancos e alfândega, Tolstói expõe que Ivan Ilitch só busca cinco mil rublos, indiferente ao sentido do cargo."
+    },
+    {
+      "id": "ivan-ilitch:cap-03:a02",
+      "conceptId": "kursk",
+      "blockIndex": 6,
+      "anchor": "Kursk",
+      "bookContext": "É nessa estação ferroviária que um encontro fortuito no vagão de primeira classe traz a notícia política que vira a sorte de Ivan Ilitch."
+    },
+    {
+      "id": "ivan-ilitch:cap-03:a03",
+      "conceptId": "moscou",
+      "blockIndex": 8,
+      "anchor": "Moscou",
+      "bookContext": "A confirmação da troca ministerial em Moscou acelera a viagem até São Petersburgo, onde Ivan Ilitch garante a tão sonhada promoção."
+    },
+    {
+      "id": "ivan-ilitch:cap-03:a04",
+      "conceptId": "inopinadamente",
+      "blockIndex": 10,
+      "anchor": "inopinadamente",
+      "bookContext": "A ascensão súbita duas classes acima dos antigos rivais apaga de imediato o rancor de 1880 e devolve a Ivan Ilitch a euforia da vida decente."
+    },
+    {
+      "id": "ivan-ilitch:cap-03:a05",
+      "conceptId": "sanefa",
+      "blockIndex": 17,
+      "anchor": "sanefas",
+      "bookContext": "A preocupação com o acabamento das cortinas chega a distrair Ivan Ilitch nas sessões do tribunal, mostrando o quanto a decoração substitui o sentido real da vida."
+    },
+    {
+      "id": "ivan-ilitch:cap-03:a06",
+      "conceptId": "ebano",
+      "blockIndex": 18,
+      "anchor": "ébano",
+      "bookContext": "Entre bronzes e móveis escuros, Tolstói ironiza o esforço de Ivan Ilitch: querendo parecer original e aristocrático, cria uma casa idêntica à de toda a sua classe."
+    },
+    {
+      "id": "ivan-ilitch:cap-03:a07",
+      "conceptId": "virtuose",
+      "blockIndex": 22,
+      "anchor": "virtuose",
+      "bookContext": "A metáfora musical retrata o orgulho de Ivan Ilitch em separar com perfeição cirúrgica o protocolo burocrático de qualquer contato humano genuíno."
+    },
+    {
+      "id": "ivan-ilitch:cap-03:a08",
+      "conceptId": "troica",
+      "blockIndex": 28,
+      "anchor": "tróica",
+      "bookContext": "Planejar um passeio elegante de tróica para aproximar a filha do jovem juiz rico coroa o quadro de uma vida familiar aparentemente perfeita e bem-sucedida."
+    }
+  ]
+}

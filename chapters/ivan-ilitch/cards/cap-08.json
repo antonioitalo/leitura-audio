@@ -1,0 +1,57 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-08",
+  "number": 8,
+  "title": "A manhã, os médicos e a ida ao teatro",
+  "part": "A Morte de Ivan Ilitch",
+  "starterConcepts": [
+    "sarah-bernhardt",
+    "adrienne-lecouvreur",
+    "auscultacao",
+    "percussao-medica",
+    "espartilho",
+    "chapeu-claque"
+  ],
+  "cards": [
+    {
+      "id": "ivan-ilitch:cap-08:p1",
+      "type": "passage",
+      "section": "O tempo abolido",
+      "blockIndex": 0,
+      "quote": "Fosse manhã ou noite, sexta-feira ou domingo, não havia diferença, tudo era igual para Ivan Ilitch: a dor surda, implacável, incessante; a sensação de que a vida não parava de fugir; a certeza de que a odiosa e temida morte se aproximava como a única realidade; e sempre a mesma mentira.",
+      "context": "A monotonia da dor dissolve o calendário social, deixando apenas a consciência contínua da finitude."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:p2",
+      "type": "passage",
+      "section": "A farsa do exame médico",
+      "blockIndex": 37,
+      "quote": "Ivan Ilitch submete-se a tudo, tal como se entregava aos discursos dos advogados, ciente muito bem de que todos mentiam e não ignorando por que mentiam.",
+      "context": "Tolstói aproxima o ritual dos médicos ao teatro dos tribunais: ambos operam sob convenções que ocultam o essencial."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:p3",
+      "type": "passage",
+      "section": "A fraude emaranhada",
+      "blockIndex": 46,
+      "quote": "Sentia que a fraude tecera em volta dele um tal emaranhado que já era impraticável ver claro.",
+      "context": "As inversões retóricas da esposa criam uma teia de culpa em que cada gesto egoísta se disfarça de sacrifício."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:p4",
+      "type": "passage",
+      "section": "O olhar do filho",
+      "blockIndex": 59,
+      "quote": "Parecia a Ivan Ilitch que, além de Guerássim, o menino era a única Pessoa que o compreendia e tinha pena dele.",
+      "context": "Em meio à frieza dos adultos vestidos de gala, apenas o criado camponês e o filho colegial conservam compaixão autêntica."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:p5",
+      "type": "passage",
+      "section": "O alívio da solidão",
+      "blockIndex": 68,
+      "quote": "Quando se viu só, Ivan Ilitch foi tomado por um breve alívio: a falsidade saíra com eles. Mas ficara a dor, a mesma dor e o mesmo pavor que tornavam tudo tão monotonamente semelhante.",
+      "context": "A partida da família para o teatro alivia o peso da hipocrisia, mas devolve Ivan Ilitch à solidão da dor física."
+    }
+  ]
+}

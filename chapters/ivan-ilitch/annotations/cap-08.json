@@ -1,0 +1,83 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-08",
+  "annotations": [
+    {
+      "id": "ivan-ilitch:cap-08:a01",
+      "conceptId": "fraque",
+      "blockIndex": 27,
+      "anchor": "fraque",
+      "bookContext": "Tolstói compara o otimismo mecânico do médico ao fraque vestido pela manhã: ambos são peças de uma encenação social que não admite a realidade da morte."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:a02",
+      "conceptId": "circunspecto",
+      "blockIndex": 36,
+      "anchor": "circunspecto",
+      "bookContext": "A mudança brusca do médico de cavalheiro jovial para examinador grave denuncia o caráter teatral da consulta, muito parecido com os discursos de tribunal que Ivan Ilitch conhecia bem."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:a03",
+      "conceptId": "auscultacao",
+      "blockIndex": 36,
+      "anchor": "ausculta-o",
+      "bookContext": "Ivan Ilitch se submete passivamente à escuta clínica sabendo que os gestos solenes do médico não alteram o avanço implacável da doença."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:a04",
+      "conceptId": "percussao-medica",
+      "blockIndex": 36,
+      "anchor": "percussão",
+      "bookContext": "As batidas diagnósticas repetidas pelo médico da família e depois pelo grande especialista reforçam a ironia de tratar o corpo como peça técnica alheia ao sofrimento humano."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:a05",
+      "conceptId": "facultativo-medico",
+      "blockIndex": 48,
+      "anchor": "facultativo",
+      "bookContext": "O célebre médico debate o rim e o ceco em tom solene como se a vida ou a morte de Ivan Ilitch fosse um detalhe secundário diante do prestígio técnico da conferência."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:a06",
+      "conceptId": "torpor",
+      "blockIndex": 51,
+      "anchor": "torpor",
+      "bookContext": "Assim que o brilho fugaz de esperança se apaga após a saída do especialista, resta apenas a morfina para mergulhar Ivan Ilitch em um adormecimento pesado."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:a07",
+      "conceptId": "espartilho",
+      "blockIndex": 54,
+      "anchor": "espartilho",
+      "bookContext": "Praskóvia Fiódorovna entra no quarto do moribundo montada em traje de gala e espartilho, imagem viva da vitalidade vaidosa e alheia à agonia do marido."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:a08",
+      "conceptId": "sarah-bernhardt",
+      "blockIndex": 54,
+      "anchor": "Sarah Bernhardt",
+      "bookContext": "A ida ao espetáculo da famosa atriz francesa serve de pretexto perfeito para a família escapar do quarto doente em nome das conveniências estéticas."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:a09",
+      "conceptId": "a-la-capoul",
+      "blockIndex": 58,
+      "anchor": "à la Capout",
+      "bookContext": "O penteado na moda do noivo Fiódor Pietrichtchov sublinha o retrato satírico de um jovem preocupado acima de tudo com a aparência impecável no teatro."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:a10",
+      "conceptId": "chapeu-claque",
+      "blockIndex": 58,
+      "anchor": "claque",
+      "bookContext": "A cartola dobrável na mão do pretendente completa o figurino de gala que contrasta brutalmente com o quarto de dor e com o olhar assustado do filho colegial."
+    },
+    {
+      "id": "ivan-ilitch:cap-08:a11",
+      "conceptId": "adrienne-lecouvreur",
+      "blockIndex": 63,
+      "anchor": "Adtlenne Lecouvreur",
+      "bookContext": "A ironia de Tolstói atinge o auge quando a família elogia o realismo de Sarah Bernhardt em uma peça famosa pela cena de morte, enquanto se recusa a encarar o homem que morre diante deles."
+    }
+  ]
+}

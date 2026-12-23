@@ -1,0 +1,48 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-10",
+  "annotations": [
+    {
+      "id": "ivan-ilitch:cap-10:a01",
+      "conceptId": "diva-seculo-xix",
+      "blockIndex": 0,
+      "anchor": "divã",
+      "bookContext": "O divã escolhido para dar ar respeitável à sala de visitas reduz-se agora ao espaço imóvel onde Ivan Ilitch passa os dias de rosto voltado para a parede."
+    },
+    {
+      "id": "ivan-ilitch:cap-10:a02",
+      "conceptId": "ceco-anatomia",
+      "blockIndex": 1,
+      "anchor": "ceco",
+      "bookContext": "A oscilação entre pavor e esperança apoia-se nos termos anatômicos dos médicos, mas cada semana de piora torna mais fantástica a crença de que o problema esteja apenas no rim ou no ceco."
+    },
+    {
+      "id": "ivan-ilitch:cap-10:a03",
+      "conceptId": "solidao-existencial",
+      "blockIndex": 3,
+      "anchor": "solidão no meio de uma grande cidade",
+      "bookContext": "Cercado de parentes e conhecidos em São Petersburgo, Ivan Ilitch descobre um isolamento mais radical do que o fundo do mar, pois ninguém partilha sua consciência da morte."
+    },
+    {
+      "id": "ivan-ilitch:cap-10:a04",
+      "conceptId": "memoria-involuntaria",
+      "blockIndex": 4,
+      "anchor": "ameixas secas",
+      "bookContext": "O sabor das ameixas cozidas dispara sem esforço a lembrança viva das ameixas secas da infância, trazendo de volta a ama, o irmão e um tempo em que viver tinha gosto real."
+    },
+    {
+      "id": "ivan-ilitch:cap-10:a05",
+      "conceptId": "marroquim",
+      "blockIndex": 4,
+      "anchor": "marroquim",
+      "bookContext": "O couro caro e pouco durável do divã lembra primeiro as brigas conjugais por dinheiro, mas logo abre outra ponte para a infância, quando rasgou a pasta de couro do pai."
+    },
+    {
+      "id": "ivan-ilitch:cap-10:a06",
+      "conceptId": "lei-inverso-quadrado",
+      "blockIndex": 5,
+      "anchor": "razão inversa do quadrado da distância",
+      "bookContext": "Tolstói recorre à física newtoniana para dar ritmo físico à queda: do único ponto luminoso da infância, a escuridão acelera como uma pedra rolando rumo ao choque."
+    }
+  ]
+}

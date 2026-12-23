@@ -1,0 +1,49 @@
+{
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-10",
+  "number": 10,
+  "title": "A solidão no divã e as ameixas secas",
+  "part": "Clímax existencial",
+  "starterConcepts": [
+    "diva-seculo-xix",
+    "ceco-anatomia",
+    "solidao-existencial",
+    "memoria-involuntaria",
+    "marroquim",
+    "lei-inverso-quadrado"
+  ],
+  "cards": [
+    {
+      "id": "ivan-ilitch:cap-10:p1",
+      "type": "passage",
+      "section": "Solidão absoluta",
+      "blockIndex": 3,
+      "quote": "Nos últimos tempos da sua solidão, solidão no meio de uma grande cidade, cercado por inúmeros amigos e parentes e que não poderia ser mais completa nem mesmo no fundo do mar ou nas entranhas da terra",
+      "context": "Retrato exato da solidão existencial: o isolamento não nasce da falta de companhia, mas da impossibilidade de partilhar a verdade."
+    },
+    {
+      "id": "ivan-ilitch:cap-10:p2",
+      "type": "passage",
+      "section": "As ameixas secas",
+      "blockIndex": 4,
+      "quote": "Se Ivan Ilitch pensava nas ameixas cozidas que lhe serviram naquele dia, vinham-lhe logo à memória as ameixas secas da sua infância, muito enrugadas, com um gosto todo especial e que provocavam uma abundante saliva quando mordido o caroço",
+      "context": "Exemplo precursor da memória involuntária em Tolstói: um sabor simples reabre a vitalidade perdida da infância."
+    },
+    {
+      "id": "ivan-ilitch:cap-10:p3",
+      "type": "passage",
+      "section": "O ponto luminoso e a queda",
+      "blockIndex": 5,
+      "quote": "Só um ponto luminoso, lá longe, no começo da vida. Depois tudo se torna negro, cada vez mais negro e mais rápido, na razão inversa do quadrado da distância da morte.",
+      "context": "Tolstói combina memória afetiva e física newtoniana para expressar a aceleração angustiante rumo ao fim."
+    },
+    {
+      "id": "ivan-ilitch:cap-10:p4",
+      "type": "passage",
+      "section": "A última defesa",
+      "blockIndex": 6,
+      "quote": "Talvez houvesse uma explicação, se se pudesse admitir que eu não vivi como deveria. Mas é absolutamente inadmissível",
+      "context": "A recusa obstinada em admitir o erro de sua vida mantém fechado o único caminho de compreensão."
+    }
+  ]
+}
