@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-23T22:23:16Z",
+  "bookId": "ivan-ilitch",
+  "chapterCode": "cap-04",
+  "chapterTitle": "A dor no lado e o célebre médico",
+  "notebookId": "6d20775c-30a4-4c3e-9dbc-bd8d4e8d6c06",
+  "mode": "ficcao",
+  "showSpec": "chapters/ivan-ilitch/show.json",
+  "totalBlocks": 38,
+  "totalWords": 2522,
+  "sceneCount": 3,
+  "scenes": [
+    {
+      "sceneNumber": 1,
+      "file": "chapters/ivan-ilitch/audio-script/cap-04-cenas/cena-01.md",
+      "blockStart": 0,
+      "blockEnd": 7,
+      "blockCount": 8,
+      "wordCount": 752,
+      "recommendedMinutes": 5,
+      "arc": "abertura-instigante",
+      "speedDirective": "Keep the pace brisk and energetic.",
+      "toneDirective": "Keep the tone curious and inquisitive.",
+      "actingHint": "ataque firme logo na primeira frase, desperte curiosidade sem exageros",
+      "sfxCues": [
+        "relogio de parede distante"
+      ],
+      "focusPrompt": "Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 1 de 3 (blocos 0 a 7) from Capitulo 4: A dor no lado e o célebre médico of \"A Morte de Ivan Ilitch\" (Liev Tolstói). Siga rigorosamente a ordem cronologica de [BLOCO 01] ate o ultimo bloco da fonte, sem resumir, sem pular dialogos e sem antecipa-los. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador homem de 45 anos com voz barítono quente, clara e cadência literária clássica; Ivan Ilitch homem de 45 anos com voz média-grave, polida e formal no início e cada vez mais tensa e vulnerável; Praskóvia Fiódorovna mulher de 42 anos com voz média-aguda, cortês em público e seca na intimidade; Piotr Ivánovitch homem de 48 anos com voz firme e burocrática; Schwarz homem de 40 anos com voz leve e irônica; Guerássim jovem camponês de 22 anos com voz simples, serena e compassiva; Médico homem de 55 anos com voz grave e pomposa. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nFeature music sparingly at transitions only (very low volume under voice). Ambience and subtle cues for this scene: relogio de parede distante. Open directly on speech or at most 1 second of transition.\n\nKeep the pace brisk and energetic. Keep the tone curious and inquisitive. Arco desta cena (abertura-instigante): ataque firme logo na primeira frase, desperte curiosidade sem exageros. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 0): Todos desfrutavam boa saúde. Não se podia chamar de doença o gosto esquisito que Ivan Ilitch di...\n- [BLOCO 02] (paragraph, idx 1): Mas essa sensação incômoda começou a aumentar e, embora não se manifestasse com dor, converteu-...\n- [BLOCO 03] (paragraph, idx 2): Ora notava que uma louça estava rachada, ora reclamava que a comida não estava bem-feita; ora r...\n- [BLOCO 04] (paragraph, idx 3): Depois de uma disputa, em que Ivan Ilitch fora inegavelmente injusto e, passada a qual, nas exp...\n- [BLOCO 05] (paragraph, idx 4): Ele foi. Tudo se passou como previa e como se passa sempre: a longa espera, o ar doutoral tão s...\n- [BLOCO 06] (paragraph, idx 5):, sabemos muito bem como se resolvem esses casos, sempre da mesma maneira para qualquer pacient...\n- [BLOCO 07] (paragraph, idx 6): O clínico dizia: isto e aquilo indicam que o senhor tem isto ou aquilo; mas se o exame não conf...\n- [BLOCO 08] (paragraph, idx 7): Mas Ivan Ilitch, pela conclusão científica, inferiu que as coisas andavam mal para seu lado, em...\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 6d20775c-30a4-4c3e-9dbc-bd8d4e8d6c06 --format immersive --minutes 5 --language pt-BR --show-json @chapters/ivan-ilitch/show.json --source-ids \"<ID_FONTE_CENA_01>\" --focus \"Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 1 de 3 (blocos 0 a 7) from Capitulo 4: A dor no lado e o célebre médico of \"A Mor...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 2,
+      "file": "chapters/ivan-ilitch/audio-script/cap-04-cenas/cena-02.md",
+      "blockStart": 8,
+      "blockEnd": 21,
+      "blockCount": 14,
+      "wordCount": 901,
+      "recommendedMinutes": 5,
+      "arc": "confronto-dialogado",
+      "speedDirective": "Keep the pace brisk and energetic.",
+      "toneDirective": "Keep the tone warm and conversational.",
+      "actingHint": "alternancia agil entre vozes, marcando contraste de temperamento e respiracao real",
+      "sfxCues": [],
+      "focusPrompt": "Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 2 de 3 (blocos 8 a 21) from Capitulo 4: A dor no lado e o célebre médico of \"A Morte de Ivan Ilitch\" (Liev Tolstói). Siga rigorosamente a ordem cronologica de [BLOCO 01] ate o ultimo bloco da fonte, sem resumir, sem pular dialogos e sem antecipa-los. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador homem de 45 anos com voz barítono quente, clara e cadência literária clássica; Ivan Ilitch homem de 45 anos com voz média-grave, polida e formal no início e cada vez mais tensa e vulnerável; Praskóvia Fiódorovna mulher de 42 anos com voz média-aguda, cortês em público e seca na intimidade; Piotr Ivánovitch homem de 48 anos com voz firme e burocrática; Schwarz homem de 40 anos com voz leve e irônica; Guerássim jovem camponês de 22 anos com voz simples, serena e compassiva; Médico homem de 55 anos com voz grave e pomposa. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nDo not include constant music in the show. Clean warm studio acoustics with zero distracting background effects; open directly on speech.\n\nKeep the pace brisk and energetic. Keep the tone warm and conversational. Arco desta cena (confronto-dialogado): alternancia agil entre vozes, marcando contraste de temperamento e respiracao real. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 8): Calado ficara. Levantou-se, pos o dinheiro da consulta na mesa, deu um suspiro e só então falou...\n- [BLOCO 02] (paragraph, idx 9):, Nós os doentes talvez façamos muitas perguntas inconvenientes. Todavia, aventuro-me a pergunt...\n- [BLOCO 03] (paragraph, idx 10): O médico olhou-o severamente, por trás dos óculos, fechando um olho, como se dissesse: “ Acusad...\n- [BLOCO 04] (paragraph, idx 11):, Eu já disse ao senhor aquilo que considero necessário e oportuno. A análise da urina indicará...\n- [BLOCO 05] (paragraph, idx 12): Ivan Ilitch saiu vagarosamente do consultório, sentou-se melancolicamente no trenó e mandou toc...\n- [BLOCO 06] (paragraph, idx 13): Em todo o trajeto, ruminava o que o clínico dissera, procurando traduzir em palavras mais simpl...\n- [BLOCO 07] (paragraph, idx 14): Chegando a casa, foi logo contar tudo à mulher. Ela ouvia, porém, na metade do relato, eis que...\n- [BLOCO 08] (paragraph, idx 15):, Otimo, estou muito contente, falou., Agora trate de tomar o remédio direitinho. Passe pra c...\n- [BLOCO 09] (paragraph, idx 16): Ele não parara de falar enquanto ela estivera na sala, mas quando a viu sair suspirou fundament...\n- [BLOCO 10] (paragraph, idx 17): Tomava os medicamentos e seguia regularmente as prescrições do médico, alteradas após o resulta...\n- ... ate [BLOCO 14], sem pular o encerramento da cena.\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 6d20775c-30a4-4c3e-9dbc-bd8d4e8d6c06 --format immersive --minutes 5 --language pt-BR --show-json @chapters/ivan-ilitch/show.json --source-ids \"<ID_FONTE_CENA_02>\" --focus \"Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 2 de 3 (blocos 8 a 21) from Capitulo 4: A dor no lado e o célebre médico of \"A Mo...\" --confirm --json"
+    },
+    {
+      "sceneNumber": 3,
+      "file": "chapters/ivan-ilitch/audio-script/cap-04-cenas/cena-03.md",
+      "blockStart": 22,
+      "blockEnd": 37,
+      "blockCount": 16,
+      "wordCount": 869,
+      "recommendedMinutes": 5,
+      "arc": "sintese-energica",
+      "speedDirective": "Keep the pace brisk and energetic.",
+      "toneDirective": "Keep the tone clear and engaging.",
+      "actingHint": "encerramento objetivo e vibrante, deixando a ideia central gravada",
+      "sfxCues": [
+        "relogio de parede distante"
+      ],
+      "focusPrompt": "Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 3 de 3 (blocos 22 a 37) from Capitulo 4: A dor no lado e o célebre médico of \"A Morte de Ivan Ilitch\" (Liev Tolstói). Siga rigorosamente a ordem cronologica de [BLOCO 01] ate o ultimo bloco da fonte, sem resumir, sem pular dialogos e sem antecipa-los. NAO leia em voz alta as tags entre colchetes.\n\nCast and voice direction: Narrador homem de 45 anos com voz barítono quente, clara e cadência literária clássica; Ivan Ilitch homem de 45 anos com voz média-grave, polida e formal no início e cada vez mais tensa e vulnerável; Praskóvia Fiódorovna mulher de 42 anos com voz média-aguda, cortês em público e seca na intimidade; Piotr Ivánovitch homem de 48 anos com voz firme e burocrática; Schwarz homem de 40 anos com voz leve e irônica; Guerássim jovem camponês de 22 anos com voz simples, serena e compassiva; Médico homem de 55 anos com voz grave e pomposa. Variacao prosodica obrigatoria: mude sutilmente altura, velocidade e intensidade conforme a intencao da frase (pergunta, ironia, revelacao, dialogo), com micro-pausas e respiracao natural entre frases, sem cadencia repetitiva.\n\nFeature music sparingly at transitions only (very low volume under voice). Ambience and subtle cues for this scene: relogio de parede distante. Open directly on speech or at most 1 second of transition.\n\nKeep the pace brisk and energetic. Keep the tone clear and engaging. Arco desta cena (sintese-energica): encerramento objetivo e vibrante, deixando a ideia central gravada. Evite entusiasmo forcado, risadinhas artificiais, melodrama, repeticao de bordoes e cliches como 'virada de chave', 'divisor de aguas', 'de cair o queixo', 'mergulho profundo' ou 'momento eureka'. Varie entonacao, ritmo, volume e respiracao de forma humana e natural a cada paragrafo para nunca soar monotonico ou robotico.\n\nBeats obrigatorios em ordem:\n- [BLOCO 01] (paragraph, idx 22): “Besteiras! Tudo besteiras. Não me devo entregar às superstições...\n- [BLOCO 02] (paragraph, idx 23):, já que escolhi um médico, devo obedecer estritamente ao seu tratamento. E o que vou fazer. Pa...\n- [BLOCO 03] (paragraph, idx 24):, Vocês sabem, dizia ela aos amigos, que Ivan Ilitch não pode, como qualquer outra pessoa o f...\n- [BLOCO 04] (paragraph, idx 25):, Ora, não exagere, replicava Ivan Ilitch, vexado....\n- [BLOCO 05] (paragraph, idx 26):, Só aconteceu isso uma vez, na casa de Piotr Ivánovitch....\n- [BLOCO 06] (paragraph, idx 27):, E ontem, em casa de Chebek....\n- [BLOCO 07] (paragraph, idx 28):, De qualquer forma, eu não conseguiria dormir, por causa da dor......\n- [BLOCO 08] (paragraph, idx 29):, E desculpa esfarrapada. Mas, do jeito que vai, uma coisa eu digo: assim não ficará bom e semp...\n- [BLOCO 09] (paragraph, idx 30): A atitude de Praskóvia Fiódorovna para com a doença do marido consistia, em resumo, em declarar...\n- [BLOCO 10] (paragraph, idx 31): No tribunal, Ivan Ilitch também notava, ou julgava notar, uma estranha atitude em relação à sua...\n- ... ate [BLOCO 16], sem pular o encerramento da cena.\n\nUse ONLY facts, figures, quotes, dialogue, and details from the uploaded scene source; do not invent outside claims.",
+      "nlmCommandTemplate": "nlm audio create 6d20775c-30a4-4c3e-9dbc-bd8d4e8d6c06 --format immersive --minutes 5 --language pt-BR --show-json @chapters/ivan-ilitch/show.json --source-ids \"<ID_FONTE_CENA_03>\" --focus \"Make this a chaptered documentary and dramatized reading in pt-BR of ONLY Cena 3 de 3 (blocos 22 a 37) from Capitulo 4: A dor no lado e o célebre médico of \"A M...\" --confirm --json"
+    }
+  ]
+}

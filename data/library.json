@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23T22:01:52Z",
+  "updatedAt": "2026-12-23T23:15:46Z",
   "gistId": "517544045209b1e8f85026e9d1723665",
   "gistFile": "leitura-progress.json",
   "books": [
@@ -419,12 +419,15 @@
           "code": "cap-04",
           "part": "A Morte de Ivan Ilitch",
           "title": "A dor no lado e o célebre médico",
-          "status": "pending",
+          "status": "ready",
           "textUrl": "./chapters/ivan-ilitch/text/cap-04.json",
           "wordCount": 2500,
           "readingMinutes": 11,
           "annotationsUrl": "./chapters/ivan-ilitch/annotations/cap-04.json",
-          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-04.json"
+          "cardsUrl": "./chapters/ivan-ilitch/cards/cap-04.json",
+          "audioUrl": "./audio/ivan-ilitch/cap-04.m4a",
+          "duration": 1033,
+          "syncUrl": "./chapters/ivan-ilitch/sync/cap-04.json"
         },
         {
           "number": 5,

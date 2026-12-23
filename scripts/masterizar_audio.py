@@ -455,7 +455,7 @@ def build_dsp_filter_complex(
         (
             "adynamicequalizer=dfrequency=6500:dqfactor=2.0:tfrequency=6500:tqfactor=2.0:"
             f"threshold=0.055:ratio=2.5:attack=15:release=120:range={preset_cfg['dyn_eq_range']}:"
-            "mode=cut:direction=downward:auto=off"
+            "mode=cutabove:auto=off"
         ),
         (
             f"aexciter=level_in=1:level_out=1:amount={preset_cfg['exciter_amount']}:"
