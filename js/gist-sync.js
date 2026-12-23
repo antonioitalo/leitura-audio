@@ -7,8 +7,11 @@ const DEVICE_KEY = 'leitura.device.id.v1';
 const ETAG_KEY = 'leitura.sync.etag.v1';
 const CHANNEL_NAME = 'leitura-sync-v1';
 
-const POLL_INTERVAL_MS = 25_000;
+const POLL_INTERVAL_MS = 45_000;
 const MIN_FOCUS_SYNC_GAP_MS = 4_000;
+const MIN_PUSH_GAP_MS = 15_000;
+const PASSIVE_SYNC_DELAY_MS = 45_000;
+const RATE_LIMIT_BACKOFF_MS = [60_000, 180_000, 360_000, 600_000];
 
 function normalizeConceptStatus(status) {
   if (status === 'known' || status === 'learning' || status === 'ignored' || status === 'new') return status;
@@ -119,23 +122,74 @@ function localDayKey(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
-function httpErrorMessage(status) {
-  if (status === 401) return 'Token GitHub inválido ou expirado.';
-  if (status === 403) return 'Sem permissão ou limite da API do GitHub atingido.';
-  if (status === 404) return 'Gist não encontrado. Verifique o ID configurado.';
-  if (status === 422) return 'Conteúdo rejeitado pelo GitHub Gist.';
-  if (status === 429) return 'Limite de requisições atingido. Tentando novamente em breve.';
-  return `Erro de sincronização (HTTP ${status}).`;
+function parseRetryAfterMs(headerVal) {
+  if (!headerVal) return 0;
+  const raw = String(headerVal).trim();
+  const num = Number(raw);
+  if (Number.isFinite(num) && num >= 0) return Math.round(num * 1000);
+  const ts = Date.parse(raw);
+  if (Number.isFinite(ts)) return Math.max(0, ts - Date.now());
+  return 0;
 }
 
-function isFatalHttpStatus(status, res) {
-  if (status === 401 || status === 404 || status === 422) return true;
-  if (status === 403) {
-    const rem = res?.headers?.get?.('x-ratelimit-remaining');
-    if (rem === '0') return false;
-    return true;
+function classifyHttpError(res, bodyText = '') {
+  const status = res?.status || 0;
+  const rem = res?.headers?.get?.('x-ratelimit-remaining');
+  const resetSec = Number(res?.headers?.get?.('x-ratelimit-reset') || 0);
+  const retryAfterMs = parseRetryAfterMs(res?.headers?.get?.('retry-after'));
+  const resetDeltaMs = resetSec > 0 ? Math.max(0, resetSec * 1000 - Date.now()) : 0;
+
+  let msg = '';
+  if (bodyText) {
+    try {
+      const parsed = JSON.parse(bodyText);
+      msg = String(parsed?.message || '');
+    } catch {
+      msg = String(bodyText);
+    }
   }
-  return false;
+
+  const rateLimited = status === 429 || (
+    status === 403 && (
+      rem === '0'
+      || retryAfterMs > 0
+      || /rate limit|secondary|abuse|too many|slow down/i.test(msg)
+    )
+  );
+
+  if (rateLimited) {
+    const waitMs = Math.max(retryAfterMs, rem === '0' ? resetDeltaMs : 0, 60_000);
+    const mins = Math.max(1, Math.ceil(waitMs / 60_000));
+    return {
+      fatal: false,
+      rateLimited: true,
+      retryAfterMs: waitMs,
+      message: `Limite temporário do GitHub. Retomando automaticamente em ${mins} min.`,
+    };
+  }
+  if (status === 403) {
+    return {
+      fatal: true,
+      rateLimited: false,
+      retryAfterMs: 0,
+      message: 'Token sem permissão de Gist. Verifique o escopo do token.',
+    };
+  }
+  if (status === 401) {
+    return { fatal: true, rateLimited: false, retryAfterMs: 0, message: 'Token GitHub inválido ou expirado.' };
+  }
+  if (status === 404) {
+    return { fatal: true, rateLimited: false, retryAfterMs: 0, message: 'Gist não encontrado. Verifique o ID configurado.' };
+  }
+  if (status === 422) {
+    return { fatal: true, rateLimited: false, retryAfterMs: 0, message: 'Conteúdo rejeitado pelo GitHub Gist.' };
+  }
+  return {
+    fatal: false,
+    rateLimited: false,
+    retryAfterMs,
+    message: `Erro de sincronização (HTTP ${status}).`,
+  };
 }
 
 function sumDeviceTotals(byDevice = {}, legacy = {}) {
@@ -185,6 +239,10 @@ export class GistSync extends EventTarget {
     this.nextRetryAt = 0;
     this.fatalError = false;
     this.lastSyncAt = 0;
+    this.lastPushAt = 0;
+    this.lastPushedStateJson = '';
+    this.pushCooldownUntil = 0;
+    this.rateLimitAttempt = 0;
     this.lastCrossTabSyncAt = 0;
     this.lastFocusTriggerAt = 0;
     this.lastError = '';
@@ -233,8 +291,11 @@ export class GistSync extends EventTarget {
         this.config = this._loadConfig();
         this.etag = '';
         this.fatalError = false;
+        this.pushCooldownUntil = 0;
+        this.rateLimitAttempt = 0;
         this.retryAttempt = 0;
         clearTimeout(this.retryTimer);
+        this.retryTimer = null;
         this._emitStatus();
         return;
       }
@@ -261,6 +322,7 @@ export class GistSync extends EventTarget {
     else if (this.syncing) status = 'syncing';
     else if (!online) status = 'offline';
     else if (this.fatalError) status = 'error';
+    else if (this.pushCooldownUntil > Date.now()) status = 'ratelimit';
     else if (this.lastError && this.retryTimer) status = 'offline';
     else if (this.dirty) status = 'pending';
     return {
@@ -270,6 +332,7 @@ export class GistSync extends EventTarget {
       dirty: this.dirty,
       fatalError: this.fatalError,
       nextRetryAt: this.nextRetryAt,
+      pushCooldownUntil: this.pushCooldownUntil,
     };
   }
 
@@ -296,6 +359,8 @@ export class GistSync extends EventTarget {
       window.addEventListener('focus', triggerFg);
       window.addEventListener('online', () => {
         this.retryAttempt = 0;
+        this.rateLimitAttempt = 0;
+        this.pushCooldownUntil = 0;
         this.nextRetryAt = 0;
         this.fatalError = false;
         clearTimeout(this.retryTimer);
@@ -312,9 +377,10 @@ export class GistSync extends EventTarget {
 
     this.pollTimer = setInterval(() => {
       if (!this.isConfigured() || this.syncing || this.fatalError) return;
+      if (Date.now() < this.pushCooldownUntil) return;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
       if (typeof document !== 'undefined' && document.hidden) return;
-      if (Date.now() - Math.max(this.lastSyncAt, this.lastCrossTabSyncAt) < 20_000) return;
+      if (Date.now() - Math.max(this.lastSyncAt, this.lastCrossTabSyncAt) < 40_000) return;
       void this.sync({ reason: 'poll' });
     }, POLL_INTERVAL_MS);
   }
@@ -357,7 +423,7 @@ export class GistSync extends EventTarget {
     if (this.localRevision > expectedRevision) {
       this.dirty = true;
       safeSetItem(DIRTY_KEY, '1');
-      this.scheduleSync(600);
+      this.scheduleSync(2500);
       this._emitStatus();
       return;
     }
@@ -400,6 +466,8 @@ export class GistSync extends EventTarget {
     this.etag = '';
     safeRemoveItem(ETAG_KEY);
     this.fatalError = false;
+    this.pushCooldownUntil = 0;
+    this.rateLimitAttempt = 0;
     this.retryAttempt = 0;
     if (globalThis.history?.replaceState && globalThis.location) {
       history.replaceState(null, '', location.pathname + location.search + '#library');
@@ -427,6 +495,8 @@ export class GistSync extends EventTarget {
     this.etag = '';
     safeRemoveItem(ETAG_KEY);
     this.fatalError = false;
+    this.pushCooldownUntil = 0;
+    this.rateLimitAttempt = 0;
     this.retryAttempt = 0;
     clearTimeout(this.retryTimer);
     this.retryTimer = null;
@@ -440,6 +510,8 @@ export class GistSync extends EventTarget {
     this.etag = '';
     safeRemoveItem(ETAG_KEY);
     this.fatalError = false;
+    this.pushCooldownUntil = 0;
+    this.rateLimitAttempt = 0;
     this.retryAttempt = 0;
     clearTimeout(this.retryTimer);
     this.retryTimer = null;
@@ -491,7 +563,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['books'] });
-    this.scheduleSync(500);
+    this.scheduleSync(2500);
   }
 
   savePosition(bookId, { trackIndex, chapterCode, position, duration }) {
@@ -508,7 +580,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['positions'] });
-    this.scheduleSync(3000);
+    this.scheduleSync(PASSIVE_SYNC_DELAY_MS);
   }
 
   getReaderPosition(bookId, chapterCode) {
@@ -528,7 +600,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['readerPositions'] });
-    this.scheduleSync(3500);
+    this.scheduleSync(PASSIVE_SYNC_DELAY_MS);
   }
 
   // FSRS spaced repetition state per cardId
@@ -544,7 +616,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['fsrs'] });
-    this.scheduleSync(1000);
+    this.scheduleSync(2500);
   }
 
   // Synced audio bookmarks with deletion tombstones
@@ -568,7 +640,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['bookmarks'] });
-    this.scheduleSync(1000);
+    this.scheduleSync(2500);
     return this.state.bookmarks[bookmark.id];
   }
 
@@ -582,7 +654,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['bookmarks'] });
-    this.scheduleSync(1000);
+    this.scheduleSync(2500);
   }
 
   // Synced user preferences (cross-device theme, font, column width, speed, haptics)
@@ -605,7 +677,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['preferences'] });
-    this.scheduleSync(600);
+    this.scheduleSync(2500);
   }
 
   // Synced listening history sessions (capped at 100, tombstone-aware)
@@ -645,7 +717,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['history'] });
-    this.scheduleSync(6000);
+    this.scheduleSync(PASSIVE_SYNC_DELAY_MS);
   }
 
   clearHistory() {
@@ -656,7 +728,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['history'] });
-    this.scheduleSync(600);
+    this.scheduleSync(2500);
   }
 
   // Reader highlights & user-created passage cards
@@ -703,7 +775,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['highlights'] });
-    this.scheduleSync(800);
+    this.scheduleSync(2500);
     return this.state.highlights[hlId];
   }
 
@@ -715,7 +787,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['highlights'] });
-    this.scheduleSync(2000);
+    this.scheduleSync(2500);
   }
 
   applyHighlightCard(hlId, { front, back, detail = '' }) {
@@ -731,7 +803,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['highlights'] });
-    this.scheduleSync(800);
+    this.scheduleSync(2500);
   }
 
   setHighlightCard(hlId, isCard) {
@@ -744,7 +816,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['highlights'] });
-    this.scheduleSync(800);
+    this.scheduleSync(2500);
   }
 
   updateHighlightNote(hlId, note) {
@@ -758,7 +830,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['highlights'] });
-    this.scheduleSync(800);
+    this.scheduleSync(2500);
     return h;
   }
 
@@ -773,7 +845,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['highlights'] });
-    this.scheduleSync(800);
+    this.scheduleSync(2500);
   }
 
   restoreHighlight(snapshot) {
@@ -789,7 +861,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['highlights'] });
-    this.scheduleSync(800);
+    this.scheduleSync(2500);
     return this.state.highlights[snapshot.id];
   }
 
@@ -855,7 +927,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['concepts'] });
-    this.scheduleSync(800);
+    this.scheduleSync(2500);
     return next;
   }
 
@@ -872,7 +944,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['concepts'] });
-    this.scheduleSync(800);
+    this.scheduleSync(2500);
   }
 
   updateConceptNote(conceptId, note, meta = {}) {
@@ -933,7 +1005,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['concepts'] });
-    this.scheduleSync(800);
+    this.scheduleSync(2500);
     return next;
   }
 
@@ -981,7 +1053,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['concepts'] });
-    this.scheduleSync(800);
+    this.scheduleSync(2500);
     return next;
   }
 
@@ -995,7 +1067,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['concepts'] });
-    this.scheduleSync(800);
+    this.scheduleSync(2500);
   }
 
   markConceptsPassed(conceptIds = [], bookId = '', { source = 'implicit', chapterCode = '', chapterNumber = 0 } = {}) {
@@ -1042,7 +1114,7 @@ export class GistSync extends EventTarget {
       this._saveState();
       this._markDirty();
       this._broadcast({ type: 'state-mutated', state: this.state, keys: ['concepts'] });
-      this.scheduleSync(1500);
+      this.scheduleSync(2500);
     }
     return changed;
   }
@@ -1107,7 +1179,7 @@ export class GistSync extends EventTarget {
     this._markDirty();
     if (!deferPush) {
       this._broadcast({ type: 'state-mutated', state: this.state, keys: ['stats'] });
-      this.scheduleSync(8000);
+      this.scheduleSync(PASSIVE_SYNC_DELAY_MS);
     }
   }
 
@@ -1131,7 +1203,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['stats'] });
-    this.scheduleSync(6000);
+    this.scheduleSync(PASSIVE_SYNC_DELAY_MS);
   }
 
   recordCardReview(date = new Date()) {
@@ -1148,7 +1220,7 @@ export class GistSync extends EventTarget {
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['stats'] });
-    this.scheduleSync(1500);
+    this.scheduleSync(2500);
   }
 
   _mergeRemote(remote, { fromBroadcast = false } = {}) {
@@ -1510,13 +1582,22 @@ export class GistSync extends EventTarget {
     return out;
   }
 
-  scheduleSync(delayMs = 800) {
+  scheduleSync(delayMs = 2500) {
     if (!this.isConfigured() || this.fatalError) return;
-    let effective = delayMs;
-    if (this.retryAttempt > 0 && this.nextRetryAt > Date.now()) {
-      effective = Math.max(delayMs, this.nextRetryAt - Date.now());
+    const now = Date.now();
+    let effective = Math.max(0, Number(delayMs) || 0);
+    if (this.pushCooldownUntil > now) {
+      effective = Math.max(effective, this.pushCooldownUntil - now);
+    } else if (this.retryAttempt > 0 && this.nextRetryAt > now) {
+      effective = Math.max(effective, this.nextRetryAt - now);
     }
-    const targetDue = Date.now() + effective;
+    if (this.lastPushAt > 0) {
+      const sincePush = now - this.lastPushAt;
+      if (sincePush < MIN_PUSH_GAP_MS) {
+        effective = Math.max(effective, MIN_PUSH_GAP_MS - sincePush);
+      }
+    }
+    const targetDue = now + effective;
     if (this.pushTimer && this.pushDueAt > 0 && this.pushDueAt <= targetDue) return;
     clearTimeout(this.pushTimer);
     this.pushDueAt = targetDue;
@@ -1528,7 +1609,7 @@ export class GistSync extends EventTarget {
   }
 
   async pull({ bypassEtag = false } = {}) {
-    if (!this.isConfigured() || (globalThis.navigator && !navigator.onLine)) {
+    if (!this.isConfigured() || (globalThis.navigator && navigator.onLine === false)) {
       return { ok: false, modified: false, changedKeys: [] };
     }
     const ctrl = new AbortController();
@@ -1548,23 +1629,34 @@ export class GistSync extends EventTarget {
       });
       clearTimeout(timer);
 
+      const inCooldown = this.pushCooldownUntil > Date.now();
+
       // Zero-quota 304 Not Modified: cloud state unchanged
       if (res.status === 304) {
         this.lastSyncAt = Date.now();
-        this.lastError = '';
         this.fatalError = false;
-        this.retryAttempt = 0;
+        if (!inCooldown) {
+          this.lastError = '';
+          this.retryAttempt = 0;
+        }
         this._broadcast({ type: 'sync-heartbeat', at: this.lastSyncAt, etag: this.etag });
         return { ok: true, modified: false, changedKeys: [] };
       }
 
       if (!res.ok) {
-        const fatal = isFatalHttpStatus(res.status, res);
-        this.fatalError = fatal;
-        this.lastError = httpErrorMessage(res.status);
-        const retryAfterSec = Number(res.headers?.get?.('retry-after') || 0);
-        if (!fatal) this._scheduleBackoffRetry(retryAfterSec * 1000);
-        return { ok: false, modified: false, changedKeys: [], fatal };
+        const bodyText = typeof res.text === 'function' ? await res.text().catch(() => '') : '';
+        const info = classifyHttpError(res, bodyText);
+        this.fatalError = info.fatal;
+        this.lastError = info.message;
+        if (info.rateLimited) {
+          this.rateLimitAttempt = Math.min(this.rateLimitAttempt + 1, RATE_LIMIT_BACKOFF_MS.length);
+          const waitMs = Math.max(info.retryAfterMs, RATE_LIMIT_BACKOFF_MS[this.rateLimitAttempt - 1]);
+          this.pushCooldownUntil = Date.now() + waitMs;
+          this._scheduleBackoffRetry(waitMs);
+        } else if (!info.fatal) {
+          this._scheduleBackoffRetry(info.retryAfterMs);
+        }
+        return { ok: false, modified: false, changedKeys: [], fatal: info.fatal, rateLimited: info.rateLimited };
       }
 
       const gist = await res.json();
@@ -1586,9 +1678,11 @@ export class GistSync extends EventTarget {
       }
 
       this.lastSyncAt = Date.now();
-      this.lastError = '';
       this.fatalError = false;
-      this.retryAttempt = 0;
+      if (!inCooldown) {
+        this.lastError = '';
+        this.retryAttempt = 0;
+      }
 
       if (mergeRes.changed) {
         this._emitSyncChange('remote', mergeRes.changedKeys);
@@ -1605,18 +1699,29 @@ export class GistSync extends EventTarget {
     }
   }
 
-  async push({ keepalive = false } = {}) {
-    if (!this.isConfigured() || (globalThis.navigator && !navigator.onLine)) {
+  async push({ keepalive = false, force = false } = {}) {
+    if (!this.isConfigured() || (globalThis.navigator && navigator.onLine === false)) {
       this._markDirty();
       return false;
     }
+    const now = Date.now();
+    if (!force && this.pushCooldownUntil > now) {
+      this._markDirty();
+      this.scheduleSync(this.pushCooldownUntil - now);
+      return false;
+    }
     const revAtStart = this.localRevision;
+    const stateJson = JSON.stringify(this.state);
+    if (!force && this.lastPushAt > 0 && stateJson === this.lastPushedStateJson) {
+      this._clearDirty(revAtStart);
+      return true;
+    }
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 8000);
     try {
       const fileName = this.config.gistFile || 'leitura-progress.json';
       // Compact JSON cuts payload ~40% so keepalive (< 64KB) succeeds reliably on tab close
-      const bodyStr = JSON.stringify({ files: { [fileName]: { content: JSON.stringify(this.state) } } });
+      const bodyStr = JSON.stringify({ files: { [fileName]: { content: stateJson } } });
       const opts = {
         method: 'PATCH',
         headers: {
@@ -1632,11 +1737,19 @@ export class GistSync extends EventTarget {
       const res = await fetch(`https://api.github.com/gists/${encodeURIComponent(this.config.gistId)}`, opts);
       clearTimeout(timer);
       if (!res.ok) {
-        const fatal = isFatalHttpStatus(res.status, res);
-        this.fatalError = fatal;
-        this.lastError = httpErrorMessage(res.status);
+        const bodyText = typeof res.text === 'function' ? await res.text().catch(() => '') : '';
+        const info = classifyHttpError(res, bodyText);
+        this.fatalError = info.fatal;
+        this.lastError = info.message;
         this._markDirty();
-        if (!fatal) this._scheduleBackoffRetry();
+        if (info.rateLimited) {
+          this.rateLimitAttempt = Math.min(this.rateLimitAttempt + 1, RATE_LIMIT_BACKOFF_MS.length);
+          const waitMs = Math.max(info.retryAfterMs, RATE_LIMIT_BACKOFF_MS[this.rateLimitAttempt - 1]);
+          this.pushCooldownUntil = Date.now() + waitMs;
+          this._scheduleBackoffRetry(waitMs);
+        } else if (!info.fatal) {
+          this._scheduleBackoffRetry(info.retryAfterMs);
+        }
         return false;
       }
 
@@ -1646,8 +1759,12 @@ export class GistSync extends EventTarget {
         safeSetItem(ETAG_KEY, nextEtag);
       }
 
+      this.lastPushAt = Date.now();
+      this.lastPushedStateJson = stateJson;
+      this.pushCooldownUntil = 0;
+      this.rateLimitAttempt = 0;
       this._clearDirty(revAtStart);
-      this.lastSyncAt = Date.now();
+      this.lastSyncAt = this.lastPushAt;
       this.lastError = '';
       this.fatalError = false;
       this.retryAttempt = 0;
@@ -1666,7 +1783,7 @@ export class GistSync extends EventTarget {
 
   flushKeepalive() {
     if (!this.dirty || !this.isConfigured() || this.fatalError) return;
-    if (this.activeSync || !this.lastSyncAt) return;
+    if (this.activeSync || !this.lastSyncAt || this.pushCooldownUntil > Date.now()) return;
     clearTimeout(this.pushTimer);
     this.pushTimer = null;
     this.pushDueAt = 0;
@@ -1674,7 +1791,7 @@ export class GistSync extends EventTarget {
   }
 
   async sync({ forcePush = false, bypassEtag = false } = {}) {
-    if (!this.isConfigured() || (globalThis.navigator && !navigator.onLine)) return false;
+    if (!this.isConfigured() || (globalThis.navigator && navigator.onLine === false)) return false;
     if (this.activeSync) {
       this.followUpSync = {
         forcePush: Boolean(this.followUpSync?.forcePush || forcePush),
@@ -1682,18 +1799,32 @@ export class GistSync extends EventTarget {
       };
       return this.activeSync;
     }
+    if (forcePush) {
+      this.fatalError = false;
+      this.pushCooldownUntil = 0;
+      this.rateLimitAttempt = 0;
+      this.retryAttempt = 0;
+      clearTimeout(this.retryTimer);
+      this.retryTimer = null;
+    }
     this.syncing = true;
     this._emitStatus();
     this.activeSync = (async () => {
       const pulled = await this.pull({ bypassEtag });
       if (!pulled.ok) return false;
-      if (this.dirty || forcePush) return await this.push();
+      if (this.dirty || forcePush) {
+        if (!forcePush && Date.now() < this.pushCooldownUntil) {
+          this.scheduleSync(this.pushCooldownUntil - Date.now());
+          return false;
+        }
+        return await this.push({ force: forcePush });
+      }
       return true;
     })().finally(() => {
       this.syncing = false;
       this.activeSync = null;
       this._emitStatus();
-      if (this.followUpSync && !this.fatalError && this.retryAttempt === 0 && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
+      if (this.followUpSync && !this.fatalError && this.retryAttempt === 0 && Date.now() >= this.pushCooldownUntil && (typeof navigator === 'undefined' || navigator.onLine !== false)) {
         const next = this.followUpSync;
         this.followUpSync = null;
         void this.sync(next);

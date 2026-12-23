@@ -1730,7 +1730,7 @@ function renderSettings() {
         <label class="field">Token GitHub
           <input name="token" type="password" value="${e(gistSync.config.token || '')}" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
         </label>
-        ${gistSync.lastError ? `<p class="error">${e(gistSync.lastError)}</p>` : ''}
+        ${`<p class="error" id="sync-error-msg" ${gistSync.lastError ? '' : 'hidden'}>${e(gistSync.lastError || '')}</p>`}
         <div class="form-row">
           <button type="submit" class="button">${I('cloud')} Salvar</button>
           <button type="button" class="button outline" data-act="sync-now" ${connected ? '' : 'disabled'}>${I('refresh')} Sincronizar</button>
@@ -1786,7 +1786,7 @@ function updateSidebarSyncUI() {
   if (btn && lbl) {
     btn.classList.toggle('is-ok', st.status === 'idle');
     btn.classList.toggle('is-syncing', st.status === 'syncing');
-    btn.classList.toggle('is-pending', st.status === 'pending' || st.status === 'offline');
+    btn.classList.toggle('is-pending', st.status === 'pending' || st.status === 'offline' || st.status === 'ratelimit');
     btn.classList.toggle('is-error', st.status === 'error');
     if (st.status === 'local') {
       lbl.textContent = 'Modo local';
@@ -1794,6 +1794,9 @@ function updateSidebarSyncUI() {
     } else if (st.status === 'syncing') {
       lbl.textContent = 'Sincronizando...';
       btn.title = 'Atualizando nuvem';
+    } else if (st.status === 'ratelimit') {
+      lbl.textContent = 'Aguardando limite';
+      btn.title = st.lastError || 'Limite temporário do GitHub';
     } else if (st.status === 'offline') {
       lbl.textContent = st.dirty ? 'Pendente offline' : 'Offline';
       btn.title = st.lastError || 'Sincronizará ao reconectar';
@@ -1813,16 +1816,23 @@ function updateSidebarSyncUI() {
     const pill = content.querySelector('.sync-pill');
     if (pill) {
       const t = st.lastSyncAt ? new Date(st.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
-      pill.classList.toggle('offline', st.status === 'local' || st.status === 'offline' || st.status === 'error');
+      pill.classList.toggle('offline', st.status === 'local' || st.status === 'offline' || st.status === 'error' || st.status === 'ratelimit');
       pill.textContent = st.status === 'local'
         ? 'Local'
         : st.status === 'syncing'
           ? 'Sincronizando...'
-          : st.status === 'offline'
-            ? (st.dirty ? 'Pendente offline' : 'Offline')
-            : st.status === 'error'
-              ? 'Erro'
-              : `Conectado${t ? ` · ${t}` : ''}`;
+          : st.status === 'ratelimit'
+            ? 'Aguardando limite'
+            : st.status === 'offline'
+              ? (st.dirty ? 'Pendente offline' : 'Offline')
+              : st.status === 'error'
+                ? 'Erro'
+                : `Conectado${t ? ` · ${t}` : ''}`;
+    }
+    const errEl = content.querySelector('#sync-error-msg');
+    if (errEl) {
+      errEl.textContent = st.lastError || '';
+      errEl.hidden = !st.lastError;
     }
   }
 }
@@ -3688,7 +3698,14 @@ window.addEventListener('hashchange', () => {
 });
 
 // Player events
-player.addEventListener('change', () => { if (player.playing) soundscape.suspend(); updatePlayer(); void updateWakeLock(); });
+let wasAudioPlaying = false;
+player.addEventListener('change', () => {
+  if (player.playing) soundscape.suspend();
+  if (wasAudioPlaying && !player.playing && gistSync.dirty) gistSync.scheduleSync(2000);
+  wasAudioPlaying = player.playing;
+  updatePlayer();
+  void updateWakeLock();
+});
 player.addEventListener('listendelta', event => { telemetry.addListenSeconds(event.detail?.seconds || 0); });
 player.addEventListener('error', event => toast(event.detail.message, true));
 player.addEventListener('progress', event => {

@@ -604,3 +604,120 @@ test('Dictionary cleanWord trims trailing hyphens and Review cloze without optio
   assert.ok(html.includes('data-act="review-reveal"'), 'Expected reveal fallback when drill has no options');
 });
 
+test('GistSync: handles HTTP 403 secondary rate limit, fatal 403 permissions, passive coalescing, and push gap throttling', async () => {
+  store.clear();
+  const origFetch = globalThis.fetch;
+  const sync = new GistSync();
+  sync.config.token = 'tok-test';
+  sync.config.gistId = 'gist-test';
+  sync.config.gistFile = 'leitura-progress.json';
+
+  const makeHeaders = obj => ({
+    get(name) {
+      const k = String(name || '').toLowerCase();
+      return Object.prototype.hasOwnProperty.call(obj, k) ? String(obj[k]) : null;
+    },
+  });
+
+  const clearTimers = () => {
+    clearTimeout(sync.pushTimer);
+    sync.pushTimer = null;
+    clearTimeout(sync.retryTimer);
+    sync.retryTimer = null;
+  };
+
+  try {
+    // 1. Passive savePosition coalesces with delay >= 40s
+    const beforePassive = Date.now();
+    sync.savePosition('cisne-negro', { trackIndex: 0, chapterCode: 'cap-01', position: 42, duration: 600 });
+    assert.ok(sync.pushDueAt - beforePassive >= 40_000, `Expected passive delay >= 40000ms, got ${sync.pushDueAt - beforePassive}`);
+    clearTimers();
+
+    // 2. MIN_PUSH_GAP_MS throttles immediate re-scheduling after a recent push
+    sync.lastPushAt = Date.now();
+    sync.pushDueAt = 0;
+    sync.scheduleSync(500);
+    assert.ok(sync.pushDueAt - sync.lastPushAt >= 15_000, `Expected push gap >= 15000ms, got ${sync.pushDueAt - sync.lastPushAt}`);
+    clearTimers();
+
+    // 3. HTTP 403 secondary rate limit sets non-fatal ratelimit cooldown
+    let patchCalls = 0;
+    globalThis.fetch = async (_url, opts = {}) => {
+      if (opts.method === 'PATCH') {
+        patchCalls += 1;
+        return {
+          ok: false,
+          status: 403,
+          headers: makeHeaders({ 'x-ratelimit-remaining': '4971', 'retry-after': '120' }),
+          text: async () => JSON.stringify({ message: 'You have exceeded a secondary rate limit' }),
+        };
+      }
+      return {
+        ok: true,
+        status: 304,
+        headers: makeHeaders({ etag: '"e1"' }),
+        text: async () => '',
+      };
+    };
+
+    const okFirst = await sync.push();
+    assert.equal(okFirst, false);
+    assert.equal(sync.fatalError, false);
+    assert.equal(sync.getStatus().status, 'ratelimit');
+    assert.ok(sync.pushCooldownUntil > Date.now() + 60_000);
+    assert.match(sync.lastError, /Limite temporário/);
+    assert.equal(patchCalls, 1);
+
+    // 4. Subsequent 304 pull during cooldown must NOT clear cooldown or trigger another PATCH
+    const savedCooldown = sync.pushCooldownUntil;
+    const syncWhileCooling = await sync.sync();
+    assert.equal(syncWhileCooling, false);
+    assert.equal(sync.pushCooldownUntil, savedCooldown);
+    assert.equal(sync.getStatus().status, 'ratelimit');
+    assert.equal(patchCalls, 1, 'Must not send PATCH while in secondary rate-limit cooldown');
+
+    // 5. Explicit forcePush overrides cooldown and recovers cleanly
+    globalThis.fetch = async (_url, opts = {}) => {
+      if (opts.method === 'PATCH') {
+        patchCalls += 1;
+        return {
+          ok: true,
+          status: 200,
+          headers: makeHeaders({ etag: '"e2"' }),
+          json: async () => ({}),
+        };
+      }
+      return {
+        ok: true,
+        status: 304,
+        headers: makeHeaders({ etag: '"e1"' }),
+        text: async () => '',
+      };
+    };
+
+    const recovered = await sync.sync({ forcePush: true });
+    assert.equal(recovered, true);
+    assert.equal(patchCalls, 2);
+    assert.equal(sync.pushCooldownUntil, 0);
+    assert.equal(sync.fatalError, false);
+    assert.equal(sync.lastError, '');
+    assert.equal(sync.getStatus().status, 'idle');
+
+    // 6. Non-rate-limit HTTP 403 is classified as fatal permission error
+    globalThis.fetch = async () => ({
+      ok: false,
+      status: 403,
+      headers: makeHeaders({ 'x-ratelimit-remaining': '4970' }),
+      text: async () => JSON.stringify({ message: 'Resource not accessible by personal access token' }),
+    });
+
+    const okPerm = await sync.push({ force: true });
+    assert.equal(okPerm, false);
+    assert.equal(sync.fatalError, true);
+    assert.equal(sync.getStatus().status, 'error');
+    assert.match(sync.lastError, /permissão/i);
+  } finally {
+    clearTimers();
+    globalThis.fetch = origFetch;
+  }
+});
