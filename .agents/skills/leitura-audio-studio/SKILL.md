@@ -67,8 +67,35 @@ python3 scripts/alinhar_audio_texto.py --book <bookId> --chapter <code> --model 
 ```
 Gera `chapters/<bookId>/sync/<code>.json` com segmentos (`text` vs `commentary`), `blockStart` e `stats.confidence`. O leitor so ativa o destaque quando o sync e confiavel e o usuario esta com audio do capitulo tocando.
 
+## Execucao no Windows (PC local) e via MCP do NotebookLM
+
+### PowerShell 5.1 (Windows)
+- Use sempre `python` (nunca `python3`).
+- Nao use `&&` nem `||` (execute comandos em linhas separadas ou com `;`).
+- Comece sempre com `git pull origin main`.
+
+### Equivalencia CLI (`nlm`) vs MCP do NotebookLM
+Se o agente tiver as ferramentas MCP do NotebookLM conectadas em vez do CLI `nlm`, execute exatamente o mesmo fluxo:
+1. Rode localmente: `python scripts/audio_diretor.py prepare --book <bookId> --chapter <code>`
+2. Para cada cena em `chapters/<bookId>/audio-script/<code>.json`:
+   - `source_add(notebook_id=..., source_type="file", file_path="<caminho_absoluto_cena_md>", title="<code> Cena XX", wait=True)` (ou `source_type="text"` lendo o conteudo do `.md`).
+   - `studio_create(notebook_id=..., artifact_type="audio", audio_format="immersive", audio_minutes=<recommendedMinutes>, language="pt-BR", immersive_show=<json_de_show_json>, source_ids=[<source_id>], focus_prompt=<focusPrompt>, confirm=True)`.
+   - Acompanhe com `studio_status(notebook_id=..., artifact_id=<id>)` ate `status == "completed"`.
+   - Baixe com `download_artifact(notebook_id=..., artifact_type="audio", artifact_id=<id>, output_path="<tmp>/cena-XX.m4a")`.
+   - Audite com `python scripts/auditar_audio.py <tmp>/cena-XX.m4a`. Se `verdict == "REGENERAR_CENA"`, regenere apenas aquela cena (ate 1 retry).
+3. Una e masterize:
+   ```powershell
+   python scripts/audio_diretor.py stitch --inputs cena-01.m4a cena-02.m4a --output audio/<bookId>/<code>.m4a --gap 0.65 --master --preset drama
+   ```
+4. Alinhe localmente, valide, commite e de push:
+   ```powershell
+   python scripts/alinhar_audio_texto.py --book <bookId> --chapter <code> --model base --update-library
+   npm test
+   python -m unittest tests/test_audio_pipeline.py
+   ```
+
 ## Checklist de validacao antes do commit
 - `integrated_lufs` entre `-16.8` e `-15.2 LUFS`
 - `true_peak_dbfs` menor ou igual a `-1.2 dBFS` (zero clipping)
 - `aac` `44100 Hz` `~56 kbps` com `+faststart` (ou `opus` `48000 Hz` `~40 kbps`)
-- `npm test` e `python3 -m unittest tests/test_audio_pipeline.py` passando
+- `npm test` e `python -m unittest tests/test_audio_pipeline.py` passando

@@ -1062,5 +1062,25 @@ test('AudioSync: generated chapter sync files keep monotonic timestamps and vali
   }
 });
 
+test('Workspace rules: AGENTS.md, PROMPT-PC-LOCAL.md, and Audio Studio SKILL.md are valid, clean, and within size cap', () => {
+  const emojiRe = /[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u;
+  const targets = [
+    'AGENTS.md',
+    'docs/PROMPT-PC-LOCAL.md',
+    '.agents/skills/leitura-audio-studio/SKILL.md',
+  ];
+  for (const rel of targets) {
+    const full = path.join(ROOT, rel);
+    assert.ok(fs.existsSync(full), `Missing ${rel}`);
+    const raw = fs.readFileSync(full, 'utf8');
+    assert.doesNotMatch(raw, /[—–]/, `Forbidden dash in ${rel}`);
+    assert.doesNotMatch(raw, emojiRe, `Forbidden emoji in ${rel}`);
+    if (rel === 'AGENTS.md') {
+      assert.ok(Buffer.byteLength(raw, 'utf8') < 24000, 'AGENTS.md exceeds 24 KB Antigravity limit');
+    }
+  }
+});
+
+
 
 

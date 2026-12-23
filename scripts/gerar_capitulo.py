@@ -168,13 +168,13 @@ def poll_artifact(nlm_bin: str, notebook_id: str, artifact_id: str, timeout_sec:
 
 def upload_scene_source(nlm_bin: str, notebook_id: str, md_path: pathlib.Path, title: str) -> str:
     proc = run_cmd(
-        [nlm_bin, "source", "add", notebook_id, "--file", str(md_path), "--title", title, "--json"],
-        timeout=120,
+        [nlm_bin, "source", "add", notebook_id, "--file", str(md_path), "--title", title, "--wait", "--json"],
+        timeout=180,
     )
     if proc.returncode != 0:
         raise RuntimeError(f"Falha ao enviar fonte {md_path.name}: {proc.stderr.strip() or proc.stdout.strip()}")
     data = extract_json_object(proc.stdout)
-    sid = data.get("source_id") or data.get("id")
+    sid = data.get("source_id") or data.get("id") or (data.get("source") or {}).get("id")
     if not sid:
         raise RuntimeError(f"source_id ausente ao subir {md_path.name}: {proc.stdout[:200]}")
     return sid
@@ -281,7 +281,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Gerador dirigido de capitulos (direcao + NotebookLM + auditoria + masterizacao + alinhamento).")
     parser.add_argument("--book", help="Slug do livro em data/library.json")
     parser.add_argument("--chapter", help="Codigo especifico do capitulo (ex: cap-08)")
-    parser.add_argument("--strategy", choices=["auto", "chunked", "single"], default="auto", help="Estrategia de geracao.")
+    parser.add_argument("--strategy", choices=["auto", "chunked", "single"], default="auto", help="Estrategia: auto/chunked usa todas as cenas de audio_diretor.py.")
     parser.add_argument("--preset", choices=["estudo", "drama", "claro"], default=None, help="Preset de masterizacao.")
     parser.add_argument("--max-retries", type=int, default=1, help="Tentativas extras se cena for reprovada na auditoria.")
     parser.add_argument("--skip-align", action="store_true", help="Nao roda alinhamento Whisper local.")
@@ -300,9 +300,9 @@ def main() -> int:
     word_count = int(chapter.get("wordCount") or 0)
     strategy = args.strategy
     if strategy == "auto":
-        strategy = "chunked" if word_count > 1100 else "single"
+        strategy = "chunked"
 
-    log(f"Capitulo selecionado: {book['title']} -> {chapter['code']} ({chapter['title']}) | strategy={strategy} | preset={preset}")
+    log(f"Capitulo selecionado: {book['title']} -> {chapter['code']} ({chapter['title']}) | strategy={strategy} | words={word_count} | preset={preset}")
 
     # 1. Prepara roteiro dirigido e fontes por cena via audio_diretor.py
     prep = run_cmd([sys.executable, str(SCRIPTS_DIR / "audio_diretor.py"), "prepare", "--book", book["id"], "--chapter", chapter["code"]], timeout=120)
@@ -334,9 +334,8 @@ def main() -> int:
         scene_files: list[pathlib.Path] = []
         for sc in scenes:
             md_path = ROOT / sc["file"]
-            sid = None
-            if strategy == "chunked":
-                sid = upload_scene_source(nlm_bin, notebook_id, md_path, f"{chapter['code']} Cena {sc['sceneNumber']:02d}")
+            # Sobe sempre a cena isolada (evita ler o caderno inteiro em capitulos curtos)
+            sid = upload_scene_source(nlm_bin, notebook_id, md_path, f"{chapter['code']} Cena {sc['sceneNumber']:02d}")
             out_scene = tmp / f"cena-{sc['sceneNumber']:02d}.m4a"
             attempts = 0
             while True:
