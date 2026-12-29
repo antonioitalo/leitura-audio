@@ -1,4 +1,11 @@
 import { neuralTTS, speakWithSystemFallback } from './neural-tts.js';
+import {
+  isSingleLookupWord,
+  buildDictionaryAudioCandidates,
+  fetchWiktionaryAudioUrl,
+  playFirstWorkingAudio,
+  stopDictionaryAudio,
+} from './pronunciation.js';
 
 const DICT_CACHE_KEY = 'leitura.dict.cache.v3';
 const TRANSLATE_CACHE_KEY = 'leitura.translate.cache.v1';
@@ -33,14 +40,73 @@ function saveTranslateCache(cache) {
   } catch {}
 }
 
+let speakTextToken = 0;
+
 export function speakText(text, lang = 'en-US', audioUrl = '', opts = {}) {
   const clean = String(text || '').trim();
   if (!clean && !audioUrl) return false;
-  if (typeof Worker !== 'undefined' && typeof Audio !== 'undefined') {
-    void neuralTTS.speakOnce(clean, { lang, audioUrl, ...opts });
+  speakTextToken += 1;
+  const myToken = speakTextToken;
+  const onStatus = typeof opts?.onStatus === 'function' ? opts.onStatus : null;
+
+  stopDictionaryAudio();
+  neuralTTS.stopOnce?.();
+
+  if (typeof Audio === 'undefined') {
+    return speakWithSystemFallback(clean, lang, opts?.speed || 1);
+  }
+
+  if (isSingleLookupWord(clean) || Boolean(audioUrl)) {
+    onStatus?.({ state: 'loading', source: 'dictionary' });
+    void (async () => {
+      const candidates = buildDictionaryAudioCandidates(clean, lang, audioUrl);
+      if (candidates.length > 0) {
+        const res = await playFirstWorkingAudio(candidates, {
+          onPlaying: () => {
+            if (myToken === speakTextToken) onStatus?.({ state: 'playing', source: 'dictionary' });
+          },
+          onEnded: () => {
+            if (myToken === speakTextToken) onStatus?.({ state: 'idle', source: 'dictionary' });
+          },
+        });
+        if (res?.ok || res?.aborted || myToken !== speakTextToken) return;
+      }
+
+      const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+      if (online && isSingleLookupWord(clean)) {
+        const wikiUrl = await fetchWiktionaryAudioUrl(clean, lang);
+        if (myToken !== speakTextToken) return;
+        if (wikiUrl) {
+          const res = await playFirstWorkingAudio([wikiUrl], {
+            onPlaying: () => {
+              if (myToken === speakTextToken) onStatus?.({ state: 'playing', source: 'dictionary' });
+            },
+            onEnded: () => {
+              if (myToken === speakTextToken) onStatus?.({ state: 'idle', source: 'dictionary' });
+            },
+          });
+          if (res?.ok || res?.aborted || myToken !== speakTextToken) return;
+        }
+      }
+
+      if (myToken !== speakTextToken) return;
+      void neuralTTS.speakOnce(clean, {
+        ...opts,
+        lang,
+        audioUrl: '',
+        onStatus: onStatus ? (st => { if (myToken === speakTextToken) onStatus(st); }) : null,
+      });
+    })();
     return true;
   }
-  return speakWithSystemFallback(clean, lang, opts?.speed || 1);
+
+  void neuralTTS.speakOnce(clean, {
+    ...opts,
+    lang,
+    audioUrl: '',
+    onStatus: onStatus ? (st => { if (myToken === speakTextToken) onStatus(st); }) : null,
+  });
+  return true;
 }
 
 export async function translateText(rawText, { from = 'auto', to = 'pt' } = {}) {
@@ -1309,12 +1375,15 @@ export async function lookupWord(rawWord, opts = {}) {
         const sourceParts = [];
         if (lex?.source) sourceParts.push(lex.source);
         if (tr?.source) sourceParts.push(tr.source);
+        const dictAudioFallback = isForeignLang(langCode) && isSingleLookupWord(key)
+          ? (buildDictionaryAudioCandidates(key, langCode)[0] || '')
+          : '';
         result = {
           word: lex?.word || String(surface || rawWord).trim(),
           lang: langCode,
           lemma: lex?.lemma || '',
           phonetic: lex?.phonetic || '',
-          audioUrl: lex?.audioUrl || '',
+          audioUrl: lex?.audioUrl || dictAudioFallback,
           translation: tr?.text || '',
           translationAlts: tr?.alternatives || [],
           kind: 'vocabulario',

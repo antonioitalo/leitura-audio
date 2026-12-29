@@ -1770,6 +1770,7 @@ body[data-reader-theme="amoled"] .modal {
   color: var(--accent);
   cursor: pointer;
   flex-shrink: 0;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 .pop-speak-icon .icon { width: 15px; height: 15px; }
 .pop-phonetic {
@@ -1854,8 +1855,20 @@ body[data-reader-theme="amoled"] .modal {
   font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 .pop-speak-btn .icon { width: 14px; height: 14px; }
+.pop-speak-icon.is-speaking,
+.pop-speak-btn.is-speaking {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent);
+  animation: speakPulse 1.4s ease-in-out infinite;
+}
+@keyframes speakPulse {
+  0%, 100% { background-color: color-mix(in srgb, var(--accent) 14%, transparent); }
+  50% { background-color: color-mix(in srgb, var(--accent) 26%, transparent); }
+}
 .pop-tr-box {
   padding: 10px 12px;
   border-radius: 10px;
@@ -1935,8 +1948,9 @@ body[data-reader-theme="amoled"] .modal {
 .reader-tts-controls {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 5px 6px;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 8px;
 }
 .reader-tts-controls .icon-button {
   min-width: 38px;
@@ -1972,9 +1986,9 @@ body[data-reader-theme="amoled"] .modal {
 }
 .reader-tts-pill:hover { background: var(--reader-accent-tint); }
 @media (max-width: 420px) {
-  .reader-tts-controls { gap: 2px; padding: 4px 5px; }
-  .reader-tts-controls .icon-button { min-width: 36px; min-height: 36px; }
-  .reader-tts-pill { padding: 0 8px; font-size: 12px; }
+  .reader-tts-controls { gap: 4px; padding: 5px 6px; }
+  .reader-tts-controls .icon-button { min-width: 38px; min-height: 38px; }
+  .reader-tts-pill { padding: 0 9px; font-size: 12px; }
 }
 .tts-cache-row {
   display: flex;

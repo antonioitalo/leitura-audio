@@ -1291,9 +1291,54 @@ test('NeuralTTS: voice selection, abbreviation-safe chunking, chapter speech que
   assert.ok(queueFromBody.length >= 2, 'Expected fast-start split on long opening paragraph');
   assert.ok(queueFromBody[0].text.length <= 75);
 
-  assert.ok(SYNCED_PREF_KEYS.includes('ttsVoiceEn'));
-  assert.ok(SYNCED_PREF_KEYS.includes('ttsVoicePt'));
   assert.ok(SYNCED_PREF_KEYS.includes('ttsSpeed'));
+  assert.ok(!SYNCED_PREF_KEYS.includes('ttsVoiceEn') && !SYNCED_PREF_KEYS.includes('ttsVoicePt'));
+});
+
+test('Pronunciation: single-word guard, dictionary candidates, Wiktionary selector, and instant bridge URL', async () => {
+  const {
+    isSingleLookupWord,
+    buildDictionaryAudioCandidates,
+    selectBestWiktionaryAudioFile,
+    buildInstantBridgeUrl,
+  } = await import('../js/pronunciation.js');
+
+  assert.equal(isSingleLookupWord('surveyor'), true);
+  assert.equal(isSingleLookupWord('well-known'), true);
+  assert.equal(isSingleLookupWord('hello world'), false);
+  assert.equal(isSingleLookupWord('a'), false);
+
+  const candidates = buildDictionaryAudioCandidates('commodity', 'en');
+  assert.deepEqual(candidates, [
+    'https://ssl.gstatic.com/dictionary/static/sounds/oxford/commodity--_us_1.mp3',
+    'https://ssl.gstatic.com/dictionary/static/sounds/20200429/commodity--_us_1.mp3',
+    'https://ssl.gstatic.com/dictionary/static/sounds/oxford/commodity--_gb_1.mp3',
+  ]);
+  const deduped = buildDictionaryAudioCandidates(
+    'commodity',
+    'en',
+    'https://ssl.gstatic.com/dictionary/static/sounds/oxford/commodity--_us_1.mp3'
+  );
+  assert.equal(deduped.length, 3);
+  assert.equal(deduped[0], 'https://ssl.gstatic.com/dictionary/static/sounds/oxford/commodity--_us_1.mp3');
+
+  assert.equal(
+    selectBestWiktionaryAudioFile([
+      'File:LL-Q150 (fra)-Jérémy-Günther-Heinz Jähnick-caddy.wav',
+      'File:LL-Q1860 (eng)-Vealhurl-caddy.wav',
+    ], 'en'),
+    'File:LL-Q1860 (eng)-Vealhurl-caddy.wav'
+  );
+  assert.equal(
+    selectBestWiktionaryAudioFile(['File:Pt-pt-casa.ogg', 'File:Pt-br-casa.ogg'], 'pt'),
+    'File:Pt-br-casa.ogg'
+  );
+
+  const bridgeUrl = buildInstantBridgeUrl('Never personalize a loss', 'en');
+  assert.ok(bridgeUrl.startsWith('https://translate.googleapis.com/translate_tts?'));
+  assert.ok(bridgeUrl.includes('tl=en'));
+  assert.ok(bridgeUrl.includes(encodeURIComponent('Never personalize a loss')));
+  assert.equal(buildInstantBridgeUrl('', 'en'), '');
 });
 
 

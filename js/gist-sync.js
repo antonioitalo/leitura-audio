@@ -62,8 +62,6 @@ export const SYNCED_PREF_KEYS = [
   'readerWidth',
   'readerGuides',
   'autoTranslate',
-  'ttsVoiceEn',
-  'ttsVoicePt',
   'ttsSpeed',
   'darkMode',
   'speed',

@@ -1,3 +1,5 @@
+import { buildInstantBridgeUrl, stopDictionaryAudio } from './pronunciation.js';
+
 export const NEURAL_VOICES = {
   en: [
     { id: 'en_US-lessac-medium', label: 'Lessac (EUA)', engine: 'piper' },
@@ -246,6 +248,8 @@ export class NeuralTTS {
     this.blockIndex = null;
     this._mediaBound = false;
     this._sessionToken = 0;
+    this._onceToken = 0;
+    this._chapterAudioIsBridge = false;
     this._warmedKeys = new Set();
     this._warmingKeys = new Set();
   }
@@ -309,7 +313,7 @@ export class NeuralTTS {
         for (const fn of this.progressListeners) {
           try { fn({ engine: msg.engine, percent: pct, status: msg.status, label }); } catch {}
         }
-        if (this.active) {
+        if (this.active && !this.playing) {
           if (msg.status === 'downloading' && pct < 100) {
             this.loading = true;
             this.percent = pct;
@@ -411,6 +415,8 @@ export class NeuralTTS {
         this.onceAudio.pause();
         this.onceAudio.onended = null;
         this.onceAudio.onerror = null;
+        this.onceAudio.oncanplay = null;
+        this.onceAudio.onloadedmetadata = null;
       } catch {}
       this.onceAudio = null;
     }
@@ -421,9 +427,115 @@ export class NeuralTTS {
     } catch {}
   }
 
+  stopOnce() {
+    this._onceToken += 1;
+    this._stopOnceAudio();
+  }
+
+  _startBackgroundWarmup(lang, prefs, warmKey) {
+    if (typeof Worker === 'undefined' || this._warmedKeys.has(warmKey) || this._warmingKeys.has(warmKey)) return;
+    this._warmingKeys.add(warmKey);
+    void this.preloadLanguage(lang, prefs)
+      .catch(() => {})
+      .finally(() => {
+        this._warmingKeys.delete(warmKey);
+      });
+  }
+
+  _playBridgeAudio(url, { speed = 1, timeoutMs = 3500, isStale = () => false, onPlaying = null, onEnded = null, onAudio = null } = {}) {
+    return new Promise(resolve => {
+      if (!url || typeof Audio === 'undefined' || isStale()) {
+        resolve({ ok: false });
+        return;
+      }
+      const audio = new Audio();
+      audio.preload = 'auto';
+      audio.preservesPitch = true;
+      audio.playbackRate = Math.max(0.6, Math.min(1.6, Number(speed) || 1));
+      onAudio?.(audio);
+
+      let settled = false;
+      let started = false;
+      const cleanup = () => {
+        audio.oncanplay = null;
+        audio.onloadedmetadata = null;
+        audio.onerror = null;
+        audio.onended = null;
+        try {
+          audio.pause();
+          audio.removeAttribute('src');
+          audio.load();
+        } catch {}
+      };
+      const timer = setTimeout(() => {
+        if (!started && !settled) {
+          settled = true;
+          cleanup();
+          resolve({ ok: false, error: 'timeout' });
+        }
+      }, timeoutMs);
+
+      const fail = reason => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        cleanup();
+        resolve({ ok: false, error: reason });
+      };
+
+      const startPlay = () => {
+        if (settled || started) return;
+        if (isStale()) {
+          fail('stale');
+          return;
+        }
+        started = true;
+        const markPlaying = () => {
+          if (settled || isStale()) {
+            fail('stale');
+            return;
+          }
+          settled = true;
+          clearTimeout(timer);
+          audio.oncanplay = null;
+          audio.onloadedmetadata = null;
+          audio.onended = () => {
+            if (!isStale()) onEnded?.();
+          };
+          audio.onerror = () => {
+            if (!isStale()) onEnded?.();
+          };
+          onPlaying?.(audio);
+          resolve({ ok: true, audio });
+        };
+        try {
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.then === 'function') {
+            playPromise.then(markPlaying).catch(err => fail(err?.name || 'PlayError'));
+          } else {
+            markPlaying();
+          }
+        } catch (err) {
+          fail(err?.name || 'PlayError');
+        }
+      };
+
+      audio.onloadedmetadata = () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) startPlay();
+      };
+      audio.oncanplay = () => startPlay();
+      audio.onerror = () => fail('media_error');
+      audio.src = url;
+      try { audio.load(); } catch {}
+    });
+  }
+
   async speakOnce(text, { lang = 'en-US', voiceId = '', speed = null, audioUrl = '', onStatus = null } = {}) {
     const clean = String(text || '').trim();
     if (!clean && !audioUrl) return false;
+    stopDictionaryAudio();
+    this._onceToken += 1;
+    const myToken = this._onceToken;
     this._stopOnceAudio();
 
     if (audioUrl && typeof Audio !== 'undefined') {
@@ -431,7 +543,10 @@ export class NeuralTTS {
         const audio = new Audio(audioUrl);
         this.onceAudio = audio;
         onStatus?.({ state: 'playing', source: 'dictionary' });
-        audio.onended = () => onStatus?.({ state: 'idle', source: 'dictionary' });
+        audio.onended = () => {
+          if (this.onceAudio === audio) this.onceAudio = null;
+          if (myToken === this._onceToken) onStatus?.({ state: 'idle', source: 'dictionary' });
+        };
         await audio.play();
         return true;
       } catch {
@@ -447,7 +562,42 @@ export class NeuralTTS {
       ...(voiceId && normalizeLangCode(lang) !== 'pt' ? { ttsVoiceEn: voiceId } : {}),
     });
 
-    if (typeof Worker === 'undefined' || typeof Audio === 'undefined') {
+    if (typeof Audio === 'undefined') {
+      const ok = speakWithSystemFallback(clean, lang, targetSpeed);
+      onStatus?.({ state: ok ? 'playing' : 'error', fallback: true });
+      return ok;
+    }
+
+    const warmKey = `${picked.engine}:${picked.voiceId}`;
+    const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+    if (!this._warmedKeys.has(warmKey) && online && clean.length <= 180) {
+      const bridgeUrl = buildInstantBridgeUrl(clean, picked.langCode);
+      if (bridgeUrl) {
+        this._startBackgroundWarmup(lang, prefs, warmKey);
+        onStatus?.({ state: 'loading', source: 'bridge', engine: picked.engine });
+        const res = await this._playBridgeAudio(bridgeUrl, {
+          speed: targetSpeed,
+          timeoutMs: 3500,
+          isStale: () => myToken !== this._onceToken,
+          onAudio: a => { this.onceAudio = a; },
+          onPlaying: () => onStatus?.({ state: 'playing', source: 'bridge', engine: picked.engine }),
+          onEnded: () => {
+            if (myToken === this._onceToken) this.onceAudio = null;
+            onStatus?.({ state: 'idle', source: 'bridge', engine: picked.engine });
+          },
+        });
+        if (myToken !== this._onceToken) return false;
+        if (res.ok) return true;
+        if (res.error === 'NotAllowedError') {
+          this.onceAudio = null;
+          onStatus?.({ state: 'error', source: 'bridge', engine: picked.engine });
+          return false;
+        }
+        this.onceAudio = null;
+      }
+    }
+
+    if (typeof Worker === 'undefined') {
       const ok = speakWithSystemFallback(clean, lang, targetSpeed);
       onStatus?.({ state: ok ? 'playing' : 'error', fallback: true });
       return ok;
@@ -467,6 +617,7 @@ export class NeuralTTS {
         speed: targetSpeed,
       });
       unsub();
+      if (myToken !== this._onceToken) return false;
       if (this.onceAudio) this._stopOnceAudio();
       const audio = new Audio(url);
       audio.preservesPitch = true;
@@ -475,17 +626,17 @@ export class NeuralTTS {
       onStatus?.({ state: 'playing', engine: picked.engine, source: 'neural' });
       audio.onended = () => {
         if (this.onceAudio === audio) this.onceAudio = null;
-        onStatus?.({ state: 'idle', engine: picked.engine, source: 'neural' });
+        if (myToken === this._onceToken) onStatus?.({ state: 'idle', engine: picked.engine, source: 'neural' });
       };
       audio.onerror = () => {
         if (this.onceAudio === audio) this.onceAudio = null;
-        onStatus?.({ state: 'error', engine: picked.engine });
+        if (myToken === this._onceToken) onStatus?.({ state: 'error', engine: picked.engine });
       };
       await audio.play();
       return true;
     } catch (err) {
       unsub();
-      if (err?.cancelled) return false;
+      if (err?.cancelled || myToken !== this._onceToken) return false;
       const ok = speakWithSystemFallback(clean, lang, targetSpeed);
       onStatus?.({ state: ok ? 'playing' : 'error', fallback: true, error: err?.message || String(err) });
       return ok;
@@ -516,6 +667,41 @@ export class NeuralTTS {
       const st = await this.getCacheStatus(prefs);
       const isCached = picked.langCode === 'pt' ? st.ptReady : st.enReady;
       if (!isCached) return false;
+      if (!this._warmedKeys.has(warmKey) && !this._warmingKeys.has(warmKey)) {
+        this._warmingKeys.add(warmKey);
+        try {
+          await this._callWorker('preload', { engine: picked.engine, voiceId: picked.voiceId });
+          this._warmedKeys.add(warmKey);
+        } finally {
+          this._warmingKeys.delete(warmKey);
+        }
+      }
+      const preview = String(previewText || '').trim();
+      if (preview && preview.length <= 140 && this._warmedKeys.has(warmKey)) {
+        const speed = Number(prefs.ttsSpeed ?? 1) || 1;
+        void this.synthesizeToUrl(preview, {
+          engine: picked.engine,
+          voiceId: picked.voiceId,
+          speed,
+        }).catch(() => {});
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  async autoPrepareForBook({ lang = 'pt-BR', previewText = '' } = {}) {
+    if (typeof Worker === 'undefined') return false;
+    const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+    const saveData = Boolean(typeof navigator !== 'undefined' && navigator.connection?.saveData);
+    if (!online || saveData) {
+      return this.warmForContext({ lang, previewText });
+    }
+    const prefs = this.prefsGetter() || {};
+    const picked = pickEngineAndVoice(lang, prefs);
+    const warmKey = `${picked.engine}:${picked.voiceId}`;
+    try {
       if (!this._warmedKeys.has(warmKey) && !this._warmingKeys.has(warmKey)) {
         this._warmingKeys.add(warmKey);
         try {
@@ -690,9 +876,12 @@ export class NeuralTTS {
         this.chapterAudio.pause();
         this.chapterAudio.onended = null;
         this.chapterAudio.onerror = null;
+        this.chapterAudio.oncanplay = null;
+        this.chapterAudio.onloadedmetadata = null;
       } catch {}
       this.chapterAudio = null;
     }
+    this._chapterAudioIsBridge = false;
   }
 
   _cancelWorkerQueue() {
@@ -769,6 +958,38 @@ export class NeuralTTS {
       : 'Preparando voz...';
     this._emit();
 
+    const warmKey = `${this.engine}:${this.voiceId}`;
+    const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+    if (!this._warmedKeys.has(warmKey) && online && item.text.length <= 180 && typeof Audio !== 'undefined') {
+      const bridgeUrl = buildInstantBridgeUrl(item.text, this.langCode);
+      if (bridgeUrl) {
+        this._startBackgroundWarmup(this.langRaw, this.prefsGetter() || {}, warmKey);
+        this._cancelChapterAudio();
+        const bridgeRes = await this._playBridgeAudio(bridgeUrl, {
+          speed: this.speed,
+          timeoutMs: 3500,
+          isStale: () => token !== this._sessionToken || !this.active || this.paused,
+          onAudio: a => {
+            this.chapterAudio = a;
+            this._chapterAudioIsBridge = true;
+          },
+          onPlaying: () => {
+            this.loading = false;
+            this.playing = true;
+            this.loadingText = '';
+            this._emit();
+          },
+          onEnded: () => {
+            this._chapterAudioIsBridge = false;
+            this._playAt(idx + 1, token);
+          },
+        });
+        if (token !== this._sessionToken || !this.active || this.paused) return;
+        if (bridgeRes.ok) return;
+        this._cancelChapterAudio();
+      }
+    }
+
     try {
       const url = await this.synthesizeToUrl(item.text, {
         engine: this.engine,
@@ -783,6 +1004,7 @@ export class NeuralTTS {
       audio.preservesPitch = true;
       audio.playbackRate = this.engine === 'piper' ? this.speed : 1;
       this.chapterAudio = audio;
+      this._chapterAudioIsBridge = false;
       this.loading = false;
       this.playing = true;
       this.loadingText = '';
@@ -870,7 +1092,7 @@ export class NeuralTTS {
     const val = Math.max(0.75, Math.min(1.5, Number(nextSpeed) || 1));
     this.speed = val;
     if (this.active) {
-      if (this.engine === 'piper' && this.chapterAudio) {
+      if ((this.engine === 'piper' || this._chapterAudioIsBridge) && this.chapterAudio) {
         this.chapterAudio.playbackRate = val;
       } else if (this.engine === 'kokoro') {
         this._cancelWorkerQueue();

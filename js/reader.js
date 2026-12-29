@@ -1371,7 +1371,6 @@ export class BookReader {
     const fillEl = bar.querySelector('#reader-tts-fill');
     const playBtn = bar.querySelector('[data-reader-act="tts-play-pause"]');
     const speedBtn = bar.querySelector('[data-reader-act="tts-speed"]');
-    const voiceBtn = bar.querySelector('[data-reader-act="tts-voice"]');
     if (loadEl) {
       const showStatus = Boolean(st.loading);
       loadEl.hidden = !showStatus;
@@ -1387,7 +1386,6 @@ export class BookReader {
       playBtn.setAttribute('aria-label', st.playing ? 'Pausar' : 'Reproduzir');
     }
     if (speedBtn) speedBtn.textContent = `${st.speed || 1}×`;
-    if (voiceBtn) voiceBtn.textContent = st.voiceLabel || 'Voz';
     if (st.blockIndex != null) this.highlightReadAloudBlock(st.blockIndex);
   }
 
@@ -1994,7 +1992,6 @@ export class BookReader {
           <button type="button" class="reader-tts-play" data-reader-act="tts-play-pause" aria-label="Reproduzir">${this.icon('play')}</button>
           <button type="button" class="icon-button" data-reader-act="tts-next" aria-label="Próximo parágrafo">${this.icon('chevron-right')}</button>
           <button type="button" class="reader-tts-pill" data-reader-act="tts-speed" aria-label="Velocidade">1×</button>
-          <button type="button" class="reader-tts-pill" data-reader-act="tts-voice" aria-label="Trocar voz">Voz</button>
           <button type="button" class="icon-button" data-reader-act="tts-stop" aria-label="Encerrar leitura">${this.icon('close')}</button>
         </div>
       </div>

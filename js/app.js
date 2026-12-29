@@ -10,7 +10,7 @@ import { GistSync, SYNCED_PREF_KEYS } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
 import { BookReader } from './reader.js';
 import { lookupWord, cleanWord, extractContextSentence, translateText, speakText, isForeignLang, normalizeLang } from './dictionary.js';
-import { neuralTTS, NEURAL_VOICES, DEFAULT_VOICES, TTS_SPEEDS, buildChapterSpeechQueue } from './neural-tts.js';
+import { neuralTTS, DEFAULT_VOICES, TTS_SPEEDS, buildChapterSpeechQueue } from './neural-tts.js';
 import { renderLiveMapHTML } from './live-map.js';
 import { cleanTermText } from './concept-engine.js';
 import { ReadingTelemetry, formatStudyTime, computeStreak, last7DaysActivity, todayKey } from './telemetry.js';
@@ -2169,21 +2169,6 @@ function renderProfile() {
   `;
 }
 
-async function refreshTtsCacheBadges() {
-  const enEl = $('#tts-status-en');
-  const ptEl = $('#tts-status-pt');
-  if (!enEl && !ptEl) return;
-  const st = await neuralTTS.getCacheStatus(settings).catch(() => ({ enReady: false, ptReady: false }));
-  if (enEl) {
-    enEl.textContent = st.enReady ? 'EN pronto offline' : 'EN online';
-    enEl.classList.toggle('offline', !st.enReady);
-  }
-  if (ptEl) {
-    ptEl.textContent = st.ptReady ? 'PT pronto offline' : 'PT online';
-    ptEl.classList.toggle('offline', !st.ptReady);
-  }
-}
-
 function renderSettings() {
   const connected = gistSync.isConfigured();
   const lastSync = gistSync.lastSyncAt ? new Date(gistSync.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
@@ -2224,25 +2209,6 @@ function renderSettings() {
       </label>
     </section>
     <section class="settings-card">
-      <h2>Voz neural</h2>
-      <div class="tts-status-pills">
-        <span class="sync-pill offline" id="tts-status-en">EN online</span>
-        <span class="sync-pill offline" id="tts-status-pt">PT online</span>
-      </div>
-      <label class="setting-line">Inglês
-        <select data-setting="ttsVoiceEn">${NEURAL_VOICES.en.map(v => `<option value="${v.id}" ${(settings.ttsVoiceEn || DEFAULT_VOICES.en) === v.id ? 'selected' : ''}>${e(v.label)}</option>`).join('')}</select>
-      </label>
-      <label class="setting-line">Português
-        <select data-setting="ttsVoicePt">${NEURAL_VOICES.pt.map(v => `<option value="${v.id}" ${(settings.ttsVoicePt || DEFAULT_VOICES.pt) === v.id ? 'selected' : ''}>${e(v.label)}</option>`).join('')}</select>
-      </label>
-      <div class="tts-cache-row">
-        <button type="button" class="button outline" data-act="tts-preload-en">${I('download')} Baixar EN</button>
-        <button type="button" class="button outline" data-act="tts-preload-pt">${I('download')} Baixar PT</button>
-        <button type="button" class="button secondary" data-act="tts-test-en">${I('volume')} Testar</button>
-        <button type="button" class="text-button danger" data-act="tts-clear">Limpar</button>
-      </div>
-    </section>
-    <section class="settings-card">
       <h2>Aplicativo</h2>
       <label class="setting-line">Modo escuro
         <input type="checkbox" role="switch" data-setting="darkMode" ${settings.darkMode ? 'checked' : ''}>
@@ -2265,7 +2231,6 @@ function renderSettings() {
       </div>
     </section>
   `;
-  void refreshTtsCacheBadges();
 }
 
 function updateSidebarSyncUI() {
@@ -2449,8 +2414,8 @@ async function openReaderView(bookId, chapterCode, { pushHistory = true, blockIn
     if (!reader.isOpen || reader.book?.id !== book.id) return;
     const blocks = reader.textData?.blocks || [];
     const firstChunk = buildChapterSpeechQueue(blocks, Math.max(0, reader._currentBlockIndex()))[0]?.text || '';
-    void neuralTTS.warmForContext({ lang: book.language || 'pt-BR', previewText: firstChunk });
-  }, 600);
+    void neuralTTS.autoPrepareForBook({ lang: book.language || 'pt-BR', previewText: firstChunk });
+  }, 450);
   const nextHash = `#read/${encodeURIComponent(book.id)}/${encodeURIComponent(reader.chapter?.code || chapterCode)}`;
   if (pushHistory) {
     if (replacingOverlay) history.replaceState({ layer: 'reader', bookId: book.id, chapterCode: reader.chapter?.code || chapterCode }, '', nextHash);
@@ -3313,15 +3278,13 @@ $('#reader').addEventListener('click', async event => {
       const word = btn.dataset.word || conceptPopoverState?.term || '';
       const lang = btn.dataset.lang || reader.book?.language || 'en-US';
       const audioUrl = btn.dataset.audio || '';
-      let notifiedDl = false;
+      document.querySelectorAll('.pop-speak-btn.is-speaking, .pop-speak-icon.is-speaking').forEach(el => {
+        el.classList.remove('is-speaking');
+      });
       speakText(word, lang, audioUrl, {
         onStatus: st => {
-          if (st.state === 'downloading' && !notifiedDl) {
-            notifiedDl = true;
-            toast(`${st.label || 'Baixando voz'}...`);
-          } else if (st.fallback && st.error) {
-            toast('Voz local indisponível. Usando sistema.');
-          }
+          if (st.state === 'playing') btn.classList.add('is-speaking');
+          else if (st.state === 'idle' || st.state === 'error') btn.classList.remove('is-speaking');
         },
       });
     } else if (act === 'tts-toggle') {
@@ -3359,12 +3322,6 @@ $('#reader').addEventListener('click', async event => {
       const next = TTS_SPEEDS[(idx + 1) % TTS_SPEEDS.length];
       settings.ttsSpeed = next;
       neuralTTS.setSpeed(next);
-      void saveSettings();
-    } else if (act === 'tts-voice') {
-      haptics.tap();
-      const nextId = neuralTTS.cycleVoice();
-      if (neuralTTS.langCode === 'pt') settings.ttsVoicePt = nextId;
-      else settings.ttsVoiceEn = nextId;
       void saveSettings();
     } else if (act === 'tts-stop') {
       haptics.tap();
@@ -3710,42 +3667,6 @@ document.addEventListener('click', async event => {
       case 'clear-token': gistSync.clearToken(); render(); toast('Sincronização desconectada.'); break;
       case 'clear-history': showModal('Limpar histórico', '<p>Remover todas as sessões de escuta deste aparelho?</p><div class="modal-actions"><button class="button outline" data-act="close">Cancelar</button><button class="button" data-act="confirm-clear-history">Limpar</button></div>'); break;
       case 'confirm-clear-history': await db.clear('history'); gistSync.clearHistory(); historyList = []; player.session = null; closeModalClean(); render(); toast('Histórico limpo.'); break;
-      case 'tts-preload-en':
-      case 'tts-preload-pt': {
-        const lang = act === 'tts-preload-en' ? 'en' : 'pt';
-        const pill = $(lang === 'en' ? '#tts-status-en' : '#tts-status-pt');
-        const label = lang === 'en' ? 'EN' : 'PT';
-        haptics.tap();
-        if (pill) { pill.textContent = `Baixando ${label} 0%`; pill.classList.add('offline'); }
-        try {
-          await neuralTTS.preloadLanguage(lang, settings, p => {
-            if (pill) pill.textContent = `Baixando ${label} ${p.percent}%`;
-          });
-          toast(`Voz ${label} pronta offline.`);
-        } catch (err) {
-          toast(`Falha ao baixar voz ${label}: ${err?.message || 'erro'}`);
-        }
-        void refreshTtsCacheBadges();
-        break;
-      }
-      case 'tts-test-en': {
-        haptics.tap();
-        toast('Gerando amostra...');
-        void neuralTTS.speakOnce('Never personalize a loss in the market.', {
-          lang: 'en',
-          onStatus: st => {
-            if (st.state === 'downloading' && st.percent % 25 === 0) toast(`Baixando EN ${st.percent}%`);
-            else if (st.fallback) toast('Voz offline indisponível. Usando sistema.');
-          },
-        });
-        break;
-      }
-      case 'tts-clear':
-        haptics.tap();
-        await neuralTTS.clearOfflineModels();
-        toast('Modelos de voz removidos.');
-        void refreshTtsCacheBadges();
-        break;
 
       // Review & Highlights
       case 'open-chapter-review': openReviewFor(bookId, chapter); break;
@@ -4177,14 +4098,12 @@ document.addEventListener('change', async event => {
     }
     if (el.dataset.setting) {
       const k = el.dataset.setting;
-      const isStrSetting = k === 'ttsVoiceEn' || k === 'ttsVoicePt';
-      settings[k] = el.type === 'checkbox' ? el.checked : (isStrSetting ? String(el.value) : Number(el.value));
+      settings[k] = el.type === 'checkbox' ? el.checked : Number(el.value);
       if (k === 'speed' && player.audio) player.setSpeed(settings.speed);
       if (k === 'darkMode' && settings.readerTheme !== 'sepia') {
         settings.readerTheme = settings.darkMode ? 'amoled' : 'paper';
       }
       await saveSettings();
-      if (isStrSetting) void refreshTtsCacheBadges();
       await updateWakeLock();
       if (reader.isOpen) reader.applyAppearance();
       if (el.type === 'checkbox') {
@@ -4545,7 +4464,7 @@ async function reloadState() {
   progress = new Map(savedProgress.map(p => [p.id, p]));
   bookmarks = savedBookmarks;
   historyList = savedHistory;
-  const needsTtsMigration = (savedSettings.ttsEngineVersion || 0) < 2 && (!savedSettings.ttsVoiceEn || savedSettings.ttsVoiceEn === 'af_heart');
+  const needsTtsMigration = Boolean(savedSettings) && (savedSettings.ttsEngineVersion || 0) < 2 && (!savedSettings.ttsVoiceEn || savedSettings.ttsVoiceEn === 'af_heart');
   settings = {
     speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, haptics: true, uiSounds: true,
     readerFontSize: 18.5, readerLineHeight: 1.72, readerWidth: 'standard', readerGuides: true, autoTranslate: true,
