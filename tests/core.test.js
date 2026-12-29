@@ -1248,15 +1248,23 @@ test('NeuralTTS: voice selection, abbreviation-safe chunking, chapter speech que
 
   assert.deepEqual(
     pickEngineAndVoice('en-US', {}),
-    { engine: 'kokoro', voiceId: DEFAULT_VOICES.en, langCode: 'en', label: 'Heart (EUA)' }
+    { engine: 'piper', voiceId: DEFAULT_VOICES.en, langCode: 'en', label: 'Lessac (EUA)' }
+  );
+  assert.deepEqual(
+    pickEngineAndVoice('en-US', { ttsVoiceEn: 'af_heart' }),
+    { engine: 'kokoro', voiceId: 'af_heart', langCode: 'en', label: 'Heart · Estúdio' }
   );
   assert.deepEqual(
     pickEngineAndVoice('pt-BR', {}),
     { engine: 'piper', voiceId: DEFAULT_VOICES.pt, langCode: 'pt', label: 'Faber (PT-BR)' }
   );
-  assert.equal(pickEngineAndVoice('en-GB', { ttsVoiceEn: 'bm_george' }).voiceId, 'bm_george');
+  assert.equal(pickEngineAndVoice('en-GB', { ttsVoiceEn: 'en_GB-alan-medium' }).voiceId, 'en_GB-alan-medium');
   assert.equal(pickEngineAndVoice('en', { ttsVoiceEn: 'invalida' }).voiceId, DEFAULT_VOICES.en);
   assert.equal(pickEngineAndVoice('pt', { ttsVoicePt: 'pt_BR-edresson-low' }).voiceId, 'pt_BR-edresson-low');
+
+  const fastChunks = splitIntoChunks('I got my first job when I was nine years old at a local country club near Elsmere, Kentucky. One of my classmates asked me if I wanted to be a caddy too, and I said sure.', 190, { firstMaxChars: 75 });
+  assert.ok(fastChunks.length >= 2);
+  assert.ok(fastChunks[0].length <= 75, `Expected fast-start first chunk <= 75 chars, got ${fastChunks[0].length}: ${fastChunks[0]}`);
 
   const chunks = splitIntoChunks('Mr. Paul lost $4,000.50 in Fig. 9.1 on a single trade. Then Dr. Schwager interviewed him about discipline and risk management across futures markets in Chicago and New York over the following decade of trading careers.', 140);
   assert.ok(chunks.length >= 2);
@@ -1270,11 +1278,18 @@ test('NeuralTTS: voice selection, abbreviation-safe chunking, chapter speech que
     { type: 'heading', text: 'From Hunger' },
     { type: 'figure', src: './assets/visuals/losing-a-million/fig-09-01.webp', caption: 'Figura' },
     { type: 'table', headers: ['A'], rows: [['B']] },
-    { type: 'paragraph', text: 'I got my first job when I was nine years old.' },
+    { type: 'paragraph', text: 'I got my first job when I was nine years old at a country club near Elsmere, Kentucky, and learned the value of a dollar early on.' },
     { type: 'list', items: [{ text: 'First rule' }, { text: 'Second rule' }] },
   ], 0);
   assert.deepEqual(queue.map(q => q.blockIndex), [1, 4, 5]);
+  assert.ok(queue[0].text.length <= 75);
   assert.match(queue[2].text, /First rule\. Second rule/);
+
+  const queueFromBody = buildChapterSpeechQueue([
+    { type: 'paragraph', text: 'I got my first job when I was nine years old at a country club near Elsmere, Kentucky, and learned the value of a dollar early on.' },
+  ], 0);
+  assert.ok(queueFromBody.length >= 2, 'Expected fast-start split on long opening paragraph');
+  assert.ok(queueFromBody[0].text.length <= 75);
 
   assert.ok(SYNCED_PREF_KEYS.includes('ttsVoiceEn'));
   assert.ok(SYNCED_PREF_KEYS.includes('ttsVoicePt'));

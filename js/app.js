@@ -10,7 +10,7 @@ import { GistSync, SYNCED_PREF_KEYS } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
 import { BookReader } from './reader.js';
 import { lookupWord, cleanWord, extractContextSentence, translateText, speakText, isForeignLang, normalizeLang } from './dictionary.js';
-import { neuralTTS, NEURAL_VOICES, DEFAULT_VOICES, TTS_SPEEDS } from './neural-tts.js';
+import { neuralTTS, NEURAL_VOICES, DEFAULT_VOICES, TTS_SPEEDS, buildChapterSpeechQueue } from './neural-tts.js';
 import { renderLiveMapHTML } from './live-map.js';
 import { cleanTermText } from './concept-engine.js';
 import { ReadingTelemetry, formatStudyTime, computeStreak, last7DaysActivity, todayKey } from './telemetry.js';
@@ -1502,6 +1502,9 @@ function openReaderConceptPopover({ conceptId, occId = '', hlId = '', anchorEl =
   };
   reader.showConceptPopover('<p class="pop-muted">Carregando...</p>', { anchorEl, rect });
   renderActiveConceptPopover();
+  if (isForeignLang(reader.book?.language || 'pt-BR')) {
+    neuralTTS.prewarmWord(cleaned, reader.book.language);
+  }
 }
 
 function openReaderWordLookup(hitOrTerm, opts = {}) {
@@ -1554,6 +1557,9 @@ function openReaderWordLookup(hitOrTerm, opts = {}) {
   };
   reader.showConceptPopover('<p class="pop-muted">Carregando...</p>', { anchorEl, rect });
   renderActiveConceptPopover();
+  if (isForeignLang(reader.book?.language || 'pt-BR')) {
+    neuralTTS.prewarmWord(cleaned, reader.book.language);
+  }
 
   if (shouldLookup) {
     void lookupWord(cleaned, {
@@ -2167,14 +2173,14 @@ async function refreshTtsCacheBadges() {
   const enEl = $('#tts-status-en');
   const ptEl = $('#tts-status-pt');
   if (!enEl && !ptEl) return;
-  const st = await neuralTTS.getCacheStatus().catch(() => ({ kokoroReady: false, piperReady: false }));
+  const st = await neuralTTS.getCacheStatus(settings).catch(() => ({ enReady: false, ptReady: false }));
   if (enEl) {
-    enEl.textContent = st.kokoroReady ? 'EN pronto offline' : 'EN online';
-    enEl.classList.toggle('offline', !st.kokoroReady);
+    enEl.textContent = st.enReady ? 'EN pronto offline' : 'EN online';
+    enEl.classList.toggle('offline', !st.enReady);
   }
   if (ptEl) {
-    ptEl.textContent = st.piperReady ? 'PT pronto offline' : 'PT online';
-    ptEl.classList.toggle('offline', !st.piperReady);
+    ptEl.textContent = st.ptReady ? 'PT pronto offline' : 'PT online';
+    ptEl.classList.toggle('offline', !st.ptReady);
   }
 }
 
@@ -2439,6 +2445,12 @@ async function openReaderView(bookId, chapterCode, { pushHistory = true, blockIn
   soundscape.pageTurn();
   telemetry.onReaderOpen();
   syncReaderAudioUI();
+  setTimeout(() => {
+    if (!reader.isOpen || reader.book?.id !== book.id) return;
+    const blocks = reader.textData?.blocks || [];
+    const firstChunk = buildChapterSpeechQueue(blocks, Math.max(0, reader._currentBlockIndex()))[0]?.text || '';
+    void neuralTTS.warmForContext({ lang: book.language || 'pt-BR', previewText: firstChunk });
+  }, 600);
   const nextHash = `#read/${encodeURIComponent(book.id)}/${encodeURIComponent(reader.chapter?.code || chapterCode)}`;
   if (pushHistory) {
     if (replacingOverlay) history.replaceState({ layer: 'reader', bookId: book.id, chapterCode: reader.chapter?.code || chapterCode }, '', nextHash);
@@ -3289,6 +3301,7 @@ $('#reader').addEventListener('click', async event => {
       };
       reader.showConceptPopover('<p class="pop-muted">Traduzindo...</p>', { rect: selCopy.rect || null });
       renderActiveConceptPopover();
+      neuralTTS.prewarmWord(selCopy.quote, bookLang);
       void translateText(selCopy.quote, { from: normalizeLang(bookLang), to: 'pt' }).then(tr => {
         if (version !== conceptPopoverVersion || !reader.popoverOpen || !conceptPopoverState) return;
         conceptPopoverState.loadingDict = false;
@@ -4171,6 +4184,7 @@ document.addEventListener('change', async event => {
         settings.readerTheme = settings.darkMode ? 'amoled' : 'paper';
       }
       await saveSettings();
+      if (isStrSetting) void refreshTtsCacheBadges();
       await updateWakeLock();
       if (reader.isOpen) reader.applyAppearance();
       if (el.type === 'checkbox') {
@@ -4531,7 +4545,15 @@ async function reloadState() {
   progress = new Map(savedProgress.map(p => [p.id, p]));
   bookmarks = savedBookmarks;
   historyList = savedHistory;
-  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, haptics: true, uiSounds: true, readerFontSize: 18.5, readerLineHeight: 1.72, readerWidth: 'standard', readerGuides: true, autoTranslate: true, ttsVoiceEn: DEFAULT_VOICES.en, ttsVoicePt: DEFAULT_VOICES.pt, ttsSpeed: 1, ...savedSettings };
+  const needsTtsMigration = (savedSettings.ttsEngineVersion || 0) < 2 && (!savedSettings.ttsVoiceEn || savedSettings.ttsVoiceEn === 'af_heart');
+  settings = {
+    speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, haptics: true, uiSounds: true,
+    readerFontSize: 18.5, readerLineHeight: 1.72, readerWidth: 'standard', readerGuides: true, autoTranslate: true,
+    ttsVoiceEn: DEFAULT_VOICES.en, ttsVoicePt: DEFAULT_VOICES.pt, ttsSpeed: 1, ttsEngineVersion: 2,
+    ...savedSettings,
+    ...(needsTtsMigration ? { ttsVoiceEn: DEFAULT_VOICES.en, ttsEngineVersion: 2 } : {}),
+  };
+  if (needsTtsMigration) void saveSettings();
   neuralTTS.setPrefsGetter(() => settings);
   neuralTTS.onStateChange(st => { if (reader.isOpen) reader.updateNeuralTTSUI(st); });
   Object.assign(player.settings, settings);

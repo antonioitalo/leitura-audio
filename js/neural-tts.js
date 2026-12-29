@@ -1,11 +1,12 @@
 export const NEURAL_VOICES = {
   en: [
-    { id: 'af_heart', label: 'Heart (EUA)', engine: 'kokoro' },
-    { id: 'af_bella', label: 'Bella (EUA)', engine: 'kokoro' },
-    { id: 'am_michael', label: 'Michael (EUA)', engine: 'kokoro' },
-    { id: 'am_fenrir', label: 'Fenrir (EUA)', engine: 'kokoro' },
-    { id: 'bf_emma', label: 'Emma (UK)', engine: 'kokoro' },
-    { id: 'bm_george', label: 'George (UK)', engine: 'kokoro' },
+    { id: 'en_US-lessac-medium', label: 'Lessac (EUA)', engine: 'piper' },
+    { id: 'en_US-ryan-medium', label: 'Ryan (EUA)', engine: 'piper' },
+    { id: 'en_US-hfc_female-medium', label: 'Clara (EUA)', engine: 'piper' },
+    { id: 'en_GB-cori-medium', label: 'Cori (UK)', engine: 'piper' },
+    { id: 'en_GB-alan-medium', label: 'Alan (UK)', engine: 'piper' },
+    { id: 'af_heart', label: 'Heart · Estúdio', engine: 'kokoro' },
+    { id: 'am_michael', label: 'Michael · Estúdio', engine: 'kokoro' },
   ],
   pt: [
     { id: 'pt_BR-faber-medium', label: 'Faber (PT-BR)', engine: 'piper' },
@@ -14,7 +15,7 @@ export const NEURAL_VOICES = {
 };
 
 export const DEFAULT_VOICES = {
-  en: 'af_heart',
+  en: 'en_US-lessac-medium',
   pt: 'pt_BR-faber-medium',
 };
 
@@ -52,7 +53,7 @@ function splitLongClause(clause, maxChars) {
     let cut = -1;
     // Prefer natural pause punctuation before maxChars
     for (const sep of ['; ', ': ', ', ', ' ']) {
-      const idx = rest.lastIndexOf(sep, maxChars);
+      const idx = rest.lastIndexOf(sep, sep === ' ' ? maxChars : maxChars - 1);
       if (idx >= Math.floor(maxChars * 0.4)) {
         cut = idx + (sep === ' ' ? 0 : 1);
         break;
@@ -67,13 +68,14 @@ function splitLongClause(clause, maxChars) {
   return out;
 }
 
-export function splitIntoChunks(rawText, maxChars = 210) {
+export function splitIntoChunks(rawText, maxChars = 190, { firstMaxChars = 0 } = {}) {
   const text = String(rawText || '')
     .replace(/[\u2014\u2013]/g, ', ')
     .replace(/\s+/g, ' ')
     .trim();
   if (!text) return [];
-  if (text.length <= maxChars) return [text];
+  const cap0 = firstMaxChars > 0 ? Math.min(maxChars, firstMaxChars) : maxChars;
+  if (text.length <= cap0) return [text];
 
   const sentences = [];
   let buf = '';
@@ -116,7 +118,22 @@ export function splitIntoChunks(rawText, maxChars = 210) {
 
   const chunks = [];
   let acc = '';
+  const pushFirstPiece = sentence => {
+    const pieces = splitLongClause(sentence, cap0);
+    if (pieces.length) {
+      chunks.push(pieces[0]);
+      const rem = pieces.slice(1).join(' ').trim();
+      if (rem) {
+        if (rem.length > maxChars) chunks.push(...splitLongClause(rem, maxChars));
+        else acc = rem;
+      }
+    }
+  };
   for (const s of sentences) {
+    if (chunks.length === 0 && !acc && firstMaxChars > 0 && s.length > cap0) {
+      pushFirstPiece(s);
+      continue;
+    }
     if (s.length > maxChars) {
       if (acc) {
         chunks.push(acc);
@@ -125,8 +142,9 @@ export function splitIntoChunks(rawText, maxChars = 210) {
       chunks.push(...splitLongClause(s, maxChars));
       continue;
     }
+    const limit = chunks.length === 0 ? cap0 : maxChars;
     const candidate = acc ? `${acc} ${s}` : s;
-    if (candidate.length <= maxChars) {
+    if (candidate.length <= limit) {
       acc = candidate;
     } else {
       if (acc) chunks.push(acc);
@@ -153,7 +171,7 @@ export function buildChapterSpeechQueue(blocks = [], startBlockIndex = 0) {
     } else {
       raw = b.text || '';
     }
-    const pieces = splitIntoChunks(raw, 210);
+    const pieces = splitIntoChunks(raw, 190, queue.length === 0 ? { firstMaxChars: 75 } : {});
     pieces.forEach((piece, chunkIndex) => {
       queue.push({ blockIndex: bi, chunkIndex, text: piece });
     });
@@ -221,13 +239,15 @@ export class NeuralTTS {
     this.blocks = [];
     this.currentMeta = null;
     this.speed = 1;
-    this.engine = 'kokoro';
+    this.engine = 'piper';
     this.voiceId = DEFAULT_VOICES.en;
     this.langCode = 'en';
     this.langRaw = 'en';
     this.blockIndex = null;
     this._mediaBound = false;
     this._sessionToken = 0;
+    this._warmedKeys = new Set();
+    this._warmingKeys = new Set();
   }
 
   setPrefsGetter(fn) {
@@ -373,6 +393,7 @@ export class NeuralTTS {
       speed,
       gen: gen ?? this.jobGen,
     }).then(msg => {
+      this._warmedKeys.add(`${engine}:${voiceId}`);
       const blob = new Blob([msg.wav], { type: msg.mime || 'audio/wav' });
       const url = URL.createObjectURL(blob);
       this._touchCache(key, url);
@@ -479,13 +500,66 @@ export class NeuralTTS {
     }) : () => {};
     try {
       await this._callWorker('preload', { engine: picked.engine, voiceId: picked.voiceId });
+      this._warmedKeys.add(`${picked.engine}:${picked.voiceId}`);
       return { ok: true, ...picked };
     } finally {
       unsub();
     }
   }
 
-  async getCacheStatus() {
+  async warmForContext({ lang = 'pt-BR', previewText = '' } = {}) {
+    if (typeof Worker === 'undefined') return false;
+    const prefs = this.prefsGetter() || {};
+    const picked = pickEngineAndVoice(lang, prefs);
+    const warmKey = `${picked.engine}:${picked.voiceId}`;
+    try {
+      const st = await this.getCacheStatus(prefs);
+      const isCached = picked.langCode === 'pt' ? st.ptReady : st.enReady;
+      if (!isCached) return false;
+      if (!this._warmedKeys.has(warmKey) && !this._warmingKeys.has(warmKey)) {
+        this._warmingKeys.add(warmKey);
+        try {
+          await this._callWorker('preload', { engine: picked.engine, voiceId: picked.voiceId });
+          this._warmedKeys.add(warmKey);
+        } finally {
+          this._warmingKeys.delete(warmKey);
+        }
+      }
+      const preview = String(previewText || '').trim();
+      if (preview && preview.length <= 140 && this._warmedKeys.has(warmKey)) {
+        const speed = Number(prefs.ttsSpeed ?? 1) || 1;
+        void this.synthesizeToUrl(preview, {
+          engine: picked.engine,
+          voiceId: picked.voiceId,
+          speed,
+        }).catch(() => {});
+      }
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  prewarmWord(text, lang = 'en-US') {
+    const clean = String(text || '').trim();
+    if (!clean || clean.length > 140 || typeof Worker === 'undefined') return false;
+    const prefs = this.prefsGetter() || {};
+    const picked = pickEngineAndVoice(lang, prefs);
+    const warmKey = `${picked.engine}:${picked.voiceId}`;
+    if (!this._warmedKeys.has(warmKey)) return false;
+    const speed = Number(prefs.ttsSpeed ?? 1) || 1;
+    void this.synthesizeToUrl(clean, {
+      engine: picked.engine,
+      voiceId: picked.voiceId,
+      speed,
+    }).catch(() => {});
+    return true;
+  }
+
+  async getCacheStatus(prefs = null) {
+    const p = prefs || this.prefsGetter() || {};
+    const enPicked = pickEngineAndVoice('en', p);
+    const ptPicked = pickEngineAndVoice('pt', p);
     let kokoroCached = false;
     let piperStored = [];
     if (typeof caches !== 'undefined') {
@@ -511,20 +585,24 @@ export class NeuralTTS {
       } else if (typeof navigator !== 'undefined' && navigator.storage?.getDirectory) {
         const root = await navigator.storage.getDirectory();
         for await (const [name] of root.entries()) {
-          if (name === 'piper' || name.includes('pt_BR')) {
-            if (name === 'piper') {
-              const dir = await root.getDirectoryHandle('piper');
-              for await (const [fn] of dir.entries()) {
-                if (fn.endsWith('.onnx')) piperStored.push(fn.replace(/\.onnx$/, ''));
-              }
-            } else if (name.endsWith('.onnx')) {
-              piperStored.push(name.replace(/\.onnx$/, ''));
+          if (name === 'piper') {
+            const dir = await root.getDirectoryHandle('piper');
+            for await (const [fn] of dir.entries()) {
+              if (fn.endsWith('.onnx')) piperStored.push(fn.replace(/\.onnx$/, ''));
             }
+          } else if (name.endsWith('.onnx')) {
+            piperStored.push(name.replace(/\.onnx$/, ''));
           }
         }
       }
     } catch {}
+    const enReady = enPicked.engine === 'kokoro'
+      ? kokoroCached
+      : piperStored.includes(enPicked.voiceId);
+    const ptReady = piperStored.includes(ptPicked.voiceId);
     return {
+      enReady,
+      ptReady,
       kokoroReady: kokoroCached,
       piperReady: piperStored.some(v => v.startsWith('pt_BR')),
       piperStored,
@@ -533,6 +611,8 @@ export class NeuralTTS {
 
   async clearOfflineModels() {
     this.stop();
+    this._warmedKeys.clear();
+    this._warmingKeys.clear();
     for (const url of this.cache.values()) {
       try { URL.revokeObjectURL(url); } catch {}
     }
@@ -662,7 +742,7 @@ export class NeuralTTS {
 
   _prefetchAround(idx) {
     const gen = this.jobGen;
-    for (let k = 1; k <= 2; k += 1) {
+    for (let k = 1; k <= 3; k += 1) {
       const item = this.queue[idx + k];
       if (!item) break;
       void this.synthesizeToUrl(item.text, {
