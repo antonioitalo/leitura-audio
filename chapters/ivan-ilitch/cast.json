@@ -1,0 +1,40 @@
+{
+  "bookId": "ivan-ilitch",
+  "title": "A Morte de Ivan Ilitch",
+  "language": "pt",
+  "mode": "drama",
+  "ambience": "fireplace",
+  "ambienceDb": -28.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "characters": {
+    "narrador": {
+      "voiceId": "narrador_drama",
+      "name": "Narrador principal",
+      "refWav": "",
+      "refText": "",
+      "defaultEmotion": "contemplation",
+      "defaultProsody": "expressive_high",
+      "temperature": 0.78
+    },
+    "personagem_1": {
+      "voiceId": "voz_masc_grave",
+      "name": "Interlocutor grave",
+      "refWav": "",
+      "refText": "",
+      "defaultEmotion": "determination",
+      "defaultProsody": "expressive_high",
+      "temperature": 0.85
+    },
+    "personagem_2": {
+      "voiceId": "voz_fem_expressiva",
+      "name": "Interlocutora expressiva",
+      "refWav": "",
+      "refText": "",
+      "defaultEmotion": "affection",
+      "defaultProsody": "expressive_high",
+      "temperature": 0.85
+    }
+  }
+}

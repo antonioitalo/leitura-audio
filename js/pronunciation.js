@@ -1,8 +1,12 @@
 const PRON_CACHE_KEY = 'leitura.pron.cache.v1';
 const PRON_CACHE_MAX = 300;
 const NEGATIVE_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-const WIKTIONARY_TIMEOUT_MS = 3500;
+const NEGATIVE_URL_TTL_MS = 30 * 60 * 1000;
+const WIKTIONARY_TIMEOUT_MS = 2600;
+const FAST_AUDIO_TIMEOUT_MS = 1200;
 const BRIDGE_MAX_CHARS = 180;
+const DECODED_CACHE_MAX = 80;
+const PREWARM_AUDIO_POOL_MAX = 24;
 
 const SINGLE_WORD_RE = /^\p{L}[\p{L}'\u2019-]*\p{L}$/u;
 const DOUBLE_PUNCT_RE = /--|['\u2019]{2}/;
@@ -22,8 +26,84 @@ const PT_AUDIO_RULES = [
 ];
 
 let activeAudio = null;
+let activeBufferSource = null;
 let activePlayToken = 0;
 let activeAbortResolve = null;
+let sharedAudioCtx = null;
+
+// In-memory LRU caches for instant zero-lag dictionary pronunciation
+const decodedBufferCache = new Map(); // wordKey -> { buffer, url, startOffset, duration }
+const prewarmAudioPool = new Map();   // url -> HTMLAudioElement
+const resolvedUrlCache = new Map();   // wordKey -> url
+const negativeUrlCache = new Map();   // url -> ts
+const inflightPrewarm = new Map();    // wordKey -> Promise<object|null>
+let pronMemCache = null;
+
+function getSharedAudioContext() {
+  if (typeof window === 'undefined') return null;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  if (!sharedAudioCtx) {
+    try { sharedAudioCtx = new Ctx(); } catch { return null; }
+  }
+  return sharedAudioCtx;
+}
+
+function touchLru(map, key, value, maxSize) {
+  if (map.has(key)) map.delete(key);
+  map.set(key, value);
+  while (map.size > maxSize) {
+    const oldestKey = map.keys().next().value;
+    map.delete(oldestKey);
+  }
+}
+
+function isNegativeUrl(url) {
+  const ts = negativeUrlCache.get(url);
+  if (!ts) return false;
+  if (Date.now() - ts < NEGATIVE_URL_TTL_MS) return true;
+  negativeUrlCache.delete(url);
+  return false;
+}
+
+/**
+ * Pure helper: computes start/end offsets in seconds that trim dead leading
+ * and trailing silence below threshold (default ~-38 dBFS) while preserving
+ * natural attack and release margins.
+ */
+export function computeTrimOffsets(samples, sampleRate, { threshold = 0.0125, leadKeepMs = 8, tailKeepMs = 45 } = {}) {
+  const sr = Number(sampleRate) > 0 ? Number(sampleRate) : 24000;
+  const len = samples && typeof samples.length === 'number' ? samples.length : 0;
+  if (len === 0) return { startOffset: 0, duration: 0, trimmedLeadMs: 0, trimmedTailMs: 0 };
+
+  let first = -1;
+  let last = -1;
+  for (let i = 0; i < len; i += 1) {
+    if (Math.abs(samples[i]) >= threshold) {
+      first = i;
+      break;
+    }
+  }
+  if (first < 0) {
+    return { startOffset: 0, duration: len / sr, trimmedLeadMs: 0, trimmedTailMs: 0 };
+  }
+  for (let i = len - 1; i >= first; i -= 1) {
+    if (Math.abs(samples[i]) >= threshold) {
+      last = i;
+      break;
+    }
+  }
+  const leadSamples = Math.round(sr * (Math.max(0, leadKeepMs) / 1000));
+  const tailSamples = Math.round(sr * (Math.max(0, tailKeepMs) / 1000));
+  const startIdx = Math.max(0, first - leadSamples);
+  const endIdx = Math.min(len, last + tailSamples + 1);
+  return {
+    startOffset: startIdx / sr,
+    duration: Math.max(0.02, (endIdx - startIdx) / sr),
+    trimmedLeadMs: Math.round((startIdx / sr) * 1000),
+    trimmedTailMs: Math.round(((len - endIdx) / sr) * 1000),
+  };
+}
 
 function normalizeLangBase(lang = 'en') {
   const raw = String(lang || 'en').trim().toLowerCase();
@@ -72,24 +152,32 @@ function isPlayableUrl(value) {
 }
 
 function loadPronCache() {
+  if (pronMemCache) return pronMemCache;
   try {
     if (typeof localStorage === 'undefined') return {};
     const raw = localStorage.getItem(PRON_CACHE_KEY);
-    if (!raw) return {};
+    if (!raw) {
+      pronMemCache = {};
+      return pronMemCache;
+    }
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    pronMemCache = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    return pronMemCache;
   } catch {
-    return {};
+    pronMemCache = {};
+    return pronMemCache;
   }
 }
 
 function savePronCache(cache) {
+  pronMemCache = cache;
   try {
     if (typeof localStorage === 'undefined') return;
     const entries = Object.entries(cache);
     if (entries.length > PRON_CACHE_MAX) {
       entries.sort((a, b) => (Number(a[1]?.ts) || 0) - (Number(b[1]?.ts) || 0));
       const trimmed = Object.fromEntries(entries.slice(-PRON_CACHE_MAX));
+      pronMemCache = trimmed;
       localStorage.setItem(PRON_CACHE_KEY, JSON.stringify(trimmed));
       return;
     }
@@ -291,22 +379,221 @@ export function stopDictionaryAudio() {
     activeAbortResolve = null;
     resolve({ ok: false, aborted: true });
   }
+  if (activeBufferSource) {
+    const src = activeBufferSource;
+    activeBufferSource = null;
+    src.onended = null;
+    try { src.stop(0); } catch {}
+    try { src.disconnect(); } catch {}
+  }
   if (activeAudio) {
     const prev = activeAudio;
     activeAudio = null;
-    cleanupAudioElement(prev);
+    // Keep prewarmed elements reusable when paused instead of nuking src
+    if (prev._leituraPooled) {
+      prev.onended = null;
+      prev.onerror = null;
+      try {
+        prev.pause();
+        prev.currentTime = 0;
+      } catch {}
+    } else {
+      cleanupAudioElement(prev);
+    }
+  }
+}
+
+function supportsCorsFetch(url) {
+  if (!url) return false;
+  if (url.startsWith('blob:') || url.startsWith('data:')) return true;
+  try {
+    const base = typeof location !== 'undefined' ? location.href : 'http://localhost/';
+    const u = new URL(url, base);
+    if (typeof location !== 'undefined' && u.origin === location.origin) return true;
+    const host = u.hostname.toLowerCase();
+    if (host === 'ssl.gstatic.com' || host === 'translate.googleapis.com') return false;
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function tryDecodeUrl(url, timeoutMs = 1800) {
+  if (!supportsCorsFetch(url)) return null;
+  const ctx = getSharedAudioContext();
+  if (!ctx || typeof fetch !== 'function' || isNegativeUrl(url)) return null;
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+  try {
+    const res = await fetch(url, { mode: 'cors', signal: ctrl ? ctrl.signal : undefined });
+    if (!res.ok) {
+      if (res.status === 404 || res.status === 403) negativeUrlCache.set(url, Date.now());
+      return null;
+    }
+    const buf = await res.arrayBuffer();
+    if (!buf || buf.byteLength < 64) return null;
+    const audioBuf = await ctx.decodeAudioData(buf);
+    const channelData = audioBuf.getChannelData(0);
+    const trim = computeTrimOffsets(channelData, audioBuf.sampleRate);
+    return {
+      buffer: audioBuf,
+      url,
+      startOffset: trim.startOffset,
+      duration: trim.duration,
+    };
+  } catch {
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+function prewarmHtmlAudio(url) {
+  if (typeof Audio === 'undefined' || !isPlayableUrl(url) || isNegativeUrl(url)) return null;
+  if (prewarmAudioPool.has(url)) {
+    const existing = prewarmAudioPool.get(url);
+    prewarmAudioPool.delete(url);
+    prewarmAudioPool.set(url, existing);
+    return existing;
+  }
+  const el = new Audio();
+  el._leituraPooled = true;
+  el.preload = 'auto';
+  el.onerror = () => {
+    negativeUrlCache.set(url, Date.now());
+    prewarmAudioPool.delete(url);
+  };
+  el.src = url;
+  try { el.load(); } catch {}
+  touchLru(prewarmAudioPool, url, el, PREWARM_AUDIO_POOL_MAX);
+  return el;
+}
+
+export function prewarmPronunciation(word, lang = 'en', existingUrl = '') {
+  const clean = String(word || '').trim();
+  if (!clean || typeof Audio === 'undefined') return Promise.resolve(null);
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.resolve(null);
+  const langBase = normalizeLangBase(lang);
+  const wordKey = `${langBase}:${clean.toLowerCase()}`;
+  if (decodedBufferCache.has(wordKey)) {
+    const entry = decodedBufferCache.get(wordKey);
+    touchLru(decodedBufferCache, wordKey, entry, DECODED_CACHE_MAX);
+    return Promise.resolve(entry);
+  }
+  if (inflightPrewarm.has(wordKey)) return inflightPrewarm.get(wordKey);
+
+  const p = (async () => {
+    const candidates = isSingleLookupWord(clean)
+      ? buildDictionaryAudioCandidates(clean, lang, existingUrl)
+      : (existingUrl ? [existingUrl] : []);
+    for (const url of candidates) {
+      if (isNegativeUrl(url)) continue;
+      if (!supportsCorsFetch(url)) {
+        const el = prewarmHtmlAudio(url);
+        if (el) {
+          if (el.readyState >= 2) {
+            resolvedUrlCache.set(wordKey, url);
+          } else {
+            el.addEventListener('canplay', () => {
+              if (!isNegativeUrl(url)) resolvedUrlCache.set(wordKey, url);
+            }, { once: true });
+          }
+          return { buffer: null, url, startOffset: 0, duration: 0 };
+        }
+        continue;
+      }
+      const decoded = await tryDecodeUrl(url, 1600);
+      if (decoded) {
+        touchLru(decodedBufferCache, wordKey, decoded, DECODED_CACHE_MAX);
+        resolvedUrlCache.set(wordKey, url);
+        return decoded;
+      }
+      if (!isNegativeUrl(url)) {
+        const el = prewarmHtmlAudio(url);
+        if (el) {
+          el.addEventListener('canplay', () => {
+            if (!isNegativeUrl(url)) resolvedUrlCache.set(wordKey, url);
+          }, { once: true });
+        }
+        return { buffer: null, url, startOffset: 0, duration: 0 };
+      }
+    }
+    if (isSingleLookupWord(clean)) {
+      const wikiUrl = await fetchWiktionaryAudioUrl(clean, lang);
+      if (wikiUrl && !isNegativeUrl(wikiUrl)) {
+        if (supportsCorsFetch(wikiUrl)) {
+          const decoded = await tryDecodeUrl(wikiUrl, 1600);
+          if (decoded) {
+            touchLru(decodedBufferCache, wordKey, decoded, DECODED_CACHE_MAX);
+            resolvedUrlCache.set(wordKey, wikiUrl);
+            return decoded;
+          }
+        }
+        const el = prewarmHtmlAudio(wikiUrl);
+        if (el) {
+          el.addEventListener('canplay', () => {
+            if (!isNegativeUrl(wikiUrl)) resolvedUrlCache.set(wordKey, wikiUrl);
+          }, { once: true });
+        }
+        return { buffer: null, url: wikiUrl, startOffset: 0, duration: 0 };
+      }
+    }
+    return null;
+  })().finally(() => {
+    inflightPrewarm.delete(wordKey);
+  });
+
+  inflightPrewarm.set(wordKey, p);
+  return p;
+}
+
+function playDecodedEntry(entry, token, { onPlaying, onEnded }, overallStart) {
+  const ctx = getSharedAudioContext();
+  if (!ctx || !entry?.buffer || token !== activePlayToken) return false;
+  try {
+    if (ctx.state === 'suspended') {
+      void ctx.resume().catch(() => {});
+    }
+    const src = ctx.createBufferSource();
+    src.buffer = entry.buffer;
+    const gain = ctx.createGain();
+    const now = ctx.currentTime;
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(1.0, now + 0.008);
+    src.connect(gain);
+    gain.connect(ctx.destination);
+    activeBufferSource = src;
+    src.onended = () => {
+      if (activeBufferSource === src) activeBufferSource = null;
+      try { src.disconnect(); gain.disconnect(); } catch {}
+      if (token === activePlayToken && typeof onEnded === 'function') {
+        onEnded({ url: entry.url, duration: entry.duration });
+      }
+    };
+    const startOffset = Math.max(0, Math.min(entry.buffer.duration - 0.01, entry.startOffset || 0));
+    const playDur = Math.max(0.02, Math.min(entry.buffer.duration - startOffset, entry.duration || (entry.buffer.duration - startOffset)));
+    src.start(0, startOffset, playDur);
+    const latencyMs = Math.round(performance.now() - overallStart);
+    if (typeof onPlaying === 'function') {
+      onPlaying({ url: entry.url, duration: playDur, latencyMs, source: 'cache-buffer' });
+    }
+    return true;
+  } catch {
+    return false;
   }
 }
 
 function trySingleAudioUrl(url, token, { timeoutMs, onPlaying, onEnded }, overallStart) {
   return new Promise((resolve) => {
-    if (token !== activePlayToken) {
-      resolve({ ok: false, aborted: true });
+    if (token !== activePlayToken || isNegativeUrl(url)) {
+      resolve({ ok: false, aborted: token !== activePlayToken });
       return;
     }
 
-    const audio = new Audio();
-    audio.preload = 'auto';
+    const pooled = prewarmAudioPool.get(url);
+    const audio = pooled && pooled.paused ? pooled : new Audio();
+    const isPooled = audio === pooled;
+    if (!isPooled) audio.preload = 'auto';
     activeAudio = audio;
 
     let settled = false;
@@ -324,7 +611,14 @@ function trySingleAudioUrl(url, token, { timeoutMs, onPlaying, onEnded }, overal
       audio.onerror = null;
       if (!keepActive) {
         if (activeAudio === audio) activeAudio = null;
-        cleanupAudioElement(audio);
+        if (isPooled) {
+          try {
+            audio.pause();
+            audio.currentTime = 0;
+          } catch {}
+        } else {
+          cleanupAudioElement(audio);
+        }
       }
       resolve(result);
     };
@@ -343,6 +637,9 @@ function trySingleAudioUrl(url, token, { timeoutMs, onPlaying, onEnded }, overal
         return;
       }
       playStarted = true;
+      if (isPooled) {
+        try { audio.currentTime = 0; } catch {}
+      }
       const duration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : 0;
 
       let playPromise;
@@ -362,10 +659,12 @@ function trySingleAudioUrl(url, token, { timeoutMs, onPlaying, onEnded }, overal
         const finalDuration = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : duration;
         const latencyMs = Math.round(performance.now() - overallStart);
         audio.onended = () => {
-          if (activeAudio === audio) {
-            activeAudio = null;
+          if (activeAudio === audio) activeAudio = null;
+          if (!isPooled) cleanupAudioElement(audio);
+          else {
+            audio.onended = null;
+            try { audio.currentTime = 0; } catch {}
           }
-          cleanupAudioElement(audio);
           if (typeof onEnded === 'function') {
             onEnded({ url, duration: finalDuration });
           }
@@ -390,6 +689,11 @@ function trySingleAudioUrl(url, token, { timeoutMs, onPlaying, onEnded }, overal
       }
     };
 
+    if (audio.readyState >= 2 && audio.currentSrc) {
+      attemptPlay();
+      return;
+    }
+
     audio.onloadedmetadata = () => {
       if (Number.isFinite(audio.duration) && audio.duration > 0) {
         attemptPlay();
@@ -401,18 +705,20 @@ function trySingleAudioUrl(url, token, { timeoutMs, onPlaying, onEnded }, overal
     };
 
     audio.onerror = () => {
+      negativeUrlCache.set(url, Date.now());
+      if (isPooled) prewarmAudioPool.delete(url);
       const code = audio.error ? audio.error.code : 0;
       finalize({ ok: false, error: `media_error_${code}` }, false);
     };
 
-    audio.src = url;
-    try {
-      audio.load();
-    } catch {}
+    if (!isPooled || !audio.currentSrc) {
+      audio.src = url;
+      try { audio.load(); } catch {}
+    }
   });
 }
 
-export async function playFirstWorkingAudio(urls, { timeoutMs = 2800, onPlaying, onEnded } = {}) {
+export async function playFirstWorkingAudio(urls, { timeoutMs = FAST_AUDIO_TIMEOUT_MS, onPlaying, onEnded } = {}) {
   stopDictionaryAudio();
   if (!Array.isArray(urls) || urls.length === 0 || typeof Audio === 'undefined') {
     return { ok: false };
@@ -422,7 +728,7 @@ export async function playFirstWorkingAudio(urls, { timeoutMs = 2800, onPlaying,
   const seen = new Set();
   for (const raw of urls) {
     const trimmed = String(raw || '').trim();
-    if (!isPlayableUrl(trimmed) || seen.has(trimmed)) continue;
+    if (!isPlayableUrl(trimmed) || seen.has(trimmed) || isNegativeUrl(trimmed)) continue;
     seen.add(trimmed);
     uniqueUrls.push(trimmed);
   }
@@ -442,11 +748,45 @@ export async function playFirstWorkingAudio(urls, { timeoutMs = 2800, onPlaying,
       return result;
     }
     if (result.aborted || result.error === 'NotAllowedError') {
-      return { ok: false };
+      return { ok: false, aborted: Boolean(result.aborted) };
     }
   }
 
   return { ok: false };
+}
+
+export async function playCachedOrFetchPronunciation(word, lang = 'en', urls = [], opts = {}) {
+  const clean = String(word || '').trim();
+  const langBase = normalizeLangBase(lang);
+  const wordKey = `${langBase}:${clean.toLowerCase()}`;
+  const overallStart = performance.now();
+
+  stopDictionaryAudio();
+  const token = activePlayToken;
+
+  const cached = decodedBufferCache.get(wordKey);
+  if (cached?.buffer) {
+    touchLru(decodedBufferCache, wordKey, cached, DECODED_CACHE_MAX);
+    const ok = playDecodedEntry(cached, token, opts, overallStart);
+    if (ok) {
+      return { ok: true, url: cached.url, duration: cached.duration, cached: true };
+    }
+  }
+
+  const knownUrl = resolvedUrlCache.get(wordKey);
+  const prioritized = knownUrl && !isNegativeUrl(knownUrl)
+    ? [knownUrl, ...urls.filter(u => u !== knownUrl)]
+    : urls;
+
+  const res = await playFirstWorkingAudio(prioritized, { timeoutMs: opts.timeoutMs ?? FAST_AUDIO_TIMEOUT_MS, ...opts });
+  if (res.ok && res.url) {
+    resolvedUrlCache.set(wordKey, res.url);
+    // Decode in background so next tap trims leading silence and starts in <15ms
+    void tryDecodeUrl(res.url, 2200).then(dec => {
+      if (dec) touchLru(decodedBufferCache, wordKey, dec, DECODED_CACHE_MAX);
+    });
+  }
+  return res;
 }
 
 /**

@@ -9,7 +9,8 @@ import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFol
 import { GistSync, SYNCED_PREF_KEYS } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
 import { BookReader } from './reader.js';
-import { lookupWord, cleanWord, extractContextSentence, translateText, speakText, isForeignLang, normalizeLang } from './dictionary.js';
+import { lookupWord, cleanWord, extractContextSentence, translateText, speakText, isForeignLang, normalizeLang, peekWordCache, peekTranslatedText } from './dictionary.js';
+import { prewarmPronunciation } from './pronunciation.js';
 import { neuralTTS, DEFAULT_VOICES, TTS_SPEEDS, buildChapterSpeechQueue } from './neural-tts.js';
 import { renderLiveMapHTML } from './live-map.js';
 import { cleanTermText } from './concept-engine.js';
@@ -276,11 +277,22 @@ const reader = new BookReader({
     position: player.book ? (Number(player.position) || 0) : 0,
   }),
   onChapterOpened: (book, chapter) => {
-    const readable = (book?.chapters || []).filter(c => c.textUrl);
-    const idx = readable.findIndex(c => c.code === chapter?.code);
-    const nextCh = idx >= 0 ? readable[idx + 1] : null;
-    if (nextCh) preloader.warmChapter(book, nextCh, { includeVisuals: true, priority: 'low' });
+    preloader.warmChapterNeighbors(book, chapter, { priority: 'low' });
     if (chapter?.visualSummary?.length) preloader.warmSummaryLookahead(chapter.visualSummary, -1);
+  },
+  onViewportWarm: ({ book, chapter, terms, visualSrcs, topBlockText }) => {
+    if (book && isForeignLang(book.language)) {
+      for (const term of (terms || []).slice(0, 4)) {
+        prewarmPronunciation(term, book.language);
+      }
+    }
+    for (const src of (visualSrcs || []).slice(0, 4)) {
+      preloader.warmImage(src, { priority: 'low' });
+    }
+    const hasAudioTrack = Boolean(chapter?.audioUrl) || (book?.tracks || []).some(tr => tr.chapterCode === chapter?.code);
+    if (topBlockText && !hasAudioTrack) {
+      neuralTTS.prewarmChunk(topBlockText, book?.language || 'pt-BR');
+    }
   },
 });
 
@@ -1281,8 +1293,8 @@ function renderEnrichedDictExtras({ rootConcept, etymology, synonyms, expression
   return `${rootHtml}${etymHtml}${synHtml}${exprHtml}${quoteHtml}`;
 }
 
-function renderActiveConceptPopover() {
-  if (!conceptPopoverState || !reader.popoverOpen) return;
+function renderActiveConceptPopover({ show = false, anchorEl = null, rect = null } = {}) {
+  if (!conceptPopoverState || (!show && !reader.popoverOpen)) return;
   const st = conceptPopoverState;
   const cid = st.conceptId;
   const conEntry = cid ? reader.conceptIndex?.lexicon?.byId.get(cid) : null;
@@ -1475,7 +1487,24 @@ function renderActiveConceptPopover() {
     ${statesBar}
   `;
 
-  reader.updateConceptPopover(html);
+  const prevPop = !show ? reader.root.querySelector('#reader-concept-popover') : null;
+  const prevKey = prevPop?.dataset?.popKey || '';
+  const nextKey = st.isTranslationSheet ? `tr:${st.term}` : (cid || `w:${st.term}`);
+  const wasSpeaking = !show && Boolean(prevPop?.querySelector('[data-reader-act="pop-speak"].is-speaking'));
+  const prevScrollTop = !show ? (prevPop?.querySelector('.pop-scroll')?.scrollTop || 0) : 0;
+
+  if (show) reader.showConceptPopover(html, { anchorEl, rect });
+  else reader.updateConceptPopover(html);
+
+  const livePop = reader.root.querySelector('#reader-concept-popover');
+  if (livePop) {
+    livePop.dataset.popKey = nextKey;
+    if (!show && prevKey === nextKey) {
+      const scroller = livePop.querySelector('.pop-scroll');
+      if (scroller && prevScrollTop > 0) scroller.scrollTop = prevScrollTop;
+      if (wasSpeaking) livePop.querySelector('[data-reader-act="pop-speak"]')?.classList.add('is-speaking');
+    }
+  }
 }
 
 function openReaderConceptPopover({ conceptId, occId = '', hlId = '', anchorEl = null, rect = null } = {}) {
@@ -1500,10 +1529,11 @@ function openReaderConceptPopover({ conceptId, occId = '', hlId = '', anchorEl =
     mapZoom: geo?.zoom || 6,
     placeMediaTab: 'map',
   };
-  reader.showConceptPopover('<p class="pop-muted">Carregando...</p>', { anchorEl, rect });
-  renderActiveConceptPopover();
-  if (isForeignLang(reader.book?.language || 'pt-BR')) {
-    neuralTTS.prewarmWord(cleaned, reader.book.language);
+  renderActiveConceptPopover({ show: true, anchorEl, rect });
+  const speakTerm = conEntry?.title || rec?.title || conceptPopoverState.term || '';
+  if (speakTerm && isForeignLang(reader.book?.language || 'pt-BR')) {
+    prewarmPronunciation(speakTerm, reader.book.language);
+    neuralTTS.prewarmWord(speakTerm, reader.book.language);
   }
 }
 
@@ -1535,12 +1565,22 @@ function openReaderWordLookup(hitOrTerm, opts = {}) {
     return;
   }
 
+  const bookLang = reader.book?.language || 'pt-BR';
   const queryWordCount = (properPhrase || cleaned).split(/\s+/).filter(Boolean).length;
   const shouldLookup = queryWordCount <= 5;
+  const cachedHit = shouldLookup ? peekWordCache(cleaned, {
+    surface,
+    properPhrase,
+    isCapitalized,
+    isSentenceStart,
+    bookGlossary: reader.bookGlossary,
+    forceSingleWord,
+    lang: bookLang,
+  }) : null;
   const version = ++conceptPopoverVersion;
   conceptPopoverState = {
     conceptId: '',
-    term: properPhrase || cleaned,
+    term: cachedHit?.word || properPhrase || cleaned,
     surface,
     properPhrase,
     isCapitalized,
@@ -1550,18 +1590,18 @@ function openReaderWordLookup(hitOrTerm, opts = {}) {
     hlId: '',
     blockIndex,
     isNewCustom: true,
-    loadingDict: shouldLookup,
-    dictResult: null,
-    mapZoom: 6,
-    placeMediaTab: 'map',
+    loadingDict: shouldLookup && !cachedHit,
+    dictResult: cachedHit || null,
+    mapZoom: cachedHit?.geo?.zoom || 6,
+    placeMediaTab: cachedHit?.geo ? 'map' : 'photo',
   };
-  reader.showConceptPopover('<p class="pop-muted">Carregando...</p>', { anchorEl, rect });
-  renderActiveConceptPopover();
-  if (isForeignLang(reader.book?.language || 'pt-BR')) {
-    neuralTTS.prewarmWord(cleaned, reader.book.language);
+  renderActiveConceptPopover({ show: true, anchorEl, rect });
+  if (isForeignLang(bookLang)) {
+    prewarmPronunciation(cleaned, bookLang, cachedHit?.audioUrl || '');
+    neuralTTS.prewarmWord(cleaned, bookLang);
   }
 
-  if (shouldLookup) {
+  if (shouldLookup && (!cachedHit || cachedHit.partial)) {
     void lookupWord(cleaned, {
       surface,
       properPhrase,
@@ -1570,7 +1610,16 @@ function openReaderWordLookup(hitOrTerm, opts = {}) {
       contextSentence,
       bookGlossary: reader.bookGlossary,
       forceSingleWord,
-      lang: reader.book?.language || 'pt-BR',
+      lang: bookLang,
+      onPartial: partial => {
+        if (version !== conceptPopoverVersion || !reader.popoverOpen || !conceptPopoverState || !partial) return;
+        conceptPopoverState.loadingDict = false;
+        conceptPopoverState.dictResult = partial;
+        if (partial.word) conceptPopoverState.term = partial.word;
+        if (partial.geo?.zoom) conceptPopoverState.mapZoom = partial.geo.zoom;
+        if (partial.geo) conceptPopoverState.placeMediaTab = 'map';
+        renderActiveConceptPopover();
+      },
     }).then(res => {
       if (version !== conceptPopoverVersion || !reader.popoverOpen || !conceptPopoverState) return;
       if (res?.lemma || res?.word) {
@@ -1582,7 +1631,7 @@ function openReaderWordLookup(hitOrTerm, opts = {}) {
         }
       }
       conceptPopoverState.loadingDict = false;
-      conceptPopoverState.dictResult = res || null;
+      conceptPopoverState.dictResult = res || conceptPopoverState.dictResult || null;
       if (res?.word) conceptPopoverState.term = res.word;
       if (res?.geo?.zoom) conceptPopoverState.mapZoom = res.geo.zoom;
       conceptPopoverState.placeMediaTab = res?.geo ? 'map' : 'photo';
@@ -2410,11 +2459,18 @@ async function openReaderView(bookId, chapterCode, { pushHistory = true, blockIn
   soundscape.pageTurn();
   telemetry.onReaderOpen();
   syncReaderAudioUI();
+  preloader.warmChapterNeighbors(book, reader.chapter, { priority: 'low' });
+  const hasAudioTrack = Boolean(reader.chapter?.audioUrl) || (book.tracks || []).some(tr => tr.chapterCode === reader.chapter?.code);
+  const blocks = reader.textData?.blocks || [];
+  const firstChunk = buildChapterSpeechQueue(blocks, Math.max(0, reader._currentBlockIndex()))[0]?.text || '';
+  if (firstChunk && !hasAudioTrack) {
+    neuralTTS.prewarmChunk(firstChunk, book.language || 'pt-BR');
+  }
   setTimeout(() => {
     if (!reader.isOpen || reader.book?.id !== book.id) return;
-    const blocks = reader.textData?.blocks || [];
-    const firstChunk = buildChapterSpeechQueue(blocks, Math.max(0, reader._currentBlockIndex()))[0]?.text || '';
-    void neuralTTS.autoPrepareForBook({ lang: book.language || 'pt-BR', previewText: firstChunk });
+    const curBlocks = reader.textData?.blocks || [];
+    const chunk = buildChapterSpeechQueue(curBlocks, Math.max(0, reader._currentBlockIndex()))[0]?.text || '';
+    void neuralTTS.autoPrepareForBook({ lang: book.language || 'pt-BR', previewText: chunk });
   }, 450);
   const nextHash = `#read/${encodeURIComponent(book.id)}/${encodeURIComponent(reader.chapter?.code || chapterCode)}`;
   if (pushHistory) {
@@ -3017,12 +3073,17 @@ function networkState({ sync = true } = {}) {
   }
 }
 
-async function syncFromCatalog({ quiet = false, fresh = false } = {}) {
+async function syncFromCatalog({ quiet = false, fresh = false, prefetched = null } = {}) {
   const refreshOnFresh = () => { if (!fresh) void syncFromCatalog({ quiet: true, fresh: true }).catch(() => {}); };
-  const [conceptsData, catalog] = await Promise.all([
-    fetchConceptsCatalog({ forceNetwork: fresh, onFresh: refreshOnFresh }).catch(() => null),
-    fetchLibraryCatalog({ forceNetwork: fresh, onFresh: refreshOnFresh }),
+  const [conceptsData, prefetchedCatalog] = await Promise.all([
+    (!fresh && prefetched?.concepts)
+      ? prefetched.concepts.catch(() => null)
+      : fetchConceptsCatalog({ forceNetwork: fresh, onFresh: refreshOnFresh }).catch(() => null),
+    (!fresh && prefetched?.catalog)
+      ? prefetched.catalog.catch(() => null)
+      : null,
   ]);
+  const catalog = prefetchedCatalog || await fetchLibraryCatalog({ forceNetwork: fresh, onFresh: refreshOnFresh });
   if (conceptsData?.concepts) {
     conceptMap = new Map(conceptsData.concepts.map(c => [c.id, c]));
   }
@@ -3031,7 +3092,6 @@ async function syncFromCatalog({ quiet = false, fresh = false } = {}) {
   }
   gistSync.applyDefaults({ gistId: catalog.gistId, gistFile: catalog.gistFile });
   const incoming = catalogToFolioBooks(catalog);
-  for (const b of incoming) await db.put('books', b);
   books = incoming;
   if (player.book) {
     const refreshed = books.find(b => b.id === player.book.id);
@@ -3041,14 +3101,30 @@ async function syncFromCatalog({ quiet = false, fresh = false } = {}) {
     const refreshedBook = books.find(b => b.id === reader.book?.id);
     if (refreshedBook) reader.book = refreshedBook;
     reader.rebuildConceptIndex({ rerender: true });
+  } else if (!isUserTyping() && !modal.open) {
+    render();
   }
-  if (gistSync.isConfigured() && navigator.onLine) {
-    const ok = await gistSync.sync();
-    if (ok) await applyRemotePositions();
+  const persistPromise = Promise.all(incoming.map(b => db.put('books', b))).catch(() => {});
+  const runRemoteSync = async () => {
+    if (gistSync.isConfigured() && navigator.onLine) {
+      const ok = await gistSync.sync();
+      if (ok) {
+        await applyRemotePositions();
+        await applyRemotePreferences();
+        await applyRemoteHistory();
+      }
+    }
+    updateReviewBadge();
+  };
+  if (quiet && prefetched) {
+    void persistPromise;
+    void runRemoteSync().catch(() => {});
+  } else {
+    await persistPromise;
+    await runRemoteSync();
   }
-  updateReviewBadge();
   if (!quiet) toast('Catálogo atualizado.');
-  if (!reader.isOpen && !isUserTyping() && !modal.open) render();
+  if (!reader.isOpen && !isUserTyping() && !modal.open && !(quiet && prefetched)) render();
 }
 
 // Reader actions
@@ -3252,6 +3328,7 @@ $('#reader').addEventListener('click', async event => {
       if (!sel?.quote) return;
       const selCopy = { ...sel };
       const bookLang = reader.book?.language || 'en';
+      const cachedTr = peekTranslatedText(selCopy.quote, { from: normalizeLang(bookLang), to: 'pt' });
       try { window.getSelection?.()?.removeAllRanges(); } catch {}
       reader._hideSelectionBar();
       const version = ++conceptPopoverVersion;
@@ -3261,18 +3338,20 @@ $('#reader').addEventListener('click', async event => {
         blockIndex: selCopy.blockIndex ?? 0,
         isTranslationSheet: true,
         selectionData: selCopy,
-        loadingDict: true,
-        translationResult: null,
+        loadingDict: !cachedTr,
+        translationResult: cachedTr || null,
       };
-      reader.showConceptPopover('<p class="pop-muted">Traduzindo...</p>', { rect: selCopy.rect || null });
-      renderActiveConceptPopover();
+      renderActiveConceptPopover({ show: true, rect: selCopy.rect || null });
+      neuralTTS.prewarmChunk(selCopy.quote, bookLang);
       neuralTTS.prewarmWord(selCopy.quote, bookLang);
-      void translateText(selCopy.quote, { from: normalizeLang(bookLang), to: 'pt' }).then(tr => {
-        if (version !== conceptPopoverVersion || !reader.popoverOpen || !conceptPopoverState) return;
-        conceptPopoverState.loadingDict = false;
-        conceptPopoverState.translationResult = tr;
-        renderActiveConceptPopover();
-      });
+      if (!cachedTr) {
+        void translateText(selCopy.quote, { from: normalizeLang(bookLang), to: 'pt' }).then(tr => {
+          if (version !== conceptPopoverVersion || !reader.popoverOpen || !conceptPopoverState) return;
+          conceptPopoverState.loadingDict = false;
+          conceptPopoverState.translationResult = tr;
+          renderActiveConceptPopover();
+        });
+      }
     } else if (act === 'pop-speak') {
       haptics.tap();
       const word = btn.dataset.word || conceptPopoverState?.term || '';
@@ -3283,8 +3362,10 @@ $('#reader').addEventListener('click', async event => {
       });
       speakText(word, lang, audioUrl, {
         onStatus: st => {
-          if (st.state === 'playing') btn.classList.add('is-speaking');
-          else if (st.state === 'idle' || st.state === 'error') btn.classList.remove('is-speaking');
+          const liveBtn = btn.isConnected ? btn : reader.root.querySelector('#reader-concept-popover [data-reader-act="pop-speak"]');
+          if (!liveBtn) return;
+          if (st.state === 'playing') liveBtn.classList.add('is-speaking');
+          else if (st.state === 'idle' || st.state === 'error') liveBtn.classList.remove('is-speaking');
         },
       });
     } else if (act === 'tts-toggle') {
@@ -4485,6 +4566,10 @@ async function reloadState() {
 async function boot() {
   try {
     const paired = gistSync.checkPairingHash();
+    const prefetched = {
+      concepts: fetchConceptsCatalog().catch(() => null),
+      catalog: fetchLibraryCatalog().catch(() => null),
+    };
     await downloads.ready;
     await reloadState();
     preloader.bindIntentPreload(document, {
@@ -4494,9 +4579,7 @@ async function boot() {
     });
     if (books.length) render();
     try {
-      await syncFromCatalog({ quiet: true });
-      await applyRemotePreferences();
-      await applyRemoteHistory();
+      await syncFromCatalog({ quiet: true, prefetched });
     } catch (err) {
       if (!books.length) throw err;
       render();

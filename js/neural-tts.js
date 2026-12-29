@@ -24,7 +24,42 @@ export const DEFAULT_VOICES = {
 export const TTS_SPEEDS = [0.85, 1, 1.15, 1.3];
 
 const MAX_BLOB_CACHE = 40;
+const BRIDGE_POOL_MAX = 12;
 const ABBR_RE = /\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Sra|St|Jr|Jr\.|Inc|Ltd|Co|No|Fig|Vol|vs|etc|e\.g|i\.e|U\.S|U\.K|p|pp)\.$/i;
+
+/**
+ * Pure helper: computes start/end trim bounds (in seconds) removing excess
+ * leading/trailing silence below threshold (~-45 dBFS) while preserving
+ * natural inter-sentence breathing margins.
+ */
+export function trimPcmSilenceBounds(samples, sampleRate, { threshold = 0.0056, leadKeepMs = 20, tailKeepMs = 45 } = {}) {
+  const sr = Number(sampleRate) > 0 ? Number(sampleRate) : 24000;
+  const len = samples && typeof samples.length === 'number' ? samples.length : 0;
+  if (len === 0) return { startOffset: 0, duration: 0 };
+  let first = -1;
+  let last = -1;
+  for (let i = 0; i < len; i += 1) {
+    if (Math.abs(samples[i]) >= threshold) {
+      first = i;
+      break;
+    }
+  }
+  if (first < 0) return { startOffset: 0, duration: len / sr };
+  for (let i = len - 1; i >= first; i -= 1) {
+    if (Math.abs(samples[i]) >= threshold) {
+      last = i;
+      break;
+    }
+  }
+  const leadSamples = Math.round(sr * (Math.max(0, leadKeepMs) / 1000));
+  const tailSamples = Math.round(sr * (Math.max(0, tailKeepMs) / 1000));
+  const startIdx = Math.max(0, first - leadSamples);
+  const endIdx = Math.min(len, last + tailSamples + 1);
+  return {
+    startOffset: startIdx / sr,
+    duration: Math.max(0.02, (endIdx - startIdx) / sr),
+  };
+}
 
 function normalizeLangCode(lang) {
   const raw = String(lang || 'pt-BR').trim().toLowerCase();
@@ -250,8 +285,16 @@ export class NeuralTTS {
     this._sessionToken = 0;
     this._onceToken = 0;
     this._chapterAudioIsBridge = false;
+    this._bridgePending = false;
     this._warmedKeys = new Set();
     this._warmingKeys = new Set();
+    this._bridgeAudioPool = new Map(); // url -> HTMLAudioElement (bounded LRU)
+    this._decodedWavCache = new Map(); // key -> { buffer, startOffset, duration }
+    this._audioCtx = null;
+    this._activeBufferSource = null;
+    this._scheduledSources = new Set();
+    this._nextScheduleTime = 0;
+    this._gaplessMode = false;
   }
 
   setPrefsGetter(fn) {
@@ -309,11 +352,12 @@ export class NeuralTTS {
       const msg = ev.data || {};
       if (msg.type === 'progress') {
         const pct = Number(msg.percent) || 0;
-        const label = msg.engine === 'kokoro' ? 'Baixando voz EN' : 'Baixando voz PT';
+        const isEnVoice = msg.engine === 'kokoro' || String(msg.voiceId || this.voiceId || '').startsWith('en_') || this.langCode === 'en';
+        const label = isEnVoice ? 'Baixando voz EN' : 'Baixando voz PT';
         for (const fn of this.progressListeners) {
           try { fn({ engine: msg.engine, percent: pct, status: msg.status, label }); } catch {}
         }
-        if (this.active && !this.playing) {
+        if (this.active && !this.playing && !this._chapterAudioIsBridge && !this._bridgePending) {
           if (msg.status === 'downloading' && pct < 100) {
             this.loading = true;
             this.percent = pct;
@@ -870,18 +914,133 @@ export class NeuralTTS {
     } catch {}
   }
 
+  _getAudioContext() {
+    if (typeof window === 'undefined') return null;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!this._audioCtx) {
+      try { this._audioCtx = new Ctx(); } catch { return null; }
+    }
+    return this._audioCtx;
+  }
+
+  _getOrPreloadBridgeAudio(url) {
+    if (!url || typeof Audio === 'undefined') return null;
+    if (this._bridgeAudioPool.has(url)) {
+      const existing = this._bridgeAudioPool.get(url);
+      this._bridgeAudioPool.delete(url);
+      this._bridgeAudioPool.set(url, existing);
+      return existing;
+    }
+    const audio = new Audio();
+    audio._leituraPooled = true;
+    audio.preload = 'auto';
+    audio.preservesPitch = true;
+    audio.src = url;
+    try { audio.load(); } catch {}
+    this._bridgeAudioPool.set(url, audio);
+    while (this._bridgeAudioPool.size > BRIDGE_POOL_MAX) {
+      const oldestKey = this._bridgeAudioPool.keys().next().value;
+      const oldest = this._bridgeAudioPool.get(oldestKey);
+      this._bridgeAudioPool.delete(oldestKey);
+      if (oldest && oldest !== this.chapterAudio) {
+        try {
+          oldest.pause();
+          oldest.removeAttribute('src');
+          oldest.load();
+        } catch {}
+      }
+    }
+    return audio;
+  }
+
+  prewarmChunk(text, lang = 'en-US') {
+    const clean = String(text || '').trim();
+    if (!clean) return false;
+    const prefs = this.prefsGetter() || {};
+    const picked = pickEngineAndVoice(lang, prefs);
+    const warmKey = `${picked.engine}:${picked.voiceId}`;
+    const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+    if (this._warmedKeys.has(warmKey)) {
+      this.prewarmWord(clean.slice(0, 140), lang);
+      return true;
+    }
+    if (online && clean.length <= 180 && typeof Audio !== 'undefined') {
+      const bridgeUrl = buildInstantBridgeUrl(clean, picked.langCode);
+      if (bridgeUrl) {
+        this._getOrPreloadBridgeAudio(bridgeUrl);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  _prefetchBridgeAround(idx) {
+    if (!this.active || !this.queue.length) return;
+    const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+    if (!online) return;
+    for (let k = 1; k <= 3; k += 1) {
+      const nextItem = this.queue[idx + k];
+      if (!nextItem || !nextItem.text || nextItem.text.length > 180) break;
+      const url = buildInstantBridgeUrl(nextItem.text, this.langCode);
+      if (url) this._getOrPreloadBridgeAudio(url);
+    }
+  }
+
+  async _decodeWavForGapless(key, blobUrl) {
+    const ctx = this._getAudioContext();
+    if (!ctx || typeof fetch !== 'function') return null;
+    if (this._decodedWavCache.has(key)) {
+      const hit = this._decodedWavCache.get(key);
+      this._decodedWavCache.delete(key);
+      this._decodedWavCache.set(key, hit);
+      return hit;
+    }
+    try {
+      const res = await fetch(blobUrl);
+      const ab = await res.arrayBuffer();
+      const buffer = await ctx.decodeAudioData(ab);
+      const bounds = trimPcmSilenceBounds(buffer.getChannelData(0), buffer.sampleRate);
+      const entry = { buffer, startOffset: bounds.startOffset, duration: bounds.duration };
+      this._decodedWavCache.set(key, entry);
+      while (this._decodedWavCache.size > 24) {
+        const oldest = this._decodedWavCache.keys().next().value;
+        this._decodedWavCache.delete(oldest);
+      }
+      return entry;
+    } catch {
+      return null;
+    }
+  }
+
   _cancelChapterAudio() {
+    if (this._scheduledSources.size > 0) {
+      for (const src of this._scheduledSources) {
+        src.onended = null;
+        try { src.stop(0); } catch {}
+        try { src.disconnect(); } catch {}
+      }
+      this._scheduledSources.clear();
+    }
+    this._activeBufferSource = null;
+    this._nextScheduleTime = 0;
+    this._gaplessMode = false;
     if (this.chapterAudio) {
-      try {
-        this.chapterAudio.pause();
-        this.chapterAudio.onended = null;
-        this.chapterAudio.onerror = null;
-        this.chapterAudio.oncanplay = null;
-        this.chapterAudio.onloadedmetadata = null;
-      } catch {}
+      const a = this.chapterAudio;
       this.chapterAudio = null;
+      try {
+        a.pause();
+        a.onended = null;
+        a.onerror = null;
+        a.oncanplay = null;
+        a.onloadedmetadata = null;
+        if (a._leituraPooled) {
+          a.currentTime = 0;
+        }
+      } catch {}
     }
     this._chapterAudioIsBridge = false;
+    this._bridgePending = false;
   }
 
   _cancelWorkerQueue() {
@@ -916,9 +1075,9 @@ export class NeuralTTS {
     this.active = true;
     this.paused = false;
     this.playing = false;
-    this.loading = true;
+    this.loading = false;
     this.percent = 0;
-    this.loadingText = 'Preparando voz...';
+    this.loadingText = '';
     this.blockIndex = q[0].blockIndex;
 
     this._bindMediaSession();
@@ -934,16 +1093,54 @@ export class NeuralTTS {
     for (let k = 1; k <= 3; k += 1) {
       const item = this.queue[idx + k];
       if (!item) break;
+      const cacheKey = this._cacheKey(this.engine, this.voiceId, this.speed, item.text);
       void this.synthesizeToUrl(item.text, {
         engine: this.engine,
         voiceId: this.voiceId,
         speed: this.speed,
         gen,
+      }).then(url => {
+        if (url && this._getAudioContext()) {
+          void this._decodeWavForGapless(cacheKey, url);
+        }
       }).catch(() => {});
     }
   }
 
-  async _playAt(idx, token) {
+  _attachAndPlayPooledBridge(audio, idx, token) {
+    if (token !== this._sessionToken || !this.active || this.paused) return false;
+    this.chapterAudio = audio;
+    this._chapterAudioIsBridge = true;
+    this._bridgePending = false;
+    audio.playbackRate = Math.max(0.6, Math.min(1.6, Number(this.speed) || 1));
+    try { audio.currentTime = 0; } catch {}
+    audio.onended = () => {
+      if (token !== this._sessionToken || !this.active || this.paused) return;
+      this._chapterAudioIsBridge = false;
+      this._playAt(idx + 1, token, { seamless: true });
+    };
+    audio.onerror = () => {
+      if (token !== this._sessionToken || !this.active || this.paused) return;
+      this._chapterAudioIsBridge = false;
+      this._playAt(idx + 1, token, { seamless: true });
+    };
+    const p = audio.play();
+    this.loading = false;
+    this.playing = true;
+    this.loadingText = '';
+    this._emit();
+    this._prefetchBridgeAround(idx);
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {
+        if (token === this._sessionToken && this.active && !this.paused) {
+          this._playAt(idx + 1, token, { seamless: false });
+        }
+      });
+    }
+    return true;
+  }
+
+  async _playAt(idx, token, { seamless = false } = {}) {
     if (token !== this._sessionToken || !this.active) return;
     if (idx < 0 || idx >= this.queue.length) {
       this.stop();
@@ -952,11 +1149,6 @@ export class NeuralTTS {
     this.queueIndex = idx;
     const item = this.queue[idx];
     this.blockIndex = item.blockIndex;
-    this.loading = true;
-    this.loadingText = this.percent > 0 && this.percent < 100
-      ? `Baixando voz ${this.langCode.toUpperCase()} ${this.percent}%`
-      : 'Preparando voz...';
-    this._emit();
 
     const warmKey = `${this.engine}:${this.voiceId}`;
     const online = typeof navigator === 'undefined' || navigator.onLine !== false;
@@ -964,33 +1156,62 @@ export class NeuralTTS {
       const bridgeUrl = buildInstantBridgeUrl(item.text, this.langCode);
       if (bridgeUrl) {
         this._startBackgroundWarmup(this.langRaw, this.prefsGetter() || {}, warmKey);
+        const pooled = this._getOrPreloadBridgeAudio(bridgeUrl);
+        if (pooled && pooled.readyState >= 2) {
+          this._cancelChapterAudio();
+          this._attachAndPlayPooledBridge(pooled, idx, token);
+          return;
+        }
+        if (!seamless) {
+          this.loading = true;
+          this.loadingText = 'Preparando voz...';
+          this._emit();
+        }
         this._cancelChapterAudio();
-        const bridgeRes = await this._playBridgeAudio(bridgeUrl, {
-          speed: this.speed,
-          timeoutMs: 3500,
-          isStale: () => token !== this._sessionToken || !this.active || this.paused,
-          onAudio: a => {
-            this.chapterAudio = a;
-            this._chapterAudioIsBridge = true;
-          },
-          onPlaying: () => {
-            this.loading = false;
-            this.playing = true;
-            this.loadingText = '';
-            this._emit();
-          },
-          onEnded: () => {
-            this._chapterAudioIsBridge = false;
-            this._playAt(idx + 1, token);
-          },
-        });
+        this._prefetchBridgeAround(idx);
+        this._bridgePending = true;
+        let bridgeRes = { ok: false };
+        try {
+          bridgeRes = await this._playBridgeAudio(bridgeUrl, {
+            speed: this.speed,
+            timeoutMs: 3200,
+            isStale: () => token !== this._sessionToken || !this.active || this.paused,
+            onAudio: a => {
+              this.chapterAudio = a;
+              this._chapterAudioIsBridge = true;
+            },
+            onPlaying: () => {
+              this._bridgePending = false;
+              this.loading = false;
+              this.playing = true;
+              this.loadingText = '';
+              this._emit();
+              this._prefetchBridgeAround(idx);
+            },
+            onEnded: () => {
+              this._chapterAudioIsBridge = false;
+              this._playAt(idx + 1, token, { seamless: true });
+            },
+          });
+        } finally {
+          this._bridgePending = false;
+        }
         if (token !== this._sessionToken || !this.active || this.paused) return;
         if (bridgeRes.ok) return;
         this._cancelChapterAudio();
       }
     }
 
+    if (!seamless) {
+      this.loading = true;
+      this.loadingText = this.percent > 0 && this.percent < 100
+        ? `Baixando voz ${this.langCode.toUpperCase()} ${this.percent}%`
+        : 'Preparando voz...';
+      this._emit();
+    }
+
     try {
+      const cacheKey = this._cacheKey(this.engine, this.voiceId, this.speed, item.text);
       const url = await this.synthesizeToUrl(item.text, {
         engine: this.engine,
         voiceId: this.voiceId,
@@ -998,6 +1219,50 @@ export class NeuralTTS {
         gen: this.jobGen,
       });
       if (token !== this._sessionToken || !this.active || this.paused) return;
+
+      // Attempt gapless Web Audio API playback with trimmed silence bounds
+      const ctx = this._getAudioContext();
+      const decoded = ctx ? await this._decodeWavForGapless(cacheKey, url) : null;
+      if (token !== this._sessionToken || !this.active || this.paused) return;
+
+      if (ctx && decoded?.buffer) {
+        if (ctx.state === 'suspended') {
+          try { await ctx.resume(); } catch {}
+        }
+        const rate = this.engine === 'piper' ? Math.max(0.6, Math.min(1.6, this.speed)) : 1;
+        const src = ctx.createBufferSource();
+        src.buffer = decoded.buffer;
+        src.playbackRate.value = rate;
+        src.connect(ctx.destination);
+
+        const now = ctx.currentTime;
+        const startAt = seamless && this._nextScheduleTime > now + 0.005
+          ? this._nextScheduleTime
+          : now + 0.01;
+        const playDur = decoded.duration / rate;
+        this._nextScheduleTime = startAt + playDur;
+        this._gaplessMode = true;
+        this._activeBufferSource = src;
+        this._scheduledSources.add(src);
+
+        this.loading = false;
+        this.playing = true;
+        this.loadingText = '';
+        this.percent = 100;
+        this._emit();
+
+        this._prefetchAround(idx);
+
+        // Pre-schedule immediate next chunk slightly before end when already decoded
+        src.onended = () => {
+          this._scheduledSources.delete(src);
+          if (this._activeBufferSource === src) this._activeBufferSource = null;
+          if (token !== this._sessionToken || !this.active || this.paused) return;
+          this._playAt(idx + 1, token, { seamless: true });
+        };
+        src.start(startAt, decoded.startOffset, decoded.duration);
+        return;
+      }
 
       this._cancelChapterAudio();
       const audio = new Audio(url);
@@ -1011,16 +1276,16 @@ export class NeuralTTS {
       this.percent = 100;
       this._emit();
 
-      // Synthesize next 2 sentences while current one plays
+      // Synthesize next 3 sentences while current one plays
       this._prefetchAround(idx);
 
       audio.onended = () => {
         if (token !== this._sessionToken || !this.active || this.paused) return;
-        this._playAt(idx + 1, token);
+        this._playAt(idx + 1, token, { seamless: true });
       };
       audio.onerror = () => {
         if (token !== this._sessionToken || !this.active) return;
-        this._playAt(idx + 1, token);
+        this._playAt(idx + 1, token, { seamless: false });
       };
       await audio.play();
     } catch (err) {
@@ -1032,15 +1297,31 @@ export class NeuralTTS {
 
   togglePause() {
     if (!this.active) return false;
-    if (this.playing && this.chapterAudio) {
-      this.paused = true;
-      this.playing = false;
-      try { this.chapterAudio.pause(); } catch {}
-      this._emit();
-      return false;
+    if (this.playing) {
+      if (this._gaplessMode && this._audioCtx) {
+        this.paused = true;
+        this.playing = false;
+        void this._audioCtx.suspend().catch(() => {});
+        this._emit();
+        return false;
+      }
+      if (this.chapterAudio) {
+        this.paused = true;
+        this.playing = false;
+        try { this.chapterAudio.pause(); } catch {}
+        this._emit();
+        return false;
+      }
     }
     if (this.paused) {
       this.paused = false;
+      if (this._gaplessMode && this._audioCtx && this._activeBufferSource) {
+        this.playing = true;
+        this.loading = false;
+        void this._audioCtx.resume().catch(() => {});
+        this._emit();
+        return true;
+      }
       if (this.chapterAudio) {
         this.playing = true;
         this.loading = false;
@@ -1092,7 +1373,9 @@ export class NeuralTTS {
     const val = Math.max(0.75, Math.min(1.5, Number(nextSpeed) || 1));
     this.speed = val;
     if (this.active) {
-      if ((this.engine === 'piper' || this._chapterAudioIsBridge) && this.chapterAudio) {
+      if (this._gaplessMode && this._activeBufferSource && this.engine === 'piper') {
+        try { this._activeBufferSource.playbackRate.value = val; } catch {}
+      } else if ((this.engine === 'piper' || this._chapterAudioIsBridge) && this.chapterAudio) {
         this.chapterAudio.playbackRate = val;
       } else if (this.engine === 'kokoro') {
         this._cancelWorkerQueue();

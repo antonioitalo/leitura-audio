@@ -483,6 +483,13 @@
   transition: background-color 220ms ease, box-shadow 220ms ease;
   border-radius: 6px;
 }
+.reader-article > p,
+.reader-article > blockquote,
+.reader-article > figure,
+.reader-article > details {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
 .reader-article [data-block].is-audio-active {
   background-color: color-mix(in srgb, var(--reader-accent) 7%, transparent);
   box-shadow: 0 0 0 8px color-mix(in srgb, var(--reader-accent) 7%, transparent);

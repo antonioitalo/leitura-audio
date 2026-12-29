@@ -445,6 +445,14 @@ def build_dsp_filter_complex(
         else:
             tempo_filter = f"atempo={tempo:.3f},"
 
+    dyn_eq_mode = _HAS_FILTER_CACHE.get("_dyneq_mode")
+    if not dyn_eq_mode:
+        try:
+            hproc = subprocess.run([ffmpeg, "-hide_banner", "-h", "filter=adynamicequalizer"], capture_output=True, text=True, timeout=5)
+            dyn_eq_mode = "cutabove" if "cutabove" in (hproc.stdout + hproc.stderr) else "cut"
+        except Exception:
+            dyn_eq_mode = "cut"
+        _HAS_FILTER_CACHE["_dyneq_mode"] = dyn_eq_mode
     chain = [
         "aresample=44100",
         f"{tempo_filter}highpass=f=75:poles=2",
@@ -455,7 +463,7 @@ def build_dsp_filter_complex(
         (
             "adynamicequalizer=dfrequency=6500:dqfactor=2.0:tfrequency=6500:tqfactor=2.0:"
             f"threshold=0.055:ratio=2.5:attack=15:release=120:range={preset_cfg['dyn_eq_range']}:"
-            "mode=cutabove:auto=off"
+            f"mode={dyn_eq_mode}:auto=off"
         ),
         (
             f"aexciter=level_in=1:level_out=1:amount={preset_cfg['exciter_amount']}:"

@@ -3,7 +3,7 @@ import {
   isSingleLookupWord,
   buildDictionaryAudioCandidates,
   fetchWiktionaryAudioUrl,
-  playFirstWorkingAudio,
+  playCachedOrFetchPronunciation,
   stopDictionaryAudio,
 } from './pronunciation.js';
 
@@ -13,6 +13,10 @@ const TRANSLATE_CACHE_MAX = 400;
 const TRANSLATE_CACHE_TRIM_TO = 320;
 const CACHE_MAX = 300;
 const CACHE_TRIM_TO = 240;
+
+const translateMemCache = new Map();
+const translateInflight = new Map();
+let dictMemCache = null;
 
 export function normalizeLang(lang) {
   const raw = String(lang || 'pt-BR').trim().toLowerCase();
@@ -40,6 +44,26 @@ function saveTranslateCache(cache) {
   } catch {}
 }
 
+function buildTranslateKey(text, sl, tl) {
+  return `${sl}>${tl}:${fold(text).slice(0, 260)}:${text.length}`;
+}
+
+export function peekTranslatedText(rawText, { from = 'auto', to = 'pt' } = {}) {
+  const text = String(rawText || '').replace(/\s+/g, ' ').trim();
+  if (!text) return null;
+  const sl = from && from !== 'auto' ? normalizeLang(from) : 'auto';
+  const tl = normalizeLang(to || 'pt');
+  if (sl !== 'auto' && sl === tl) return { text, alternatives: [], detectedLang: sl, source: 'Original' };
+  const cacheKey = buildTranslateKey(text, sl, tl);
+  if (translateMemCache.has(cacheKey)) return translateMemCache.get(cacheKey);
+  const disk = loadTranslateCache();
+  if (disk[cacheKey]) {
+    translateMemCache.set(cacheKey, disk[cacheKey]);
+    return disk[cacheKey];
+  }
+  return null;
+}
+
 let speakTextToken = 0;
 
 export function speakText(text, lang = 'en-US', audioUrl = '', opts = {}) {
@@ -61,7 +85,8 @@ export function speakText(text, lang = 'en-US', audioUrl = '', opts = {}) {
     void (async () => {
       const candidates = buildDictionaryAudioCandidates(clean, lang, audioUrl);
       if (candidates.length > 0) {
-        const res = await playFirstWorkingAudio(candidates, {
+        const res = await playCachedOrFetchPronunciation(clean, lang, candidates, {
+          timeoutMs: 1200,
           onPlaying: () => {
             if (myToken === speakTextToken) onStatus?.({ state: 'playing', source: 'dictionary' });
           },
@@ -77,7 +102,8 @@ export function speakText(text, lang = 'en-US', audioUrl = '', opts = {}) {
         const wikiUrl = await fetchWiktionaryAudioUrl(clean, lang);
         if (myToken !== speakTextToken) return;
         if (wikiUrl) {
-          const res = await playFirstWorkingAudio([wikiUrl], {
+          const res = await playCachedOrFetchPronunciation(clean, lang, [wikiUrl], {
+            timeoutMs: 1400,
             onPlaying: () => {
               if (myToken === speakTextToken) onStatus?.({ state: 'playing', source: 'dictionary' });
             },
@@ -116,66 +142,79 @@ export async function translateText(rawText, { from = 'auto', to = 'pt' } = {}) 
   const tl = normalizeLang(to || 'pt');
   if (sl !== 'auto' && sl === tl) return { text, alternatives: [], detectedLang: sl, source: 'Original' };
 
-  const cacheKey = `${sl}>${tl}:${fold(text).slice(0, 260)}:${text.length}`;
+  const cacheKey = buildTranslateKey(text, sl, tl);
+  if (translateMemCache.has(cacheKey)) return translateMemCache.get(cacheKey);
   const cache = loadTranslateCache();
-  if (cache[cacheKey]) return cache[cacheKey];
+  if (cache[cacheKey]) {
+    translateMemCache.set(cacheKey, cache[cacheKey]);
+    return cache[cacheKey];
+  }
+  if (translateInflight.has(cacheKey)) return translateInflight.get(cacheKey);
 
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
 
-  let result = null;
-  // Primary: Google Translate public GTX endpoint
-  try {
-    const gtxUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&dt=bd&q=${encodeURIComponent(text.slice(0, 900))}`;
-    const data = await fetchJson(gtxUrl, 5500);
-    if (Array.isArray(data) && Array.isArray(data[0])) {
-      const translated = data[0].map(seg => (Array.isArray(seg) ? seg[0] || '' : '')).join('').trim();
-      const alts = [];
-      if (Array.isArray(data[1])) {
-        for (const group of data[1]) {
-          if (Array.isArray(group?.[1])) {
-            for (const candidate of group[1]) {
-              const s = String(candidate || '').trim();
-              if (s && fold(s) !== fold(translated) && !alts.some(a => fold(a) === fold(s))) {
-                alts.push(s);
+  const p = (async () => {
+    let result = null;
+    // Primary: Google Translate public GTX endpoint
+    try {
+      const gtxUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&dt=bd&q=${encodeURIComponent(text.slice(0, 900))}`;
+      const data = await fetchJson(gtxUrl, 4500);
+      if (Array.isArray(data) && Array.isArray(data[0])) {
+        const translated = data[0].map(seg => (Array.isArray(seg) ? seg[0] || '' : '')).join('').trim();
+        const alts = [];
+        if (Array.isArray(data[1])) {
+          for (const group of data[1]) {
+            if (Array.isArray(group?.[1])) {
+              for (const candidate of group[1]) {
+                const s = String(candidate || '').trim();
+                if (s && fold(s) !== fold(translated) && !alts.some(a => fold(a) === fold(s))) {
+                  alts.push(s);
+                }
               }
             }
           }
         }
-      }
-      if (translated) {
-        result = {
-          text: translated.replace(/[\u2014\u2013]/g, ', '),
-          alternatives: alts.slice(0, 5),
-          detectedLang: typeof data[2] === 'string' ? data[2] : sl,
-          source: 'Google Tradutor',
-        };
-      }
-    }
-  } catch {}
-
-  // Fallback: MyMemory API
-  if (!result) {
-    try {
-      const pairFrom = sl === 'auto' ? 'en' : sl;
-      const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 500))}&langpair=${encodeURIComponent(`${pairFrom}|${tl}`)}`;
-      const data = await fetchJson(mmUrl, 5500);
-      const translated = String(data?.responseData?.translatedText || '').trim();
-      if (translated && !/MYMEMORY WARNING/i.test(translated)) {
-        result = {
-          text: translated.replace(/[\u2014\u2013]/g, ', '),
-          alternatives: [],
-          detectedLang: pairFrom,
-          source: 'MyMemory',
-        };
+        if (translated) {
+          result = {
+            text: translated.replace(/[\u2014\u2013]/g, ', '),
+            alternatives: alts.slice(0, 5),
+            detectedLang: typeof data[2] === 'string' ? data[2] : sl,
+            source: 'Google Tradutor',
+          };
+        }
       }
     } catch {}
-  }
 
-  if (result) {
-    cache[cacheKey] = result;
-    saveTranslateCache(cache);
-  }
-  return result;
+    // Fallback: MyMemory API
+    if (!result) {
+      try {
+        const pairFrom = sl === 'auto' ? 'en' : sl;
+        const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 500))}&langpair=${encodeURIComponent(`${pairFrom}|${tl}`)}`;
+        const data = await fetchJson(mmUrl, 4500);
+        const translated = String(data?.responseData?.translatedText || '').trim();
+        if (translated && !/MYMEMORY WARNING/i.test(translated)) {
+          result = {
+            text: translated.replace(/[\u2014\u2013]/g, ', '),
+            alternatives: [],
+            detectedLang: pairFrom,
+            source: 'MyMemory',
+          };
+        }
+      } catch {}
+    }
+
+    if (result) {
+      translateMemCache.set(cacheKey, result);
+      cache[cacheKey] = result;
+      saveTranslateCache(cache);
+    }
+    return result;
+  })().finally(() => {
+    translateInflight.delete(cacheKey);
+  });
+
+  translateInflight.set(cacheKey, p);
+  return p;
 }
 
 const GRAM_LABELS = {
@@ -284,14 +323,25 @@ const REDIRECT_RE = /^(?:vide|ver|veja|o mesmo que|sin[ôo]nimo de|variante(?:\s
 const ABBREVIATIONS = new Set(['sr', 'sra', 'dr', 'dra', 'prof', 'st', 'sta', 'p', 'pp', 'n', 'ex', 'obs', 'fig', 'vol', 'cap', 'etc', 'vs', 'cf', 'op', 'cit', 'séc', 'sec', 'av', 'r']);
 
 function loadCache() {
-  try { return JSON.parse(localStorage.getItem(DICT_CACHE_KEY) || '{}'); } catch { return {}; }
+  if (dictMemCache) return dictMemCache;
+  try {
+    const parsed = JSON.parse(localStorage.getItem(DICT_CACHE_KEY) || '{}');
+    dictMemCache = parsed && typeof parsed === 'object' ? parsed : {};
+    return dictMemCache;
+  } catch {
+    dictMemCache = {};
+    return dictMemCache;
+  }
 }
 
 function saveCache(cache) {
+  dictMemCache = cache;
   try {
     const entries = Object.entries(cache);
     if (entries.length > CACHE_MAX) {
-      localStorage.setItem(DICT_CACHE_KEY, JSON.stringify(Object.fromEntries(entries.slice(-CACHE_TRIM_TO))));
+      const trimmed = Object.fromEntries(entries.slice(-CACHE_TRIM_TO));
+      dictMemCache = trimmed;
+      localStorage.setItem(DICT_CACHE_KEY, JSON.stringify(trimmed));
       return;
     }
     localStorage.setItem(DICT_CACHE_KEY, JSON.stringify(cache));
@@ -1290,27 +1340,69 @@ async function resolveLexicalEntry(key) {
   return entry;
 }
 
-export async function lookupWord(rawWord, opts = {}) {
+function buildLookupCacheKey(rawWord, opts = {}) {
   const {
     surface = '',
     properPhrase = '',
     isCapitalized = false,
     isSentenceStart = false,
-    bookGlossary = null,
     forceSingleWord = false,
     lang = 'pt-BR',
-    contextSentence = '',
   } = opts || {};
-
   const langCode = normalizeLang(lang);
-  const foreign = langCode !== 'pt';
   const key = cleanWord(rawWord);
-  if (!key || key.length < 2) return null;
-
+  if (!key || key.length < 2) return { key: '', langCode, foreign: langCode !== 'pt', phraseClean: '', hasProperSignal: false, cacheKey: '' };
   const phraseClean = !forceSingleWord && properPhrase && properPhrase.includes(' ')
     ? properPhrase.trim()
     : '';
   const hasProperSignal = !forceSingleWord && (Boolean(phraseClean) || (isCapitalized && !isSentenceStart));
+  const cacheKey = phraseClean
+    ? `${langCode}:p:${fold(phraseClean)}`
+    : (hasProperSignal ? `${langCode}:e:${fold(surface || key)}` : `${langCode}:w:${key}`);
+  return { key, langCode, foreign: langCode !== 'pt', phraseClean, hasProperSignal, cacheKey };
+}
+
+export function peekWordCache(rawWord, opts = {}) {
+  const { surface = '', bookGlossary = null } = opts || {};
+  const meta = buildLookupCacheKey(rawWord, opts);
+  if (!meta.key) return null;
+  const glossaryHit = lookupInBookGlossary(bookGlossary, [meta.phraseClean, surface, rawWord, meta.key]);
+  if (glossaryHit) {
+    return meta.foreign ? { ...glossaryHit, lang: meta.langCode } : glossaryHit;
+  }
+  const cache = loadCache();
+  if (cache[meta.cacheKey]) return cache[meta.cacheKey];
+  if (meta.foreign) {
+    const trHit = peekTranslatedText(surface || rawWord, { from: meta.langCode, to: 'pt' });
+    if (trHit?.text) {
+      return {
+        word: String(surface || rawWord).trim(),
+        lang: meta.langCode,
+        translation: trHit.text,
+        translationAlts: trHit.alternatives || [],
+        kind: 'vocabulario',
+        personMeta: '',
+        senses: [{ pos: '', def: trHit.text }],
+        source: trHit.source || 'Google Tradutor',
+        partial: true,
+      };
+    }
+  }
+  return null;
+}
+
+export async function lookupWord(rawWord, opts = {}) {
+  const {
+    surface = '',
+    isCapitalized = false,
+    bookGlossary = null,
+    lang = 'pt-BR',
+    contextSentence = '',
+    onPartial = null,
+  } = opts || {};
+
+  const { key, langCode, foreign, phraseClean, hasProperSignal, cacheKey } = buildLookupCacheKey(rawWord, { ...opts, lang });
+  if (!key || key.length < 2) return null;
 
   // 1. Instant offline per-book glossary match
   const glossaryHit = lookupInBookGlossary(bookGlossary, [phraseClean, surface, rawWord, key]);
@@ -1318,19 +1410,22 @@ export async function lookupWord(rawWord, opts = {}) {
     return foreign ? { ...glossaryHit, lang: langCode } : glossaryHit;
   }
 
-  // 2. Cache check (language-scoped)
-  const cacheKey = phraseClean
-    ? `${langCode}:p:${fold(phraseClean)}`
-    : (hasProperSignal ? `${langCode}:e:${fold(surface || key)}` : `${langCode}:w:${key}`);
+  // 2. Cache check (language-scoped, L1 RAM backed)
   const cache = loadCache();
   if (cache[cacheKey]) return cache[cacheKey];
 
   // Fast-fail offline instead of hanging on network timeouts
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
 
+  const emitPartial = partial => {
+    if (typeof onPartial === 'function' && partial) {
+      try { onPartial(partial); } catch {}
+    }
+  };
+
   let result = null;
 
-  // 2B. Foreign-language lookup (e.g. English books -> Free Dictionary + PT translation + Wikipedia)
+  // 2B. Foreign-language lookup (parallel GTX + Free Dictionary with instant partial emission)
   if (foreign) {
     if (hasProperSignal) {
       const targetQuery = phraseClean || String(surface || rawWord).trim();
@@ -1354,31 +1449,16 @@ export async function lookupWord(rawWord, opts = {}) {
     }
 
     if (!result) {
-      const trPromise = translateText(surface || rawWord, { from: langCode, to: 'pt' }).catch(() => null);
-      const dictPromise = (async () => {
-        if (langCode === 'en') {
-          let hit = await queryFreeDictionaryEn(key);
-          let matchedLemma = '';
-          if (!hit) {
-            for (const lem of generateEnglishLemmas(key).slice(0, 5)) {
-              const cand = await queryFreeDictionaryEn(lem);
-              if (cand) { hit = cand; matchedLemma = lem; break; }
-            }
-          }
-          if (hit) return { ...hit, lemma: matchedLemma };
-        }
-        return queryForeignWiktionary(key, langCode);
-      })().catch(() => null);
+      const dictAudioFallback = isForeignLang(langCode) && isSingleLookupWord(key)
+        ? (buildDictionaryAudioCandidates(key, langCode)[0] || '')
+        : '';
 
-      const [tr, lex] = await Promise.all([trPromise, dictPromise]);
-      if (tr || lex) {
+      const composeForeign = (tr, lex, partial = false) => {
+        if (!tr && !lex) return null;
         const sourceParts = [];
         if (lex?.source) sourceParts.push(lex.source);
         if (tr?.source) sourceParts.push(tr.source);
-        const dictAudioFallback = isForeignLang(langCode) && isSingleLookupWord(key)
-          ? (buildDictionaryAudioCandidates(key, langCode)[0] || '')
-          : '';
-        result = {
+        return {
           word: lex?.word || String(surface || rawWord).trim(),
           lang: langCode,
           lemma: lex?.lemma || '',
@@ -1397,8 +1477,57 @@ export async function lookupWord(rawWord, opts = {}) {
           visual: null,
           contextSentence: contextSentence || '',
           source: sourceParts.join(' · ') || 'Tradutor',
+          ...(partial ? { partial: true } : {}),
         };
-      }
+      };
+
+      let latestTr = null;
+      let latestLex = null;
+      let bothDone = false;
+
+      const trPromise = translateText(surface || rawWord, { from: langCode, to: 'pt' })
+        .catch(() => null)
+        .then(tr => {
+          latestTr = tr;
+          if (!bothDone && tr) {
+            emitPartial(composeForeign(latestTr, latestLex, true));
+          }
+          return tr;
+        });
+
+      const dictPromise = (async () => {
+        if (langCode === 'en') {
+          let hit = await queryFreeDictionaryEn(key);
+          let matchedLemma = '';
+          if (!hit) {
+            const batch = generateEnglishLemmas(key).slice(0, 3);
+            if (batch.length) {
+              const settled = await Promise.all(
+                batch.map(lem => queryFreeDictionaryEn(lem).then(cand => (cand ? { cand, lem } : null)).catch(() => null))
+              );
+              const firstGood = settled.find(Boolean);
+              if (firstGood) {
+                hit = firstGood.cand;
+                matchedLemma = firstGood.lem;
+              }
+            }
+          }
+          if (hit) return { ...hit, lemma: matchedLemma };
+        }
+        return queryForeignWiktionary(key, langCode);
+      })()
+        .catch(() => null)
+        .then(lex => {
+          latestLex = lex;
+          if (!bothDone && lex) {
+            emitPartial(composeForeign(latestTr, latestLex, true));
+          }
+          return lex;
+        });
+
+      const [tr, lex] = await Promise.all([trPromise, dictPromise]);
+      bothDone = true;
+      result = composeForeign(tr, lex, false);
     }
 
     if (!result) {
@@ -1459,10 +1588,28 @@ export async function lookupWord(rawWord, opts = {}) {
     }
   }
 
-  // 4. Lexical dictionary lookup (Wiktionary PT -> Lemmas -> Dicionário Aberto exact)
+  // 4. Lexical dictionary lookup (emit immediately before Wikipedia/Wikidata enrichment)
   if (!result) {
     const lex = await resolveLexicalEntry(key);
     if (lex) {
+      emitPartial({
+        word: lex.word || key,
+        lemma: lex.lemma || '',
+        syllables: lex.syllables || '',
+        kind: 'vocabulario',
+        personMeta: '',
+        senses: lex.senses || [],
+        etymology: lex.etymology || '',
+        synonyms: lex.synonyms || [],
+        antonyms: lex.antonyms || [],
+        expressions: lex.expressions || [],
+        rootConcept: null,
+        geo: null,
+        visual: null,
+        source: lex.source,
+        partial: true,
+      });
+
       const circularRef = detectCircularReference(lex.senses, lex.word || key);
       const wpTarget = circularRef || lex.lemma || lex.word || key;
       const wp = await resolveWikipediaEntity(wpTarget, {

@@ -1,9 +1,11 @@
-// Zero-Wait Predictive Preloader: idle warmup, hover intent, review & mind-map image decode
+// Zero-Wait Predictive Preloader: idle warmup, hover intent, neighbors N+1/N-1, glossary, sync, concept visuals & mind-maps
 import {
   fetchChapterText,
   fetchChapterAnnotations,
   fetchChapterCards,
   fetchConceptsCatalog,
+  fetchBookGlossary,
+  fetchChapterSync,
 } from './notebooklm-catalog.js';
 
 function scheduleIdle(fn, timeout = 2500) {
@@ -15,7 +17,7 @@ function scheduleIdle(fn, timeout = 2500) {
 }
 
 export class PredictivePreloader {
-  constructor({ rootUrl, onCardsLoaded, maxDecodedImages = 40 } = {}) {
+  constructor({ rootUrl, onCardsLoaded, maxDecodedImages = 48 } = {}) {
     this.rootUrl = rootUrl || new URL('../', import.meta.url).href;
     this.onCardsLoaded = onCardsLoaded;
     this.maxDecodedImages = maxDecodedImages;
@@ -24,6 +26,8 @@ export class PredictivePreloader {
     this.inflightImages = new Map();  // url -> Promise<void>
     this.warmedChapters = new Set();
     this.warmedCards = new Set();
+    this.warmedGlossaries = new Set();
+    this.warmedSyncs = new Set();
     this.startupRun = false;
 
     this.highRunning = 0;
@@ -108,17 +112,50 @@ export class PredictivePreloader {
     return p;
   }
 
-  warmChapter(book, chapter, { includeVisuals = true, priority = 'high' } = {}) {
+  warmGlossary(book, { priority = 'low' } = {}) {
+    if (!book?.glossaryUrl || this.warmedGlossaries.has(book.id)) return;
+    this.warmedGlossaries.add(book.id);
+    this._enqueue(() => fetchBookGlossary(book.glossaryUrl).catch(() => null), priority);
+  }
+
+  warmChapter(book, chapter, { includeVisuals = true, includeConceptVisuals = false, priority = 'high' } = {}) {
     if (!book || !chapter) return;
-    const key = `${book.id}:${chapter.code}:${includeVisuals ? 'v' : 'j'}`;
+    const key = `${book.id}:${chapter.code}:${includeVisuals ? 'v' : 'j'}${includeConceptVisuals ? 'c' : ''}`;
     if (this.warmedChapters.has(key)) return;
     this.warmedChapters.add(key);
 
+    this.warmGlossary(book, { priority });
+
     if (chapter.textUrl) {
-      this._enqueue(() => fetchChapterText(chapter.textUrl).catch(() => null), priority);
+      this._enqueue(async () => {
+        const textData = await fetchChapterText(chapter.textUrl).catch(() => null);
+        if (includeConceptVisuals && !this.isDataSaver() && Array.isArray(textData?.blocks)) {
+          let count = 0;
+          for (const b of textData.blocks) {
+            if (b?.type === 'figure' && b.src && count < 4) {
+              this.warmImage(b.src, { priority: 'low' });
+              count += 1;
+            }
+          }
+        }
+        return textData;
+      }, priority);
     }
     if (chapter.annotationsUrl) {
-      this._enqueue(() => fetchChapterAnnotations(chapter.annotationsUrl).catch(() => null), priority);
+      this._enqueue(async () => {
+        const annData = await fetchChapterAnnotations(chapter.annotationsUrl).catch(() => null);
+        if (includeConceptVisuals && !this.isDataSaver() && Array.isArray(annData?.annotations)) {
+          let count = 0;
+          for (const ann of annData.annotations) {
+            const src = ann?.visual?.src;
+            if (src && count < 6) {
+              this.warmImage(src, { priority: 'low' });
+              count += 1;
+            }
+          }
+        }
+        return annData;
+      }, priority);
     }
     if (chapter.cardsUrl && !this.warmedCards.has(`${book.id}:${chapter.code}`)) {
       this.warmedCards.add(`${book.id}:${chapter.code}`);
@@ -127,6 +164,10 @@ export class PredictivePreloader {
         if (data) this.onCardsLoaded?.(book.id, chapter.code, data);
       }, priority);
     }
+    if (chapter.syncUrl && !this.warmedSyncs.has(`${book.id}:${chapter.code}`)) {
+      this.warmedSyncs.add(`${book.id}:${chapter.code}`);
+      this._enqueue(() => fetchChapterSync(chapter.syncUrl).catch(() => null), priority);
+    }
     if (includeVisuals && !this.isDataSaver() && chapter.visualSummary?.length) {
       chapter.visualSummary.forEach((slide, i) => {
         if (slide?.src) this.warmImage(slide.src, { priority: i < 2 ? priority : 'low' });
@@ -134,10 +175,30 @@ export class PredictivePreloader {
     }
   }
 
+  warmChapterNeighbors(book, chapter, { priority = 'low' } = {}) {
+    if (!book || !chapter) return;
+    const readable = (book.chapters || []).filter(c => c.textUrl);
+    const idx = readable.findIndex(c => c.code === chapter.code);
+    if (idx < 0) return;
+
+    this.warmGlossary(book, { priority });
+    const nextCh = readable[idx + 1] || null;
+    const prevCh = readable[idx - 1] || null;
+    if (nextCh) {
+      this.warmChapter(book, nextCh, { includeVisuals: true, includeConceptVisuals: true, priority });
+    }
+    if (prevCh) {
+      this.warmChapter(book, prevCh, { includeVisuals: true, includeConceptVisuals: false, priority: 'low' });
+    }
+  }
+
   warmBook(book, { getActiveChapter, priority = 'high' } = {}) {
     if (!book) return;
+    this.warmGlossary(book, { priority });
     const ch = getActiveChapter?.(book) || (book.chapters || []).find(c => c.textUrl);
-    if (ch) this.warmChapter(book, ch, { includeVisuals: true, priority });
+    if (ch) {
+      this.warmChapter(book, ch, { includeVisuals: true, includeConceptVisuals: true, priority });
+    }
   }
 
   warmAllReviewCards(books = [], { priority = 'low' } = {}) {
@@ -168,16 +229,15 @@ export class PredictivePreloader {
         }
       }
 
-      // 2. Warm active chapter + next chapter for latest book
+      // 2. Warm active chapter + neighbors (N+1, N-1) + glossary for latest book
       const latest = getLatestBook?.() || books[0];
       if (latest) {
+        this.warmGlossary(latest, { priority: 'low' });
         const readable = (latest.chapters || []).filter(c => c.textUrl);
         const activeCh = getActiveChapter?.(latest) || readable[0];
         if (activeCh) {
-          this.warmChapter(latest, activeCh, { includeVisuals: true, priority: 'low' });
-          const idx = readable.findIndex(c => c.code === activeCh.code);
-          const nextCh = idx >= 0 ? readable[idx + 1] : null;
-          if (nextCh) this.warmChapter(latest, nextCh, { includeVisuals: false, priority: 'low' });
+          this.warmChapter(latest, activeCh, { includeVisuals: true, includeConceptVisuals: true, priority: 'low' });
+          this.warmChapterNeighbors(latest, activeCh, { priority: 'low' });
         }
       }
     });
@@ -245,11 +305,11 @@ export class PredictivePreloader {
         } else if (act === 'open-reader' || act === 'open-chapter-review') {
           const b = books.find(x => x.id === target.dataset.bookId);
           const ch = b?.chapters?.find(c => c.code === target.dataset.chapter);
-          if (b && ch) this.warmChapter(b, ch, { includeVisuals: act === 'open-reader', priority: 'high' });
+          if (b && ch) this.warmChapter(b, ch, { includeVisuals: act === 'open-reader', includeConceptVisuals: act === 'open-reader', priority: 'high' });
         } else if (rAct === 'next' || rAct === 'jump-chapter') {
           const st = getReaderState?.();
           const ch = st?.book?.chapters?.find(c => c.code === target.dataset.chapter);
-          if (st?.book && ch) this.warmChapter(st.book, ch, { includeVisuals: true, priority: 'high' });
+          if (st?.book && ch) this.warmChapter(st.book, ch, { includeVisuals: true, includeConceptVisuals: true, priority: 'high' });
         } else if (rAct === 'visual-summary') {
           const st = getReaderState?.();
           if (st?.chapter?.visualSummary?.length) this.warmSummaryLookahead(st.chapter.visualSummary, -1);

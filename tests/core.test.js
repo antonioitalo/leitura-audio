@@ -1341,6 +1341,114 @@ test('Pronunciation: single-word guard, dictionary candidates, Wiktionary select
   assert.equal(buildInstantBridgeUrl('', 'en'), '');
 });
 
+test('Zero-wait audio and cache: computeTrimOffsets, trimPcmSilenceBounds, peekWordCache, peekTranslatedText, lookupWord onPartial, and warmChapterNeighbors', async () => {
+  const { computeTrimOffsets } = await import('../js/pronunciation.js');
+  const { trimPcmSilenceBounds } = await import('../js/neural-tts.js');
+  const { peekWordCache, peekTranslatedText, lookupWord } = await import('../js/dictionary.js');
+  const { PredictivePreloader } = await import('../js/preloader.js');
+
+  // 1. computeTrimOffsets
+  const sr = 24000;
+  const samples = new Float32Array(sr); // 1.0s
+  for (let i = Math.round(sr * 0.25); i < Math.round(sr * 0.75); i += 1) {
+    samples[i] = 0.2 * Math.sin((2 * Math.PI * 440 * i) / sr);
+  }
+  const trimmed = computeTrimOffsets(samples, sr, { threshold: 0.0125, leadKeepMs: 8, tailKeepMs: 45 });
+  assert.ok(trimmed.startOffset >= 0.23 && trimmed.startOffset <= 0.25, `Unexpected startOffset ${trimmed.startOffset}`);
+  assert.ok(trimmed.duration >= 0.52 && trimmed.duration <= 0.57, `Unexpected duration ${trimmed.duration}`);
+  assert.ok(trimmed.trimmedLeadMs > 200);
+  assert.ok(trimmed.trimmedTailMs > 180);
+
+  const silent = computeTrimOffsets(new Float32Array(12000), sr);
+  assert.equal(silent.startOffset, 0);
+  assert.equal(silent.duration, 0.5);
+  assert.equal(silent.trimmedLeadMs, 0);
+
+  // 2. trimPcmSilenceBounds
+  const neuralBounds = trimPcmSilenceBounds(samples, sr, { threshold: 0.0056, leadKeepMs: 20, tailKeepMs: 45 });
+  assert.ok(neuralBounds.startOffset >= 0.22 && neuralBounds.startOffset <= 0.24);
+  assert.ok(neuralBounds.duration >= 0.54 && neuralBounds.duration <= 0.59);
+  assert.deepEqual(trimPcmSilenceBounds(new Float32Array(0), sr), { startOffset: 0, duration: 0 });
+
+  // 3. peekWordCache, peekTranslatedText, and lookupWord onPartial
+  store.clear();
+  const origFetch = globalThis.fetch;
+  const partialEvents = [];
+  try {
+    const bookGlossary = {
+      entries: [
+        { title: 'caddy', category: 'vocabulario', definition: 'Assistente que carrega os tacos de golfe.' },
+      ],
+    };
+    const glHit = peekWordCache('caddy', { lang: 'en-US', bookGlossary });
+    assert.ok(glHit && glHit.lang === 'en' && glHit.source === 'Glossário do livro');
+
+    assert.equal(peekTranslatedText('Brand new sentence for cache test', { from: 'en', to: 'pt' }), null);
+
+    globalThis.fetch = async url => {
+      const u = String(url);
+      if (u.includes('translate.googleapis.com')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [[['alavancagem', 'leverage']], [], 'en'],
+        };
+      }
+      if (u.includes('api.dictionaryapi.dev/api/v2/entries/en/leverage')) {
+        await new Promise(r => setTimeout(r, 15));
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [{
+            word: 'leverage',
+            phonetic: '/ˈlɛvərɪdʒ/',
+            meanings: [{ partOfSpeech: 'noun', definitions: [{ definition: 'Use of borrowed capital to magnify returns.' }] }],
+          }],
+        };
+      }
+      return { ok: false, status: 404, json: async () => ({}) };
+    };
+
+    const full = await lookupWord('leverage', {
+      lang: 'en-US',
+      onPartial: p => partialEvents.push(p),
+    });
+    assert.ok(full && full.translation === 'alavancagem');
+    assert.ok(partialEvents.length >= 1, 'Expected at least one onPartial emission during parallel lookup');
+
+    const cachedWord = peekWordCache('leverage', { lang: 'en-US' });
+    assert.ok(cachedWord && cachedWord.translation === 'alavancagem');
+    const cachedTr = peekTranslatedText('leverage', { from: 'en', to: 'pt' });
+    assert.ok(cachedTr && cachedTr.text === 'alavancagem');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+
+  // 4. warmChapterNeighbors
+  const preloader = new PredictivePreloader({ rootUrl: 'https://example.test/' });
+  const prevFetch = globalThis.fetch;
+  try {
+    globalThis.fetch = async () => ({ ok: true, status: 200, json: async () => ({ blocks: [], annotations: [], entries: [] }) });
+    const book = {
+      id: 'demo-book',
+      glossaryUrl: './chapters/demo/glossary.json',
+      chapters: [
+        { code: 'cap-01', textUrl: './chapters/demo/text/cap-01.json', annotationsUrl: './chapters/demo/annotations/cap-01.json' },
+        { code: 'cap-02', textUrl: './chapters/demo/text/cap-02.json', annotationsUrl: './chapters/demo/annotations/cap-02.json' },
+        { code: 'cap-03', textUrl: './chapters/demo/text/cap-03.json', annotationsUrl: './chapters/demo/annotations/cap-03.json', syncUrl: './chapters/demo/sync/cap-03.json' },
+      ],
+    };
+    preloader.warmChapterNeighbors(book, book.chapters[1], { priority: 'low' });
+    assert.equal(preloader.warmedGlossaries.has('demo-book'), true);
+    assert.equal(preloader.warmedChapters.has('demo-book:cap-03:vc'), true);
+    assert.equal(preloader.warmedChapters.has('demo-book:cap-01:v'), true);
+    assert.equal(preloader.warmedSyncs.has('demo-book:cap-03'), true);
+    await new Promise(r => setTimeout(r, 30));
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+});
+
 
 
 

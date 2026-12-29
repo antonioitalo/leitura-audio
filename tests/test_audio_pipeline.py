@@ -121,5 +121,137 @@ class TestAlignmentDP(unittest.TestCase):
         self.assertGreaterEqual(res["stats"]["confidence"], 0.45)
 
 
+from cinema_diretor import (  # noqa: E402
+    INLINE_PROSODY_TAGS,
+    INLINE_SFX_TAGS,
+    SENTENCE_EMOTION_TAGS,
+    SENTENCE_PROSODY_TAGS,
+    SENTENCE_STYLE_TAGS,
+    build_default_cast,
+    build_screenplay,
+    validate_higgs_tags,
+    validate_screenplay,
+)
+from mixar_audiobook import build_exact_sync_payload, compute_duck_envelope  # noqa: E402
+from preparar_voz_ref import build_ref_ffmpeg_cmd  # noqa: E402
+from sintetizar_audiobook import build_higgs_api_payload, build_higgs_cpp_cmd, turn_cache_key  # noqa: E402
+
+
+class TestCinemaSonoroV2(unittest.TestCase):
+    def test_official_43_tag_catalog_and_sfx_spacing_rule(self):
+        all_tags = (
+            SENTENCE_EMOTION_TAGS
+            | SENTENCE_STYLE_TAGS
+            | SENTENCE_PROSODY_TAGS
+            | INLINE_PROSODY_TAGS
+            | INLINE_SFX_TAGS
+        )
+        self.assertEqual(len(all_tags), 43)
+
+        self.assertEqual(validate_higgs_tags("<|emotion:contemplation|><|prosody:expressive_high|>Ola.<|sfx:laughter|>Haha!"), [])
+        bad_tag_errs = validate_higgs_tags("<|emotion:inexistente|>Ola")
+        self.assertTrue(any("inexistente" in err or "invalida" in err for err in bad_tag_errs))
+        sfx_space_errs = validate_higgs_tags("<|sfx:laughter|> ha")
+        self.assertGreaterEqual(len(sfx_space_errs), 1)
+
+    def test_build_screenplay_preserves_literal_block_indices(self):
+        book = {"id": "livro-teste", "title": "Teste", "language": "pt"}
+        cast = build_default_cast(book, mode="drama")
+        chapter_data = {
+            "chapterCode": "cap-01",
+            "title": "Abertura",
+            "blocks": [
+                {"type": "heading", "text": "Capitulo I"},
+                {"type": "paragraph", "text": "Meus senhores, morreu Ivan Ilitch!"},
+                {"type": "figure", "src": "./img.webp"},
+                {"type": "paragraph", "text": '"Quando isso aconteceu?" perguntou Piotr.'},
+            ],
+        }
+        sp = build_screenplay(book, chapter_data, cast, style="drama")
+        ok, errs = validate_screenplay(sp, cast)
+        self.assertTrue(ok, errs)
+        block_indices = [t["blockIndex"] for t in sp["turns"]]
+        self.assertEqual(block_indices, [0, 1, 3])
+        for t in sp["turns"]:
+            self.assertEqual(validate_higgs_tags(t["taggedText"]), [])
+
+    def test_preparar_voz_ref_command(self):
+        cmd = build_ref_ffmpeg_cmd(
+            "ffmpeg",
+            pathlib.Path("in.m4a"),
+            pathlib.Path("out.wav"),
+            start_s=2.5,
+            duration_s=8.0,
+            sample_rate=24000,
+            target_lufs=-18.0,
+        )
+        joined = " ".join(cmd)
+        self.assertIn("-ar 24000", joined)
+        self.assertIn("-ac 1", joined)
+        self.assertIn("pcm_s16le", joined)
+        self.assertIn("loudnorm=I=-18.0", joined)
+        self.assertIn("-ss 2.500", joined)
+        self.assertIn("-t 8.000", joined)
+
+    def test_sintetizar_payload_cmd_and_cache_key(self):
+        char = {"refWav": "/tmp/ref.wav", "refText": "Texto ref.", "temperature": 0.75}
+        payload = build_higgs_api_payload("<|emotion:warmth|>Ola", char)
+        self.assertEqual(payload["input"], "<|emotion:warmth|>Ola")
+        self.assertEqual(payload["temperature"], 0.75)
+        self.assertEqual(payload["references"][0]["audio_path"], "/tmp/ref.wav")
+        self.assertEqual(payload["references"][0]["text"], "Texto ref.")
+
+        cmd = build_higgs_cpp_cmd(
+            "/bin/higgs_cli",
+            "/models/higgs.gguf",
+            "Ola",
+            "/tmp/ref.wav",
+            pathlib.Path("/tmp/out.wav"),
+            ref_text="Texto ref.",
+            temperature=0.75,
+            seed=7,
+        )
+        self.assertIn("--model", cmd)
+        self.assertIn("--ref-text", cmd)
+        self.assertIn("--seed", cmd)
+        self.assertIn("7", cmd)
+
+        turn = {"speaker": "narrador", "taggedText": "<|emotion:calm|>Teste"}
+        k1 = turn_cache_key(turn, char, "higgs-cpp", 42)
+        k2 = turn_cache_key(turn, char, "higgs-cpp", 42)
+        k3 = turn_cache_key(turn, char, "higgs-cpp", 99)
+        self.assertEqual(k1, k2)
+        self.assertNotEqual(k1, k3)
+
+    def test_mixar_duck_envelope_and_exact_sync(self):
+        sr = 16000
+        silence = np.zeros(sr, dtype=np.float32)
+        t = np.linspace(0, 1.0, sr, endpoint=False, dtype=np.float32)
+        speech = 0.4 * np.sin(2 * np.pi * 240 * t)
+        voice = np.concatenate([silence, speech, silence])
+        env = compute_duck_envelope(voice, sr, base_db=-28.0, duck_db=-8.0)
+        self.assertEqual(len(env), len(voice))
+        gain_sil = float(np.mean(env[: int(sr * 0.5)]))
+        gain_sp = float(np.mean(env[int(sr * 1.2) : int(sr * 1.8)]))
+        self.assertLess(gain_sp, gain_sil)
+
+        sync = build_exact_sync_payload(
+            [
+                {"blockIndex": 0, "start": 0.0, "end": 3.2, "speaker": "narrador"},
+                {"blockIndex": 1, "start": 3.55, "end": 8.1, "speaker": "personagem_1"},
+            ],
+            duration_s=8.5,
+            book_id="ivan-ilitch",
+            chapter_code="cap-01",
+            audio_rel="./audio/ivan-ilitch/cap-01.m4a",
+        )
+        self.assertEqual(sync["stats"]["coverage"], 1.0)
+        self.assertEqual(sync["stats"]["confidence"], 1.0)
+        self.assertEqual(sync["stats"]["commentaryPct"], 0.0)
+        self.assertEqual(sync["blockStart"], {"0": 0.0, "1": 3.55})
+        self.assertLess(sync["segments"][0]["start"], sync["segments"][1]["start"])
+
+
 if __name__ == "__main__":
     unittest.main()
+

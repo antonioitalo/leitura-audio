@@ -5,7 +5,7 @@ import { computePosition, flip, shift, offset } from './vendor/floating-ui-dom.m
 import { haptics } from './haptics.js';
 import { soundscape } from './soundscape.js';
 import { buildChapterConceptIndex, cleanTermText } from './concept-engine.js';
-import { extractContextSentence, isForeignLang, normalizeLang, translateText } from './dictionary.js';
+import { extractContextSentence, isForeignLang, normalizeLang, translateText, peekTranslatedText } from './dictionary.js';
 
 const THEME_BAR = {
   paper: '#F7F6F2',
@@ -319,6 +319,7 @@ export class BookReader {
     onMarkRemainingKnown,
     onDrawerConceptAction,
     getAudioState,
+    onViewportWarm,
   }) {
     this.root = rootEl;
     this.icon = icon;
@@ -339,6 +340,7 @@ export class BookReader {
     this.onMarkRemainingKnown = onMarkRemainingKnown;
     this.onDrawerConceptAction = onDrawerConceptAction;
     this.getAudioState = getAudioState || (() => ({ playing: false, speed: 1, sameBook: false }));
+    this.onViewportWarm = onViewportWarm || null;
 
     this.book = null;
     this.chapter = null;
@@ -346,6 +348,7 @@ export class BookReader {
     this.rawAnnotations = [];
     this.annotations = [];
     this.conceptIndex = null;
+    this.conceptIndexCache = new Map();
     this.cache = new Map();
     this.annCache = new Map();
     this.glossaryCache = new Map();
@@ -365,6 +368,9 @@ export class BookReader {
     this.selTimer = null;
     this.hlBarTimer = null;
     this.chromeIdleTimer = null;
+    this._viewportObserver = null;
+    this._viewportWarmTimer = null;
+    this._visibleBlockSet = new Set();
     this.pointerInHlBar = false;
     this.hoverZoneActive = null;
     this.drawerOpen = false;
@@ -1034,6 +1040,7 @@ export class BookReader {
     this.chapter = chapter;
     this.pendingJumpBlock = blockIndex != null && Number.isFinite(Number(blockIndex)) ? Number(blockIndex) : null;
     this.pendingSelection = null;
+    this._disconnectViewportWarmObserver();
     this.drawerOpen = false;
     this.aaOpen = false;
     this.popoverOpen = false;
@@ -1111,18 +1118,60 @@ export class BookReader {
     return true;
   }
 
+  _conceptIndexSignature(conceptMap, userRecords) {
+    let recHash = 0;
+    for (const r of (userRecords || [])) {
+      const s = `${r.id || ''}:${r.status || ''}:${r.isCard ? 1 : 0}:${r.aliases?.length || 0}:${r.updatedAt || ''}`;
+      for (let i = 0; i < s.length; i++) {
+        recHash = ((recHash << 5) - recHash + s.charCodeAt(i)) | 0;
+      }
+    }
+    return [
+      this.textData?.blocks?.length || 0,
+      this.textData?.footnotes?.length || 0,
+      this.rawAnnotations?.length || 0,
+      conceptMap?.size || 0,
+      userRecords?.length || 0,
+      recHash,
+    ].join('|');
+  }
+
   rebuildConceptIndex({ rerender = true } = {}) {
     if (!this.book || !this.chapter || !this.textData) return;
-    this.conceptIndex = buildChapterConceptIndex({
+    const conceptMap = this.getConceptMap();
+    const userRecords = this.gistSync.listConceptRecords();
+    const cacheKey = `${this.book.id}:${this.chapter.code}`;
+    const sig = this._conceptIndexSignature(conceptMap, userRecords);
+
+    if (!rerender) {
+      const cached = this.conceptIndexCache.get(cacheKey);
+      if (cached && cached.sig === sig) {
+        this.conceptIndexCache.delete(cacheKey);
+        this.conceptIndexCache.set(cacheKey, cached);
+        this.conceptIndex = cached.index;
+        this.annotations = this.conceptIndex.allOccurrences;
+        return;
+      }
+    }
+
+    const built = buildChapterConceptIndex({
       blocks: this.textData.blocks || [],
       footnotes: this.textData.footnotes || [],
       rawAnnotations: this.rawAnnotations || [],
-      conceptMap: this.getConceptMap(),
-      userRecords: this.gistSync.listConceptRecords(),
+      conceptMap,
+      userRecords,
       bookId: this.book.id,
       chapterCode: this.chapter.code,
     });
-    this.annotations = this.conceptIndex.allOccurrences;
+    this.conceptIndex = built;
+    this.annotations = built.allOccurrences;
+    this.conceptIndexCache.delete(cacheKey);
+    this.conceptIndexCache.set(cacheKey, { sig, index: built });
+    if (this.conceptIndexCache.size > 16) {
+      const oldest = this.conceptIndexCache.keys().next().value;
+      this.conceptIndexCache.delete(oldest);
+    }
+
     if (rerender && this.isOpen && this.loaded) {
       this.refreshAllBlocks();
       this._refreshConceptBadges();
@@ -1152,18 +1201,26 @@ export class BookReader {
     }
   }
 
-  refreshConceptState(conceptId) {
+  refreshConceptOccurrences(conceptId) {
     if (!this.isOpen || !conceptId) return;
     const st = this.gistSync.getConceptState(conceptId);
     const cls = conceptStateClass(st);
-    const selector = `.reader-term[data-concept-id="${CSS.escape ? CSS.escape(conceptId) : conceptId.replace(/"/g, '\\"')}"]`;
+    const entry = this.conceptIndex?.lexicon?.byId.get(conceptId);
+    const titleLabel = entry?.title ? `${entry.title} (${STATUS_SHORT[st] || 'Novo'})` : '';
+    const esc = CSS.escape ? CSS.escape(conceptId) : conceptId.replace(/"/g, '\\"');
+    const selector = `span.reader-term[data-concept-id="${esc}"]`;
     this.root.querySelectorAll(selector).forEach(el => {
       el.classList.remove('is-new', 'is-learning', 'is-known', 'is-ignored');
       el.classList.add(cls);
+      if (titleLabel) el.title = titleLabel;
     });
     this._refreshConceptBadges();
     this.refreshReviewButton();
     if (this.drawerOpen && this.drawerTab === 'concepts') this.refreshDrawer();
+  }
+
+  refreshConceptState(conceptId) {
+    this.refreshConceptOccurrences(conceptId);
   }
 
   jumpToOccurrence(occId) {
@@ -1218,11 +1275,100 @@ export class BookReader {
     this._persistNow();
   }
 
+  _disconnectViewportWarmObserver() {
+    clearTimeout(this._viewportWarmTimer);
+    this._viewportWarmTimer = null;
+    if (this._viewportObserver) {
+      try { this._viewportObserver.disconnect(); } catch {}
+      this._viewportObserver = null;
+    }
+    this._visibleBlockSet.clear();
+  }
+
+  _setupViewportWarmObserver() {
+    this._disconnectViewportWarmObserver();
+    if (!this.isOpen || !this.scrollEl || typeof this.onViewportWarm !== 'function') return;
+    if (typeof IntersectionObserver === 'undefined') return;
+    const blocks = this.scrollEl.querySelectorAll('[data-block]');
+    if (!blocks.length) return;
+
+    const emitWarm = () => {
+      if (!this.isOpen || !this.loaded || !this.textData?.blocks?.length) return;
+      const visible = [...this._visibleBlockSet].sort((a, b) => a - b);
+      if (!visible.length) return;
+      const topBlockIndex = visible[0];
+      let topBlockText = '';
+      for (const idx of visible) {
+        const raw = String(this.textData.blocks[idx]?.text || '').trim();
+        if (raw.length >= 20) {
+          topBlockText = raw.slice(0, 180);
+          break;
+        }
+      }
+      const termSet = new Set();
+      const visualSet = new Set();
+      for (const idx of visible) {
+        const occs = this.conceptIndex?.byBlock.get(idx) || [];
+        for (const occ of occs) {
+          const cid = occ.conceptId;
+          const entry = cid ? this.conceptIndex?.lexicon?.byId.get(cid) : null;
+          if (termSet.size < 4) {
+            const label = String(entry?.title || occ.surface || '').trim();
+            if (label && label.length >= 2) termSet.add(label);
+          }
+          if (visualSet.size < 4) {
+            const src = occ.visual?.src || entry?.visual?.src || '';
+            if (src) visualSet.add(src);
+          }
+          if (termSet.size >= 4 && visualSet.size >= 4) break;
+        }
+        if (termSet.size >= 4 && visualSet.size >= 4) break;
+      }
+      try {
+        this.onViewportWarm({
+          book: this.book,
+          chapter: this.chapter,
+          terms: [...termSet],
+          visualSrcs: [...visualSet],
+          topBlockIndex,
+          topBlockText,
+        });
+      } catch {}
+    };
+
+    const obs = new IntersectionObserver(entries => {
+      let changed = false;
+      for (const entry of entries) {
+        const idx = Number(entry.target.dataset.block);
+        if (!Number.isFinite(idx)) continue;
+        if (entry.isIntersecting) {
+          if (!this._visibleBlockSet.has(idx)) {
+            this._visibleBlockSet.add(idx);
+            changed = true;
+          }
+        } else if (this._visibleBlockSet.has(idx)) {
+          this._visibleBlockSet.delete(idx);
+          changed = true;
+        }
+      }
+      if (!changed) return;
+      clearTimeout(this._viewportWarmTimer);
+      this._viewportWarmTimer = setTimeout(emitWarm, 200);
+    }, {
+      root: this.scrollEl,
+      rootMargin: '200px 0px 420px 0px',
+      threshold: 0.01,
+    });
+    this._viewportObserver = obs;
+    blocks.forEach(b => obs.observe(b));
+  }
+
   close() {
     if (!this.isOpen) return;
     clearTimeout(this.selTimer);
     clearTimeout(this.hlBarTimer);
     clearTimeout(this.chromeIdleTimer);
+    this._disconnectViewportWarmObserver();
     this.hoverZoneActive = null;
     this.isScrubbing = false;
     this.pendingSyncRefresh = false;
@@ -1722,20 +1868,26 @@ export class BookReader {
     if (previewEl) {
       if (foreignBook && this.prefs.autoTranslate && wordCount >= 2 && wordCount <= 45) {
         const seq = (this._previewSeq = (this._previewSeq || 0) + 1);
-        previewEl.hidden = false;
-        previewEl.textContent = 'Traduzindo...';
-        void translateText(exact.quote, { from: normalizeLang(this.book?.language), to: 'pt' }).then(tr => {
-          if (seq !== this._previewSeq || bar.hidden) return;
-          if (tr?.text) {
-            previewEl.textContent = tr.text;
-            previewEl.hidden = false;
-            this._positionSelectionBar(bar, range);
-          } else {
-            previewEl.hidden = true;
-          }
-        }).catch(() => {
-          if (seq === this._previewSeq) previewEl.hidden = true;
-        });
+        const cached = peekTranslatedText(exact.quote, { from: normalizeLang(this.book?.language), to: 'pt' });
+        if (cached?.text) {
+          previewEl.textContent = cached.text;
+          previewEl.hidden = false;
+        } else {
+          previewEl.hidden = false;
+          previewEl.textContent = 'Traduzindo...';
+          void translateText(exact.quote, { from: normalizeLang(this.book?.language), to: 'pt' }).then(tr => {
+            if (seq !== this._previewSeq || bar.hidden) return;
+            if (tr?.text) {
+              previewEl.textContent = tr.text;
+              previewEl.hidden = false;
+              this._positionSelectionBar(bar, range);
+            } else {
+              previewEl.hidden = true;
+            }
+          }).catch(() => {
+            if (seq === this._previewSeq) previewEl.hidden = true;
+          });
+        }
       } else {
         previewEl.hidden = true;
         previewEl.textContent = '';
@@ -2213,6 +2365,7 @@ export class BookReader {
             this._updateProgressUI();
             this.loaded = true;
             this.refreshBookmarkButton();
+            this._setupViewportWarmObserver();
             resolve();
             return;
           }
@@ -2236,6 +2389,7 @@ export class BookReader {
         this._updateProgressUI();
         this.loaded = true;
         this.refreshBookmarkButton();
+        this._setupViewportWarmObserver();
         resolve();
       });
     });

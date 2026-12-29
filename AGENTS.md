@@ -34,28 +34,25 @@ Este arquivo e carregado automaticamente pelo Antigravity em qualquer maquina (P
 - **Tabelas**: sempre usar blocos estruturados `type: "table"`, nunca texto achatado com `|`.
 - **Cache e validacao**: sempre incrementar `SHELL_CACHE` (`leitura-shell-vN`) em `sw.js` quando alterar JS/CSS e rodar `npm test` antes de dar `git push origin main`.
 
-## 4. Protocolo Automatico de Audio (Leitura Audio Studio)
-Sempre que o usuario pedir para gerar, refazer, masterizar ou sincronizar o audio de qualquer capitulo (ex.: "gera o audio do cap 4 de Ivan Ilitch"), **nao pergunte o passo a passo**: ative automaticamente a skill `.agents/skills/leitura-audio-studio/SKILL.md` e execute as 6 etapas completas (zero APIs pagas):
+## 4. Protocolo Automatico de Audio (Cinema Sonoro v2 - Higgs TTS 3)
+Sempre que o usuario pedir para gerar, refazer, masterizar ou sincronizar o audio de qualquer capitulo (ex.: "gera o audio do cap 5 de Ivan Ilitch"), **nao pergunte o passo a passo**: ative a skill `.agents/skills/leitura-audio-studio/SKILL.md` e execute as etapas open-source (zero APIs pagas obrigatorias):
 
-1. **Sync e pre-requisitos**: rodar `git pull origin main` e confirmar `ffmpeg`, `ffprobe`, pacotes de `scripts/requirements-audio.txt` (`numpy`, `scipy`, `faster-whisper`) e autenticacao no NotebookLM (`nlm login --check` ou MCP do NotebookLM).
-2. **Direcao pre-geracao e cenas**: garantir `chapters/<bookId>/show.json` travado (`audio_diretor.py show-init --book <bookId>`) e dividir o capitulo em cenas focadas de 550 a 950 palavras com tags de atuacao e prompts de 6 camadas (`audio_diretor.py prepare --book <bookId> --chapter <code>`).
-3. **Geracao isolada por cena no NotebookLM**:
-   - Subir cada `cena-XX.md` isoladamente com `--wait`, gerar em `--format immersive`, `--minutes 5|10`, `--show-json @chapters/<bookId>/show.json` e `--source-ids <id_da_cena>`.
-   - Preferir `gerar_capitulo.py --book <bookId> --chapter <code> --strategy auto --force --no-push` quando o CLI `nlm` estiver disponivel, ou executar a sequencia equivalente pelas ferramentas MCP do NotebookLM (`source_add` -> `studio_create` -> `studio_status` -> `download_artifact`).
-4. **Auditoria automatica por cena**: rodar `auditar_audio.py` em cada cena baixada. Se o veredito for `REGENERAR_CENA`, regenerar apenas aquela cena (ate 1 retry extra).
-5. **Juncao e masterizacao de estudio**: unir cenas com `audio_diretor.py stitch --inputs ... --output audio/<bookId>/<code>.m4a --gap 0.65 --master --preset drama|estudo`. Nunca publique audio em `20 kbps` sem masterizacao. Metas obrigatorias: `integrated_lufs` entre `-16.8` e `-15.2 LUFS`, `true_peak_dbfs <= -1.2 dBFS` (zero clipping), `AAC 56 kbps / 44.1 kHz +faststart`.
-6. **Alinhamento local texto-audio e publicacao**:
-   - Rodar `alinhar_audio_texto.py --book <bookId> --chapter <code> --model base --update-library` para gerar `chapters/<bookId>/sync/<code>.json` e atualizar `syncUrl` e `duration` em `data/library.json`.
-   - Conferir `npm test` e testes Python (`unittest tests/test_audio_pipeline.py`), checar zero travessoes/emojis nos arquivos novos ou alterados, fazer `git commit` e `git push origin main`.
-   - Reportar ao usuario tabela final com score da auditoria, LUFS, true peak, silencio %, cobertura de blocos (`anchoredBlocks/totalBlocks`), confianca do alinhamento e commit enviado.
+1. **Sync e pre-requisitos**: rodar `git pull origin main` e confirmar `ffmpeg`, `ffprobe`, pacotes de `scripts/requirements-audio.txt` (`numpy`, `scipy`, `faster-whisper`) e backend Higgs TTS 3 (`HiggsTTS.cpp` + `higgs-v3-tts-q4_k.gguf` no PC Windows GPU Vulkan/CUDA ou `HIGGS_API_URL` SGLang-Omni/vLLM-Omni; consulte `docs/CINEMA-SONORO.md`).
+2. **Banco de vozes (`preparar_voz_ref.py`)**: preparar cada voz de referencia (5 a 20s, mono 24 kHz, -18 LUFS + transcricao literal automatica) fora do Git.
+3. **Elenco e roteiro dirigido (`cinema_diretor.py`)**: garantir `chapters/<bookId>/cast.json` (`cast-init --book <bookId> --mode drama|estudo|noturno`) e gerar `chapters/<bookId>/audio-script/<code>.screenplay.json` com fidelidade literal por bloco e tags oficiais do Higgs TTS 3 (`<|emotion:...|>`, `<|style:...|>`, `<|prosody:...|>`, `<|sfx:...|>`, validando regra de onomatopeia sem espaco).
+4. **Sintese retomavel por turno (`sintetizar_audiobook.py`)**: renderizar cada fala com cache por hash (`--backend auto|higgs-cpp|higgs-api|piper`), permitindo regenerar apenas 1 fala ou personagem sem refazer o capitulo.
+5. **Mixagem, ambiente, sync 100% exato e masterizacao (`mixar_audiobook.py`)**: unir turnos com pausas dinamicas, aplicar ambiente/trilha com sidechain ducking automatico e foley cues, gerar `chapters/<bookId>/sync/<code>.json` com cobertura `100%` e confianca `1.0` por construcao, masterizar em `-16 LUFS` / `true_peak <= -1.2 dBFS` / `AAC 56 kbps 44.1 kHz +faststart`, atualizar `data/library.json` (`--update-library`) e auditar com `auditar_audio.py`.
+6. **Validacao e publicacao**: rodar `npm test` e `unittest tests/test_audio_pipeline.py`, checar zero travessoes/emojis nos arquivos novos ou alterados, fazer `git commit` e `git push origin main`. Incluir credito Boson AI Higgs Audio conforme licenca Creator Use.
+
+Fluxo legado opcional (NotebookLM): mantido via `audio_diretor.py`, `gerar_capitulo.py` e `alinhar_audio_texto.py`.
 
 ## 5. Catalogo e Presets Atuais
 - `cisne-negro` (A Logica do Cisne Negro): `notebookId: 01c164a3-6461-4f1c-b59d-31720cdc3be1`, modo `nao-ficcao-fiel`, preset `estudo`. `cap-01` masterizado e alinhado; `cap-08` em diante pendentes de audio novo.
-- `ivan-ilitch` (A Morte de Ivan Ilitch): `notebookId: 6d20775c-30a4-4c3e-9dbc-bd8d4e8d6c06`, modo `ficcao`, preset `drama`. `cap-01` masterizado e alinhado; `cap-04` a `cap-12` pendentes de audio novo.
-
-Nota importante sobre `sync`: capitulos gerados antes da pipeline em cenas (como o antigo `cisne-negro/cap-01`) podem ter alto percentual de comentario livre e baixa cobertura textual. Novos capitulos sempre seguem o modo em cenas isoladas de `audio_diretor.py`.
+- `ivan-ilitch` (A Morte de Ivan Ilitch): `notebookId: 6d20775c-30a4-4c3e-9dbc-bd8d4e8d6c06`, modo `ficcao`, preset `drama`. `cap-01` a `cap-04` com audio; `cap-05` a `cap-12` pendentes.
+- `losing-a-million` (What I Learned Losing a Million Dollars): livro em ingles (`en`, 17 caps), glossario offline e leitura em voz alta neural local instantanea.
 
 ## 6. Referencias Complementares
+- Guia Cinema Sonoro v2 (Higgs TTS 3): `docs/CINEMA-SONORO.md`
 - Skill de audio: `.agents/skills/leitura-audio-studio/SKILL.md`
 - Referencias de direcao e DSP: `.agents/skills/leitura-audio-studio/references/`
 - Guia para adicionar livros novos: `docs/ADD-BOOK.md`
