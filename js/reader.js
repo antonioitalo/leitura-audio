@@ -1333,6 +1333,64 @@ export class BookReader {
     if (ret) ret.hidden = true;
   }
 
+  highlightReadAloudBlock(blockIndex) {
+    if (!this.isOpen || !this.loaded || blockIndex == null) return;
+    if (this.activeAudioBlock === blockIndex) return;
+    if (this.activeAudioBlock != null) {
+      const prev = this.root.querySelector(`[data-block="${this.activeAudioBlock}"]`);
+      prev?.classList.remove('is-audio-active', 'is-audio-commentary');
+    }
+    const nextEl = this.root.querySelector(`[data-block="${blockIndex}"]`);
+    if (nextEl) {
+      nextEl.classList.add('is-audio-active');
+      if (!this.manualScrollPaused && !this.isScrubbing && !this.popoverOpen && this.scrollEl) {
+        this._programmaticScrollUntil = performance.now() + 750;
+        const topTarget = Math.max(0, nextEl.offsetTop - Math.round(this.scrollEl.clientHeight * 0.30));
+        this.scrollEl.scrollTo({ top: topTarget, behavior: 'smooth' });
+      }
+    }
+    this.activeAudioBlock = blockIndex;
+    this.activeAudioKind = 'text';
+  }
+
+  updateNeuralTTSUI(st = {}) {
+    const bar = this.root.querySelector('#reader-tts-bar');
+    const topBtn = this.root.querySelector('[data-reader-act="tts-toggle"]');
+    if (topBtn) {
+      topBtn.setAttribute('aria-pressed', st.active ? 'true' : 'false');
+      topBtn.classList.toggle('is-active', Boolean(st.active));
+    }
+    if (!bar) return;
+    if (!st.active) {
+      bar.hidden = true;
+      this._clearAudioHighlight();
+      return;
+    }
+    bar.hidden = false;
+    const loadEl = bar.querySelector('#reader-tts-status');
+    const fillEl = bar.querySelector('#reader-tts-fill');
+    const playBtn = bar.querySelector('[data-reader-act="tts-play-pause"]');
+    const speedBtn = bar.querySelector('[data-reader-act="tts-speed"]');
+    const voiceBtn = bar.querySelector('[data-reader-act="tts-voice"]');
+    if (loadEl) {
+      const showStatus = Boolean(st.loading);
+      loadEl.hidden = !showStatus;
+      const txt = loadEl.querySelector('span');
+      if (txt) txt.textContent = st.loadingText || 'Preparando voz...';
+      if (fillEl) {
+        fillEl.style.width = st.percent > 0 && st.percent < 100 ? `${st.percent}%` : '35%';
+        fillEl.classList.toggle('is-indeterminate', !(st.percent > 0 && st.percent < 100));
+      }
+    }
+    if (playBtn) {
+      playBtn.innerHTML = this.icon(st.playing ? 'pause' : 'play');
+      playBtn.setAttribute('aria-label', st.playing ? 'Pausar' : 'Reproduzir');
+    }
+    if (speedBtn) speedBtn.textContent = `${st.speed || 1}×`;
+    if (voiceBtn) voiceBtn.textContent = st.voiceLabel || 'Voz';
+    if (st.blockIndex != null) this.highlightReadAloudBlock(st.blockIndex);
+  }
+
   getBlockTimestamp(blockIndex) {
     if (!isSyncUsable(this.syncData)) return null;
     return findBlockTimestamp(this.syncData, blockIndex);
@@ -1903,7 +1961,9 @@ export class BookReader {
         <button class="icon-button" id="reader-bookmark-btn" data-reader-act="bookmark" aria-label="Marcar posição" aria-pressed="false" title="Marcar">${this.icon('bookmark')}</button>
         <button class="reader-aa-btn" id="reader-aa-btn" data-reader-act="appearance" aria-label="Aparência" aria-expanded="false" title="Aparência (A)">Aa</button>
         <button class="icon-button reader-desktop-only" id="reader-fs-btn" data-reader-act="fullscreen" aria-label="Tela cheia" aria-pressed="false" title="Tela cheia (F11)">${this.icon(this.isFullscreenActive() ? 'minimize' : 'maximize')}</button>
-        ${hasAudio ? `<button class="icon-button" data-reader-act="audio" aria-label="Ouvir capítulo">${this.icon('headphones')}</button>` : ''}
+        ${hasAudio
+          ? `<button class="icon-button" data-reader-act="audio" aria-label="Ouvir capítulo">${this.icon('headphones')}</button>`
+          : `<button class="icon-button" data-reader-act="tts-toggle" aria-label="Ler em voz alta" aria-pressed="false" title="Voz neural">${this.icon('volume')}</button>`}
       </header>
       <div class="reader-toc-backdrop" id="reader-toc-backdrop" data-reader-act="close-overlays" hidden></div>
       <aside class="reader-toc-drawer" id="reader-toc-drawer" aria-label="Capítulos e conceitos" aria-hidden="true"></aside>
@@ -1924,6 +1984,20 @@ export class BookReader {
         </div>
       </div>
       <button type="button" class="reader-sync-return" id="reader-sync-return" data-reader-act="sync-return" hidden>${this.icon('headphones')} Ir para voz</button>
+      <div class="reader-tts-bar" id="reader-tts-bar" role="region" aria-label="Leitura em voz alta" hidden>
+        <div class="reader-tts-status" id="reader-tts-status" hidden>
+          <span>Preparando voz...</span>
+          <div class="reader-tts-track"><div class="reader-tts-fill is-indeterminate" id="reader-tts-fill"></div></div>
+        </div>
+        <div class="reader-tts-controls">
+          <button type="button" class="icon-button" data-reader-act="tts-prev" aria-label="Parágrafo anterior">${this.icon('chevron-left')}</button>
+          <button type="button" class="reader-tts-play" data-reader-act="tts-play-pause" aria-label="Reproduzir">${this.icon('play')}</button>
+          <button type="button" class="icon-button" data-reader-act="tts-next" aria-label="Próximo parágrafo">${this.icon('chevron-right')}</button>
+          <button type="button" class="reader-tts-pill" data-reader-act="tts-speed" aria-label="Velocidade">1×</button>
+          <button type="button" class="reader-tts-pill" data-reader-act="tts-voice" aria-label="Trocar voz">Voz</button>
+          <button type="button" class="icon-button" data-reader-act="tts-stop" aria-label="Encerrar leitura">${this.icon('close')}</button>
+        </div>
+      </div>
       <div class="reader-quiet-footer" id="reader-quiet-footer" aria-hidden="true"></div>
       <footer class="reader-bottombar">
         <div class="reader-bottom-left">

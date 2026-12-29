@@ -1,3 +1,5 @@
+import { neuralTTS, speakWithSystemFallback } from './neural-tts.js';
+
 const DICT_CACHE_KEY = 'leitura.dict.cache.v3';
 const TRANSLATE_CACHE_KEY = 'leitura.translate.cache.v1';
 const TRANSLATE_CACHE_MAX = 400;
@@ -31,52 +33,14 @@ function saveTranslateCache(cache) {
   } catch {}
 }
 
-let activeAudioEl = null;
-export function speakText(text, lang = 'en-US', audioUrl = '') {
+export function speakText(text, lang = 'en-US', audioUrl = '', opts = {}) {
   const clean = String(text || '').trim();
   if (!clean && !audioUrl) return false;
-  try {
-    if (activeAudioEl) {
-      activeAudioEl.pause();
-      activeAudioEl = null;
-    }
-  } catch {}
-  try {
-    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
-  } catch {}
-
-  const fallbackSynth = () => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !clean) return false;
-    try {
-      const utt = new SpeechSynthesisUtterance(clean);
-      const norm = normalizeLang(lang);
-      const targetTag = norm === 'en' ? 'en-US' : norm === 'pt' ? 'pt-BR' : String(lang || 'en-US');
-      utt.lang = targetTag;
-      utt.rate = norm === 'en' ? 0.94 : 1.0;
-      const voices = window.speechSynthesis.getVoices?.() || [];
-      const exact = voices.find(v => String(v.lang || '').toLowerCase() === targetTag.toLowerCase());
-      const prefix = voices.find(v => String(v.lang || '').toLowerCase().startsWith(norm));
-      if (exact || prefix) utt.voice = exact || prefix;
-      window.speechSynthesis.speak(utt);
-      return true;
-    } catch {
-      return false;
-    }
-  };
-
-  if (audioUrl && typeof Audio !== 'undefined') {
-    try {
-      const audio = new Audio(audioUrl);
-      activeAudioEl = audio;
-      audio.play().catch(() => { fallbackSynth(); });
-      return true;
-    } catch {
-      return fallbackSynth();
-    }
+  if (typeof Worker !== 'undefined' && typeof Audio !== 'undefined') {
+    void neuralTTS.speakOnce(clean, { lang, audioUrl, ...opts });
+    return true;
   }
-  return fallbackSynth();
+  return speakWithSystemFallback(clean, lang, opts?.speed || 1);
 }
 
 export async function translateText(rawText, { from = 'auto', to = 'pt' } = {}) {

@@ -1242,6 +1242,45 @@ test('Catalog losing-a-million: 17 EN chapters, 84 footnotes, embedded fig-09-01
   assert.equal(mindMapCount, 10, 'Expected 10 square mind maps for losing-a-million');
 });
 
+test('NeuralTTS: voice selection, abbreviation-safe chunking, chapter speech queue, and synced prefs', async () => {
+  const { pickEngineAndVoice, splitIntoChunks, buildChapterSpeechQueue, DEFAULT_VOICES } = await import('../js/neural-tts.js');
+  const { SYNCED_PREF_KEYS } = await import('../js/gist-sync.js');
+
+  assert.deepEqual(
+    pickEngineAndVoice('en-US', {}),
+    { engine: 'kokoro', voiceId: DEFAULT_VOICES.en, langCode: 'en', label: 'Heart (EUA)' }
+  );
+  assert.deepEqual(
+    pickEngineAndVoice('pt-BR', {}),
+    { engine: 'piper', voiceId: DEFAULT_VOICES.pt, langCode: 'pt', label: 'Faber (PT-BR)' }
+  );
+  assert.equal(pickEngineAndVoice('en-GB', { ttsVoiceEn: 'bm_george' }).voiceId, 'bm_george');
+  assert.equal(pickEngineAndVoice('en', { ttsVoiceEn: 'invalida' }).voiceId, DEFAULT_VOICES.en);
+  assert.equal(pickEngineAndVoice('pt', { ttsVoicePt: 'pt_BR-edresson-low' }).voiceId, 'pt_BR-edresson-low');
+
+  const chunks = splitIntoChunks('Mr. Paul lost $4,000.50 in Fig. 9.1 on a single trade. Then Dr. Schwager interviewed him about discipline and risk management across futures markets in Chicago and New York over the following decade of trading careers.', 140);
+  assert.ok(chunks.length >= 2);
+  assert.ok(chunks[0].startsWith('Mr. Paul lost $4,000.50 in Fig. 9.1'));
+  for (const c of chunks) {
+    assert.ok(c.length <= 140, `Chunk exceeded maxChars: ${c.length}`);
+  }
+
+  const queue = buildChapterSpeechQueue([
+    { type: 'synopsis', text: 'Roteiro oculto.' },
+    { type: 'heading', text: 'From Hunger' },
+    { type: 'figure', src: './assets/visuals/losing-a-million/fig-09-01.webp', caption: 'Figura' },
+    { type: 'table', headers: ['A'], rows: [['B']] },
+    { type: 'paragraph', text: 'I got my first job when I was nine years old.' },
+    { type: 'list', items: [{ text: 'First rule' }, { text: 'Second rule' }] },
+  ], 0);
+  assert.deepEqual(queue.map(q => q.blockIndex), [1, 4, 5]);
+  assert.match(queue[2].text, /First rule\. Second rule/);
+
+  assert.ok(SYNCED_PREF_KEYS.includes('ttsVoiceEn'));
+  assert.ok(SYNCED_PREF_KEYS.includes('ttsVoicePt'));
+  assert.ok(SYNCED_PREF_KEYS.includes('ttsSpeed'));
+});
+
 
 
 

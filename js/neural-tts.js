@@ -1,0 +1,838 @@
+export const NEURAL_VOICES = {
+  en: [
+    { id: 'af_heart', label: 'Heart (EUA)', engine: 'kokoro' },
+    { id: 'af_bella', label: 'Bella (EUA)', engine: 'kokoro' },
+    { id: 'am_michael', label: 'Michael (EUA)', engine: 'kokoro' },
+    { id: 'am_fenrir', label: 'Fenrir (EUA)', engine: 'kokoro' },
+    { id: 'bf_emma', label: 'Emma (UK)', engine: 'kokoro' },
+    { id: 'bm_george', label: 'George (UK)', engine: 'kokoro' },
+  ],
+  pt: [
+    { id: 'pt_BR-faber-medium', label: 'Faber (PT-BR)', engine: 'piper' },
+    { id: 'pt_BR-edresson-low', label: 'Edresson (PT-BR)', engine: 'piper' },
+  ],
+};
+
+export const DEFAULT_VOICES = {
+  en: 'af_heart',
+  pt: 'pt_BR-faber-medium',
+};
+
+export const TTS_SPEEDS = [0.85, 1, 1.15, 1.3];
+
+const MAX_BLOB_CACHE = 40;
+const ABBR_RE = /\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Sra|St|Jr|Jr\.|Inc|Ltd|Co|No|Fig|Vol|vs|etc|e\.g|i\.e|U\.S|U\.K|p|pp)\.$/i;
+
+function normalizeLangCode(lang) {
+  const raw = String(lang || 'pt-BR').trim().toLowerCase();
+  if (!raw) return 'pt';
+  const base = raw.split(/[-_]/)[0];
+  return /^[a-z]{2,3}$/.test(base) ? base : 'pt';
+}
+
+export function pickEngineAndVoice(lang, prefs = {}) {
+  const norm = normalizeLangCode(lang);
+  if (norm === 'pt') {
+    const allowed = NEURAL_VOICES.pt;
+    const saved = prefs.ttsVoicePt || DEFAULT_VOICES.pt;
+    const hit = allowed.find(v => v.id === saved) || allowed[0];
+    return { engine: hit.engine, voiceId: hit.id, langCode: 'pt', label: hit.label };
+  }
+  // English and fallback foreign Latin texts use Kokoro-82M
+  const allowed = NEURAL_VOICES.en;
+  const saved = prefs.ttsVoiceEn || DEFAULT_VOICES.en;
+  const hit = allowed.find(v => v.id === saved) || allowed[0];
+  return { engine: hit.engine, voiceId: hit.id, langCode: 'en', label: hit.label };
+}
+
+function splitLongClause(clause, maxChars) {
+  const out = [];
+  let rest = clause.trim();
+  while (rest.length > maxChars) {
+    let cut = -1;
+    // Prefer natural pause punctuation before maxChars
+    for (const sep of ['; ', ': ', ', ', ' ']) {
+      const idx = rest.lastIndexOf(sep, maxChars);
+      if (idx >= Math.floor(maxChars * 0.4)) {
+        cut = idx + (sep === ' ' ? 0 : 1);
+        break;
+      }
+    }
+    if (cut <= 0) cut = maxChars;
+    const piece = rest.slice(0, cut).trim();
+    if (piece) out.push(piece);
+    rest = rest.slice(cut).trim();
+  }
+  if (rest) out.push(rest);
+  return out;
+}
+
+export function splitIntoChunks(rawText, maxChars = 210) {
+  const text = String(rawText || '')
+    .replace(/[\u2014\u2013]/g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!text) return [];
+  if (text.length <= maxChars) return [text];
+
+  const sentences = [];
+  let buf = '';
+  let i = 0;
+
+  while (i < text.length) {
+    const ch = text[i];
+    buf += ch;
+    const isEndPunct = ch === '.' || ch === '!' || ch === '?';
+    if (isEndPunct) {
+      let j = i + 1;
+      // Consume trailing closing quotes/parens
+      while (j < text.length && /["”’')\]»]/.test(text[j])) {
+        buf += text[j];
+        j += 1;
+      }
+      const nextChar = text[j] || '';
+      const prevChar = i > 0 ? text[i - 1] : '';
+      const isDecimal = ch === '.' && /\d/.test(prevChar) && /\d/.test(nextChar);
+      const isEllipsis = ch === '.' && (nextChar === '.' || prevChar === '.');
+      const trimmedBuf = buf.trim().replace(/["”’')\]»]+$/, '');
+      const isAbbr = ch === '.' && ABBR_RE.test(trimmedBuf);
+      const atBoundary = !nextChar || /\s/.test(nextChar);
+
+      if (atBoundary && !isDecimal && !isEllipsis && !isAbbr) {
+        const s = buf.trim();
+        if (s) sentences.push(s);
+        buf = '';
+        i = j;
+        while (i < text.length && /\s/.test(text[i])) i += 1;
+        continue;
+      }
+      i = j;
+      continue;
+    }
+    i += 1;
+  }
+  const tail = buf.trim();
+  if (tail) sentences.push(tail);
+
+  const chunks = [];
+  let acc = '';
+  for (const s of sentences) {
+    if (s.length > maxChars) {
+      if (acc) {
+        chunks.push(acc);
+        acc = '';
+      }
+      chunks.push(...splitLongClause(s, maxChars));
+      continue;
+    }
+    const candidate = acc ? `${acc} ${s}` : s;
+    if (candidate.length <= maxChars) {
+      acc = candidate;
+    } else {
+      if (acc) chunks.push(acc);
+      acc = s;
+    }
+  }
+  if (acc) chunks.push(acc);
+  return chunks;
+}
+
+export function buildChapterSpeechQueue(blocks = [], startBlockIndex = 0) {
+  const queue = [];
+  const start = Math.max(0, Number(startBlockIndex) || 0);
+  for (let bi = start; bi < blocks.length; bi += 1) {
+    const b = blocks[bi];
+    if (!b) continue;
+    if (b.type === 'figure' || b.type === 'table' || b.type === 'divider' || b.type === 'synopsis') continue;
+    let raw = '';
+    if (b.type === 'list' && Array.isArray(b.items)) {
+      raw = b.items
+        .map(it => (typeof it === 'string' ? it : (it?.text || '')))
+        .filter(Boolean)
+        .join('. ');
+    } else {
+      raw = b.text || '';
+    }
+    const pieces = splitIntoChunks(raw, 210);
+    pieces.forEach((piece, chunkIndex) => {
+      queue.push({ blockIndex: bi, chunkIndex, text: piece });
+    });
+  }
+  return queue;
+}
+
+export function speakWithSystemFallback(text, lang = 'en-US', speed = 1) {
+  const clean = String(text || '').trim();
+  if (typeof window === 'undefined' || !('speechSynthesis' in window) || !clean) return false;
+  try {
+    window.speechSynthesis.cancel();
+    const utt = new SpeechSynthesisUtterance(clean);
+    const norm = normalizeLangCode(lang);
+    const targetTag = norm === 'en' ? 'en-US' : norm === 'pt' ? 'pt-BR' : String(lang || 'en-US');
+    utt.lang = targetTag;
+    utt.rate = Math.max(0.6, Math.min(1.6, Number(speed) || (norm === 'en' ? 0.94 : 1.0)));
+    const voices = window.speechSynthesis.getVoices?.() || [];
+    const rank = v => {
+      const n = String(v?.name || '');
+      let s = 0;
+      if (/natural|neural|online/i.test(n)) s += 4;
+      if (/google/i.test(n)) s += 3;
+      if (/microsoft/i.test(n)) s += 1;
+      if (String(v?.lang || '').toLowerCase() === targetTag.toLowerCase()) s += 2;
+      return s;
+    };
+    const matching = voices
+      .filter(v => String(v?.lang || '').toLowerCase().startsWith(norm))
+      .sort((a, b) => rank(b) - rank(a));
+    if (matching[0]) utt.voice = matching[0];
+    window.speechSynthesis.speak(utt);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export class NeuralTTS {
+  constructor() {
+    this.worker = null;
+    this.reqId = 1;
+    this.pending = new Map();
+    this.jobGen = 1;
+
+    this.cache = new Map(); // key -> blobUrl
+    this.inflight = new Map(); // key -> Promise<blobUrl>
+
+    this.onceAudio = null;
+    this.chapterAudio = null;
+
+    this.stateListeners = new Set();
+    this.progressListeners = new Set();
+    this.prefsGetter = () => ({});
+
+    this.active = false;
+    this.playing = false;
+    this.loading = false;
+    this.loadingText = '';
+    this.percent = 0;
+    this.paused = false;
+
+    this.queue = [];
+    this.queueIndex = 0;
+    this.blocks = [];
+    this.currentMeta = null;
+    this.speed = 1;
+    this.engine = 'kokoro';
+    this.voiceId = DEFAULT_VOICES.en;
+    this.langCode = 'en';
+    this.langRaw = 'en';
+    this.blockIndex = null;
+    this._mediaBound = false;
+    this._sessionToken = 0;
+  }
+
+  setPrefsGetter(fn) {
+    if (typeof fn === 'function') this.prefsGetter = fn;
+  }
+
+  onStateChange(fn) {
+    this.stateListeners.add(fn);
+    return () => this.stateListeners.delete(fn);
+  }
+
+  onProgress(fn) {
+    this.progressListeners.add(fn);
+    return () => this.progressListeners.delete(fn);
+  }
+
+  getState() {
+    return {
+      active: this.active,
+      playing: this.playing,
+      paused: this.paused,
+      loading: this.loading,
+      loadingText: this.loadingText,
+      percent: this.percent,
+      blockIndex: this.blockIndex,
+      speed: this.speed,
+      voiceId: this.voiceId,
+      engine: this.engine,
+      langCode: this.langCode,
+      voiceLabel: this._currentVoiceLabel(),
+    };
+  }
+
+  _currentVoiceLabel() {
+    const list = NEURAL_VOICES[this.langCode] || NEURAL_VOICES.en;
+    const hit = list.find(v => v.id === this.voiceId);
+    return hit ? hit.label.split(' ')[0] : this.voiceId;
+  }
+
+  _emit() {
+    const snap = this.getState();
+    for (const fn of this.stateListeners) {
+      try { fn(snap); } catch {}
+    }
+    this._updateMediaSessionPlayback();
+  }
+
+  _ensureWorker() {
+    if (typeof Worker === 'undefined') {
+      throw new Error('Web Worker indisponível');
+    }
+    if (this.worker) return this.worker;
+    const w = new Worker(new URL('./tts-worker.js', import.meta.url), { type: 'module' });
+    w.onmessage = ev => {
+      const msg = ev.data || {};
+      if (msg.type === 'progress') {
+        const pct = Number(msg.percent) || 0;
+        const label = msg.engine === 'kokoro' ? 'Baixando voz EN' : 'Baixando voz PT';
+        for (const fn of this.progressListeners) {
+          try { fn({ engine: msg.engine, percent: pct, status: msg.status, label }); } catch {}
+        }
+        if (this.active) {
+          if (msg.status === 'downloading' && pct < 100) {
+            this.loading = true;
+            this.percent = pct;
+            this.loadingText = `${label} ${pct}%`;
+            this._emit();
+          } else if (msg.status === 'ready' || pct >= 100) {
+            this.loading = true;
+            this.percent = 0;
+            this.loadingText = 'Iniciando voz...';
+            this._emit();
+          }
+        }
+        return;
+      }
+      const entry = this.pending.get(msg.id);
+      if (!entry) return;
+      this.pending.delete(msg.id);
+      if (msg.ok) {
+        entry.resolve(msg);
+      } else {
+        const err = new Error(msg.error || (msg.cancelled ? 'cancelled' : 'Erro na síntese'));
+        err.cancelled = Boolean(msg.cancelled);
+        entry.reject(err);
+      }
+    };
+    w.onerror = ev => {
+      const err = new Error(ev?.message || 'Falha no worker de voz');
+      for (const entry of this.pending.values()) entry.reject(err);
+      this.pending.clear();
+      this.worker = null;
+    };
+    this.worker = w;
+    return w;
+  }
+
+  _callWorker(cmd, payload = {}) {
+    const w = this._ensureWorker();
+    const id = this.reqId++;
+    return new Promise((resolve, reject) => {
+      this.pending.set(id, { resolve, reject });
+      w.postMessage({ id, cmd, ...payload });
+    });
+  }
+
+  _cacheKey(engine, voiceId, speed, text) {
+    const effSpeed = engine === 'kokoro' ? Number(speed || 1).toFixed(2) : '1.00';
+    return `${engine}|${voiceId}|${effSpeed}|${text}`;
+  }
+
+  _touchCache(key, url) {
+    if (this.cache.has(key)) {
+      this.cache.delete(key);
+      this.cache.set(key, url);
+      return;
+    }
+    this.cache.set(key, url);
+    while (this.cache.size > MAX_BLOB_CACHE) {
+      const oldestKey = this.cache.keys().next().value;
+      const oldestUrl = this.cache.get(oldestKey);
+      this.cache.delete(oldestKey);
+      try { URL.revokeObjectURL(oldestUrl); } catch {}
+    }
+  }
+
+  async synthesizeToUrl(text, { engine, voiceId, speed = 1, gen } = {}) {
+    const clean = String(text || '').trim();
+    if (!clean) throw new Error('Texto vazio');
+    const key = this._cacheKey(engine, voiceId, speed, clean);
+    if (this.cache.has(key)) {
+      const url = this.cache.get(key);
+      this._touchCache(key, url);
+      return url;
+    }
+    if (this.inflight.has(key)) {
+      return this.inflight.get(key);
+    }
+    const p = this._callWorker('synthesize', {
+      engine,
+      text: clean,
+      voiceId,
+      speed,
+      gen: gen ?? this.jobGen,
+    }).then(msg => {
+      const blob = new Blob([msg.wav], { type: msg.mime || 'audio/wav' });
+      const url = URL.createObjectURL(blob);
+      this._touchCache(key, url);
+      return url;
+    }).finally(() => {
+      this.inflight.delete(key);
+    });
+    this.inflight.set(key, p);
+    return p;
+  }
+
+  _stopOnceAudio() {
+    if (this.onceAudio) {
+      try {
+        this.onceAudio.pause();
+        this.onceAudio.onended = null;
+        this.onceAudio.onerror = null;
+      } catch {}
+      this.onceAudio = null;
+    }
+    try {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    } catch {}
+  }
+
+  async speakOnce(text, { lang = 'en-US', voiceId = '', speed = null, audioUrl = '', onStatus = null } = {}) {
+    const clean = String(text || '').trim();
+    if (!clean && !audioUrl) return false;
+    this._stopOnceAudio();
+
+    if (audioUrl && typeof Audio !== 'undefined') {
+      try {
+        const audio = new Audio(audioUrl);
+        this.onceAudio = audio;
+        onStatus?.({ state: 'playing', source: 'dictionary' });
+        audio.onended = () => onStatus?.({ state: 'idle', source: 'dictionary' });
+        await audio.play();
+        return true;
+      } catch {
+        this._stopOnceAudio();
+      }
+    }
+
+    const prefs = this.prefsGetter() || {};
+    const targetSpeed = Number(speed ?? prefs.ttsSpeed ?? 1) || 1;
+    const picked = pickEngineAndVoice(lang, {
+      ...prefs,
+      ...(voiceId && normalizeLangCode(lang) === 'pt' ? { ttsVoicePt: voiceId } : {}),
+      ...(voiceId && normalizeLangCode(lang) !== 'pt' ? { ttsVoiceEn: voiceId } : {}),
+    });
+
+    if (typeof Worker === 'undefined' || typeof Audio === 'undefined') {
+      const ok = speakWithSystemFallback(clean, lang, targetSpeed);
+      onStatus?.({ state: ok ? 'playing' : 'error', fallback: true });
+      return ok;
+    }
+
+    const unsub = this.onProgress(p => {
+      if (p.engine === picked.engine && p.status === 'downloading') {
+        onStatus?.({ state: 'downloading', percent: p.percent, label: p.label, engine: p.engine });
+      }
+    });
+
+    try {
+      onStatus?.({ state: 'loading', engine: picked.engine });
+      const url = await this.synthesizeToUrl(clean, {
+        engine: picked.engine,
+        voiceId: picked.voiceId,
+        speed: targetSpeed,
+      });
+      unsub();
+      if (this.onceAudio) this._stopOnceAudio();
+      const audio = new Audio(url);
+      audio.preservesPitch = true;
+      audio.playbackRate = picked.engine === 'piper' ? Math.max(0.6, Math.min(1.6, targetSpeed)) : 1;
+      this.onceAudio = audio;
+      onStatus?.({ state: 'playing', engine: picked.engine, source: 'neural' });
+      audio.onended = () => {
+        if (this.onceAudio === audio) this.onceAudio = null;
+        onStatus?.({ state: 'idle', engine: picked.engine, source: 'neural' });
+      };
+      audio.onerror = () => {
+        if (this.onceAudio === audio) this.onceAudio = null;
+        onStatus?.({ state: 'error', engine: picked.engine });
+      };
+      await audio.play();
+      return true;
+    } catch (err) {
+      unsub();
+      if (err?.cancelled) return false;
+      const ok = speakWithSystemFallback(clean, lang, targetSpeed);
+      onStatus?.({ state: ok ? 'playing' : 'error', fallback: true, error: err?.message || String(err) });
+      return ok;
+    }
+  }
+
+  async preloadLanguage(lang = 'en', prefs = null, onProgress = null) {
+    const p = prefs || this.prefsGetter() || {};
+    const picked = pickEngineAndVoice(lang, p);
+    const unsub = onProgress ? this.onProgress(ev => {
+      if (ev.engine === picked.engine) onProgress(ev);
+    }) : () => {};
+    try {
+      await this._callWorker('preload', { engine: picked.engine, voiceId: picked.voiceId });
+      return { ok: true, ...picked };
+    } finally {
+      unsub();
+    }
+  }
+
+  async getCacheStatus() {
+    let kokoroCached = false;
+    let piperStored = [];
+    if (typeof caches !== 'undefined') {
+      try {
+        const keys = await caches.keys();
+        for (const k of keys) {
+          if (/transformers/i.test(k)) {
+            const c = await caches.open(k);
+            const reqs = await c.keys();
+            if (reqs.some(r => /kokoro.*onnx/i.test(r.url))) {
+              kokoroCached = true;
+              break;
+            }
+          }
+        }
+      } catch {}
+    }
+    try {
+      if (this.worker) {
+        const st = await this._callWorker('status');
+        if (Array.isArray(st.piperStored)) piperStored = st.piperStored;
+        if (st.kokoroLoaded) kokoroCached = true;
+      } else if (typeof navigator !== 'undefined' && navigator.storage?.getDirectory) {
+        const root = await navigator.storage.getDirectory();
+        for await (const [name] of root.entries()) {
+          if (name === 'piper' || name.includes('pt_BR')) {
+            if (name === 'piper') {
+              const dir = await root.getDirectoryHandle('piper');
+              for await (const [fn] of dir.entries()) {
+                if (fn.endsWith('.onnx')) piperStored.push(fn.replace(/\.onnx$/, ''));
+              }
+            } else if (name.endsWith('.onnx')) {
+              piperStored.push(name.replace(/\.onnx$/, ''));
+            }
+          }
+        }
+      }
+    } catch {}
+    return {
+      kokoroReady: kokoroCached,
+      piperReady: piperStored.some(v => v.startsWith('pt_BR')),
+      piperStored,
+    };
+  }
+
+  async clearOfflineModels() {
+    this.stop();
+    for (const url of this.cache.values()) {
+      try { URL.revokeObjectURL(url); } catch {}
+    }
+    this.cache.clear();
+    if (this.worker) {
+      try { await this._callWorker('clear'); } catch {}
+    } else if (typeof navigator !== 'undefined' && navigator.storage?.getDirectory) {
+      try {
+        const root = await navigator.storage.getDirectory();
+        await root.removeEntry('piper', { recursive: true }).catch(() => {});
+      } catch {}
+    }
+    if (typeof caches !== 'undefined') {
+      try {
+        const keys = await caches.keys();
+        for (const k of keys) {
+          if (/transformers/i.test(k)) {
+            const c = await caches.open(k);
+            const reqs = await c.keys();
+            for (const r of reqs) {
+              if (/kokoro/i.test(r.url)) await c.delete(r);
+            }
+          }
+        }
+      } catch {}
+    }
+    return true;
+  }
+
+  _bindMediaSession() {
+    if (this._mediaBound || typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+    this._mediaBound = true;
+    try {
+      navigator.mediaSession.setActionHandler('play', () => {
+        if (this.active && this.paused) this.togglePause();
+      });
+      navigator.mediaSession.setActionHandler('pause', () => {
+        if (this.active && this.playing) this.togglePause();
+      });
+      navigator.mediaSession.setActionHandler('nexttrack', () => {
+        if (this.active) this.nextBlock();
+      });
+      navigator.mediaSession.setActionHandler('previoustrack', () => {
+        if (this.active) this.prevBlock();
+      });
+      navigator.mediaSession.setActionHandler('stop', () => {
+        if (this.active) this.stop();
+      });
+    } catch {}
+  }
+
+  _updateMediaSessionMetadata() {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator) || !this.currentMeta) return;
+    try {
+      const m = this.currentMeta;
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: m.chapterTitle || 'Leitura',
+        artist: m.bookTitle || 'Leitura',
+        album: `${this._currentVoiceLabel()} (Neural)`,
+        artwork: m.coverUrl ? [{ src: m.coverUrl }] : [],
+      });
+    } catch {}
+  }
+
+  _updateMediaSessionPlayback() {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.playbackState = !this.active ? 'none' : (this.playing ? 'playing' : 'paused');
+    } catch {}
+  }
+
+  _cancelChapterAudio() {
+    if (this.chapterAudio) {
+      try {
+        this.chapterAudio.pause();
+        this.chapterAudio.onended = null;
+        this.chapterAudio.onerror = null;
+      } catch {}
+      this.chapterAudio = null;
+    }
+  }
+
+  _cancelWorkerQueue() {
+    this.jobGen += 1;
+    if (this.worker) {
+      try { this.worker.postMessage({ cmd: 'cancel-queue', gen: this.jobGen }); } catch {}
+    }
+  }
+
+  async startChapter({ blocks = [], startBlockIndex = 0, lang = 'pt-BR', bookTitle = '', chapterTitle = '', coverUrl = '', prefs = null } = {}) {
+    const p = prefs || this.prefsGetter() || {};
+    const picked = pickEngineAndVoice(lang, p);
+    const q = buildChapterSpeechQueue(blocks, startBlockIndex);
+    if (!q.length) return false;
+
+    this._stopOnceAudio();
+    this._cancelChapterAudio();
+    this._cancelWorkerQueue();
+
+    this._sessionToken += 1;
+    const token = this._sessionToken;
+
+    this.blocks = blocks;
+    this.queue = q;
+    this.queueIndex = 0;
+    this.langRaw = lang;
+    this.langCode = picked.langCode;
+    this.engine = picked.engine;
+    this.voiceId = picked.voiceId;
+    this.speed = Math.max(0.75, Math.min(1.5, Number(p.ttsSpeed) || 1));
+    this.currentMeta = { bookTitle, chapterTitle, coverUrl };
+    this.active = true;
+    this.paused = false;
+    this.playing = false;
+    this.loading = true;
+    this.percent = 0;
+    this.loadingText = 'Preparando voz...';
+    this.blockIndex = q[0].blockIndex;
+
+    this._bindMediaSession();
+    this._updateMediaSessionMetadata();
+    this._emit();
+
+    this._playAt(0, token);
+    return true;
+  }
+
+  _prefetchAround(idx) {
+    const gen = this.jobGen;
+    for (let k = 1; k <= 2; k += 1) {
+      const item = this.queue[idx + k];
+      if (!item) break;
+      void this.synthesizeToUrl(item.text, {
+        engine: this.engine,
+        voiceId: this.voiceId,
+        speed: this.speed,
+        gen,
+      }).catch(() => {});
+    }
+  }
+
+  async _playAt(idx, token) {
+    if (token !== this._sessionToken || !this.active) return;
+    if (idx < 0 || idx >= this.queue.length) {
+      this.stop();
+      return;
+    }
+    this.queueIndex = idx;
+    const item = this.queue[idx];
+    this.blockIndex = item.blockIndex;
+    this.loading = true;
+    this.loadingText = this.percent > 0 && this.percent < 100
+      ? `Baixando voz ${this.langCode.toUpperCase()} ${this.percent}%`
+      : 'Preparando voz...';
+    this._emit();
+
+    try {
+      const url = await this.synthesizeToUrl(item.text, {
+        engine: this.engine,
+        voiceId: this.voiceId,
+        speed: this.speed,
+        gen: this.jobGen,
+      });
+      if (token !== this._sessionToken || !this.active || this.paused) return;
+
+      this._cancelChapterAudio();
+      const audio = new Audio(url);
+      audio.preservesPitch = true;
+      audio.playbackRate = this.engine === 'piper' ? this.speed : 1;
+      this.chapterAudio = audio;
+      this.loading = false;
+      this.playing = true;
+      this.loadingText = '';
+      this.percent = 100;
+      this._emit();
+
+      // Synthesize next 2 sentences while current one plays
+      this._prefetchAround(idx);
+
+      audio.onended = () => {
+        if (token !== this._sessionToken || !this.active || this.paused) return;
+        this._playAt(idx + 1, token);
+      };
+      audio.onerror = () => {
+        if (token !== this._sessionToken || !this.active) return;
+        this._playAt(idx + 1, token);
+      };
+      await audio.play();
+    } catch (err) {
+      if (token !== this._sessionToken || !this.active || err?.cancelled) return;
+      this.stop();
+      speakWithSystemFallback(item.text, this.langRaw, this.speed);
+    }
+  }
+
+  togglePause() {
+    if (!this.active) return false;
+    if (this.playing && this.chapterAudio) {
+      this.paused = true;
+      this.playing = false;
+      try { this.chapterAudio.pause(); } catch {}
+      this._emit();
+      return false;
+    }
+    if (this.paused) {
+      this.paused = false;
+      if (this.chapterAudio) {
+        this.playing = true;
+        this.loading = false;
+        this._emit();
+        this.chapterAudio.play().catch(() => {
+          this._playAt(this.queueIndex, this._sessionToken);
+        });
+        return true;
+      }
+      this._playAt(this.queueIndex, this._sessionToken);
+      return true;
+    }
+    return false;
+  }
+
+  nextBlock() {
+    if (!this.active || !this.queue.length) return;
+    const curBlock = this.queue[this.queueIndex]?.blockIndex;
+    let nextIdx = this.queueIndex + 1;
+    while (nextIdx < this.queue.length && this.queue[nextIdx].blockIndex === curBlock) {
+      nextIdx += 1;
+    }
+    if (nextIdx >= this.queue.length) {
+      this.stop();
+      return;
+    }
+    this.paused = false;
+    this._cancelChapterAudio();
+    this._cancelWorkerQueue();
+    this._sessionToken += 1;
+    this._playAt(nextIdx, this._sessionToken);
+  }
+
+  prevBlock() {
+    if (!this.active || !this.queue.length) return;
+    const curBlock = this.queue[this.queueIndex]?.blockIndex;
+    let idx = this.queueIndex - 1;
+    while (idx > 0 && this.queue[idx].blockIndex === curBlock) idx -= 1;
+    const targetBlock = idx >= 0 ? this.queue[idx].blockIndex : curBlock;
+    while (idx > 0 && this.queue[idx - 1].blockIndex === targetBlock) idx -= 1;
+    this.paused = false;
+    this._cancelChapterAudio();
+    this._cancelWorkerQueue();
+    this._sessionToken += 1;
+    this._playAt(Math.max(0, idx), this._sessionToken);
+  }
+
+  setSpeed(nextSpeed) {
+    const val = Math.max(0.75, Math.min(1.5, Number(nextSpeed) || 1));
+    this.speed = val;
+    if (this.active) {
+      if (this.engine === 'piper' && this.chapterAudio) {
+        this.chapterAudio.playbackRate = val;
+      } else if (this.engine === 'kokoro') {
+        this._cancelWorkerQueue();
+        this._prefetchAround(this.queueIndex);
+      }
+      this._emit();
+    }
+    return val;
+  }
+
+  cycleVoice() {
+    if (!this.active) return this.voiceId;
+    const list = NEURAL_VOICES[this.langCode] || NEURAL_VOICES.en;
+    const curIdx = list.findIndex(v => v.id === this.voiceId);
+    const next = list[(curIdx + 1) % list.length];
+    this.voiceId = next.id;
+    this.engine = next.engine;
+    this.paused = false;
+    this._cancelChapterAudio();
+    this._cancelWorkerQueue();
+    this._sessionToken += 1;
+    this._updateMediaSessionMetadata();
+    this._playAt(this.queueIndex, this._sessionToken);
+    return next.id;
+  }
+
+  stop() {
+    this._sessionToken += 1;
+    this._cancelChapterAudio();
+    this._cancelWorkerQueue();
+    const wasActive = this.active;
+    this.active = false;
+    this.playing = false;
+    this.paused = false;
+    this.loading = false;
+    this.loadingText = '';
+    this.percent = 0;
+    this.blockIndex = null;
+    this.queue = [];
+    this.queueIndex = 0;
+    if (wasActive) this._emit();
+  }
+}
+
+export const neuralTTS = new NeuralTTS();

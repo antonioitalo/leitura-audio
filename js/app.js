@@ -10,6 +10,7 @@ import { GistSync, SYNCED_PREF_KEYS } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
 import { BookReader } from './reader.js';
 import { lookupWord, cleanWord, extractContextSentence, translateText, speakText, isForeignLang, normalizeLang } from './dictionary.js';
+import { neuralTTS, NEURAL_VOICES, DEFAULT_VOICES, TTS_SPEEDS } from './neural-tts.js';
 import { renderLiveMapHTML } from './live-map.js';
 import { cleanTermText } from './concept-engine.js';
 import { ReadingTelemetry, formatStudyTime, computeStreak, last7DaysActivity, todayKey } from './telemetry.js';
@@ -204,6 +205,7 @@ function stepReaderFontSize(delta) {
 
 async function switchReaderChapter(code) {
   if (!code || !reader.book) return;
+  neuralTTS.stop();
   reader.closeOverlays();
   reader.flushBeforeSwitch();
   telemetry.onReaderClose();
@@ -1054,6 +1056,7 @@ function renderReviewPage() {
 function closeReaderView({ popHistory = false, clearHash = true } = {}) {
   if (!reader.isOpen) return;
   conceptPopoverState = null;
+  neuralTTS.stop();
   telemetry.onReaderClose();
   reader.close();
   if (popHistory && history.state?.layer === 'reader') {
@@ -2160,6 +2163,21 @@ function renderProfile() {
   `;
 }
 
+async function refreshTtsCacheBadges() {
+  const enEl = $('#tts-status-en');
+  const ptEl = $('#tts-status-pt');
+  if (!enEl && !ptEl) return;
+  const st = await neuralTTS.getCacheStatus().catch(() => ({ kokoroReady: false, piperReady: false }));
+  if (enEl) {
+    enEl.textContent = st.kokoroReady ? 'EN pronto offline' : 'EN online';
+    enEl.classList.toggle('offline', !st.kokoroReady);
+  }
+  if (ptEl) {
+    ptEl.textContent = st.piperReady ? 'PT pronto offline' : 'PT online';
+    ptEl.classList.toggle('offline', !st.piperReady);
+  }
+}
+
 function renderSettings() {
   const connected = gistSync.isConfigured();
   const lastSync = gistSync.lastSyncAt ? new Date(gistSync.lastSyncAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }) : '';
@@ -2200,6 +2218,25 @@ function renderSettings() {
       </label>
     </section>
     <section class="settings-card">
+      <h2>Voz neural</h2>
+      <div class="tts-status-pills">
+        <span class="sync-pill offline" id="tts-status-en">EN online</span>
+        <span class="sync-pill offline" id="tts-status-pt">PT online</span>
+      </div>
+      <label class="setting-line">Inglês
+        <select data-setting="ttsVoiceEn">${NEURAL_VOICES.en.map(v => `<option value="${v.id}" ${(settings.ttsVoiceEn || DEFAULT_VOICES.en) === v.id ? 'selected' : ''}>${e(v.label)}</option>`).join('')}</select>
+      </label>
+      <label class="setting-line">Português
+        <select data-setting="ttsVoicePt">${NEURAL_VOICES.pt.map(v => `<option value="${v.id}" ${(settings.ttsVoicePt || DEFAULT_VOICES.pt) === v.id ? 'selected' : ''}>${e(v.label)}</option>`).join('')}</select>
+      </label>
+      <div class="tts-cache-row">
+        <button type="button" class="button outline" data-act="tts-preload-en">${I('download')} Baixar EN</button>
+        <button type="button" class="button outline" data-act="tts-preload-pt">${I('download')} Baixar PT</button>
+        <button type="button" class="button secondary" data-act="tts-test-en">${I('volume')} Testar</button>
+        <button type="button" class="text-button danger" data-act="tts-clear">Limpar</button>
+      </div>
+    </section>
+    <section class="settings-card">
       <h2>Aplicativo</h2>
       <label class="setting-line">Modo escuro
         <input type="checkbox" role="switch" data-setting="darkMode" ${settings.darkMode ? 'checked' : ''}>
@@ -2222,6 +2259,7 @@ function renderSettings() {
       </div>
     </section>
   `;
+  void refreshTtsCacheBadges();
 }
 
 function updateSidebarSyncUI() {
@@ -2328,7 +2366,7 @@ function navigate(target) {
   soundscape.tap();
   const prevView = view;
   const hadOverlay = reader.isOpen || modal.open || ['modal', 'reader'].includes(history.state?.layer);
-  if (reader.isOpen) { telemetry.onReaderClose(); reader.close(); }
+  if (reader.isOpen) { neuralTTS.stop(); telemetry.onReaderClose(); reader.close(); }
   if (modal.open) { modalReturn = null; modal.close(); }
   view = labels[target] ? target : 'library';
   if (view !== prevView) {
@@ -2430,6 +2468,7 @@ async function playBook(id, options) {
   const targetIndex = options?.index ?? (saved?.trackIndex || 0);
   const track = book.tracks[Math.min(targetIndex, book.tracks.length - 1)];
   if (track && await downloads.hasTrack(book.id, track.id)) await workerReady;
+  neuralTTS.stop();
   player.applySoundFromSettings();
   await player.open(book, options);
   updatePlayer();
@@ -3261,7 +3300,62 @@ $('#reader').addEventListener('click', async event => {
       const word = btn.dataset.word || conceptPopoverState?.term || '';
       const lang = btn.dataset.lang || reader.book?.language || 'en-US';
       const audioUrl = btn.dataset.audio || '';
-      speakText(word, lang, audioUrl);
+      let notifiedDl = false;
+      speakText(word, lang, audioUrl, {
+        onStatus: st => {
+          if (st.state === 'downloading' && !notifiedDl) {
+            notifiedDl = true;
+            toast(`${st.label || 'Baixando voz'}...`);
+          } else if (st.fallback && st.error) {
+            toast('Voz local indisponível. Usando sistema.');
+          }
+        },
+      });
+    } else if (act === 'tts-toggle') {
+      haptics.tap();
+      if (neuralTTS.active) {
+        neuralTTS.stop();
+        return;
+      }
+      if (player.playing) player.pause?.();
+      const blocks = reader.textData?.blocks || [];
+      const startBlock = Math.max(0, reader._currentBlockIndex());
+      const ok = await neuralTTS.startChapter({
+        blocks,
+        startBlockIndex: startBlock,
+        lang: reader.book?.language || 'pt-BR',
+        bookTitle: reader.book?.title || '',
+        chapterTitle: reader.chapter?.title || '',
+        coverUrl: reader.book?.cover || '',
+        prefs: settings,
+      });
+      if (!ok) toast('Nenhum texto legível neste capítulo.');
+    } else if (act === 'tts-play-pause') {
+      haptics.tap();
+      neuralTTS.togglePause();
+    } else if (act === 'tts-prev') {
+      haptics.tap();
+      neuralTTS.prevBlock();
+    } else if (act === 'tts-next') {
+      haptics.tap();
+      neuralTTS.nextBlock();
+    } else if (act === 'tts-speed') {
+      haptics.tap();
+      const cur = Number(settings.ttsSpeed || neuralTTS.speed || 1);
+      const idx = TTS_SPEEDS.findIndex(s => Math.abs(s - cur) < 0.05);
+      const next = TTS_SPEEDS[(idx + 1) % TTS_SPEEDS.length];
+      settings.ttsSpeed = next;
+      neuralTTS.setSpeed(next);
+      void saveSettings();
+    } else if (act === 'tts-voice') {
+      haptics.tap();
+      const nextId = neuralTTS.cycleVoice();
+      if (neuralTTS.langCode === 'pt') settings.ttsVoicePt = nextId;
+      else settings.ttsVoiceEn = nextId;
+      void saveSettings();
+    } else if (act === 'tts-stop') {
+      haptics.tap();
+      neuralTTS.stop();
     } else if (act === 'pop-translate-ctx') {
       if (!conceptPopoverState || !conceptPopoverState.contextSentence || conceptPopoverState.translatingCtx) return;
       haptics.tap();
@@ -3603,6 +3697,42 @@ document.addEventListener('click', async event => {
       case 'clear-token': gistSync.clearToken(); render(); toast('Sincronização desconectada.'); break;
       case 'clear-history': showModal('Limpar histórico', '<p>Remover todas as sessões de escuta deste aparelho?</p><div class="modal-actions"><button class="button outline" data-act="close">Cancelar</button><button class="button" data-act="confirm-clear-history">Limpar</button></div>'); break;
       case 'confirm-clear-history': await db.clear('history'); gistSync.clearHistory(); historyList = []; player.session = null; closeModalClean(); render(); toast('Histórico limpo.'); break;
+      case 'tts-preload-en':
+      case 'tts-preload-pt': {
+        const lang = act === 'tts-preload-en' ? 'en' : 'pt';
+        const pill = $(lang === 'en' ? '#tts-status-en' : '#tts-status-pt');
+        const label = lang === 'en' ? 'EN' : 'PT';
+        haptics.tap();
+        if (pill) { pill.textContent = `Baixando ${label} 0%`; pill.classList.add('offline'); }
+        try {
+          await neuralTTS.preloadLanguage(lang, settings, p => {
+            if (pill) pill.textContent = `Baixando ${label} ${p.percent}%`;
+          });
+          toast(`Voz ${label} pronta offline.`);
+        } catch (err) {
+          toast(`Falha ao baixar voz ${label}: ${err?.message || 'erro'}`);
+        }
+        void refreshTtsCacheBadges();
+        break;
+      }
+      case 'tts-test-en': {
+        haptics.tap();
+        toast('Gerando amostra...');
+        void neuralTTS.speakOnce('Never personalize a loss in the market.', {
+          lang: 'en',
+          onStatus: st => {
+            if (st.state === 'downloading' && st.percent % 25 === 0) toast(`Baixando EN ${st.percent}%`);
+            else if (st.fallback) toast('Voz offline indisponível. Usando sistema.');
+          },
+        });
+        break;
+      }
+      case 'tts-clear':
+        haptics.tap();
+        await neuralTTS.clearOfflineModels();
+        toast('Modelos de voz removidos.');
+        void refreshTtsCacheBadges();
+        break;
 
       // Review & Highlights
       case 'open-chapter-review': openReviewFor(bookId, chapter); break;
@@ -4034,7 +4164,8 @@ document.addEventListener('change', async event => {
     }
     if (el.dataset.setting) {
       const k = el.dataset.setting;
-      settings[k] = el.type === 'checkbox' ? el.checked : Number(el.value);
+      const isStrSetting = k === 'ttsVoiceEn' || k === 'ttsVoicePt';
+      settings[k] = el.type === 'checkbox' ? el.checked : (isStrSetting ? String(el.value) : Number(el.value));
       if (k === 'speed' && player.audio) player.setSpeed(settings.speed);
       if (k === 'darkMode' && settings.readerTheme !== 'sepia') {
         settings.readerTheme = settings.darkMode ? 'amoled' : 'paper';
@@ -4400,7 +4531,9 @@ async function reloadState() {
   progress = new Map(savedProgress.map(p => [p.id, p]));
   bookmarks = savedBookmarks;
   historyList = savedHistory;
-  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, haptics: true, uiSounds: true, readerFontSize: 18.5, readerLineHeight: 1.72, readerWidth: 'standard', readerGuides: true, autoTranslate: true, ...savedSettings };
+  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, haptics: true, uiSounds: true, readerFontSize: 18.5, readerLineHeight: 1.72, readerWidth: 'standard', readerGuides: true, autoTranslate: true, ttsVoiceEn: DEFAULT_VOICES.en, ttsVoicePt: DEFAULT_VOICES.pt, ttsSpeed: 1, ...savedSettings };
+  neuralTTS.setPrefsGetter(() => settings);
+  neuralTTS.onStateChange(st => { if (reader.isOpen) reader.updateNeuralTTSUI(st); });
   Object.assign(player.settings, settings);
   haptics.setEnabled(settings.haptics !== false);
   soundscape.setEnabled(settings.uiSounds !== false);
