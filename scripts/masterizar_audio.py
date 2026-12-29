@@ -523,6 +523,7 @@ def master_file(
     sample_rate: int | None = None,
     stereo: bool = False,
     dry_run: bool = False,
+    skip_pause_sculpt: bool = False,
 ) -> dict:
     if preset not in PRESETS:
         raise ValueError(f"Preset desconhecido '{preset}'. Use: {', '.join(PRESETS)}")
@@ -559,17 +560,21 @@ def master_file(
         )
 
         # Estagio 1: escultura de pausas preservando respiracoes
-        raw_audio, sr = read_wav_float32(decoded_wav)
-        sculpted, pause_stats = sculpt_pauses_array(
-            raw_audio,
-            sr,
-            keep_s=cfg["pause_keep"],
-            slope=cfg["pause_slope"],
-            mid_max_s=cfg["pause_mid_max"],
-            cap_s=cfg["pause_cap"],
-            fade_ms=30.0,
-        )
-        write_wav_pcm16(sculpted_wav, sculpted, sr)
+        if skip_pause_sculpt:
+            shutil.copyfile(decoded_wav, sculpted_wav)
+            pause_stats = {"silences_trimmed": 0, "seconds_saved": 0.0, "threshold_db": None}
+        else:
+            raw_audio, sr = read_wav_float32(decoded_wav)
+            sculpted, pause_stats = sculpt_pauses_array(
+                raw_audio,
+                sr,
+                keep_s=cfg["pause_keep"],
+                slope=cfg["pause_slope"],
+                mid_max_s=cfg["pause_mid_max"],
+                cap_s=cfg["pause_cap"],
+                fade_ms=30.0,
+            )
+            write_wav_pcm16(sculpted_wav, sculpted, sr)
 
         # Estagio 2 e 3: ritmo anti-sono + cadeia vocal + sala + room tone
         use_ir = cfg["room_wet"] > 0.0 and ffmpeg_has_filter(ffmpeg, "afir")
@@ -660,6 +665,7 @@ def main() -> int:
     ap.add_argument("--stereo", action="store_true", help="Exporta em estereo preservando largura da sala.")
     ap.add_argument("--report", help="Salva relatorio JSON completo antes/depois.")
     ap.add_argument("--dry-run", action="store_true", help="Analisa sem alterar arquivos.")
+    ap.add_argument("--skip-pause-sculpt", action="store_true", help="Preserva pausas originais para manter sync exato.")
     args = ap.parse_args()
 
     ffmpeg = find_bin("ffmpeg")
@@ -699,6 +705,7 @@ def main() -> int:
             sample_rate=args.rate,
             stereo=args.stereo,
             dry_run=args.dry_run,
+            skip_pause_sculpt=args.skip_pause_sculpt,
         )
         results.append(res)
         b = res["before"]

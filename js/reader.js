@@ -1,6 +1,6 @@
 import { escapeHTML as e } from './utils.js';
 import { fetchChapterText, fetchChapterAnnotations, fetchBookGlossary, fetchChapterSync, peekCachedJson, chapterShortLabel, chapterBadge } from './notebooklm-catalog.js';
-import { isSyncUsable, findActiveSyncSegment, findBlockTimestamp } from './audio-sync.js';
+import { isSyncUsable, findActiveSyncSegment, findBlockTimestamp, hasWordSync, findActiveSyncSentence, findActiveSyncWord, findOffsetTimestamp } from './audio-sync.js';
 import { computePosition, flip, shift, offset } from './vendor/floating-ui-dom.mjs';
 import { haptics } from './haptics.js';
 import { soundscape } from './soundscape.js';
@@ -389,6 +389,10 @@ export class BookReader {
     this.loaded = false;
     this.pendingJumpBlock = null;
     this.pendingSelection = null;
+    this._blockTextMapCache = new Map();
+    this._activeSentenceKey = '';
+    this._activeWordKey = '';
+    this._lastWordScrollAt = 0;
 
     this._onSelectionChange = () => {
       if (!this.isOpen || !this.loaded || this.pointerInHlBar) return;
@@ -1079,6 +1083,9 @@ export class BookReader {
     this.syncData = null;
     this.activeAudioBlock = null;
     this.activeAudioKind = null;
+    this._blockTextMapCache.clear();
+    this._clearWordHighlights();
+    this._lastWordScrollAt = 0;
     this.manualScrollPaused = false;
     this.audioFollow = this.getSettings()?.readerAudioFollow !== false;
     if (chapter.syncUrl) {
@@ -1389,6 +1396,9 @@ export class BookReader {
     this.syncData = null;
     this.activeAudioBlock = null;
     this.activeAudioKind = null;
+    this._blockTextMapCache.clear();
+    this._clearWordHighlights();
+    this._lastWordScrollAt = 0;
     this.manualScrollPaused = false;
     this._lastAudioSyncState = null;
     this.pendingJumpBlock = null;
@@ -1468,13 +1478,93 @@ export class BookReader {
     btn.setAttribute('aria-pressed', String(Boolean(usable && this.audioFollow)));
   }
 
+  _clearWordHighlights() {
+    if (typeof CSS !== 'undefined' && CSS.highlights) {
+      CSS.highlights.delete('leitura-audio-sentence');
+      CSS.highlights.delete('leitura-audio-word');
+    }
+    this._activeSentenceKey = '';
+    this._activeWordKey = '';
+  }
+
+  hasActiveWordSync() {
+    return Boolean(this.isOpen && this.loaded && hasWordSync(this.syncData));
+  }
+
+  _getBlockTextMap(blockIndex) {
+    if (this._blockTextMapCache.has(blockIndex)) {
+      return this._blockTextMapCache.get(blockIndex);
+    }
+    const blockEl = this.root.querySelector(`[data-block="${blockIndex}"]`);
+    if (!blockEl) return null;
+    const walker = document.createTreeWalker(
+      blockEl,
+      NodeFilter.SHOW_TEXT,
+      {
+        acceptNode(node) {
+          if (node.parentElement?.closest('.reader-fn')) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        },
+      }
+    );
+    const runs = [];
+    let cursor = 0;
+    let node;
+    while ((node = walker.nextNode())) {
+      const len = node.nodeValue?.length || 0;
+      if (len > 0) {
+        runs.push({ node, start: cursor, end: cursor + len });
+        cursor += len;
+      }
+    }
+    this._blockTextMapCache.set(blockIndex, runs);
+    return runs;
+  }
+
+  _rangeForBlockOffsets(blockIndex, startOffset, endOffset) {
+    const runs = this._getBlockTextMap(blockIndex);
+    if (!runs || !runs.length) return null;
+    const s = Math.max(0, Number(startOffset) || 0);
+    const e = Math.max(s, Number(endOffset) || s);
+    let startNode = null;
+    let startPos = 0;
+    let endNode = null;
+    let endPos = 0;
+    for (const run of runs) {
+      if (!startNode && s <= run.end) {
+        startNode = run.node;
+        startPos = Math.max(0, Math.min(run.node.nodeValue.length, s - run.start));
+      }
+      if (e <= run.end) {
+        endNode = run.node;
+        endPos = Math.max(0, Math.min(run.node.nodeValue.length, e - run.start));
+        break;
+      }
+    }
+    if (!startNode) return null;
+    if (!endNode) {
+      const last = runs[runs.length - 1];
+      endNode = last.node;
+      endPos = last.node.nodeValue.length;
+    }
+    try {
+      const range = document.createRange();
+      range.setStart(startNode, startPos);
+      range.setEnd(endNode, endPos);
+      return range;
+    } catch {
+      return null;
+    }
+  }
+
   _clearAudioHighlight() {
     if (this.activeAudioBlock != null) {
       const prev = this.root.querySelector(`[data-block="${this.activeAudioBlock}"]`);
-      prev?.classList.remove('is-audio-active', 'is-audio-commentary');
+      prev?.classList.remove('is-audio-active', 'is-audio-commentary', 'is-audio-word-sync');
     }
     this.activeAudioBlock = null;
     this.activeAudioKind = null;
+    this._clearWordHighlights();
     const ret = this.root.querySelector('#reader-sync-return');
     if (ret) ret.hidden = true;
   }
@@ -1484,7 +1574,7 @@ export class BookReader {
     if (this.activeAudioBlock === blockIndex) return;
     if (this.activeAudioBlock != null) {
       const prev = this.root.querySelector(`[data-block="${this.activeAudioBlock}"]`);
-      prev?.classList.remove('is-audio-active', 'is-audio-commentary');
+      prev?.classList.remove('is-audio-active', 'is-audio-commentary', 'is-audio-word-sync');
     }
     const nextEl = this.root.querySelector(`[data-block="${blockIndex}"]`);
     if (nextEl) {
@@ -1540,6 +1630,11 @@ export class BookReader {
     return findBlockTimestamp(this.syncData, blockIndex);
   }
 
+  getOffsetTimestamp(blockIndex, charOffset) {
+    if (!isSyncUsable(this.syncData)) return null;
+    return findOffsetTimestamp(this.syncData, blockIndex, charOffset);
+  }
+
   setAudioFollow(enabled) {
     this.audioFollow = Boolean(enabled);
     this.manualScrollPaused = false;
@@ -1581,24 +1676,78 @@ export class BookReader {
       return;
     }
 
+    const wordSync = hasWordSync(this.syncData);
     const changed = seg.blockIndex !== this.activeAudioBlock || seg.kind !== this.activeAudioKind;
     if (changed) {
       if (this.activeAudioBlock != null) {
         const prevEl = this.root.querySelector(`[data-block="${this.activeAudioBlock}"]`);
-        prevEl?.classList.remove('is-audio-active', 'is-audio-commentary');
+        prevEl?.classList.remove('is-audio-active', 'is-audio-commentary', 'is-audio-word-sync');
       }
       const nextEl = this.root.querySelector(`[data-block="${seg.blockIndex}"]`);
       if (nextEl) {
         nextEl.classList.add('is-audio-active');
         nextEl.classList.toggle('is-audio-commentary', seg.kind === 'commentary');
+        nextEl.classList.toggle('is-audio-word-sync', wordSync);
       }
       this.activeAudioBlock = seg.blockIndex;
       this.activeAudioKind = seg.kind;
 
-      if (this.audioFollow && !this.manualScrollPaused && !this.isScrubbing && !this.popoverOpen && nextEl && this.scrollEl) {
+      if (!wordSync && this.audioFollow && !this.manualScrollPaused && !this.isScrubbing && !this.popoverOpen && nextEl && this.scrollEl) {
         this._programmaticScrollUntil = performance.now() + 750;
         const topTarget = Math.max(0, nextEl.offsetTop - Math.round(this.scrollEl.clientHeight * 0.30));
         this.scrollEl.scrollTo({ top: topTarget, behavior: 'smooth' });
+      }
+    } else if (wordSync && this.activeAudioBlock != null) {
+      const curEl = this.root.querySelector(`[data-block="${this.activeAudioBlock}"]`);
+      if (curEl && !curEl.classList.contains('is-audio-word-sync')) {
+        curEl.classList.add('is-audio-word-sync');
+      }
+    }
+
+    if (!wordSync) {
+      if (this._activeSentenceKey || this._activeWordKey) this._clearWordHighlights();
+      return;
+    }
+
+    const supportsHighlight = typeof CSS !== 'undefined' && CSS.highlights && typeof Highlight !== 'undefined';
+    const sentHit = findActiveSyncSentence(this.syncData, position);
+    const wordHit = findActiveSyncWord(this.syncData, position);
+    const sentKey = sentHit ? `${sentHit.blockIndex}:${sentHit.startOffset}:${sentHit.endOffset}` : '';
+    const wordKey = wordHit ? `${wordHit.blockIndex}:${wordHit.startOffset}:${wordHit.endOffset}` : '';
+
+    if (sentKey !== this._activeSentenceKey) {
+      this._activeSentenceKey = sentKey;
+      const sentRange = sentHit ? this._rangeForBlockOffsets(sentHit.blockIndex, sentHit.startOffset, sentHit.endOffset) : null;
+      if (supportsHighlight) {
+        if (sentRange) CSS.highlights.set('leitura-audio-sentence', new Highlight(sentRange));
+        else CSS.highlights.delete('leitura-audio-sentence');
+      }
+      if (
+        sentRange
+        && this.audioFollow
+        && !this.manualScrollPaused
+        && !this.isScrubbing
+        && !this.popoverOpen
+        && this.scrollEl
+        && (changed || performance.now() - this._lastWordScrollAt > 650)
+      ) {
+        const rect = sentRange.getBoundingClientRect();
+        const cRect = this.scrollEl.getBoundingClientRect();
+        if (rect.height > 0 && (rect.bottom > cRect.bottom - cRect.height * 0.24 || rect.top < cRect.top + cRect.height * 0.16)) {
+          const targetTop = Math.max(0, this.scrollEl.scrollTop + (rect.top - cRect.top) - Math.round(cRect.height * 0.34));
+          this._programmaticScrollUntil = performance.now() + 750;
+          this._lastWordScrollAt = performance.now();
+          this.scrollEl.scrollTo({ top: targetTop, behavior: 'smooth' });
+        }
+      }
+    }
+
+    if (wordKey !== this._activeWordKey) {
+      this._activeWordKey = wordKey;
+      if (supportsHighlight) {
+        const wordRange = wordHit ? this._rangeForBlockOffsets(wordHit.blockIndex, wordHit.startOffset, wordHit.endOffset) : null;
+        if (wordRange) CSS.highlights.set('leitura-audio-word', new Highlight(wordRange));
+        else CSS.highlights.delete('leitura-audio-word');
       }
     }
   }
@@ -2283,6 +2432,8 @@ export class BookReader {
   }
 
   renderArticle() {
+    this._blockTextMapCache.clear();
+    this._clearWordHighlights();
     const d = this.textData;
     const ch = this.chapter;
     const done = this.gistSync.isChapterCompleted(this.book.id, ch.code);
@@ -2342,6 +2493,13 @@ export class BookReader {
       </div>
     `;
     this.renderShell(html);
+    if (this._lastAudioSyncState?.playing) {
+      requestAnimationFrame(() => {
+        if (this.isOpen && this.loaded && this._lastAudioSyncState?.playing) {
+          this.updateAudioSync(this._lastAudioSyncState);
+        }
+      });
+    }
   }
 
   _restoreScroll(version) {

@@ -85,3 +85,87 @@ export function findBlockTimestamp(syncData, blockIndex, { maxDistance = 2 } = {
   if (!best) return null;
   return { time: best.time, blockIndex: best.blockIndex, exact: false };
 }
+
+export function hasWordSync(syncData) {
+  return Boolean(syncData && Array.isArray(syncData.words) && syncData.words.length > 0);
+}
+
+function _findActiveTuple(tuples, timeSec, holdGapSec = 0.35) {
+  if (!Array.isArray(tuples) || !tuples.length) return null;
+  const t = Number(timeSec);
+  if (!Number.isFinite(t) || t < 0) return null;
+
+  let lo = 0;
+  let hi = tuples.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    const item = tuples[mid];
+    const start = Number(item[3]);
+    const end = Number(item[4]);
+    if (t < start) {
+      hi = mid - 1;
+    } else if (t > end) {
+      lo = mid + 1;
+    } else {
+      return {
+        index: mid,
+        blockIndex: Number(item[0]),
+        startOffset: Number(item[1]),
+        endOffset: Number(item[2]),
+        start,
+        end,
+      };
+    }
+  }
+
+  if (hi >= 0) {
+    const prev = tuples[hi];
+    const prevEnd = Number(prev[4]);
+    if (t - prevEnd <= holdGapSec) {
+      return {
+        index: hi,
+        blockIndex: Number(prev[0]),
+        startOffset: Number(prev[1]),
+        endOffset: Number(prev[2]),
+        start: Number(prev[3]),
+        end: prevEnd,
+      };
+    }
+  }
+  return null;
+}
+
+export function findActiveSyncSentence(syncData, timeSec) {
+  return _findActiveTuple(syncData?.sentences, timeSec, 1.2);
+}
+
+export function findActiveSyncWord(syncData, timeSec) {
+  return _findActiveTuple(syncData?.words, timeSec, 0.35);
+}
+
+export function findOffsetTimestamp(syncData, blockIndex, charOffset, { maxDistance = 2 } = {}) {
+  if (hasWordSync(syncData) && charOffset != null && Number.isFinite(Number(charOffset))) {
+    const bi = Number(blockIndex);
+    const off = Number(charOffset);
+    let best = null;
+    let bestDist = Infinity;
+    for (const w of syncData.words) {
+      if (Number(w[0]) !== bi) continue;
+      const ws = Number(w[1]);
+      const we = Number(w[2]);
+      if (off >= ws && off <= we) {
+        return { time: Number(w[3]), blockIndex: bi, exact: true, wordLevel: true };
+      }
+      const dist = off < ws ? ws - off : off - we;
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = w;
+      }
+    }
+    if (best) {
+      return { time: Number(best[3]), blockIndex: bi, exact: true, wordLevel: true };
+    }
+  }
+  return findBlockTimestamp(syncData, blockIndex, { maxDistance });
+}
+

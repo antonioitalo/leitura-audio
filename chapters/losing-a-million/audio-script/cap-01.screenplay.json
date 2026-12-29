@@ -1,0 +1,950 @@
+{
+  "schemaVersion": 2,
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-01",
+  "chapterTitle": "From Hunger",
+  "language": "en",
+  "style": "drama",
+  "ambience": "room_tone",
+  "ambienceDb": -32.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "turns": [
+    {
+      "id": "b00_t01",
+      "blockIndex": 0,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 197,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I got my first job when I was nine years old. One of my classmates was a caddy at a local country club near Elsmere, Kentucky. One day he asked me if I wanted to be a caddy too, and I said, \"Sure.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I got my first job when I was nine years old. One of my classmates was a caddy at a local country club near Elsmere, Kentucky. One day he asked me if I wanted to be a caddy too, and I said, \"Sure.\"",
+      "pauseAfterMs": 380,
+      "foleyCue": null,
+      "direction": "Abertura calorosa e conversada de memorias."
+    },
+    {
+      "id": "b00_t02",
+      "blockIndex": 0,
+      "blockType": "paragraph",
+      "charStart": 198,
+      "charEnd": 351,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "My parents thought it was a good idea since it would teach me the value of a dollar. I thought it was a great idea since I would get to keep the dollars.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>My parents thought it was a good idea since it would teach me the value of a dollar. <|prosody:pause|> I thought it was a great idea since I would get to keep the dollars.",
+      "pauseAfterMs": 780,
+      "foleyCue": null,
+      "direction": "Virada ironica leve na diferenca entre o valor do dolar e ficar com ele."
+    },
+    {
+      "id": "b01_t03",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 238,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This was the beginning of my love affair with money. As a result of working at the country club, I learned just how important money really was. It enabled people to have the nicer things in life, most of which I hadn't even known existed.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>This was the beginning of my love affair with money. As a result of working at the country club, I learned just how important money really was. It enabled people to have the nicer things in life, most of which I hadn't even known existed.",
+      "pauseAfterMs": 380,
+      "foleyCue": null,
+      "direction": "Tom reflexivo e curioso sobre um mundo novo."
+    },
+    {
+      "id": "b01_t04",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 239,
+      "charEnd": 375,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:longing|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "My father was only making $4,000 or $5,000 a year as a surveyor back in the early 1950s, so we couldn't afford the nicer things in life.",
+      "taggedText": "<|emotion:longing|><|prosody:speed_slow|>My father was only making $4,000 or $5,000 a year as a surveyor back in the early 1950s, so we couldn't afford the nicer things in life.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Contraste realista e contido sobre a renda modesta da familia nos anos 1950."
+    },
+    {
+      "id": "b02_t05",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 274,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Summit Hills was not a very fancy country club, but it was a country club and the people there had a lot more money than the people near where I lived did. So at the age of nine I became one of the only kids in my class at St. Henry's who knew that \"Oldsmobiles are better.\"",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>Summit Hills was not a very fancy country club, but it was a country club and the people there had a lot more money than the people near where I lived did. So at the age of nine I became one of the only kids in my class at St. Henry's who knew that \"Oldsmobiles are better.\"",
+      "pauseAfterMs": 360,
+      "foleyCue": null,
+      "direction": "Orgulho bem-humorado de crianca que descobriu sinais de status."
+    },
+    {
+      "id": "b02_t06",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 275,
+      "charEnd": 554,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:awe|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I used to caddy for Charlie Robkey. He didn't play golf very well, but he made a lot of money and had a beautiful car. Charlie would show up in his new Cadillac Eldorado convertible with the top down and his good-looking blond wife who had on a chiffon scarf sitting next to him.",
+      "taggedText": "<|emotion:awe|><|prosody:expressive_high|>I used to caddy for Charlie Robkey. He didn't play golf very well, but he made a lot of money and had a beautiful car. Charlie would show up in his new Cadillac Eldorado convertible with the top down and his good-looking blond wife who had on a chiffon scarf sitting next to him.",
+      "pauseAfterMs": 360,
+      "foleyCue": null,
+      "direction": "Deslumbramento infantil com o Cadillac Eldorado conversivel."
+    },
+    {
+      "id": "b02_t07",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 555,
+      "charEnd": 751,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:enthusiasm|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I would say to myself, \"Self, I like what Charlie's got, and I think I want to do what Charlie's doing. I don't want to drive a Chevrolet like my folks. I'd like to have an Eldorado like Charlie.\"",
+      "taggedText": "<|emotion:enthusiasm|><|prosody:expressive_high|>I would say to myself, \"Self, I like what Charlie's got, and I think I want to do what Charlie's doing. I don't want to drive a Chevrolet like my folks. I'd like to have an Eldorado like Charlie.\"",
+      "pauseAfterMs": 360,
+      "foleyCue": null,
+      "direction": "Energia animada do monologo interno aos nove anos."
+    },
+    {
+      "id": "b02_t08",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 752,
+      "charEnd": 893,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I didn't even know what Charlie did for a living, and it didn't matter. Charlie made a lot of money and had many of the nicer things in life.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I didn't even know what Charlie did for a living, and it didn't matter. Charlie made a lot of money and had many of the nicer things in life.",
+      "pauseAfterMs": 900,
+      "foleyCue": null,
+      "direction": "Fechamento ironico da fascinacao pelo resultado financeiro."
+    },
+    {
+      "id": "b03_t09",
+      "blockIndex": 3,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 13,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Goose Nickels",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Goose Nickels",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Subtitulo de secao com pausa dramatica."
+    },
+    {
+      "id": "b04_t10",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 252,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "As far as I could see, it wasn't what you did for a living that was important in life; it was how much you got paid for doing it. This idea was driven home not only by the members of the country club, like Charlie Robkey, but also by the other caddies.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>As far as I could see, it wasn't what you did for a living that was important in life; it was how much you got paid for doing it. This idea was driven home not only by the members of the country club, like Charlie Robkey, but also by the other caddies.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Tese central do capitulo apresentada com clareza."
+    },
+    {
+      "id": "b04_t11",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 253,
+      "charEnd": 374,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We all admired a guy by the name of Goose, Old Goose. He was about fourteen or fifteen, and that's old to a nine-year-old.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>We all admired a guy by the name of Goose, Old Goose. He was about fourteen or fifteen, and that's old to a nine-year-old.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Sorriso sutil ao lembrar que quatorze anos pareciam idade adulta."
+    },
+    {
+      "id": "b04_t12",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 375,
+      "charEnd": 642,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We had a big area called the caddy pen where all the caddies would sit around waiting to go out on a round. We used to pitch nickels against a wall, and Goose was very good at pitching nickels. He could get those nickels to stop up against the wall almost every time.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>We had a big area called the caddy pen where all the caddies would sit around waiting to go out on a round. We used to pitch nickels against a wall, and Goose was very good at pitching nickels. He could get those nickels to stop up against the wall almost every time.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Cadencia de cena do clube e do jogo de moedas contra a parede."
+    },
+    {
+      "id": "b04_t13",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 643,
+      "charEnd": 837,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:bitterness|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So while I was toting these big golf bags around for four hours to make two dollars, Goose was up there in the caddy pen pitching nickels. At the end of the day, Goose had more money than I did.",
+      "taggedText": "<|emotion:bitterness|><|prosody:expressive_high|>So while I was toting these big golf bags around for four hours to make two dollars, <|prosody:pause|> Goose was up there in the caddy pen pitching nickels. At the end of the day, Goose had more money than I did.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Contraste entre suor pesado por duas notas e lucro rapido de Goose."
+    },
+    {
+      "id": "b04_t14",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 838,
+      "charEnd": 1053,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I worked harder than Goose, but Goose had more money. He had the respect and admiration of everybody in the caddy pen, not because he could pitch nickels better than everyone else but because he had a lot of nickels.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>I worked harder than Goose, but Goose had more money. He had the respect and admiration of everybody in the caddy pen, <|prosody:pause|> not because he could pitch nickels better than everyone else but because he had a lot of nickels.",
+      "pauseAfterMs": 360,
+      "foleyCue": null,
+      "direction": "Ironia incisiva sobre o que realmente gerava respeito no grupo."
+    },
+    {
+      "id": "b04_t15",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 1054,
+      "charEnd": 1239,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Making money became important to me, whether I made it by slow honest industry carrying golf bags or by quick strokes pitching nickels. It wasn't what you did; it was how much you made.",
+      "taggedText": "<|emotion:determination|><|prosody:speed_slow|>Making money became important to me, whether I made it by slow honest industry carrying golf bags or by quick strokes pitching nickels. It wasn't what you did; <|prosody:pause|> it was how much you made.",
+      "pauseAfterMs": 950,
+      "foleyCue": null,
+      "direction": "Licao cristalizada em andamento pausado."
+    },
+    {
+      "id": "b05_t16",
+      "blockIndex": 5,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "No Little League",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>No Little League",
+      "pauseAfterMs": 900,
+      "foleyCue": null,
+      "direction": "Subtitulo anunciando a historia do beisebol."
+    },
+    {
+      "id": "b06_t17",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 300,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This view of the importance of money was also reinforced by my parents. They not only wanted me to learn the value of a dollar but to have a job and start making that dollar. Some of my friends from school were trying out for the Little League baseball team, and, naturally, I wanted to try out, too.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>This view of the importance of money was also reinforced by my parents. They not only wanted me to learn the value of a dollar but to have a job and start making that dollar. Some of my friends from school were trying out for the Little League baseball team, and, naturally, I wanted to try out, too.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Transicao natural para o episodio escolar."
+    },
+    {
+      "id": "b06_t18",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 301,
+      "charEnd": 575,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When we got to the field, the coach asked each of us what position we wanted to try out for. I said, \"Shortstop.\" I didn't know what a shortstop was or did, but it was the only position I'd heard my friends talk about. Besides, I was short and thought the name sounded neat.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>When we got to the field, the coach asked each of us what position we wanted to try out for. I said, \"Shortstop.\" I didn't know what a shortstop was or did, but it was the only position I'd heard my friends talk about. <|prosody:pause|> Besides, I was short and thought the name sounded neat.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Humor autodepreciativo sobre escolher shortstop por ser baixinho."
+    },
+    {
+      "id": "b06_t19",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 576,
+      "charEnd": 693,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:speed_fast|>"
+      ],
+      "text": "That was a mistake; every ball hit to me either rolled between my legs, glanced off my glove, or bounced off my head.",
+      "taggedText": "<|emotion:amusement|><|prosody:speed_fast|>That was a mistake; every ball hit to me either rolled between my legs, glanced off my glove, or bounced off my head.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Ritmo ligeiro listando os erros em campo."
+    },
+    {
+      "id": "b06_t20",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 694,
+      "charEnd": 867,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But I could hit the ball. I hit many of the pitches over the outfielders' heads. Then I hit one directly at the coach who was pitching. I made the team ... playing left field.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>But I could hit the ball. I hit many of the pitches over the outfielders' heads. Then I hit one directly at the coach who was pitching. I made the team... <|prosody:pause|> playing left field.",
+      "pauseAfterMs": 780,
+      "foleyCue": null,
+      "direction": "Punchline com pausa antes de playing left field."
+    },
+    {
+      "id": "b07_t21",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 181,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:elation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "At our first game I hit a grand slam home run to win the game four to two. My expert fielding was responsible for the other team's two runs, as well as for getting my uniform dirty.",
+      "taggedText": "<|emotion:elation|><|prosody:expressive_high|>At our first game I hit a grand slam home run to win the game four to two. <|prosody:pause|> My expert fielding was responsible for the other team's two runs, as well as for getting my uniform dirty.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Triunfo do grand slam seguido pela ironia da defesa desastrosa."
+    },
+    {
+      "id": "b07_t22",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 182,
+      "charEnd": 417,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:confusion|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Well, the uniform was a problem because I hadn't told my parents that I had gone out for tryouts and made the team. When I showed up at home that afternoon with a dirty baseball uniform for my mother to clean, I was told I had to quit.",
+      "taggedText": "<|emotion:confusion|><|prosody:expressive_high|>Well, the uniform was a problem because I hadn't told my parents that I had gone out for tryouts and made the team. When I showed up at home that afternoon with a dirty baseball uniform for my mother to clean, I was told I had to quit.",
+      "pauseAfterMs": 300,
+      "foleyCue": null,
+      "direction": "Mudanca de clima ao chegar em casa com o uniforme sujo."
+    },
+    {
+      "id": "b07_t23",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 418,
+      "charEnd": 505,
+      "speaker": "mae",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Baseball isn't practical; caddying is. You make money caddying, not playing baseball.\"",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>\"Baseball isn't practical; caddying is. You make money caddying, not playing baseball.\"",
+      "pauseAfterMs": 420,
+      "foleyCue": null,
+      "direction": "Fala direta da mae: pratica, firme e sem rodeios."
+    },
+    {
+      "id": "b07_t24",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 506,
+      "charEnd": 610,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Thus ended my short-lived but illustrious baseball career, reinforcing my view that money was important.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>Thus ended my short-lived but illustrious baseball career, reinforcing my view that money was important.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Sarcasmo seco sobre a curta e ilustre carreira no beisebol."
+    },
+    {
+      "id": "b08_t25",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 271,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So it was through my exposure to the country club and the caddy pen that I first learned about money and something about making it. I also learned that it was possible to make money playing blackjack, poker, and gin. By the time I was ten, I was playing nickel blackjack.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>So it was through my exposure to the country club and the caddy pen that I first learned about money and something about making it. I also learned that it was possible to make money playing blackjack, poker, and gin. By the time I was ten, I was playing nickel blackjack.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Narracao leve sobre aprender cartas ainda crianca."
+    },
+    {
+      "id": "b08_t26",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 272,
+      "charEnd": 497,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:bitterness|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Since money was important to me, I was very upset when I almost always lost at blackjack in the caddy pen. I was whining to Goose about it one day, and he told me that I was losing because he and the other guys were cheating.",
+      "taggedText": "<|emotion:bitterness|><|prosody:expressive_high|>Since money was important to me, I was very upset when I almost always lost at blackjack in the caddy pen. I was whining to Goose about it one day, and he told me that I was losing because he and the other guys were <|prosody:pause|> cheating.",
+      "pauseAfterMs": 360,
+      "foleyCue": null,
+      "direction": "Frustracao de perder seguida pela revelacao de Goose."
+    },
+    {
+      "id": "b08_t27",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 498,
+      "charEnd": 670,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He showed me how he burned the first card on the deck, placing it face up on the bottom so that you couldn't tell the difference between the top and the bottom of the deck.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>He showed me how he burned the first card on the deck, placing it face up on the bottom so that you couldn't tell the difference between the top and the bottom of the deck.",
+      "pauseAfterMs": 320,
+      "foleyCue": null,
+      "direction": "Explicacao precisa e envolvente do truque no baralho."
+    },
+    {
+      "id": "b08_t28",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 671,
+      "charEnd": 847,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He would pick up the old hands and place them on bottom, but rotate the deck as he needed the known cards on the bottom. I didn't stop playing blackjack, but I did stop losing.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>He would pick up the old hands and place them on bottom, but rotate the deck as he needed the known cards on the bottom. I didn't stop playing blackjack, <|prosody:pause|> but I did stop losing.",
+      "pauseAfterMs": 800,
+      "foleyCue": null,
+      "direction": "Punchline seca de fechamento do blackjack."
+    },
+    {
+      "id": "b09_t29",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 279,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "After being exposed to this money culture at the country club, I wanted to get involved in what the people who had the money were involved in. I wanted to know the right people. So I ingratiated myself with the right people, like Johnny Meyer. Johnny Meyer was the club champion.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>After being exposed to this money culture at the country club, I wanted to get involved in what the people who had the money were involved in. I wanted to know the right people. So I ingratiated myself with the right people, like Johnny Meyer. Johnny Meyer was the club champion.",
+      "pauseAfterMs": 320,
+      "foleyCue": null,
+      "direction": "Ambicao crescente de andar com quem tinha sucesso."
+    },
+    {
+      "id": "b09_t30",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 280,
+      "charEnd": 566,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:enthusiasm|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I became Johnny's personal caddy, which is how I got out of Elsmere, Kentucky, the first time in my life. I went to Big Springs Country Club with Johnny in his big Chrysler convertible. He took me to Louisville to be his caddy when he played in the Kentucky State Amateur Championships.",
+      "taggedText": "<|emotion:enthusiasm|><|prosody:expressive_high|>I became Johnny's personal caddy, which is how I got out of Elsmere, Kentucky, the first time in my life. I went to Big Springs Country Club with Johnny in his big Chrysler convertible. He took me to Louisville to be his caddy when he played in the Kentucky State Amateur Championships.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Empolgacao da primeira viagem para fora de Elsmere."
+    },
+    {
+      "id": "b09_t31",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 567,
+      "charEnd": 925,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:awe|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We drove from Cincinnati down to Louisville, and at thirteen years old I just thought that was the neatest thing in the world. I was in this cool car with this neat guy who was a great golfer, and I was going to a country club in another city. He was taking me because I was such a good caddy. It was only a seventy-mile trip, but for me that was a long way.",
+      "taggedText": "<|emotion:awe|><|prosody:expressive_high|>We drove from Cincinnati down to Louisville, and at thirteen years old I just thought that was the neatest thing in the world. I was in this cool car with this neat guy who was a great golfer, and I was going to a country club in another city. He was taking me because I was such a good caddy. It was only a seventy-mile trip, but for me that was a long way.",
+      "pauseAfterMs": 800,
+      "foleyCue": null,
+      "direction": "Deslumbramento juvenil com a viagem de setenta milhas."
+    },
+    {
+      "id": "b10_t32",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 281,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "My involvement with the country-club set changed my perspective on the world and society. If I hadn't been involved, I never would have known about the nicer things in life. Where I grew up in Elsmere, if you weren't exposed to this \"other life,\" you'd have never known it existed.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>My involvement with the country-club set changed my perspective on the world and society. If I hadn't been involved, I never would have known about the nicer things in life. Where I grew up in Elsmere, if you weren't exposed to this \"other life,\" you'd have never known it existed.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Olhar sociologico sobre exposicao e horizonte."
+    },
+    {
+      "id": "b10_t33",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 282,
+      "charEnd": 643,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "It's the old situation where Joe Lunch Box is the happiest guy in the world. Joe Lunch Box is the guy who graduates from high school and gets a job at the local factory. He goes to work, tightens the four nuts on the left side of a V-8 engine, eats his lunch, tightens the four nuts on the left side of another V-8 engine, goes home, watches TV, and has a beer.",
+      "taggedText": "<|emotion:contentment|><|prosody:speed_slow|>It's the old situation where Joe Lunch Box is the happiest guy in the world. Joe Lunch Box is the guy who graduates from high school and gets a job at the local factory. He goes to work, tightens the four nuts on the left side of a V-8 engine, eats his lunch, tightens the four nuts on the left side of another V-8 engine, goes home, watches TV, and has a beer.",
+      "pauseAfterMs": 360,
+      "foleyCue": null,
+      "direction": "Ritmo repetitivo proposital espelhando a rotina da fabrica."
+    },
+    {
+      "id": "b10_t34",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 644,
+      "charEnd": 875,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He's happy because he doesn't know that Eldorados are neat, that chiffon scarves on the girl in the seat next to you are neat, and that McGregor golf clubs with the gold faces are the best and Spaulding Executives are second class.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>He's happy because he doesn't know that Eldorados are neat, that chiffon scarves on the girl in the seat next to you are neat, and that McGregor golf clubs with the gold faces are the best and Spaulding Executives are second class.",
+      "pauseAfterMs": 320,
+      "foleyCue": null,
+      "direction": "Contrastando detalhes de luxo com a inocencia de Joe Lunch Box."
+    },
+    {
+      "id": "b10_t35",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 876,
+      "charEnd": 1033,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "You want McGregor clubs with the gold faces. If you weren't exposed to this \"other life,\" you didn't know it existed and you didn't know you were missing it.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>You want McGregor clubs with the gold faces. If you weren't exposed to this \"other life,\" you didn't know it existed and you didn't know you were missing it.",
+      "pauseAfterMs": 780,
+      "foleyCue": null,
+      "direction": "Reflexao direta para o leitor sobre desejo e comparacao."
+    },
+    {
+      "id": "b11_t36",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 315,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:longing|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The country club exposed me to the better things in life, and I wanted the better things. Well, that was a problem because once I learned about this \"other life\" and that it was better, I also knew that I was missing it. I was at a disadvantage to most of my peers because I wanted more than they even knew existed.",
+      "taggedText": "<|emotion:longing|><|prosody:expressive_high|>The country club exposed me to the better things in life, and I wanted the better things. Well, that was a problem because once I learned about this \"other life\" and that it was better, I also knew that I was missing it. I was at a disadvantage to most of my peers because I wanted more than they even knew existed.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Conflito interno entre saber o que existe e ainda nao ter."
+    },
+    {
+      "id": "b11_t37",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 316,
+      "charEnd": 582,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I wanted to learn how to play golf. I wanted to be one of the guys caddies would come up to and say, \"Good morning, Mr. Paul,\" just like I had to say, \"Good morning, Mr. Robkey.\" I wanted to become one of these country-club guys, not one of those Joe Lunch Box guys.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>I wanted to learn how to play golf. I wanted to be one of the guys caddies would come up to and say, \"Good morning, Mr. Paul,\" just like I had to say, \"Good morning, Mr. Robkey.\" I wanted to become one of these country-club guys, <|prosody:pause|> not one of those Joe Lunch Box guys.",
+      "pauseAfterMs": 800,
+      "foleyCue": null,
+      "direction": "Afirmacao decidida de identidade e ambicao."
+    },
+    {
+      "id": "b12_t38",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 238,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Basically, what I learned at the country club was: It's not what you do for a living that's important. What's important is how much you get paid for doing it. I could work hard like Joe Lunch Box or I could work smart like Charlie Robkey.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Basically, what I learned at the country club was: It's not what you do for a living that's important. <|prosody:pause|> What's important is how much you get paid for doing it. I could work hard like Joe Lunch Box or I could work smart like Charlie Robkey.",
+      "pauseAfterMs": 880,
+      "foleyCue": null,
+      "direction": "Sintese lenta e marcante da filosofia do jovem Jim."
+    },
+    {
+      "id": "b13_t39",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 293,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "While I believed it was true that what you got paid was more important that what you did, it was also true that certain high-paying jobs required some higher education. Joe Lunch Box only went through high school, whereas the Charlie Robkeys and the Johnny Meyers of the world went to college.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>While I believed it was true that what you got paid was more important that what you did, it was also true that certain high-paying jobs required some higher education. Joe Lunch Box only went through high school, whereas the Charlie Robkeys and the Johnny Meyers of the world went to college.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Constata a relacao entre renda elevada e estudo superior."
+    },
+    {
+      "id": "b13_t40",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 294,
+      "charEnd": 611,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I realized that in order for me to make serious money, I was going to have to get some kind of education. In order to get a reasonable education, I was going to have to pay for it. I needed money to get an education. To make money I had to have some money, so I always had some kind of job since I was nine years old.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>I realized that in order for me to make serious money, I was going to have to get some kind of education. In order to get a reasonable education, I was going to have to pay for it. I needed money to get an education. To make money I had to have some money, so I always had some kind of job since I was nine years old.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Logica pratica e trabalhadora."
+    },
+    {
+      "id": "b13_t41",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 612,
+      "charEnd": 948,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I was one of the few guys in St. Henry's High paying my way through school. It was a parochial school, and I had to go because my parents were strict Catholics and they said I had to go. But my folks didn't have enough money to pay the tab, so I paid for tuition, books, and clothes. This reinforced my sense of how important money was.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>I was one of the few guys in St. Henry's High paying my way through school. It was a parochial school, and I had to go because my parents were strict Catholics and they said I had to go. But my folks didn't have enough money to pay the tab, so I paid for tuition, books, and clothes. This reinforced my sense of how important money was.",
+      "pauseAfterMs": 800,
+      "foleyCue": null,
+      "direction": "Orgulho sobrio de pagar a propria escola desde cedo."
+    },
+    {
+      "id": "b14_t42",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 257,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I caddied until I was about fifteen. During that time I also worked in the pro shop and gave golf lessons. After I stopped caddying, I ran a golf-driving range for a while. Next I worked in a restaurant busing tables, and then I worked in a service station.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I caddied until I was about fifteen. During that time I also worked in the pro shop and gave golf lessons. After I stopped caddying, I ran a golf-driving range for a while. Next I worked in a restaurant busing tables, and then I worked in a service station.",
+      "pauseAfterMs": 320,
+      "foleyCue": null,
+      "direction": "Lista rapida de trabalhos da adolescencia."
+    },
+    {
+      "id": "b14_t43",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 258,
+      "charEnd": 488,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "My senior year of high school I worked fifty-five hours a week in the service station. I'd get out of school at two p.m. and work from three to eleven p.m. five days a week and then eight to ten hours a day on Saturday and Sunday.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>My senior year of high school I worked fifty-five hours a week in the service station. I'd get out of school at two p.m. and work from three to eleven p.m. five days a week and then eight to ten hours a day on Saturday and Sunday.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Enfase no peso real de cinquenta e cinco horas semanais."
+    },
+    {
+      "id": "b14_t44",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 489,
+      "charEnd": 739,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "My folks were very lenient about curfew the whole time I was growing up. I could spend my money and do whatever I wanted because I was working so hard. They really let me do whatever I wanted as long as I didn't get in trouble. My dad's attitude was:",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>My folks were very lenient about curfew the whole time I was growing up. I could spend my money and do whatever I wanted because I was working so hard. They really let me do whatever I wanted as long as I didn't get in trouble. My dad's attitude was:",
+      "pauseAfterMs": 260,
+      "foleyCue": null,
+      "direction": "Preparacao rapida para a frase curta e direta do pai."
+    },
+    {
+      "id": "b14_t45",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 740,
+      "charEnd": 793,
+      "speaker": "pai",
+      "emotionTags": [
+        "<|emotion:anger|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "\"If you screw up and get in trouble boy, I'm gonna ...\"",
+      "taggedText": "<|emotion:anger|><|prosody:pitch_low|>\"If you screw up and get in trouble boy, I'm gonna ...\"",
+      "pauseAfterMs": 440,
+      "foleyCue": null,
+      "direction": "Voz grave e firme do pai deixando o aviso em suspenso."
+    },
+    {
+      "id": "b14_t46",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 794,
+      "charEnd": 848,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "My parents laid the ground rules, and I followed them.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>My parents laid the ground rules, and I followed them.",
+      "pauseAfterMs": 800,
+      "foleyCue": null,
+      "direction": "Conclusao seca e respeitosa."
+    },
+    {
+      "id": "b15_t47",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 300,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Once you know what the rules are, it's easy; just follow the rules and win. Once I figured out what it took to get from point A to point B, I did the bare minimum of what it took to get the job done. I drove my teachers crazy because I did well at what I liked and I did poorly at what I didn't like.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>Once you know what the rules are, it's easy; just follow the rules and win. Once I figured out what it took to get from point A to point B, I did the bare minimum of what it took to get the job done. I drove my teachers crazy because I did well at what I liked and I did poorly at what I didn't like.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Tom irreverente ao explicar a estrategia do minimo necessario."
+    },
+    {
+      "id": "b15_t48",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 301,
+      "charEnd": 457,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "All you needed to pass was Cs, so most of the time I got Cs. I did just what it took to get by, unless I was interested. If I liked the course, I'd get an A.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>All you needed to pass was Cs, so most of the time I got Cs. I did just what it took to get by, unless I was interested. If I liked the course, I'd get an A.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Descontracao pragmatica com as notas."
+    },
+    {
+      "id": "b15_t49",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 458,
+      "charEnd": 577,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Every report card I ever received had the same comment: \"Does not work to potential.\" I really drove my teachers crazy.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>Every report card I ever received had the same comment: \"Does not work to potential.\" I really drove my teachers crazy.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Leitura com humor da frase classica do boletim."
+    },
+    {
+      "id": "b15_t50",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 578,
+      "charEnd": 815,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "And to top it off, I was elected president of the student council. I was not the type of person the teachers thought should be president. They wanted one of their pet student types who didn't drink, drive fast, or otherwise screw around.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>And to top it off, I was elected president of the student council. I was not the type of person the teachers thought should be president. They wanted one of their pet student types who didn't drink, drive fast, or otherwise screw around.",
+      "pauseAfterMs": 840,
+      "foleyCue": null,
+      "direction": "Ironia final sobre ser eleito presidente do gremio."
+    },
+    {
+      "id": "b16_t51",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 242,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:elation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I had a lot of freedom since I had my own job, my own money, and my own car. I bought a '53 Mercury on my sixteenth birthday with my own money: $700 cash. Man, was it neat! A year later I sold it and bought a '56 Chevy, which was even neater.",
+      "taggedText": "<|emotion:elation|><|prosody:expressive_high|>I had a lot of freedom since I had my own job, my own money, and my own car. I bought a '53 Mercury on my sixteenth birthday with my own money: $700 cash. Man, was it neat! A year later I sold it and bought a '56 Chevy, which was even neater.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Alegria juvenil da conquista do primeiro carro."
+    },
+    {
+      "id": "b16_t52",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 243,
+      "charEnd": 406,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It wasn't an Eldorado, but it was neat. At seventeen years old in Elsmere, Kentucky, one of the biggest things in your life was your car, and did I ever have a car.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>It wasn't an Eldorado, but it was neat. At seventeen years old in Elsmere, Kentucky, one of the biggest things in your life was your car, and did I ever have a car.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Construcao empolgada para revelar o Chevy 56."
+    },
+    {
+      "id": "b16_t53",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 407,
+      "charEnd": 649,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I had the '56 Chevy lowered and shaved. I don't know if anybody will remember what shaved is, but that's when you take the emblems, the trim, and the hood ornament off the car, fill the holes with lead, and then repaint it. Then you lower it.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I had the '56 Chevy lowered and shaved. I don't know if anybody will remember what shaved is, but that's when you take the emblems, the trim, and the hood ornament off the car, fill the holes with lead, and then repaint it. Then you lower it.",
+      "pauseAfterMs": 320,
+      "foleyCue": null,
+      "direction": "Pausa nostálgica explicando o visual customizado."
+    },
+    {
+      "id": "b16_t54",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 650,
+      "charEnd": 837,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:enthusiasm|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I put a big V-8 engine in it and a Hurst speed shift in the floor. This '56 Chevy was hot! It was dark metallic blue with rolled and pleated leather seats and special carpet on the floor.",
+      "taggedText": "<|emotion:enthusiasm|><|prosody:expressive_high|>I put a big V-8 engine in it and a Hurst speed shift in the floor. This '56 Chevy was hot! It was dark metallic blue with rolled and pleated leather seats and special carpet on the floor.",
+      "pauseAfterMs": 360,
+      "foleyCue": null,
+      "direction": "Entusiasmo total descrevendo o motor V-8 e o interior azul metalico."
+    },
+    {
+      "id": "b16_t55",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 838,
+      "charEnd": 1080,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So by the time I was seventeen, I thought I was well on my way to becoming \"Mr. Paul\" at the country club. I was working and making money, and I had a cool car with a pretty girlfriend in the seat next to me. Look out Mr. Robkey, here I come!",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>So by the time I was seventeen, I thought I was well on my way to becoming \"Mr. Paul\" at the country club. I was working and making money, and I had a cool car with a pretty girlfriend in the seat next to me. <|prosody:pause|> Look out Mr. Robkey, here I come!",
+      "pauseAfterMs": 1000,
+      "foleyCue": null,
+      "direction": "Encerramento triunfante e cinematografico do capitulo."
+    }
+  ]
+}

@@ -1014,6 +1014,52 @@ test('AudioSync: binary search, commentary state, usability threshold, and block
   assert.equal(findBlockTimestamp(sync, 10, { maxDistance: 2 }), null);
 });
 
+test('AudioSync: word-level and sentence-level lookups, pause-hold window, and offset jump fallback', async () => {
+  const {
+    hasWordSync,
+    findActiveSyncSentence,
+    findActiveSyncWord,
+    findOffsetTimestamp,
+  } = await import('../js/audio-sync.js');
+  const legacy = {
+    blockStart: { '0': 0, '1': 12 },
+    segments: [
+      { start: 0, end: 11, blockIndex: 0, kind: 'text', score: 1.0 },
+      { start: 12, end: 24, blockIndex: 1, kind: 'text', score: 1.0 },
+    ],
+    stats: { confidence: 1.0, coverage: 1.0 },
+  };
+  assert.equal(hasWordSync(legacy), false);
+  assert.deepEqual(findOffsetTimestamp(legacy, 1, 25), { time: 12, blockIndex: 1, exact: true });
+
+  const syncV3 = {
+    schemaVersion: 3,
+    blockStart: { '0': 0.0, '1': 3.0 },
+    sentences: [
+      [0, 0, 12, 0.0, 1.4],
+      [0, 13, 25, 1.8, 2.8],
+      [1, 0, 10, 3.0, 4.2],
+    ],
+    words: [
+      [0, 0, 5, 0.0, 0.5],
+      [0, 6, 11, 0.6, 1.3],
+      [0, 13, 18, 1.8, 2.2],
+      [0, 19, 24, 2.3, 2.8],
+      [1, 0, 9, 3.0, 4.2],
+    ],
+  };
+  assert.equal(hasWordSync(syncV3), true);
+  assert.equal(findActiveSyncWord(syncV3, 0.7).startOffset, 6);
+  // Pause hold <= 0.35s keeps previous word
+  assert.equal(findActiveSyncWord(syncV3, 1.55).startOffset, 6);
+  assert.equal(findActiveSyncWord(syncV3, 1.75), null);
+  assert.equal(findActiveSyncSentence(syncV3, 1.0).endOffset, 12);
+  // Sentence pause hold <= 1.2s keeps previous sentence
+  assert.equal(findActiveSyncSentence(syncV3, 1.6).endOffset, 12);
+  assert.deepEqual(findOffsetTimestamp(syncV3, 0, 15), { time: 1.8, blockIndex: 0, exact: true, wordLevel: true });
+  assert.deepEqual(findOffsetTimestamp(syncV3, 0, 200), { time: 2.3, blockIndex: 0, exact: true, wordLevel: true });
+});
+
 test('AudioStudio: catalog propagates syncUrl and show.json specs remain clean without dashes', () => {
   const mapped = catalogToFolioBooks({
     books: [{
@@ -1240,6 +1286,45 @@ test('Catalog losing-a-million: 17 EN chapters, 84 footnotes, embedded fig-09-01
   assert.equal(totalFootnotes, 84);
   assert.equal(figureFound, true, 'Expected fig-09-01.webp embedded in cap-09');
   assert.equal(mindMapCount, 10, 'Expected 10 square mind maps for losing-a-million');
+});
+
+test('losing-a-million cap-01: Higgs TTS 3 audio registered and schemaVersion 3 word/sentence sync valid', () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library.json'), 'utf8'));
+  const book = catalog.books.find(b => b.id === 'losing-a-million');
+  const ch = book.chapters.find(c => c.code === 'cap-01');
+  assert.ok(ch, 'Expected cap-01 in losing-a-million');
+  assert.equal(ch.status, 'ready');
+  assert.equal(ch.audioUrl, './audio/losing-a-million/cap-01.m4a');
+  assert.equal(ch.syncUrl, './chapters/losing-a-million/sync/cap-01.json');
+  assert.ok(ch.duration > 300, `Expected duration > 300, got ${ch.duration}`);
+  assert.ok(fs.existsSync(path.join(ROOT, 'audio/losing-a-million/cap-01.m4a')));
+
+  const td = JSON.parse(fs.readFileSync(path.join(ROOT, ch.textUrl.replace(/^\.\//, '')), 'utf8'));
+  const sync = JSON.parse(fs.readFileSync(path.join(ROOT, ch.syncUrl.replace(/^\.\//, '')), 'utf8'));
+  assert.equal(sync.schemaVersion, 3);
+  assert.equal(sync.stats.coverage, 1.0);
+  assert.equal(sync.stats.confidence, 1.0);
+  assert.equal(sync.stats.wordCoverage, 1.0);
+  assert.equal(Object.keys(sync.blockStart).length, td.blocks.length);
+  assert.ok(Array.isArray(sync.words) && sync.words.length >= 2200);
+  assert.ok(Array.isArray(sync.sentences) && sync.sentences.length >= 100);
+
+  let prevEnd = -1;
+  for (const [bi, s, e, ws, we] of sync.words) {
+    assert.ok(bi >= 0 && bi < td.blocks.length);
+    const txt = td.blocks[bi].text || '';
+    assert.ok(s >= 0 && e > s && e <= txt.length, `Invalid UTF-16 offset ${s}:${e} in block ${bi}`);
+    assert.ok(ws >= prevEnd - 1e-6 && we >= ws, `Non-monotonic word ts ${ws}..${we} after ${prevEnd}`);
+    prevEnd = we;
+  }
+  let prevSentEnd = -1;
+  for (const [bi, s, e, ws, we] of sync.sentences) {
+    assert.ok(bi >= 0 && bi < td.blocks.length);
+    const txt = td.blocks[bi].text || '';
+    assert.ok(s >= 0 && e > s && e <= txt.length, `Invalid sentence offset ${s}:${e} in block ${bi}`);
+    assert.ok(ws >= prevSentEnd - 1e-6 && we >= ws);
+    prevSentEnd = we;
+  }
 });
 
 test('NeuralTTS: voice selection, abbreviation-safe chunking, chapter speech queue, and synced prefs', async () => {

@@ -1,0 +1,40 @@
+{
+  "bookId": "losing-a-million",
+  "title": "What I Learned Losing a Million Dollars",
+  "language": "en",
+  "mode": "drama",
+  "ambience": "room_tone",
+  "ambienceDb": -32.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "characters": {
+    "narrador": {
+      "voiceId": "jim_paul_narrator",
+      "name": "Jim Paul",
+      "refWav": "",
+      "refText": "",
+      "defaultEmotion": "contemplation",
+      "defaultProsody": "expressive_high",
+      "temperature": 0.78
+    },
+    "mae": {
+      "voiceId": "jim_mother",
+      "name": "Mother",
+      "refWav": "",
+      "refText": "",
+      "defaultEmotion": "determination",
+      "defaultProsody": "expressive_high",
+      "temperature": 0.80
+    },
+    "pai": {
+      "voiceId": "jim_father",
+      "name": "Father",
+      "refWav": "",
+      "refText": "",
+      "defaultEmotion": "anger",
+      "defaultProsody": "pitch_low",
+      "temperature": 0.76
+    }
+  }
+}

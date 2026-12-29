@@ -252,6 +252,129 @@ class TestCinemaSonoroV2(unittest.TestCase):
         self.assertLess(sync["segments"][0]["start"], sync["segments"][1]["start"])
 
 
+class TestWordSyncAndCap01(unittest.TestCase):
+    def test_master_file_skip_pause_sculpt_preserves_duration(self):
+        import json as _json
+        import tempfile
+        import wave
+        from masterizar_audio import find_bin, master_file
+
+        ffmpeg = find_bin("ffmpeg")
+        ffprobe = find_bin("ffprobe")
+        sr = 44100
+        t = np.linspace(0, 0.6, int(sr * 0.6), endpoint=False, dtype=np.float32)
+        tone = 0.25 * np.sin(2 * np.pi * 220 * t)
+        gap = np.zeros(int(sr * 1.6), dtype=np.float32)
+        sig = np.concatenate([tone, gap, tone])
+        pcm = np.clip(sig * 32767.0, -32768, 32767).astype(np.int16)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            src = pathlib.Path(tmp) / "in.wav"
+            dst = pathlib.Path(tmp) / "out.m4a"
+            with wave.open(str(src), "wb") as wf:
+                wf.setnchannels(1)
+                wf.setsampwidth(2)
+                wf.setframerate(sr)
+                wf.writeframes(pcm.tobytes())
+            rep = master_file(
+                ffmpeg,
+                ffprobe,
+                src,
+                dst,
+                preset="drama",
+                tempo_override=1.0,
+                codec="aac",
+                bitrate="56k",
+                sample_rate=44100,
+                skip_pause_sculpt=True,
+            )
+            self.assertEqual(rep["pause_stats"]["silences_trimmed"], 0)
+            self.assertEqual(rep["pause_stats"]["seconds_saved"], 0.0)
+            self.assertLess(abs(rep["after"]["duration_s"] - rep["before"]["duration_s"]), 0.12)
+
+    def test_word_and_sentence_alignment_schema_v3_and_abbreviations(self):
+        from mixar_audiobook import (
+            align_turn_words_to_block,
+            build_exact_sync_payload,
+            build_sentences_from_words,
+            py_to_utf16_offset,
+        )
+
+        block_text = "I went to St. Henry\u2019s at two p.m.\u2014and Mr. Paul smiled. Look out!"
+        asr = [
+            ["I", 0.0, 0.2],
+            ["went", 0.2, 0.5],
+            ["to", 0.5, 0.65],
+            ["St", 0.65, 0.85],
+            ["Henry's", 0.85, 1.3],
+            ["smiled", 2.5, 3.0],
+            ["Look", 3.2, 3.5],
+            ["out", 3.5, 3.9],
+        ]
+        words = align_turn_words_to_block(
+            block_text,
+            0,
+            10.0,
+            14.0,
+            asr,
+            char_start=0,
+            char_end=py_to_utf16_offset(block_text, len(block_text)),
+        )
+        self.assertGreaterEqual(len(words), 10)
+        prev_start = -1.0
+        prev_end = -1.0
+        for bi, s_off, e_off, ws, we in words:
+            self.assertEqual(bi, 0)
+            self.assertLess(s_off, e_off)
+            self.assertGreaterEqual(ws, 10.0)
+            self.assertLessEqual(we, 14.0)
+            self.assertGreaterEqual(ws, prev_end)
+            self.assertGreaterEqual(we, ws)
+            prev_start, prev_end = ws, we
+
+        sents = build_sentences_from_words([{"type": "paragraph", "text": block_text}], words)
+        # Must not split at St., p.m., or Mr. -> exactly 2 sentences
+        self.assertEqual(len(sents), 2)
+        self.assertTrue(block_text[sents[1][1]:sents[1][2]].startswith("Look out"))
+
+        payload = build_exact_sync_payload(
+            [{"blockIndex": 0, "start": 10.0, "end": 14.0, "speaker": "narrador"}],
+            duration_s=14.0,
+            book_id="losing-a-million",
+            chapter_code="cap-01",
+            audio_rel="./audio/losing-a-million/cap-01.m4a",
+            sentences=sents,
+            words=words,
+        )
+        self.assertEqual(payload["schemaVersion"], 3)
+        self.assertEqual(payload["stats"]["wordCoverage"], 1.0)
+        self.assertEqual(payload["stats"]["wordCount"], len(words))
+        self.assertEqual(payload["stats"]["sentenceCount"], 2)
+
+    def test_losing_a_million_cap01_cast_and_screenplay_valid(self):
+        import json as _json
+
+        cast_p = ROOT / "chapters" / "losing-a-million" / "cast.json"
+        sp_p = ROOT / "chapters" / "losing-a-million" / "audio-script" / "cap-01.screenplay.json"
+        text_p = ROOT / "chapters" / "losing-a-million" / "text" / "cap-01.json"
+
+        cast_raw = cast_p.read_text(encoding="utf-8")
+        sp_raw = sp_p.read_text(encoding="utf-8")
+        self.assertNotIn("\u2014", cast_raw)
+        self.assertNotIn("\u2013", cast_raw)
+        self.assertNotIn("\u2014", sp_raw)
+        self.assertNotIn("\u2013", sp_raw)
+
+        cast = _json.loads(cast_raw)
+        sp = _json.loads(sp_raw)
+        ch = _json.loads(text_p.read_text(encoding="utf-8"))
+        ok, errs = validate_screenplay(sp, cast)
+        self.assertTrue(ok, errs)
+        covered_blocks = {int(t["blockIndex"]) for t in sp["turns"]}
+        expected_blocks = {i for i, b in enumerate(ch["blocks"]) if b.get("type") not in ("figure", "table", "synopsis")}
+        self.assertEqual(covered_blocks, expected_blocks)
+
+
 if __name__ == "__main__":
     unittest.main()
 

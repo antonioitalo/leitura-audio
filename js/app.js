@@ -173,8 +173,36 @@ function activeReaderProvenance(blockIndex = null) {
   };
 }
 
+let readerWordSyncRaf = 0;
+
+function stopReaderWordSyncLoop() {
+  if (readerWordSyncRaf) {
+    cancelAnimationFrame(readerWordSyncRaf);
+    readerWordSyncRaf = 0;
+  }
+}
+
+function ensureReaderWordSyncLoop() {
+  if (readerWordSyncRaf) return;
+  const tick = () => {
+    readerWordSyncRaf = 0;
+    if (!reader.isOpen || !reader.loaded || !player.playing || !reader.hasActiveWordSync()) return;
+    const sameBook = Boolean(player.book && reader.book && player.book.id === reader.book.id);
+    const chapterCode = sameBook ? (player.track?.chapterCode || '') : '';
+    if (!sameBook || !chapterCode || chapterCode !== reader.chapter?.code) return;
+    const rawPos = Number(player.audio?.currentTime);
+    const position = Number.isFinite(rawPos) && rawPos >= 0 ? rawPos : (Number(player.position) || 0);
+    reader.updateAudioSync({ playing: true, sameBook: true, chapterCode, position });
+    readerWordSyncRaf = requestAnimationFrame(tick);
+  };
+  readerWordSyncRaf = requestAnimationFrame(tick);
+}
+
 function syncReaderAudioUI() {
-  if (!reader.isOpen) return;
+  if (!reader.isOpen) {
+    stopReaderWordSyncLoop();
+    return;
+  }
   const sameBook = Boolean(player.book && reader.book && player.book.id === reader.book.id);
   const chapterCode = sameBook ? (player.track?.chapterCode || '') : '';
   const position = sameBook ? (Number(player.position) || 0) : 0;
@@ -188,6 +216,11 @@ function syncReaderAudioUI() {
     chapterCode,
     position,
   });
+  if (player.playing && sameBook && chapterCode && chapterCode === reader.chapter?.code && reader.hasActiveWordSync()) {
+    ensureReaderWordSyncLoop();
+  } else {
+    stopReaderWordSyncLoop();
+  }
 }
 
 function stepReaderFontSize(delta) {
@@ -3488,7 +3521,7 @@ $('#reader').addEventListener('click', async event => {
       const b = reader.book;
       const ch = reader.chapter;
       const blockIdx = sel?.blockIndex;
-      const hit = blockIdx != null ? reader.getBlockTimestamp(blockIdx) : null;
+      const hit = blockIdx != null ? reader.getOffsetTimestamp(blockIdx, sel?.startOffset) : null;
       const trackIdx = b?.tracks?.findIndex(t => t.chapterCode === ch?.code) ?? -1;
       try { window.getSelection?.()?.removeAllRanges(); } catch {}
       reader._hideSelectionBar();

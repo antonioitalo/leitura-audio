@@ -16,10 +16,12 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -206,6 +208,76 @@ def choose_backend(requested: str, api_url: str) -> str:
     )
 
 
+def _save_manifest_atomic(manifest_path: pathlib.Path, manifest: dict) -> None:
+    tmp_path = manifest_path.with_suffix(".json.tmp")
+    tmp_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp_path, manifest_path)
+
+
+def _norm_audit_words(text: str) -> list[str]:
+    clean = strip_higgs_tags(text).lower()
+    return re.findall(r"[a-z0-9\u00c0-\u024f]+", clean)
+
+
+def _wav_stats(wav_path: pathlib.Path) -> tuple[float, float]:
+    with wave.open(str(wav_path), "rb") as wf:
+        sr = wf.getframerate()
+        nch = wf.getnchannels()
+        sw = wf.getsampwidth()
+        raw = wf.readframes(wf.getnframes())
+    if sw != 2 or not raw or sr <= 0:
+        return 0.0, -96.0
+    arr = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+    if nch > 1:
+        arr = arr.reshape(-1, nch).mean(axis=1)
+    peak = float(np.max(np.abs(arr))) if arr.size else 0.0
+    peak_db = round(20.0 * float(np.log10(max(1e-6, peak))), 2)
+    return round(arr.size / sr, 4), peak_db
+
+
+def audit_turn_wav(
+    wav_path: pathlib.Path,
+    expected_text: str,
+    *,
+    whisper_model_obj,
+    language: str = "en",
+) -> dict:
+    """Audita fidelidade textual, WPM, pico e timestamps de palavras de um turno WAV."""
+    dur_s, peak_db = _wav_stats(wav_path)
+    segments, _ = whisper_model_obj.transcribe(
+        str(wav_path),
+        language=language or None,
+        beam_size=2,
+        word_timestamps=True,
+        vad_filter=False,
+    )
+    words_out: list[list] = []
+    parts: list[str] = []
+    for seg in segments:
+        if getattr(seg, "text", None):
+            parts.append(seg.text.strip())
+        for w in (getattr(seg, "words", None) or []):
+            wt = str(getattr(w, "word", "") or "").strip()
+            if not wt:
+                continue
+            ws = round(max(0.0, float(getattr(w, "start", 0.0) or 0.0)), 3)
+            we = round(max(ws, float(getattr(w, "end", ws) or ws)), 3)
+            words_out.append([wt, ws, we])
+    transcript = " ".join(parts).strip()
+    exp_norm = _norm_audit_words(expected_text)
+    got_norm = _norm_audit_words(transcript)
+    sim = 1.0 if (not exp_norm and not got_norm) else difflib.SequenceMatcher(None, exp_norm, got_norm).ratio()
+    wpm = round((len(exp_norm) / max(0.05, dur_s)) * 60.0, 1) if exp_norm else 0.0
+    return {
+        "similarity": round(float(sim), 4),
+        "wpm": wpm,
+        "peakDb": peak_db,
+        "durationSec": dur_s,
+        "transcript": transcript,
+        "words": words_out,
+    }
+
+
 def synthesize_screenplay(
     screenplay_path: pathlib.Path,
     cast_path: pathlib.Path,
@@ -218,12 +290,17 @@ def synthesize_screenplay(
     force: bool = False,
     limit: int = 0,
     dry_run: bool = False,
+    self_audit: bool = False,
+    whisper_model: str = "base.en",
+    max_retries: int = 2,
+    min_similarity: float = 0.80,
 ) -> dict:
     sp = json.loads(screenplay_path.read_text(encoding="utf-8"))
     cast = json.loads(cast_path.read_text(encoding="utf-8"))
     characters = cast.get("characters", {})
     eff_api = api_url or os.environ.get("HIGGS_API_URL") or "http://127.0.0.1:8000/v1/audio/speech"
     eff_backend = backend if dry_run else choose_backend(backend, eff_api)
+    lang = str(sp.get("language") or "pt").lower()[:2]
 
     cli_bin, model_path, tok_path = find_higgs_cpp_assets()
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -246,43 +323,27 @@ def synthesize_screenplay(
 
     results: list[dict] = []
     t_total_start = time.perf_counter()
+    whisper_obj = None
 
-    for idx, turn in enumerate(turns, start=1):
-        spk = turn.get("speaker", "narrador")
-        char = characters.get(spk) or characters.get("narrador") or {}
-        cache_hash = turn_cache_key(turn, char, eff_backend, seed + idx)
-        wav_path = turns_dir / f"{turn['id']}.wav"
+    def _build_manifest() -> dict:
+        return {
+            "schemaVersion": 2,
+            "backend": eff_backend,
+            "bookId": sp.get("bookId"),
+            "chapterCode": sp.get("chapterCode"),
+            "chapterTitle": sp.get("chapterTitle"),
+            "language": sp.get("language", "pt"),
+            "style": sp.get("style", "drama"),
+            "ambience": sp.get("ambience", "room_tone"),
+            "ambienceDb": sp.get("ambienceDb", -30.0),
+            "duckDb": sp.get("duckDb", -8.0),
+            "masterPreset": sp.get("masterPreset", "drama"),
+            "credit": sp.get("credit", ""),
+            "renderElapsedSec": round(time.perf_counter() - t_total_start, 2),
+            "turns": results,
+        }
 
-        if (
-            not force
-            and not dry_run
-            and wav_path.exists()
-            and prev_turns.get(turn["id"], {}).get("hash") == cache_hash
-            and prev_turns.get(turn["id"], {}).get("durationSec", 0) > 0
-        ):
-            rec = dict(prev_turns[turn["id"]])
-            results.append(rec)
-            print(f"[CACHE] {turn['id']} ({spk}) {rec['durationSec']:.2f}s")
-            continue
-
-        tagged = str(turn.get("taggedText") or turn.get("text") or "").strip()
-        if dry_run:
-            results.append({
-                "id": turn["id"],
-                "blockIndex": turn["blockIndex"],
-                "blockType": turn.get("blockType", "paragraph"),
-                "speaker": spk,
-                "text": turn["text"],
-                "taggedText": tagged,
-                "pauseAfterMs": int(turn.get("pauseAfterMs", 650)),
-                "foleyCue": turn.get("foleyCue"),
-                "wav": str(wav_path),
-                "durationSec": 0.0,
-                "hash": cache_hash,
-            })
-            continue
-
-        t0 = time.perf_counter()
+    def _render_once(target_wav: pathlib.Path, spk: str, char: dict, tagged: str, eff_seed: int) -> None:
         if eff_backend == "higgs-cpp":
             ref_wav = str(char.get("refWav") or "").strip()
             if not ref_wav or not pathlib.Path(ref_wav).is_file():
@@ -294,29 +355,117 @@ def synthesize_screenplay(
                 model_path or "",
                 tagged,
                 ref_wav,
-                wav_path,
+                target_wav,
                 ref_text=str(char.get("refText") or ""),
                 tokenizer_path=tok_path or "",
                 temperature=float(char.get("temperature", 0.8)),
-                seed=seed + idx,
+                seed=eff_seed,
             )
             subprocess.run(cmd, check=True)
         elif eff_backend == "higgs-api":
             payload = build_higgs_api_payload(tagged, char)
-            render_turn_higgs_api(eff_api, payload, wav_path)
+            render_turn_higgs_api(eff_api, payload, target_wav)
         elif eff_backend == "piper":
             p_model = piper_model or os.environ.get("PIPER_MODEL_PATH", "")
             if not p_model:
                 raise ValueError("Informe --piper-model ou PIPER_MODEL_PATH para o backend piper.")
-            render_turn_piper(tagged, p_model, wav_path)
+            render_turn_piper(tagged, p_model, target_wav)
         else:
             raise ValueError(f"Backend desconhecido: {eff_backend}")
 
-        dur_s = trim_wav_silence(wav_path)
-        elapsed_s = round(time.perf_counter() - t0, 2)
-        print(f"[OK] {turn['id']} ({spk}) -> {dur_s:.2f}s audio em {elapsed_s:.2f}s (RTF={elapsed_s / max(0.01, dur_s):.2f}x)")
+    for idx, turn in enumerate(turns, start=1):
+        spk = turn.get("speaker", "narrador")
+        char = characters.get(spk) or characters.get("narrador") or {}
+        cache_hash = turn_cache_key(turn, char, eff_backend, seed + idx)
+        wav_path = turns_dir / f"{turn['id']}.wav"
 
-        results.append({
+        prev_rec = prev_turns.get(turn["id"], {})
+        if (
+            not force
+            and not dry_run
+            and wav_path.exists()
+            and prev_rec.get("hash") == cache_hash
+            and prev_rec.get("durationSec", 0) > 0
+            and (not self_audit or prev_rec.get("audit"))
+        ):
+            rec = dict(prev_rec)
+            if "charStart" in turn:
+                rec["charStart"] = turn["charStart"]
+            if "charEnd" in turn:
+                rec["charEnd"] = turn["charEnd"]
+            results.append(rec)
+            print(f"[CACHE] {turn['id']} ({spk}) {rec['durationSec']:.2f}s")
+            continue
+
+        tagged = str(turn.get("taggedText") or turn.get("text") or "").strip()
+        if dry_run:
+            rec = {
+                "id": turn["id"],
+                "blockIndex": turn["blockIndex"],
+                "blockType": turn.get("blockType", "paragraph"),
+                "speaker": spk,
+                "text": turn["text"],
+                "taggedText": tagged,
+                "pauseAfterMs": int(turn.get("pauseAfterMs", 650)),
+                "foleyCue": turn.get("foleyCue"),
+                "wav": str(wav_path),
+                "durationSec": 0.0,
+                "hash": cache_hash,
+            }
+            if "charStart" in turn:
+                rec["charStart"] = turn["charStart"]
+            if "charEnd" in turn:
+                rec["charEnd"] = turn["charEnd"]
+            results.append(rec)
+            continue
+
+        t0 = time.perf_counter()
+        best_audit = None
+        best_words: list[list] = []
+        best_score = -1.0
+        best_dur = 0.0
+        attempts = (max_retries + 1) if self_audit else 1
+
+        if self_audit and whisper_obj is None:
+            from faster_whisper import WhisperModel  # noqa: PLC0415
+            whisper_obj = WhisperModel(whisper_model, device="auto", compute_type="default")
+
+        for attempt in range(attempts):
+            cand_wav = wav_path if attempts == 1 else turns_dir / f"{turn['id']}.try{attempt}.wav"
+            eff_seed = seed + idx + attempt * 1000
+            _render_once(cand_wav, spk, char, tagged, eff_seed)
+            dur_s = trim_wav_silence(cand_wav)
+
+            if not self_audit:
+                best_dur = dur_s
+                break
+
+            info = audit_turn_wav(cand_wav, str(turn.get("text") or ""), whisper_model_obj=whisper_obj, language=lang)
+            words = info.pop("words", [])
+            ok = (
+                info["similarity"] >= min_similarity
+                and dur_s >= 0.25
+                and (65.0 <= info["wpm"] <= 260.0 or len(_norm_audit_words(turn.get("text", ""))) <= 3)
+            )
+            score = info["similarity"] - (0.2 if (dur_s < 0.25 or info["wpm"] < 65.0 or info["wpm"] > 260.0) else 0.0)
+            if score > best_score:
+                best_score = score
+                best_audit = info
+                best_words = words
+                best_dur = dur_s
+                shutil.copyfile(cand_wav, wav_path)
+            if cand_wav != wav_path and cand_wav.exists():
+                cand_wav.unlink()
+            if ok:
+                break
+            print(f"[RETRY] {turn['id']} tentativa {attempt + 1}/{attempts} sim={info['similarity']:.2f} wpm={info['wpm']:.0f}")
+
+        dur_s = best_dur
+        elapsed_s = round(time.perf_counter() - t0, 2)
+        audit_tag = f" sim={best_audit['similarity']:.2f} wpm={best_audit['wpm']:.0f}" if best_audit else ""
+        print(f"[OK] {turn['id']} ({spk}) -> {dur_s:.2f}s audio em {elapsed_s:.2f}s (RTF={elapsed_s / max(0.01, dur_s):.2f}x){audit_tag}")
+
+        rec = {
             "id": turn["id"],
             "blockIndex": turn["blockIndex"],
             "blockType": turn.get("blockType", "paragraph"),
@@ -328,25 +477,19 @@ def synthesize_screenplay(
             "wav": str(wav_path.resolve()),
             "durationSec": dur_s,
             "hash": cache_hash,
-        })
+        }
+        if "charStart" in turn:
+            rec["charStart"] = turn["charStart"]
+        if "charEnd" in turn:
+            rec["charEnd"] = turn["charEnd"]
+        if best_audit is not None:
+            rec["audit"] = best_audit
+            rec["words"] = best_words
+        results.append(rec)
+        _save_manifest_atomic(manifest_path, _build_manifest())
 
-    manifest = {
-        "schemaVersion": 2,
-        "backend": eff_backend,
-        "bookId": sp.get("bookId"),
-        "chapterCode": sp.get("chapterCode"),
-        "chapterTitle": sp.get("chapterTitle"),
-        "language": sp.get("language", "pt"),
-        "style": sp.get("style", "drama"),
-        "ambience": sp.get("ambience", "room_tone"),
-        "ambienceDb": sp.get("ambienceDb", -30.0),
-        "duckDb": sp.get("duckDb", -8.0),
-        "masterPreset": sp.get("masterPreset", "drama"),
-        "credit": sp.get("credit", ""),
-        "renderElapsedSec": round(time.perf_counter() - t_total_start, 2),
-        "turns": results,
-    }
-    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    manifest = _build_manifest()
+    _save_manifest_atomic(manifest_path, manifest)
     return manifest
 
 
@@ -362,6 +505,10 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0, help="Limita numero de turnos (para teste rapido).")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--self-audit", action="store_true", help="Audita cada turno com faster-whisper e retenta se necessario.")
+    ap.add_argument("--whisper-model", default="base.en")
+    ap.add_argument("--max-retries", type=int, default=2)
+    ap.add_argument("--min-similarity", type=float, default=0.80)
     args = ap.parse_args()
 
     sp_path = pathlib.Path(args.screenplay)
@@ -380,6 +527,10 @@ def main() -> int:
         force=args.force,
         limit=args.limit,
         dry_run=args.dry_run,
+        self_audit=args.self_audit,
+        whisper_model=args.whisper_model,
+        max_retries=args.max_retries,
+        min_similarity=args.min_similarity,
     )
     total_audio = sum(t.get("durationSec", 0.0) for t in manifest["turns"])
     print(f"[DONE] Manifest salvo em {out_dir / 'manifest.json'} ({len(manifest['turns'])} turnos, {total_audio:.1f}s)")

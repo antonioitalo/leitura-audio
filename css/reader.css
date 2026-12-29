@@ -514,6 +514,38 @@
   background: transparent;
   border-left: 2.5px dashed color-mix(in srgb, var(--reader-accent) 55%, transparent);
 }
+.reader-article [data-block].is-audio-active.is-audio-word-sync {
+  background-color: color-mix(in srgb, var(--reader-accent) 3%, transparent);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--reader-accent) 3%, transparent);
+}
+::highlight(leitura-audio-sentence) {
+  background-color: rgba(24, 66, 51, 0.08);
+}
+::highlight(leitura-audio-word) {
+  background-color: rgba(24, 66, 51, 0.24);
+  color: #0F2D22;
+}
+.reader-view[data-reader-theme="paper"] ::highlight(leitura-audio-sentence) {
+  background-color: rgba(24, 66, 51, 0.08);
+}
+.reader-view[data-reader-theme="paper"] ::highlight(leitura-audio-word) {
+  background-color: rgba(24, 66, 51, 0.24);
+  color: #0F2D22;
+}
+.reader-view[data-reader-theme="sepia"] ::highlight(leitura-audio-sentence) {
+  background-color: rgba(24, 66, 51, 0.09);
+}
+.reader-view[data-reader-theme="sepia"] ::highlight(leitura-audio-word) {
+  background-color: rgba(24, 66, 51, 0.24);
+  color: #162F24;
+}
+.reader-view[data-reader-theme="amoled"] ::highlight(leitura-audio-sentence) {
+  background-color: rgba(143, 196, 158, 0.11);
+}
+.reader-view[data-reader-theme="amoled"] ::highlight(leitura-audio-word) {
+  background-color: rgba(143, 196, 158, 0.34);
+  color: #F4F9F5;
+}
 
 .reader-sync-return {
   position: fixed;

@@ -597,7 +597,7 @@
           "code": "cap-01",
           "part": "Part One: Reminiscences of a Trader",
           "title": "From Hunger",
-          "status": "pending",
+          "status": "ready",
           "textUrl": "./chapters/losing-a-million/text/cap-01.json",
           "annotationsUrl": "./chapters/losing-a-million/annotations/cap-01.json",
           "cardsUrl": "./chapters/losing-a-million/cards/cap-01.json",
@@ -609,7 +609,10 @@
               "title": "A fome de vencer",
               "caption": "Origens em Kentucky, trabalho cedo e a determinação que moldou o operador."
             }
-          ]
+          ],
+          "audioUrl": "./audio/losing-a-million/cap-01.m4a",
+          "syncUrl": "./chapters/losing-a-million/sync/cap-01.json",
+          "duration": 907.5
         },
         {
           "number": 5,
