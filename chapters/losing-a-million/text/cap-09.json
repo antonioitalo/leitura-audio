@@ -1,0 +1,1579 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-09",
+  "number": 13,
+  "title": "Rules, Tools, and Fools",
+  "part": "Part Three: Tying It All Together",
+  "wordCount": 9991,
+  "readingMinutes": 45,
+  "blocks": [
+    {
+      "type": "quote",
+      "text": "A fool must now and then be right by chance."
+    },
+    {
+      "type": "quote",
+      "text": "—William Cowper"
+    },
+    {
+      "type": "paragraph",
+      "text": "The final irony of this story is that the bean-oil market turned shortly after I blew out in November 1983. If I had been able to stay in the market a little longer, by May 1984 my 540 spreads would have been worth $3,200,000. In hindsight, however, I don’t think it would have made any difference. Sooner or later I was going to lose all of my money, and the later it was, the more I was going to lose. If I had ridden through that valley of death and come out the other side with $3,200,000, somewhere along the line, in some other trade, I would have ended up losing $6,000,000 instead of $1,600,000. It just would have postponed the inevitable loss and made it bigger. Is it possible that I might have done some smart things like pay off the house or lock some money away? Maybe. But I still believe that eventually the disaster was going to happen.",
+      "spans": [
+        {
+          "start": 1,
+          "end": 853,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Why am I so sure it was inevitable? Because even though I had succeeded in many things in life by treating them like games and simply following the rules (i.e., freshman English, the MSV test, OCS, and the honor graduate award), I had also succeeded in many other things by breaking the rules. A lot of things I did worked but shouldn’t have. For instance, nobody calls a frat house during rush, asks for a pledge pin, and gets it. Nobody gets elected to the Board of Governors of the Chicago Mercantile Exchange because he wears $600 suits, $50 ties, and Bally shoes. Once I realized I was breaking the rules but still succeeding, I thought rules were for everybody else and that I could break them and still succeed.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 718,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "What this means is that sometimes I was breaking the rules whether I knew it or not, and that one time I was going to be wrong (and we will all be wrong sometimes) but not accept or believe it. That approach ensured that when the loss occurred, it would wipe me out.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 266,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "If you occasionally break the rules and still have an unbroken string of successes, you are likely to compound the problem because you assume that you are better than other people and above the rules. Your ego inflates, and you refuse to recognize the reality of a loss when it comes. You assume that you will be right. You assume that even if the market is against you, it will come back. Well, if I had an ego problem at one million dollars, what kind of problem would I have had if I had ridden through the valley of death and cheated death? If I had survived the loss and the market had gone on to make money for me, my ego problem would have been much worse.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 663,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Tying It All Together"
+    },
+    {
+      "type": "paragraph",
+      "text": "To answer the question posed at the end of the last chapter—Yes, there is a common factor that triggers the mental processes, behavioral characteristics, and emotions of a net loser: the uncertainty of the future. In a certain world we wouldn’t have to choose or act. Certainty would replace probability. We wouldn’t have the potential for loss (i.e., risk). and, therefore, we wouldn’t have any risk activities, created or inherent. We would neither have losses nor experience the Five Stages of Internal Loss. In the words of financial editor James Grant, “Because the future is always unfathomable, there are always buyers and sellers in every market. If the socialists were right—if the future could be accurately divined—markets would disband because nobody would ever take the losing side of a trade.” Since the herd instinct and crowd behavior arise out of our desire to replace uncertainty with certainty, if the future were certain we wouldn’t succumb to emotionalism. Likewise, hope and fear, which are our strongest emotional responses to the uncertain future, wouldn’t subject us to personal panics and manias. As it happens, we don’t live in a certain world, so we need a way to deal with the uncertain future.",
+      "spans": [
+        {
+          "start": 326,
+          "end": 344,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 807,
+          "id": "ch09ft1",
+          "marker": "1"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Dealing with the Uncertainty of the Future"
+    },
+    {
+      "type": "paragraph",
+      "text": "All enterprise, all human activity inextricably involves risk for the simple reason that the future is never certain, never completely revealed to us. When dealing with the risk of the uncertainty of the future, you have three choices: engineering, gambling, or speculating. The engineer knows everything he needs to know for a technologically satisfactory answer to his problems. He builds safety margins into his calculations to eliminate any fringes of uncertainty. Therefore, the engineer basically operates in a world of certainty since he knows and controls most, if not all, of the variables which affect the outcome of his work. The gambler, on the other hand, knows nothing about the event on which the outcome of his gambling depends because the distinguishing feature of gambling is that it deals with the unknown. The gambler plays for the excitement—the adrenaline rush. He isn’t playing to win—he is just playing. The speculator doesn’t have the advantage of the engineer. The rules of natural science will not render the future direction of prices predictable. But the speculator does know more than the gambler because while the gambler is dealing with pure chance, the speculator has at least some knowledge about what determines the outcome of his activity. Speculating is the application of intellectual examination and systematic analysis to the problem of the uncertain future.",
+      "fnRefs": [
+        {
+          "offset": 150,
+          "id": "ch09ft2",
+          "marker": "2"
+        },
+        {
+          "offset": 636,
+          "id": "ch09ft3",
+          "marker": "3"
+        },
+        {
+          "offset": 927,
+          "id": "ch09ft4",
+          "marker": "4"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Successful investing is the result of successful speculation. If your “investment” is a stock, you are depending on the managers of the firm to accurately foresee the market for the goods it produces. If your investment is a bank savings account, you are depending on the loan officers at the bank to accurately foresee future business conditions and make prudent, profitable loans that generate the interest the bank pays to you. Interest doesn’t just materialize out of thin air simply by putting money in the bank. (This is a reference to banking the way it used to be, ignoring FDIC insurance in order to make a point.) Federal Reserve Chairman Alan Greenspan put it this way: “The historic purpose of banking is to take prudent risks through the extension of loans to risk taking businesses.” In other words, the bankers are speculating.",
+      "fnRefs": [
+        {
+          "offset": 797,
+          "id": "ch09ft5",
+          "marker": "5"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Successful trading is also the result of successful speculation. The trader has a methodical approach to bidding and offering stock (or bonds, futures, currencies, etc.) and monitoring market conditions for any subtle changes in supply and demand. He knows only too well the perils of predicting and doesn’t try to forecast market direction. He operates under strict parameters of “if … then” statements that dictate his subsequent buy and sell decisions."
+    },
+    {
+      "type": "paragraph",
+      "text": "Successful hedging, too, is a function of successful speculation. The hedger examines current and prospective business and market conditions, and he speculates as to how they might change and whether he can turn a profit at today’s prices. If so, he hedges his inventory or inventory needs."
+    },
+    {
+      "type": "paragraph",
+      "text": "Speculation is forethought. And thought before action implies reasoning before a decision is made about what, whether, and when to buy or sell. That means the speculator develops several possible scenarios of future events and determines what his actions will be under each scenario. He thinks before he acts. The sequence of thinking before acting is the exact definition of the word plan. Therefore, speculating and planning are the same thing. A plan allows you to speculate with a long time horizon (as an investor), a short time horizon (as a trader), or on a spread relationship (as a basis trader or hedger). Since you can’t really be an engineer in the market (unless you’re a “rocket scientist” on Wall Street) and since we’ve already discussed the dangers of gambling in the markets, then speculating, and therefore having a plan, is the only way to deal with the uncertainty of the future in the markets. Given this definition, for the remainder of the book Speculator (capitalized) will be used to include investors, speculators, and traders, all of whom are Speculating.",
+      "spans": [
+        {
+          "start": 385,
+          "end": 389,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A plan, the noun, is a detailed scheme, program, or method worked out beforehand for the accomplishment of an objective. To plan, the verb, means to think before acting, not to think and act simultaneously nor to act before thinking. Without a plan, you fall into one of two categories: a bettor, if your main concern in being right, or a gambler, if your main concern is entertainment. If you express an opinion on what the market will do, you’ve gotten yourself personally involved with the market. You start to regard what the market does as a personal reflection. You feel vindicated if price moves in the direction you predicted and wrong if it doesn’t. Moreover, when the market moves against you, you feel obligated to say something to justify your opinion, or, worse, you feel obligated to do something like show the courage of your conviction by adding to a losing position. Participating to be right is betting, and betting for excitement is gambling. In order to be speculating, by definition you must have a plan.",
+      "spans": [
+        {
+          "start": 2,
+          "end": 6,
+          "mark": "italic"
+        },
+        {
+          "start": 121,
+          "end": 128,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Decision Making"
+    },
+    {
+      "type": "paragraph",
+      "text": "As we saw in chapter 6, participating in the markets is about decision making. You must decide the conditions under which you will enter the market before developing a plan to implement the decision. Obviously, if you decide not to enter the market there is no need for a plan. Broadly speaking, the decision-making process is as follows: (1) Decide what type of participant you’re going to be, (2) select a method of analysis, (3) develop rules, (4) establish controls, and (5) formulate a plan. Depending on what your goals or objectives are on the continuum of conservative to aggressive, you will decide whether you are an investor or speculator, which in turn will help you decide what markets to participate in, what method of analysis you’ll use, what rules you’ll develop, what controls you’ll have, and how you will implement these things with a plan. We already know that no single analytical method will be successful for everyone. Instead, you are likely to find some type of method that is compatible with your tolerance for exposure. You will fill in the specifics based on your research and your tolerance for exposure."
+    },
+    {
+      "type": "paragraph",
+      "text": "The first thing you decide is what type of participant you are going to be (investor or speculator). Then you select what market you are going to participate in (stocks, bonds, currencies, futures). The plan you develop must be consistent with the characteristics and time horizon of the type of participant you choose to be. Why? Changing your initial time horizon in the middle of a trade changes the type of participant you are and is almost as dangerous as betting or gambling in the market."
+    },
+    {
+      "type": "paragraph",
+      "text": "For example, what’s an investment to most people who dabble in the stock market? Ninety percent of the time an “investment” is a “trade” that didn’t work. People start with the idea of making money in a relatively short period of time, but when they start losing money they lengthen their time frame horizon and suddenly the trade becomes an investment. “I really think you ought to buy XYZ here, Jim. It’s trading at $20, and it’s going to $30.” We buy and it goes down to $15. “It’s really a good deal here at $15. It’s gonna be fine.” So we buy more. Then it goes to $10. “Okay, we’re taking the long term view. That’s an investment.” How many shares of Penn Central are in trust funds in this country? Lots. Because they invested in the great American railroad. When it went from $86 in 1968 to $6 in 1970, in their minds they couldn’t sell it because they had lost too much. So they lengthened their time frame in order to rationalize hanging on to the losing position. Or how about IBM, the darling of institutional and individual investors alike? Its stock went from $175 in 1987 to $45 in 1993 with buy recommendations from analysts all the way down."
+    },
+    {
+      "type": "paragraph",
+      "text": "One of the problems most stock players face is that they buy the stock because of a fundamental story. They believe a story just like I believed the bean-oil story: “We’re going to run out of bean oil. There’s going to be a shortage and people will pay up.” If I buy a stock because I think earnings are going to be up but then the stock starts down, I’ve got a problem. As a stock player who believed the story, I have to decide: “Either I’m stupid to have believed it in the first place, or the market is wrong.” Which do you think I’m going to pick? The market is wrong, of course. So I fight the market, hold the losing position, and turn my trade into an investment."
+    },
+    {
+      "type": "paragraph",
+      "text": "Consider the following story about an individual investor reported by the Wall Street Journal: “After seeing the nearly 87% return that Twentieth Century Investor’s Ultra Fund racked up in 1991 by concentrating on biotech and computer-related stocks, he took the plunge, paying about $18 a share for the Ultra fund. A year later with Ultra shares below $15 a share he felt stuck. ‘Some people say cut your losses, but I’ve already lost too much,’ the investor said. ‘Luckily, I don’t need the money right away.’” Well, is the market going to conveniently rebound for him when he does need the money? “I can’t get out here, I’m losing too much,” is the worst thing you’ll hear a trader or investor say! What he is saying is: he’s getting absolutely crushed, crucified, and buried, and he can’t get out of the market because he’s getting crushed, crucified, and buried. That’s stupid. Anytime someone says he can’t get out because he’s losing too much, he has personalized the market; he just doesn’t want to lose face by realizing the loss. To make matters worse, since most stock players pay for their stock in full, they are very prone to extending their original time horizon. Why? Because they are never forced out of the market when the position starts to lose money. Even when they buy stocks on margin, it’s a 50 percent margin as opposed to normal 4 percent to 12 percent for futures traders. So it’s very easy in the stock market to let a loss get out of control simply by lengthening your time horizon and becoming an investor.",
+      "spans": [
+        {
+          "start": 74,
+          "end": 93,
+          "mark": "italic"
+        },
+        {
+          "start": 815,
+          "end": 822,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The stock investor can stay in the position forever. A futures speculator, on the other hand, will be forced out of the market when the contract expires. So even if he has financed a losing futures position, he is forced into making a new decision at expiration as to whether to stay with the position. The stock player has no such forcing point, which is why it’s especially important to decide what type of participant you’re going to be when you’re in the stock market.",
+      "spans": [
+        {
+          "start": 19,
+          "end": 22,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Next, you must select a method of market analysis that you are going to use. Otherwise, you will jump back and forth among several methods in search of supporting evidence to justify holding onto a market position. Because there are so many ways to analyze the market, you will inevitably find some indicator from some method of analysis that can be used to justify holding a position. This is true for both profitable and unprofitable positions: you will keep a profitable position longer than originally intended and possibly have it turn into a loss, and you will rationalize holding a losing position far beyond what you were originally willing to lose."
+    },
+    {
+      "type": "paragraph",
+      "text": "Your analysis is the set of tools you will use to describe market conditions. Fundamental analysis in the stock market doesn’t tell you when to enter the market. There isn’t a magic formula combining the various fundamental data that tells you when to buy and when to sell. A certain level of expected earnings combined with its P/E ratio, price-to-book-value ratio, and other fundamental variables doesn’t specifically instruct you on when to make actual purchases and sales. The different methods of technical analysis don’t always offer specific instructions on when to make purchases or sales either. They are means of describing the conditions of the market. Analysis is simply that: analysis. It doesn’t tell you what to do or when to do it."
+    },
+    {
+      "type": "paragraph",
+      "text": "In order to translate your analysis into something more than mere commentary, you need to define what constitutes an opportunity for you. That’s what rules do; they implement your analysis. Rules are hard-and-fast. Tools (i.e., methods of analysis) have some flexibility in how they are used. Fools have neither rules nor tools. You must develop parameters that will define opportunities and determine how and when you will act. How? By doing homework (i.e., research, testing, trial and error) and defining the parameters with rules. Your homework determines what parameters or conditions define an opportunity, and your rules are the “if … then” statements that implement your analysis. This means entry and exit points are derived after you have done your analysis."
+    },
+    {
+      "type": "paragraph",
+      "text": "If the opportunity-defining criteria aren’t met, you don’t act. This doesn’t mean a particular trade or investment that you pass up won’t turn out to be profitable. It might have been an acceptable and profitable trade based on someone else’s rules. Remember, participating in the markets is about making decisions, and as Drucker reminds us, “There is no perfect decision. One always has to pay a price which might mean passing up an opportunity.” You have to accept the fact that profitable situations will occur that you won’t participate in. Don’t worry about the ones you miss; they were someone else’s. Your rules will only enable you to participate in some of the millions of possible opportunities, not all of them.",
+      "fnRefs": [
+        {
+          "offset": 448,
+          "id": "ch09ft6",
+          "marker": "6"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The next step in decision making is establishing controls, i.e., the exit criteria that will take you out of the market either at a profit or loss. They take the form of a price order, a time stop, or a condition stop (i.e., if a certain thing happens or fails to happen then you are getting out of the market). Your exit criteria create a discrete event, ending the position and preventing the continuous process from going on and on. According to Drucker, “controls follow strategy.” So in terms of a business plan, market selection and entry criteria constitute the strategy while exit criteria constitute controls. Drucker’s observation means that the controls should be consistent with the strategy, not that they should be selected after the strategy is implemented. Unfortunately, most market participants pick their stop after they decide to enter the market and some never put in a stop at all. You must pick the loss side first. Why? Otherwise, after you enter the market everything you look at and hear will be skewed in favor of your position. For example, if someone has a long position and you ask him what he thinks about the market, is he going to tell you all the reasons why it should go down? Of course not. He’s going to tell you all the reasons why it should go up. Another reason controls should precede strategy is that, as we learned in chapter 7, you can’t calculate the probability of a trade’s being profitable; you can only calculate your exposure. So all you can do is manage your losses, not predict profits.",
+      "spans": [
+        {
+          "start": 829,
+          "end": 834,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 485,
+          "id": "ch09ft7",
+          "marker": "7"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "The Plan"
+    },
+    {
+      "type": "heading",
+      "text": "Eleven Herbs and Spices"
+    },
+    {
+      "type": "paragraph",
+      "text": "Everyone wants to know the secret ingredients for a successful plan. However, it’s not simply the individual ingredients that are important to know; it’s the entire recipe: the set of instructions telling you in what order and in what quantities to mix the ingredients. Remember the old advertisements for Kentucky Fried Chicken? “The Colonel’s secret blend of eleven herbs and spices.” Well, Colonel Sanders could have safely told anyone the names of his eleven herbs and spices (i.e., the ingredients). As long as he didn’t tell anyone the secret blend of his eleven herbs and spices (i.e., the measurements and the mixing instructions), he didn’t have to worry about anybody stealing business from him.",
+      "spans": [
+        {
+          "start": 212,
+          "end": 222,
+          "mark": "italic"
+        },
+        {
+          "start": 230,
+          "end": 245,
+          "mark": "italic"
+        },
+        {
+          "start": 443,
+          "end": 448,
+          "mark": "italic"
+        },
+        {
+          "start": 542,
+          "end": 554,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "No one can outline a plan that all market participants will accept. Besides, since there are so many different plans one can follow and be successful, it matters less what the plan is than it does that there is a plan. Remember, there are as many ways to make money in the markets as there are participants. There are also as many possible plans as there are participants, yet only one valid recipe for formulating a plan. Regardless of the methodology used, before you decide to get into the market you have to decide where (price) or when (time) or why (new information) you will no longer want the position.",
+      "spans": [
+        {
+          "start": 167,
+          "end": 171,
+          "mark": "italic"
+        },
+        {
+          "start": 519,
+          "end": 524,
+          "mark": "italic"
+        },
+        {
+          "start": 536,
+          "end": 540,
+          "mark": "italic"
+        },
+        {
+          "start": 551,
+          "end": 554,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Almost all commentary on the development of a plan will list the ingredients as entry, stop-loss, and price objective. However, to be effective as a loss-control tool, the plan must be derived by deciding STOP, ENTRY, then PRICE OBJECTIVE. Failure to choose a price objective could cost the trader some potential profits. A poor entry price could increase losses or reduce profits. But not having a predetermined stop-loss can, and ultimately will, cost you a lot of money. Usually, people pick the exit point after they enter the market—if they even bother to pick an exit point. Their exit point is a function of their entry point, and it’s usually some arbitrary dollar amount that they are supposedly willing to lose. Then they rationalize it by expressing the trade in terms of the money odds fallacy—“It’s a three-to-one risk-reward ratio! I’ll risk $500 to make $1,500”—when there is no basis in statistical probability to support the assertion that the price will reach the profitable objective.",
+      "spans": [
+        {
+          "start": 177,
+          "end": 181,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The distinguishing factor of “the” recipe is determining the stop-loss criteria before deciding whether and where to enter the market. Citing Drucker once again, “The first step in planning is to ask of any activity, any product, any process or market, ‘If we were not committed to it today, would we go into it?’ If the answer is no, one says, ‘How can we get out—fast?’” As a market participant you don’t have to be committed to the market at all, so you ask the latter question before getting in the market in the first place. After you know where you want to get out of the market, then you can ascertain whether and where you are comfortable getting into the market. In contrast to what most people do, your entry point should be a function of the exit point. Once you specify what price or under what circumstances you would no longer want the position, and specify how much money you are willing to lose, then, and only then, can you start thinking about where to enter the market.",
+      "spans": [
+        {
+          "start": 96,
+          "end": 103,
+          "mark": "italic"
+        },
+        {
+          "start": 108,
+          "end": 113,
+          "mark": "italic"
+        },
+        {
+          "start": 567,
+          "end": 570,
+          "mark": "italic"
+        },
+        {
+          "start": 655,
+          "end": 659,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 372,
+          "id": "ch09ft8",
+          "marker": "8"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Naturally, this procedure will cause you to miss some good trades. Price-limit orders that were entered to initiate new positions yet remain unfilled are trades we wish had been made. However, “profitable trades” that are missed actually cost zero while poor controls (pick the stop later) or no controls (no stop) will sooner or later cost you a lot of money. Having picked your exit-loss criteria before entering the position, presumably you choose an amount of loss you could tolerate. After that, leave your exit order alone, change a trailing stop to lock in more profit if you’re following a technical method of analysis, or monitor for any change in the fundamentals that you previously determined would cause you to exit the position if you’re following a fundamental method. If you wait until after the position is established to choose your exit point or begin moving the stop to allow more room for losses or alter the fundamental factors you monitor in your decision making, then you (1) internalize the loss because you don’t want to lose face, (2) bet or gamble on the position because you want to be right, and (3) make crowd trades because you’re making emotional decisions. As a result, you will lose considerably more money than you can afford."
+    },
+    {
+      "type": "paragraph",
+      "text": "Your plan is a script of what you expect to happen based on your particular method of analysis and provides a clear course of action if it doesn’t happen; you have prepared for different scenarios and know how you will react to each of them. This doesn’t mean you’re predicting the future. It means you know ahead of time what alternative courses of action you will take if event A, B, or C happens."
+    },
+    {
+      "type": "paragraph",
+      "text": "The soundness of this approach for both markets and business is evidenced by something called scenario planning: “a structured, disciplined method for thinking about the future and a technique for anticipating developments in fluid political and economic situations.” The scenario technique was developed by strategists at the RAND Corporation to think through issues involving the nature of nuclear warfare. Analysts would posit possible outcomes and then identify how and what sequence of unexpected political events and economic trends would lead to each outcome. These would serve as signposts to watch for as the road to the future unfolded. In the early 1970s, planners at oil giant Royal Dutch Shell built on this technique and began applying it to the oil business. “The result was scenario planning which offered a way to evaluate strategy, test investment decisions—and clarify risk and uncertainty.” The oil industry operates on very long-term investments, the viability of which can be dramatically affected by social, economic, and technological changes. “As part of planning for the future, the Shell planners applied scenario planning not only to the energy business but also to larger global, economic, and social trends.” You, too, must use scenario analysis to clarify risk and uncertainty and plan for the future.",
+      "fnRefs": [
+        {
+          "offset": 267,
+          "id": "ch09ft9",
+          "marker": "9"
+        },
+        {
+          "offset": 910,
+          "id": "ch09ft10",
+          "marker": "10"
+        },
+        {
+          "offset": 1238,
+          "id": "ch09ft11",
+          "marker": "11"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "If you are using a technical-analysis approach to the market, the data you rely on to make decisions take one of two forms: either prices go up or they go down. If you are using a fundamental approach to the market, the events you rely on to make decisions can take many forms. But even with a fundamental method of analysis, you must have some amount of monetary loss that you deem intolerable. Remember, we are trying to manage possible scenarios and losses, not predict the future and profits. “Scenario planning does not, of course, tell us the future; only fortune-tellers can do that.” And we already know trying to predict means you’re betting, which gets you all caught up in trying to be right. “The objective of the scenario approach is not to decide which scenario is right…. There is no ‘right’ answer.”",
+      "fnRefs": [
+        {
+          "offset": 591,
+          "id": "ch09ft12",
+          "marker": "12"
+        },
+        {
+          "offset": 815,
+          "id": "ch09ft13",
+          "marker": "13"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A preoccupation with wanting to be right or wanting to be perceived as being right, explains people’s tendency to focus on why the market is doing what it is doing instead of what it is doing. They’re constantly asking, “Why is the market up (or down)?” When someone asks, “Why is the market up?” does he really want to know why? No. If he is long he wants to hear the reason so he can reinforce his view that he is right, feel even better about it, and pat himself on the back. If he isn’t long, he’s probably short and wants to know why the market thinks the market is up, so that he can argue with it and convince himself that he is right and the market is wrong. He wants to say, “Oh, that’s the reason? Well, that’s the stupidest reason I ever heard.” He wants to justify his position of being the “wrong” way in the market by asking “why” so he can say, “That’s a stupid reason.” Let me tell you some good news and some bad news about “why” and the markets. The good news is, if you’re long and the market is going up and you don’t have a clue as to why, you get to keep all the money. Every cent. They don’t charge you a single penny if you were “only lucky.” The bad news is, if the market is going up and you’re short and you know exactly why it’s up, you don’t get any money back. Now how important is it to know why? Knowing why doesn’t get you any brownie points with the market. Nor do you get any partial credit like you did in school for knowing why you got a math question wrong. And this is true for all business, not just the markets.",
+      "spans": [
+        {
+          "start": 123,
+          "end": 126,
+          "mark": "italic"
+        },
+        {
+          "start": 175,
+          "end": 179,
+          "mark": "italic"
+        },
+        {
+          "start": 539,
+          "end": 549,
+          "mark": "italic"
+        },
+        {
+          "start": 689,
+          "end": 695,
+          "mark": "italic"
+        },
+        {
+          "start": 1323,
+          "end": 1326,
+          "mark": "italic"
+        },
+        {
+          "start": 1336,
+          "end": 1339,
+          "mark": "italic"
+        },
+        {
+          "start": 1461,
+          "end": 1464,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The Wall Street Journal had an article on John Kluge, once the richest man in America in the Forbes annual survey. Just before Kluge bought the Ponderosa steakhouse chain in 1988 he met with some skeptical bankers who asked. “Don’t you think this is the wrong business to be in?” Everyone in the country was talking about health food at the time, and steak wasn’t on the list of food that was good for you. Kluge began pounding his fist on the table. “The people want steak,” he shouted. He was so confident about the nation’s appetite for T-bone and sirloin that he invested close to $1 billion in steak restaurants over the next three years. Lo and behold, although beef consumption was on the decline, steak sales at restaurants held steady. “So Mr. Kluge was right: People do want steak. They just don’t want his steak,” the Wall Street Journal concluded.",
+      "spans": [
+        {
+          "start": 4,
+          "end": 23,
+          "mark": "italic"
+        },
+        {
+          "start": 93,
+          "end": 99,
+          "mark": "italic"
+        },
+        {
+          "start": 829,
+          "end": 848,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 114,
+          "id": "ch09ft14",
+          "marker": "14"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "But what good did it do for him to be right if he didn’t make any money? Or even worse, lost money? Ponderosa was plagued by heavy losses, and Kluge had to pour money into the chain to keep it operating: $60 million in 1992 and another $30 million in 1993 to renovate 360 Ponderosas. The Wall Street Journal said that until that point, “Mr. Kluge had been known for his Midas touch.” Sound familiar? I, too, thought I had the Midas touch. “There’s going to be a shortage of bean oil!” And I was right; there was a shortage. But not only did I not make any money on it, I lost a lot. I poured money into that position from other ventures just to keep it going in a vain attempt to be right. And, like Kluge, I was right. But neither one of us made any money on the deals. So you can be right and lose money. But which is more important? Remember, there are two kinds of reward in the world: recognition and money. Are you being motivated by the prophet motive or the profit motive? In the markets and in business don’t concern yourself with being right. Instead, follow your plan and watch the money.",
+      "spans": [
+        {
+          "start": 288,
+          "end": 307,
+          "mark": "italic"
+        },
+        {
+          "start": 543,
+          "end": 546,
+          "mark": "italic"
+        },
+        {
+          "start": 683,
+          "end": 688,
+          "mark": "italic"
+        },
+        {
+          "start": 785,
+          "end": 790,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Preoccupation with being right means you’re betting, which personalizes the market and is the root of losses due to psychological factors. Concern yourself with whether you have done your homework to define a set of conditions under which you will enter and exit the market and whether you carry out that plan."
+    },
+    {
+      "type": "paragraph",
+      "text": "Now that we know what a real plan is, let’s look at how having and following a plan addresses the uncertainty inherent in each of the areas covered in chapters 6, 7, and 8."
+    },
+    {
+      "type": "heading",
+      "text": "A Plan vs. Loss, Risk, and the Crowd"
+    },
+    {
+      "type": "paragraph",
+      "text": "The uncertainty of the future when facing a market loss triggers the Five Stages of Internal Loss. Have you ever said to yourself, “No way! Is the market really down that far?” That’s denial. Have you ever gotten mad at the market? Called it a name? Gotten angry at friends or family because of a position? That’s anger. Ever begged the market or God to get you back to breakeven so you could get out? That’s bargaining. Has a market loss ever changed your sleep or diet patterns? That’s depression. Ever have a firm liquidate one of your positions? That’s acceptance. Unless you have a plan, your potential loss is unknown and you can count on suffering through the Five Stages, losing more money as you go through each of the stages. As we saw earlier, you can loop back through the first four stages in a vicious circle. You eventually accept the loss, so you might as well set the loss to a predetermined amount and short circuit the Five Stages by going straight to the acceptance stage. Knowing the amount of loss ahead of time reduces the uncertainty factor to nil because you’ve acknowledged and accepted the amount of the potential loss before it occurs.",
+      "spans": [
+        {
+          "start": 184,
+          "end": 190,
+          "mark": "italic"
+        },
+        {
+          "start": 314,
+          "end": 319,
+          "mark": "italic"
+        },
+        {
+          "start": 409,
+          "end": 419,
+          "mark": "italic"
+        },
+        {
+          "start": 488,
+          "end": 498,
+          "mark": "italic"
+        },
+        {
+          "start": 557,
+          "end": 567,
+          "mark": "italic"
+        },
+        {
+          "start": 1104,
+          "end": 1112,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Not only will the plan prevent you from the throes of the Five Stages, but it will also bring the positive attributes of games to the markets (more on this shortly). Market positions are continuous processes that make the future less certain than the either/or outcome of discrete events, such as a hand of cards or a sports event. Remember the horseracing example mentioned earlier where we stopped the race in the middle and let you bet again? Unless you create some event-defining parameters, you are in jeopardy of gambling or betting in an environment completely unsuitable for such activities. If you don’t have some means of stopping the continuous process, nothing is locked in—profit or loss—and you’re leaving yourself open to being pushed and pulled around by fluctuating prices, random news events, and other people’s opinions. Every price change or news item can be rationalized by any of the myriad of ways there are to analyze the markets. The analysis becomes its own reward, an end in itself, an attempt to be right, which is simply betting. Therefore, the fluid market environment needs operational parameters that make a discrete event out of a continuous process. A plan does precisely that by creating an ending point for a market position. A plan that determines the stop-loss first enables you to convert a naturally dangerous, continuous process into a finite, discrete event.",
+      "spans": [
+        {
+          "start": 469,
+          "end": 494,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Market participants adamantly deny any connection between what they do and gambling games. The argument is: “There is only the slightest analogy between playing games for money and the conduct of business in a market economy. The characteristic feature of a game is the antagonism of two or more players or teams, whereas the markets are for supplying the wants of consumers.” They don’t want other people to think they are gamblers so they spend a lot of time explaining how and why the markets aren’t the same as casinos. But remember from chapter 7 that most people don’t know which type of risk activity they are participating in. They also don’t understand that it is the characteristics displayed, not the activity itself, that define whether they are betting, gambling, speculating, trading, or investing. This lack of understanding means people are prone to exhibit the traits of betting or gambling on a continuous process (i.e., the market) rather than a discrete event where such activities belong. Apparently, many market participants reject the casino view of the market in word but not in deed.",
+      "fnRefs": [
+        {
+          "offset": 376,
+          "id": "ch09ft15",
+          "marker": "15"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "However, from my trading and gambling experiences I have learned that the more the markets are treated as a game, the less likely you are to have losses due to psychological factors. Why? Games have rules and defined ending points. Their participants have a game plan. A plan takes the positive attributes of games (not gambling games per se but the concept of a game) and applies them to the market, giving you the structure necessary to create a discrete event. This means you won’t confuse Speculating with betting or gambling. It also prevents you from betting or gambling on a continuous process. Recall that thinking before acting is the definition of Speculation. Mixing up the order of the process (i.e., acting then thinking), is betting or gambling. Trying to be right (i.e., betting) about an event that never ends means that you will never be completely right. Trying to get excitement (i.e., gambling) from an event that never ends will provide you with more excitement than you bargained for.",
+      "spans": [
+        {
+          "start": 773,
+          "end": 778,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Having a plan requires thinking, which only an individual can do—not a crowd. A crowd cannot think any more than it can eat or drink. There is no such thing as a group brain. Since a plan is about having rules, and since mass behavior is not rule governed, having and following a plan means, by definition, you are not part of the crowd. Following your plan imposes discipline over your emotions. Since discipline means not doing what your emotions would have you do, then if you don’t have the discipline to follow the plan, your emotions have taken control and you wind up in the crowd. If you don’t have control of your emotions via a plan, then your decision making will be based on emotions. That makes you highly subject to contagion because of the hypnotic effect of the changing prices, and you fall into either one of the psychological crowd models mentioned earlier since the crowd epitomizes emotionalism. So rather than monitoring yourself for evidence of each individual emotion, if you avoid the characteristics of crowd behavior you will, by default, avoid emotional decision making. As my mom used to say, “Weak is he who allows his actions to be controlled by his emotions, and strong is he who forces his actions to control his emotions.” If you’re not consciously doing the latter, then you’re unconsciously doing the former, which is precisely Le Bon’s description of the conscious personality of an individual vanishing when he enters the crowd."
+    },
+    {
+      "type": "paragraph",
+      "text": "This last section has been a detailed explanation of how following a plan keeps you from falling into the three-part psychological trap discussed in chapters 6, 7, and 8. Obviously, the three don’t have to occur in the order we covered them. That was simply the order given in the definition of psychology back in chapter 5. The errors can occur in any sequence and form a vicious circle. For example, you could (1) make a crowd trade after falling into one of the crowd models previously outlined, then (2) confuse the different types of risk activities and wind up betting because you’re only interested in being right, and, finally, (3) personalize a loss when it develops and go through the Five Stages of Internal Loss. Or you could easily reverse the order of numbers two and three or the whole sequence, for that matter. The permutations are there for you to work out, but the point to understand is that these three mistakes feed on one another and lead to one another regardless of which one you fall into first."
+    },
+    {
+      "type": "paragraph",
+      "text": "Figure 9.1 is a flow chart that gives you the visual representation of what happens when you do not have and follow a plan."
+    },
+    {
+      "type": "figure",
+      "src": "./assets/visuals/losing-a-million/fig-09-01.webp",
+      "alt": "Decision flowchart: Do you have a plan?",
+      "caption": "Decision flowchart comparing disciplined trading with a plan against emotional crowd behavior."
+    },
+    {
+      "type": "heading",
+      "text": "A Plan and Objectivity"
+    },
+    {
+      "type": "paragraph",
+      "text": "The failure to have and follow a plan is the root cause of most of the other “reasons” (or, more accurately, “excuses”) for losing money in the markets. And while you will still lose some money with a plan, you are certain to lose all your money, eventually, without one. You will enter the market and then draw up your possible courses of action on an as-needed basis. Unless your timing is perfect, which may happen occasionally but probably not often, immediately after establishing a market position it is either going to show a profit then a loss, or a loss then a profit. But it will be a loss at some point and you will say, “If only I had sold instead of bought, I would have a profit now instead of a loss.” After a series of such trades, you would say, “All those losses would have been profits and I’d be up x amount dollars.” Nonsense! Since your timing will in all likelihood never be perfect, the market would have been against you at some point, providing you plenty of opportunity to make an emotional decision and lose money. You must have a means to remove yourself from “subjectively experiencing” the market while making decisions. Obversely stated, you must have a means to “objectively perceive” the market while making decisions and to maintain that objectivity once you’re in the market. That’s exactly what a plan does.",
+      "spans": [
+        {
+          "start": 183,
+          "end": 187,
+          "mark": "italic"
+        },
+        {
+          "start": 302,
+          "end": 306,
+          "mark": "italic"
+        },
+        {
+          "start": 1273,
+          "end": 1284,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "For the roulette player, the last moment of objectivity is just before he places his bet and the wheel starts spinning, after which he can’t do anything to lose more money than he wagered. For the market participant, the last moment of objectivity is the moment before he enters the market, after which he can still do plenty to lose more money. This is why you must determine your exit and entry criteria during the pretrade, objective time period when your thinking is clear. You wouldn’t sign off on an unacceptable loss before entering the market, so the decision about how much you’re willing to lose must be made before you get in the market. This keeps you from making or remaking decisions after you have established a position when you would be prone to personalize the market and succumb to the errors discussed in chapters 6, 7, and 8.",
+      "spans": [
+        {
+          "start": 306,
+          "end": 309,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "All effective decision making requires maintaining one’s objectivity through the use of a plan, regardless of the type of decision being made. To drive this point home, consider the following example. A PBS program on human organ transplantation reported, “The reasons people say no to organ donation vary—few people have actually thought about their deaths and don’t plan for it. Family members often haven’t discussed their wishes about organ donation ahead of time. At a time of crisis the decision can be too traumatic.” They don’t have any objectivity. They are looking at a loved one lying on a table, body still warm, heart monitor going, but brain dead. Facing a personal and subjective loss, they quickly succumb to the Five Stages of Internal Loss. This same phenomenon afflicts investors and traders who haven’t planned ahead of time. Under pressure in the time of crisis, emotions determine their decisions and actions.",
+      "spans": [
+        {
+          "start": 331,
+          "end": 338,
+          "mark": "italic"
+        },
+        {
+          "start": 368,
+          "end": 372,
+          "mark": "italic"
+        },
+        {
+          "start": 454,
+          "end": 523,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 524,
+          "id": "ch09ft16",
+          "marker": "16"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "On the other hand, a plan establishes objective criteria and forces you to distinguish between decision making based on thinking and decision making based on emotions (i.e., emotionalism). What’s the difference? Thought-based decisions are deductive while emotion-based are inductive. Inductive puts acting before thinking, establishing a market position and then doing the work, selectively emphasizing the supporting evidence and ignoring the nonsupporting evidence. Deductive thinking, on the other hand, is consistent with the “thinking before acting” sequence of a plan: doing all of your homework/analysis and then, by default, arriving at a conclusion of whether, what, and when to buy and sell."
+    },
+    {
+      "type": "paragraph",
+      "text": "Another way of looking at it is: are you long because you’re bullish or bullish because you’re long? If you’re bullish because you’re long, your decision was inductive and you will look for reasons, other people’s opinions, or anything to keep you in your position—anything to keep you from looking stupid or admitting you are wrong. Invariably, you find what you are looking for to justify staying in a losing position, and the losses will mount.",
+      "spans": [
+        {
+          "start": 327,
+          "end": 332,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "In his book Teaching Thinking, internationally renowned education expert Edward de Bono says, “A person will use his thinking to keep himself right. This is especially true with more able pupils whose ego has been built up over the years on the basis that they are brighter than other pupils. Thinking is no longer used as an exploration of the subject area but as an ego support device.” That sounds exactly like me. My ego had been built up over the years because events seemed to indicate I was a little better than other people. Using thinking in this manner is similar to the inductive decision making mentioned above: it starts with a conclusion and then looks for evidence to support it. De Bono’s comments describe how people use their thinking when they personalize their market positions. When people personalize a string of successes (or profits) and an unfolding failure (or loss) develops, having come to believe they are infallible, they use all their intelligence as an ego-support device to prove that they are right, rather than as a means to determine an appropriate course of action. When people personalize losses, they use their thinking to protect themselves, thereby rationalizing holding onto the position and distorting facts to support their view that they are “right,” not “wrong.”",
+      "spans": [
+        {
+          "start": 12,
+          "end": 29,
+          "mark": "italic"
+        },
+        {
+          "start": 627,
+          "end": 633,
+          "mark": "italic"
+        },
+        {
+          "start": 656,
+          "end": 660,
+          "mark": "italic"
+        },
+        {
+          "start": 835,
+          "end": 844,
+          "mark": "italic"
+        },
+        {
+          "start": 1127,
+          "end": 1133,
+          "mark": "italic"
+        },
+        {
+          "start": 1170,
+          "end": 1180,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 388,
+          "id": "ch09ft17",
+          "marker": "17"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Philosopher-novelist Ayn Rand was asked one time in a radio interview whether she thought gun-control laws violated the Second Amendment right to bear arms. “I don’t know,” she responded, “I haven’t thought about it.” And she said it in a manner as though it was the most natural thing in the world not to have an answer or opinion. Now here is one of the towering geniuses of the twentieth century and the architect of an entire philosophical system saying, “I don’t know.”",
+      "spans": [
+        {
+          "start": 299,
+          "end": 302,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Contrast her approach to that of most people who have prepackaged intellectual positions, views, opinions, and answers on almost every topic, gathered from television, newspapers, newsletters, and conversations. Similar to inserting a cassette into a cassette player, they insert the packaged opinions into their minds and hit the playback button whenever they are asked a question. Some people don’t even wait to be asked; they offer their regurgitated two cents’ worth on every topic they happen upon in conversation. This is particularly true for people’s opinions about the markets. That prepackaging is the essence of being in the crowd because, as LeBon points out, crowds always stand in need of ready-made opinions on all subjects. Therefore, having to have an opinion on everything or answer for everything puts you into a crowd mentality. As soon as you express an opinion you have personalized the market, concerned yourself with being right, and entered the crowd. Contrast this to Rand’s approach: refrain from answering until you can think about the subject. Following this approach keeps you objective (Rand’s philosophy is called objectivism, coincidentally enough), and your thinking can be used to explore the possibilities for an appropriate answer rather than supporting your ego after expressing an opinion."
+    },
+    {
+      "type": "paragraph",
+      "text": "Remember, participating in the markets is not about egos and being right or wrong (i.e., opinions and betting), and it’s not about entertainment (i.e., excitement and gambling). Participating in the markets is about making money; it’s about decision making implemented by a plan. And if implemented properly, it’s actually quite boring waiting for your buy/sell criteria to materialize. The minute it starts getting exciting, you are gambling."
+    },
+    {
+      "type": "paragraph",
+      "text": "The only way to combat falling into the opinion trap is to follow Rand’s lead: think before you answer—if you even answer. If someone asks you what you think about the market, avoid personalizing the market by answering something along the lines of: “According to the method of analysis I use and the rules I use to implement the analysis, if the market does thus and such, I’ll do this. If the market does such and thus, I’ll do the other.” This response expresses your deductive thinking in the form of an objective plan rather than inductive thinking in the form of a subjective opinion. The response is also consistent with viewing the market objectively instead of subjectively, which would lead to personalizing your successes and profits as well as your failures and losses. Answering in the manner just described is not an attempt to absolve you of responsibility for your decisions. On the contrary, taking responsibility and taking something personally are two different things. It is possible to accept responsibility for the ultimate outcome of a decision without internalizing the intervening upswings and downdrafts and postponing the final outcome to the constantly postponed future, hoping the loss will turn around so you can be right.",
+      "spans": [
+        {
+          "start": 40,
+          "end": 52,
+          "mark": "italic"
+        },
+        {
+          "start": 1246,
+          "end": 1251,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "It was pointed out earlier that confused semantics is responsible for a lot of the confused thinking about the market. Your choice of words has a powerful effect on how you regard the market and reveals which of the five types of participant you are. For example, if you say, “I’m right,” or “I’m not wrong,” you are a bettor and you have implicated your ego, which invariably you will try to protect. If the home team loses a game you could say “we lost,” and thereby implicate your ego in the losing event. You could even claim, “We didn’t lose,” and make excuses like: “The officials made bad calls,” or, “A good player was sidelined with an injury.” That’s internalizing an external loss. But how much harm is done? If you bet fifty dollars on the game, you can make excuses and maintain the perspective that you actually won. And doing so won’t cost you an extra cent because you still only lost the fifty dollars. But if you don’t predetermine how much you can lose and are willing to lose in the market, the “I’m not wrong” or “I’m not losing” perspective will wipe you out.",
+      "spans": [
+        {
+          "start": 436,
+          "end": 441,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The lesson here is: Taking either success or failure personally means, by definition, that your ego has become involved and you are in jeopardy of incurring losses due to psychological factors. And we have already discussed that these are the type of losses that are so devastating. They cause the small loss to become a bigger loss and then become a disaster. Remember, Edison didn’t take the failures or losses personally, and he succeeded brilliantly (no pun intended). If, unlike Edison, you take the failures personally or, like Henry Ford, you take the successes personally, you are setting yourself up for disaster. If your estimate of your self-worth rises and falls with your successes and failures, wins and losses, profitable and unprofitable business transactions, then your self-concept will be in a constant state of crisis. Having tied your self-worth to the vicissitudes of factors beyond your control, you will be primarily concerned with protecting your ego rather than trying to determine an appropriate course of action.",
+      "spans": [
+        {
+          "start": 477,
+          "end": 483,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A person’s self image “should not be dependent on particular successes or failures, since these are not necessarily in a man’s direct, volitional control and/or not in his exclusive control. If a person judges himself by criterion that entail factors outside his volitional control, the result, unavoidably, is a precarious self-esteem that is in chronic jeopardy.” Therefore, your self-image should not be a function of what you have accomplished but how you have gone about doing it. Think of it this way: if you have a million dollars in the bank but you stole it, your self-esteem can’t be very high. If you earned it, your self-esteem is quite high. Therefore, judge yourself by the degree to which you objectively defined the parameters/conditions that would constitute an opportunity and how well you adhered to them. In other words, pat yourself on the back or kick yourself in the backside depending on whether you develop a plan from a method of analysis, implement the plan via rules, and then follow the rules.",
+      "spans": [
+        {
+          "start": 50,
+          "end": 60,
+          "mark": "italic"
+        },
+        {
+          "start": 421,
+          "end": 425,
+          "mark": "italic"
+        },
+        {
+          "start": 452,
+          "end": 455,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 365,
+          "id": "ch09ft18",
+          "marker": "18"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "As we saw earlier, people lose in the markets not because of the particular type of method of analysis they use but because of the psychological factors involved in how they fail to apply their particular method. The only way to control those losses is with a preestablished plan. Participating in the markets without a plan is like ordering from a menu that has no prices and then letting the waiter fill out and sign your charge card receipt. It’s like playing roulette without knowing in advance how much you had bet and only after the wheel stopped letting the croupier tell you how much you lost or won. If you wouldn’t do that in a restaurant or in a casino, why would you do it in the market that has so many more variables and so much more money involved?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Operating without a plan, given the fact that a market position can continue indefinitely, makes the future even more uncertain, and you are apt to lose a lot of money if you haven’t preplanned your actions. Without a plan your losses grow while you’re being pushed and pulled around by price movements, random news events, and what other people say. Therefore, the disciplined use of a plan, with the stop-loss defined first, is the only way to prevent the losses due to psychological factors. Losses will still occur due to analytical factors, but those losses are normal course-of-business-type losses. If you find those losses intolerable, deal with them by reexamining your method of analysis and refining your rules, but not while you’re in the market. The point is to keep from compounding those losses with losses due to psychological factors."
+    },
+    {
+      "type": "paragraph",
+      "text": "All effective plans require eliminating the losses due to psychology by defining a stop-loss first, even plans and decision making that don’t involve the markets. A recent example came to mind when I was watching the news one night in September 1993. Senator Sam Nunn commented on the idea of sending U.S. troops to Bosnia: “We ought to have an exit strategy before committing troops.” Senator Bob Dole echoed Nunn’s sentiments in October 1993, when he said “What’s it gonna cost? When are you gonna get out?” Before beginning a mission in Bosnia, these senators wanted to know when or under what set of circumstances the mission would end.",
+      "fnRefs": [
+        {
+          "offset": 385,
+          "id": "ch09ft19",
+          "marker": "19"
+        },
+        {
+          "offset": 509,
+          "id": "ch09ft20",
+          "marker": "20"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "In the same way in which Shell applied scenario planning to a wide variety of situations in very different realms, applying our parable to all decision making is not as far-fetched as it first may seem. To make the point, consider a slightly less recent public-policy example: Lyndon Johnson and the Vietnam War. LBJ did essentially the same thing I did, starting with his belief in past successes. When LBJ considered committing ground forces to Vietnam, he “did so with blind faith buttressed by remembered victories: The United States always won.” As Johnson began to escalate the war in early 1965, protests erupted from students, teachers, senators, and columnists. Then in April, in response to a series of coups in the Dominican Republic, Johnson sent 22,000 troops to the Caribbean island. He also sent Secretary of State McGeorge Bundy to negotiate a settlement. The protesters became even louder about this U.S. intervention. But a noncommunist government was elected, and the U.S. forces withdrew. This made the critics of the Johnson’s foreign policy look and sound like they didn’t know what they were talking about. His success in the Dominican Republic fed his ego, gave him a sense of the Midas touch syndrome, and reinforced his conviction that he was right, and anyone who disagreed with him was wrong.",
+      "spans": [
+        {
+          "start": 1262,
+          "end": 1264,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 550,
+          "id": "ch09ft21",
+          "marker": "21"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "As the war progressed, the United States became more heavily involved. LBJ would come to micromanage the situation in Vietnam, picking some bombing sites himself and approving most others. He would rise at two a.m. (to adjust for the time change) and go to the war room in the basement of the White House so he could monitor developments in Vietnam. Johnson began to identify his personal worth with success in Vietnam. As evidence, consider “LBJ’s impression that he couldn’t lose Vietnam and keep allies or win elections.” Johnson had personalized and internalized Vietnam because, for him, it meant his reputation.",
+      "spans": [
+        {
+          "start": 477,
+          "end": 481,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 524,
+          "id": "ch09ft22",
+          "marker": "22"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "It’s not as though LBJ wasn’t encouraged to consider an exit strategy—a stop-loss in Vietnam, so to speak. McGeorge Bundy sent Johnson a memo suggesting “hard analysis on such questions as … What is the upper limit of our liability?” if the United States committed ground troops. In essence, Bundy wanted to know what the U.S. stop-loss was going to be. In October 1964, Under-Secretary of State George Ball wrote an internal memo that argued that South Vietnam was a lost cause. Ball was acknowledging a loss as a loss. Unfortunately, “to question the ability of the United States to succeed militarily was to challenge Johnson’s pride.”",
+      "fnRefs": [
+        {
+          "offset": 279,
+          "id": "ch09ft23",
+          "marker": "23"
+        },
+        {
+          "offset": 638,
+          "id": "ch09ft24",
+          "marker": "24"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "This isn’t to say Johnson should have listened to every Tom, Dick, and Harry advisor. It simply shows you another example of how all decision makers can fall prey to the same errors I did. LBJ did not have an exit strategy, much less an entire plan formed after objective decision making. In fact, according to one of his aides, “it was Johnson’s custom to reach a decision inwardly and then make it appear the decision was the result of consultation and debate.” That was inductive decision making. Instead of starting with a blank slate, analyzing the situation, and arriving at a decision deductively, he inductively took a position and then searched for evidence to support that original position.",
+      "spans": [
+        {
+          "start": 387,
+          "end": 391,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 463,
+          "id": "ch09ft25",
+          "marker": "25"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Put all this together and you have a classic case of someone who personalized previous successes and assumed he would succeed simply because he was involved in the current undertaking. Having personalized the situation, he saw loss as the same thing as wrong, which his ego couldn’t take. Therefore, all subsequent decisions revolved around protecting him. His thinking became, as de Bono put it, an ego-support device instead of a means of objective decision making. With no formalized plan beginning with an exit strategy, he became a victim of the same process I did when I was in the bean-oil position. He internalized the developing loss in Vietnam, confused being right with doing right (i.e., doing the most prudent thing), and succumbed to emotional decision making. What might LBJ have done instead? Two professors from Harvard say LBJ should have assessed the downside exposure and created a plan to handle it:",
+      "spans": [
+        {
+          "start": 126,
+          "end": 140,
+          "mark": "italic"
+        },
+        {
+          "start": 253,
+          "end": 258,
+          "mark": "italic"
+        },
+        {
+          "start": 352,
+          "end": 355,
+          "mark": "italic"
+        },
+        {
+          "start": 664,
+          "end": 675,
+          "mark": "italic"
+        },
+        {
+          "start": 681,
+          "end": 692,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "The President might also have paused longer over the question Bundy had posed … about “the limit of our liability.” Johnson might have begun to ponder in 1965 the speech he ought to give in 1966 if certain conditions were not fulfilled by then—and what those conditions might be. He might, in short, have planned a test for his presumptions … as all decision-makers should routinely do.",
+      "fnRefs": [
+        {
+          "offset": 386,
+          "id": "ch09ft26",
+          "marker": "26"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Commit the Plan to Paper"
+    },
+    {
+      "type": "paragraph",
+      "text": "After you have developed your plan, start preparing your speech, so to speak, about what you’re going to do if certain conditions aren’t fulfilled by a certain time and what those conditions are. Like any good speech writer, you should start by putting pen to paper. To prevent unintentional and implicit violation of your plan, no device is more effective than setting down that plan before your eyes explicitly in black and white. This objectifies, externalizes, and depersonalizes your thinking, so you can hold yourself accountable."
+    },
+    {
+      "type": "paragraph",
+      "text": "To take an example from business, look at powerhouse securities firm Morgan Stanley, one of the most profitable financial institutions in the country. Ever since it converted from a private partnership to a publicly traded company in 1986, Morgan Stanley has achieved the highest average return on equity of any publicly traded U.S. securities firm. It’s “avoided disasters and seized opportunities” because it is “fanatical about planning for any contingency, good or bad.” And the firm carries out that planning by having staffers write detailed reports about all the consequences for the firm if certain hypothetical events came to pass. The worst-case scenarios are compiled in what the firm calls blue books. “‘We’re constantly writing these stupid blue books,’ grumbles one Morgan Stanley principal. ‘It definitely slows us down.’ On the other hand, he concedes with a shrug, ‘We don’t make any mistakes.’” Whether Morgan Stanley makes mistakes is open to debate, but its mistakes are contained. Its commitment to planning, as well as committing those plans to writing, has kept the firm out of disastrous situations.",
+      "spans": [
+        {
+          "start": 533,
+          "end": 538,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 349,
+          "id": "ch09ft27",
+          "marker": "27"
+        },
+        {
+          "offset": 474,
+          "id": "ch09ft28",
+          "marker": "28"
+        },
+        {
+          "offset": 912,
+          "id": "ch09ft29",
+          "marker": "29"
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "ch09ft1",
+      "marker": "1",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "James Grant, testimony before the House Banking Committee, July 30, 1992."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft2",
+      "marker": "2",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Henry Hazlitt, The Failure of the “New Economics”: An Analysis of the Keynesian Fallacies (Lanham, Md.: University Press of America, 1983), p. 183.",
+          "spans": [
+            {
+              "start": 15,
+              "end": 18,
+              "mark": "italic"
+            },
+            {
+              "start": 19,
+              "end": 26,
+              "mark": "italic"
+            },
+            {
+              "start": 27,
+              "end": 29,
+              "mark": "italic"
+            },
+            {
+              "start": 30,
+              "end": 33,
+              "mark": "italic"
+            },
+            {
+              "start": 34,
+              "end": 38,
+              "mark": "italic"
+            },
+            {
+              "start": 39,
+              "end": 50,
+              "mark": "italic"
+            },
+            {
+              "start": 51,
+              "end": 53,
+              "mark": "italic"
+            },
+            {
+              "start": 54,
+              "end": 62,
+              "mark": "italic"
+            },
+            {
+              "start": 63,
+              "end": 65,
+              "mark": "italic"
+            },
+            {
+              "start": 66,
+              "end": 69,
+              "mark": "italic"
+            },
+            {
+              "start": 70,
+              "end": 79,
+              "mark": "italic"
+            },
+            {
+              "start": 80,
+              "end": 89,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft3",
+      "marker": "3",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ludwig von Mises, Human Action: A Treatise on Economics (Chicago: Contemporary, 1966), pp. 112–13.",
+          "spans": [
+            {
+              "start": 18,
+              "end": 23,
+              "mark": "italic"
+            },
+            {
+              "start": 24,
+              "end": 31,
+              "mark": "italic"
+            },
+            {
+              "start": 32,
+              "end": 33,
+              "mark": "italic"
+            },
+            {
+              "start": 34,
+              "end": 42,
+              "mark": "italic"
+            },
+            {
+              "start": 43,
+              "end": 45,
+              "mark": "italic"
+            },
+            {
+              "start": 46,
+              "end": 55,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft4",
+      "marker": "4",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 112."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft5",
+      "marker": "5",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "“No Single Regulator for Banks,” Wall Street Journal, December 15, 1993.",
+          "spans": [
+            {
+              "start": 33,
+              "end": 37,
+              "mark": "italic"
+            },
+            {
+              "start": 38,
+              "end": 44,
+              "mark": "italic"
+            },
+            {
+              "start": 45,
+              "end": 52,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft6",
+      "marker": "6",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Peter Drucker, Management (New York: Harper and Row, 1985), p. 479.",
+          "spans": [
+            {
+              "start": 15,
+              "end": 25,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft7",
+      "marker": "7",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 499."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft8",
+      "marker": "8",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 126."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft9",
+      "marker": "9",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Daniel Yergin and Thane Gustafson, Russia 2010: And What It Means for the World (New York: Random House, 1993), p. 8.",
+          "spans": [
+            {
+              "start": 35,
+              "end": 41,
+              "mark": "italic"
+            },
+            {
+              "start": 42,
+              "end": 47,
+              "mark": "italic"
+            },
+            {
+              "start": 48,
+              "end": 51,
+              "mark": "italic"
+            },
+            {
+              "start": 52,
+              "end": 56,
+              "mark": "italic"
+            },
+            {
+              "start": 57,
+              "end": 59,
+              "mark": "italic"
+            },
+            {
+              "start": 60,
+              "end": 65,
+              "mark": "italic"
+            },
+            {
+              "start": 66,
+              "end": 69,
+              "mark": "italic"
+            },
+            {
+              "start": 70,
+              "end": 73,
+              "mark": "italic"
+            },
+            {
+              "start": 74,
+              "end": 79,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft10",
+      "marker": "10",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 11."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft11",
+      "marker": "11",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft12",
+      "marker": "12",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 9."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft13",
+      "marker": "13",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 12."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft14",
+      "marker": "14",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "“The Man with the Midas Touch Meets His Match in the Nation’s Steak-houses,” Wall Street Journal, January 3, 1994.",
+          "spans": [
+            {
+              "start": 77,
+              "end": 81,
+              "mark": "italic"
+            },
+            {
+              "start": 82,
+              "end": 88,
+              "mark": "italic"
+            },
+            {
+              "start": 89,
+              "end": 96,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft15",
+      "marker": "15",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Von Mises, Human Action, p. 116.",
+          "spans": [
+            {
+              "start": 11,
+              "end": 16,
+              "mark": "italic"
+            },
+            {
+              "start": 17,
+              "end": 23,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft16",
+      "marker": "16",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "“Die and Let Live,” North Texas Public Broadcasting, written and produced by Shelia Coope, 1993; emphasis added."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft17",
+      "marker": "17",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Edward de Bono, Teaching Thinking (New York: Penguin, 1991), pp. 72–73.",
+          "spans": [
+            {
+              "start": 16,
+              "end": 24,
+              "mark": "italic"
+            },
+            {
+              "start": 25,
+              "end": 33,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft18",
+      "marker": "18",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Nathaniel Branden, The Psychology of Self-Esteem (New York: Bantam, 1971), p. 126; emphasis added.",
+          "spans": [
+            {
+              "start": 19,
+              "end": 22,
+              "mark": "italic"
+            },
+            {
+              "start": 23,
+              "end": 33,
+              "mark": "italic"
+            },
+            {
+              "start": 34,
+              "end": 36,
+              "mark": "italic"
+            },
+            {
+              "start": 37,
+              "end": 48,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft19",
+      "marker": "19",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "NBC Nightly News, September 27, 1993.",
+          "spans": [
+            {
+              "start": 0,
+              "end": 3,
+              "mark": "italic"
+            },
+            {
+              "start": 4,
+              "end": 11,
+              "mark": "italic"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft20",
+      "marker": "20",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "NBC Nightly News, October 11, 1993.",
+          "spans": [
+            {
+              "start": 0,
+              "end": 3,
+              "mark": "italic"
+            },
+            {
+              "start": 4,
+              "end": 11,
+              "mark": "italic"
+            },
+            {
+              "start": 12,
+              "end": 16,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft21",
+      "marker": "21",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Richard E. Neustadt and Ernest R. May, Thinking in Time: The Uses of History for Decision-Makers (New York: Macmillan, 1986), p. 137.",
+          "spans": [
+            {
+              "start": 39,
+              "end": 47,
+              "mark": "italic"
+            },
+            {
+              "start": 48,
+              "end": 50,
+              "mark": "italic"
+            },
+            {
+              "start": 51,
+              "end": 56,
+              "mark": "italic"
+            },
+            {
+              "start": 57,
+              "end": 60,
+              "mark": "italic"
+            },
+            {
+              "start": 61,
+              "end": 65,
+              "mark": "italic"
+            },
+            {
+              "start": 66,
+              "end": 68,
+              "mark": "italic"
+            },
+            {
+              "start": 69,
+              "end": 76,
+              "mark": "italic"
+            },
+            {
+              "start": 77,
+              "end": 80,
+              "mark": "italic"
+            },
+            {
+              "start": 81,
+              "end": 96,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft22",
+      "marker": "22",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 136; emphasis added."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft23",
+      "marker": "23",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 81."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft24",
+      "marker": "24",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 170."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft25",
+      "marker": "25",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 79; emphasis in original."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft26",
+      "marker": "26",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 89."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft27",
+      "marker": "27",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "“How Morgan Stanley Maps Its Moves,” Institutional Investor (June 1992): p. 53",
+          "spans": [
+            {
+              "start": 37,
+              "end": 50,
+              "mark": "italic"
+            },
+            {
+              "start": 51,
+              "end": 59,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch09ft28",
+      "marker": "28",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 52."
+        }
+      ]
+    },
+    {
+      "id": "ch09ft29",
+      "marker": "29",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid."
+        }
+      ]
+    }
+  ]
+}

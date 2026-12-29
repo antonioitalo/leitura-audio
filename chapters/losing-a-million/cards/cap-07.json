@@ -1,0 +1,57 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-07",
+  "number": 11,
+  "title": "The Psychological Fallacies of Risk",
+  "part": "Part Two: Lessons Learned",
+  "starterConcepts": [
+    "inherent-vs-created-risk",
+    "gamblers-ruin",
+    "monte-carlo-fallacy",
+    "case-vs-class-probability",
+    "prophet-vs-profit-motive",
+    "green-lumber-fallacy"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:cap-07:p1",
+      "type": "passage",
+      "section": "Epigraph",
+      "blockIndex": 0,
+      "quote": "Most people who think they are investing are speculating. And most people who think they are speculating are gambling.",
+      "context": "A epígrafe desmonta a autoimagem confortável de quem opera sem reconhecer qual tipo de risco realmente assume."
+    },
+    {
+      "id": "losing-a-million:cap-07:p2",
+      "type": "passage",
+      "section": "A Dangerous Combination",
+      "blockIndex": 36,
+      "quote": "In betting and gambling games if you stop acting and do nothing, the losses will stop. But when investing, trading, or speculating, if you’re losing and stop acting, the losses don’t stop; they can continue to grow almost indefinitely.",
+      "context": "A diferença letal entre perder passivamente em um jogo finito e paralisar diante de uma posição aberta no mercado."
+    },
+    {
+      "id": "losing-a-million:cap-07:p3",
+      "type": "passage",
+      "section": "Risk, Exposure, and Probability",
+      "blockIndex": 49,
+      "quote": "All you can actually determine is the amount of your exposure as opposed to the probability that the market will or will not go to a certain price. Therefore, all you can do is manage your exposure and losses, not predict profits.",
+      "context": "Síntese prática do capítulo: não controlamos o futuro dos preços, apenas o tamanho do risco que aceitamos carregar."
+    },
+    {
+      "id": "losing-a-million:cap-07:p4",
+      "type": "passage",
+      "section": "Profit Motive or Prophet Motive?",
+      "blockIndex": 56,
+      "quote": "Are you more interested in the psychological reward of gold stars than the financial reward of gold coins? Are you trying to be right or to make money?",
+      "context": "Um espelho direto para separar a busca por dinheiro real da vaidade de acertar previsões."
+    },
+    {
+      "id": "losing-a-million:cap-07:p5",
+      "type": "passage",
+      "section": "Profit Motive or Prophet Motive?",
+      "blockIndex": 66,
+      "quote": "He was a trader, and he relied on short-term information like order flow and price action to make his decisions because his time frame was short-term. He didn’t let longer-term information more suited for investor types interfere with his trading.",
+      "context": "A explicação de Jim Paul sobre como Joe Siegel prosperava alinhando rigorosamente o tipo de dado ao seu prazo operacional."
+    }
+  ]
+}

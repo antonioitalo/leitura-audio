@@ -1,0 +1,56 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "conclusion",
+  "number": 14,
+  "title": "Conclusion",
+  "part": "Part Three: Tying It All Together",
+  "starterConcepts": [
+    "t-s-eliot",
+    "jogador-lockjaw",
+    "esquema-recompensa-aleatoria",
+    "limiar-de-dor-trading",
+    "stop-ouro-1979"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:conclusion:p1",
+      "type": "passage",
+      "section": "Pôquer versus mercados",
+      "blockIndex": 9,
+      "quote": "While measured inconsistency may be the key to success in poker, disciplined consistency is the key to success in the markets once you’ve developed rules and made it a game.",
+      "context": "No pôquer o blefe engana adversários; no mercado, quebrar as próprias regras pune apenas o operador."
+    },
+    {
+      "id": "losing-a-million:conclusion:p2",
+      "type": "passage",
+      "section": "Recompensa aleatória",
+      "blockIndex": 11,
+      "quote": "This will result in what psychologists call a random reward schedule, the strongest form of reinforcement for getting a person to repeat a behavior.",
+      "context": "Ganhar às vezes quebrando regras reforça exatamente o hábito que causará a quebra futura."
+    },
+    {
+      "id": "losing-a-million:conclusion:p3",
+      "type": "passage",
+      "section": "Pavio aceso",
+      "blockIndex": 14,
+      "quote": "If you deviate from your plan you are playing with a lighted fuse. Sure, the bomb may not go off in any particular battle, but before the war is over, the bomb will explode in your face.",
+      "context": "Desvios bem-sucedidos hoje não eliminam o risco estrutural de uma perda ruinosa amanhã."
+    },
+    {
+      "id": "losing-a-million:conclusion:p4",
+      "type": "passage",
+      "section": "Limiar de dor",
+      "blockIndex": 19,
+      "quote": "There is an inverse relationship between your threshold of pain and success in the markets, so as soon as you feel the pain: get out.",
+      "context": "Quando alguém foge do plano, o desconforto emocional vira o último freio disponível contra o desastre."
+    },
+    {
+      "id": "losing-a-million:conclusion:p5",
+      "type": "passage",
+      "section": "Fique com o que funciona",
+      "blockIndex": 19,
+      "quote": "Stay with positions that make you feel good; get out of positions that make you feel bad.",
+      "context": "A lição final resume o corte rápido do erro sem racionalizações nem busca por provas favoráveis."
+    }
+  ]
+}

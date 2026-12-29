@@ -1,0 +1,97 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-05",
+  "annotations": [
+    {
+      "id": "losing-a-million:cap-05:a01",
+      "conceptId": "la-salle-street",
+      "blockIndex": 2,
+      "anchor": "La Salle Street",
+      "bookContext": "Depois da quebra, Jim Paul decidiu ouvir tanto os ícones das ações em Nova York quanto os veteranos de futuros da sua própria Chicago."
+    },
+    {
+      "id": "losing-a-million:cap-05:a02",
+      "conceptId": "jim-rogers",
+      "blockIndex": 6,
+      "anchor": "Jim Rogers",
+      "bookContext": "A frase sarcástica de Rogers sobre grafistas inaugura o choque de visões opostas que desmontou a busca por uma fórmula única."
+    },
+    {
+      "id": "losing-a-million:cap-05:a03",
+      "conceptId": "marty-schwartz",
+      "blockIndex": 8,
+      "anchor": "Marty Schwartz",
+      "bookContext": "A resposta de Schwartz rebate Rogers frontalmente, mostrando que o mesmo mercado recompensa estilos opostos quando o risco é bem gerido."
+    },
+    {
+      "id": "losing-a-million:cap-05:a04",
+      "conceptId": "john-templeton",
+      "blockIndex": 11,
+      "anchor": "John Templeton",
+      "bookContext": "Templeton parece oferecer a primeira lição óbvia a Jim Paul (diversificar), até William O’Neil e Buffett dizerem exatamente o contrário."
+    },
+    {
+      "id": "losing-a-million:cap-05:a05",
+      "conceptId": "william-oneil",
+      "blockIndex": 14,
+      "anchor": "William O’Neil",
+      "bookContext": "O’Neil descarta a diversificação como muleta da ignorância e, adiante no capítulo, condena também o hábito de segurar prejuízos pequenos."
+    },
+    {
+      "id": "losing-a-million:cap-05:a06",
+      "conceptId": "warren-buffett",
+      "blockIndex": 16,
+      "anchor": "Warren Buffett",
+      "bookContext": "Buffett endossa a concentração com humor ácido e fecha o capítulo com sua dupla regra célebre contra perder dinheiro."
+    },
+    {
+      "id": "losing-a-million:cap-05:a07",
+      "conceptId": "peter-lynch",
+      "blockIndex": 21,
+      "anchor": "Peter Lynch",
+      "bookContext": "Lynch condiciona comprar mais numa queda ao domínio real sobre o negócio, contrastando com a proibição direta de O’Neil."
+    },
+    {
+      "id": "losing-a-million:cap-05:a08",
+      "conceptId": "preco-medio-na-queda",
+      "blockIndex": 22,
+      "anchor": "Averaging down",
+      "bookContext": "O debate resume o próprio erro de Jim Paul na madeira em 1983, quando comprou mais contratos caindo para acelerar a recuperação."
+    },
+    {
+      "id": "losing-a-million:cap-05:a09",
+      "conceptId": "bottom-fishing",
+      "blockIndex": 25,
+      "anchor": "bottom fish",
+      "bookContext": "O alerta seco de Lynch abre uma nova briga entre quem evita extremos e Paul Tudor Jones, que caça pontos de virada."
+    },
+    {
+      "id": "losing-a-million:cap-05:a10",
+      "conceptId": "bernard-baruch",
+      "blockIndex": 28,
+      "anchor": "Bernard Baruch",
+      "bookContext": "Baruch reforça tanto evitar adivinhar topos e fundos quanto aceitar o erro rápido, antes que a perda ganhe tamanho emocional."
+    },
+    {
+      "id": "losing-a-million:cap-05:a11",
+      "conceptId": "paul-tudor-jones",
+      "blockIndex": 32,
+      "anchor": "Paul Tudor Jones",
+      "bookContext": "Tudor Jones contraria a sabedoria convencional ao operar viradas, mas converge com os outros no foco obsessivo em proteger o capital."
+    },
+    {
+      "id": "losing-a-million:cap-05:a12",
+      "conceptId": "wd-gann",
+      "blockIndex": 41,
+      "anchor": "W. D. Gann",
+      "bookContext": "A condenação severa de Gann ao hedge improvisado completa o quadro de contradições entre mestres lucrativos."
+    },
+    {
+      "id": "losing-a-million:cap-05:a13",
+      "conceptId": "santo-graal-trading",
+      "blockIndex": 44,
+      "anchor": "Holy Grail",
+      "bookContext": "É aqui que Jim Paul abandona a busca pelo segredo mágico do lucro e decide investigar sistematicamente a causa das perdas."
+    }
+  ]
+}

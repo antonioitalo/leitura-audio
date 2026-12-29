@@ -13,18 +13,41 @@ export const CATALOG_SERVER = {
   url: ROOT.href,
 };
 
-export function chapterLabel(ch) {
+export function chapterBadge(ch) {
   if (!ch) return '';
-  if (ch.code === 'prologo' || ch.chapterCode === 'prologo') return `Prólogo: ${ch.title}`;
-  if (ch.code === 'epilogo' || ch.chapterCode === 'epilogo') return `Epílogo: ${ch.title}`;
-  return `Cap ${String(ch.number).padStart(2, '0')}: ${ch.title}`;
+  const code = String(ch.code || ch.chapterCode || '').toLowerCase();
+  if (code === 'prologo') return 'PR';
+  if (code === 'epilogo') return 'EP';
+  if (code === 'foreword' || code === 'preface' || code === 'preface-columbia') return 'PR';
+  if (code === 'conclusion') return 'CL';
+  if (code === 'postscript') return 'PF';
+  if (code === 'appendix') return 'AP';
+  const partM = code.match(/^part-(\d+)$/);
+  if (partM) return `P${Number(partM[1])}`;
+  const capM = code.match(/^cap-(\d+)$/);
+  if (capM) return capM[1].padStart(2, '0');
+  return String(ch.number ?? 0).padStart(2, '0');
 }
 
 export function chapterShortLabel(ch) {
   if (!ch) return '';
-  if (ch.code === 'prologo' || ch.chapterCode === 'prologo') return 'Prólogo';
-  if (ch.code === 'epilogo' || ch.chapterCode === 'epilogo') return 'Epílogo';
-  return `Cap ${String(ch.number).padStart(2, '0')}`;
+  const code = String(ch.code || ch.chapterCode || '').toLowerCase();
+  if (code === 'prologo') return 'Prólogo';
+  if (code === 'epilogo') return 'Epílogo';
+  if (code === 'foreword' || code === 'preface' || code === 'preface-columbia') return 'Prefácio';
+  if (code === 'conclusion') return 'Conclusão';
+  if (code === 'postscript') return 'Posfácio';
+  if (code === 'appendix') return 'Apêndice';
+  const partM = code.match(/^part-(\d+)$/);
+  if (partM) return `Parte ${Number(partM[1])}`;
+  const capM = code.match(/^cap-(\d+)$/);
+  if (capM) return `Cap ${capM[1].padStart(2, '0')}`;
+  return `Cap ${String(ch.number ?? 0).padStart(2, '0')}`;
+}
+
+export function chapterLabel(ch) {
+  if (!ch) return '';
+  return `${chapterShortLabel(ch)}: ${ch.title}`;
 }
 
 export class CatalogProvider {

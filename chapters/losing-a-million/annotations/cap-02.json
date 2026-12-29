@@ -1,0 +1,104 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-02",
+  "annotations": [
+    {
+      "id": "losing-a-million:cap-02:a01",
+      "conceptId": "lexington-kentucky",
+      "blockIndex": 3,
+      "anchor": "Lexington",
+      "bookContext": "Ao sair de Elsmere para a University of Kentucky em Lexington, Jim descobriu que o status do ensino médio não valia nada entre jovens universitários mais ricos."
+    },
+    {
+      "id": "losing-a-million:cap-02:a02",
+      "conceptId": "bass-weejuns",
+      "blockIndex": 3,
+      "anchor": "Bass Weejuns",
+      "bookContext": "O sapato virou o símbolo imediato de pertencimento social no campus: Jim não conhecia nem a marca, nem tinha dinheiro para comprá-lo."
+    },
+    {
+      "id": "losing-a-million:cap-02:a03",
+      "conceptId": "from-hunger",
+      "blockIndex": 3,
+      "anchor": "from hunger",
+      "bookContext": "A expressão retoma o título do capítulo anterior e resume o choque de voltar a ser \"ninguém\" ao subir um degrau social."
+    },
+    {
+      "id": "losing-a-million:cap-02:a04",
+      "conceptId": "fraternity-rush",
+      "blockIndex": 5,
+      "anchor": "fraternity rush",
+      "bookContext": "Sem conhecer a etiqueta das fraternidades, Jim quebrou a regra tácita ao telefonar para o presidente da Kappa Sig e simplesmente se convidar para entrar."
+    },
+    {
+      "id": "losing-a-million:cap-02:a05",
+      "conceptId": "chutzpah",
+      "blockIndex": 6,
+      "anchor": "chutzpah",
+      "bookContext": "A mesma ousadia de calouro que lhe rendeu o broche da fraternidade reaparece no fim do capítulo na negociação audaciosa de salário em Nova York."
+    },
+    {
+      "id": "losing-a-million:cap-02:a06",
+      "conceptId": "gin-rummy",
+      "blockIndex": 8,
+      "anchor": "playing gin",
+      "bookContext": "Fingindo não saber jogar cartas, Jim venceu 612 dólares de um veterano em 1962, quando a mensalidade inteira da universidade custava 81 dólares."
+    },
+    {
+      "id": "losing-a-million:cap-02:a07",
+      "conceptId": "john-steinbeck",
+      "blockIndex": 25,
+      "anchor": "John Steinbeck",
+      "bookContext": "Fascinado pelo tema da racionalização em Tortilla Flat, Jim comprou três exemplares e deu um para cada namorada, descobrindo na prática que elas conversavam entre si."
+    },
+    {
+      "id": "losing-a-million:cap-02:a08",
+      "conceptId": "commodity-futures",
+      "blockIndex": 32,
+      "anchor": "commodity-futures",
+      "bookContext": "Foi o primeiro contato de Jim com o setor que definiria sua carreira: Jack Salmon apresentou a soja, o clima e a chance de ganhar muito dinheiro na bolsa de futuros."
+    },
+    {
+      "id": "losing-a-million:cap-02:a09",
+      "conceptId": "rotc-ocs",
+      "blockIndex": 38,
+      "anchor": "ROTC",
+      "bookContext": "Jim largou o programa universitário achando que o OCS seria um atalho mais curto, erro de cálculo que o levou a dez meses intensos de treinamento militar."
+    },
+    {
+      "id": "losing-a-million:cap-02:a10",
+      "conceptId": "draft-1a",
+      "blockIndex": 39,
+      "anchor": "1-A",
+      "bookContext": "Em plena escalada do Vietnã em 1965, essa classificação impediu Jim de conseguir empregos civis, pois as empresas sabiam que ele seria convocado a qualquer momento."
+    },
+    {
+      "id": "losing-a-million:cap-02:a11",
+      "conceptId": "uss-pueblo",
+      "blockIndex": 56,
+      "anchor": "U.S.S. Pueblo",
+      "bookContext": "Jim conta com humor e desconforto que ocupava, aos 23 anos e sem experiência, o cargo de oficial de operações da brigada responsável por armas nucleares durante essa crise."
+    },
+    {
+      "id": "losing-a-million:cap-02:a12",
+      "conceptId": "cincinnati",
+      "blockIndex": 58,
+      "anchor": "Cincinnati",
+      "bookContext": "De volta do Exército, Jim fez o MBA em Cincinnati e conseguiu sua primeira vaga na mesa de commodities de uma grande corretora."
+    },
+    {
+      "id": "losing-a-million:cap-02:a13",
+      "conceptId": "slide-rule",
+      "blockIndex": 60,
+      "anchor": "slide rules",
+      "bookContext": "A cena em que os engenheiros da GE dominam cálculo com réguas de cálculo no cinto contrasta com a dificuldade de Jim em matemática formal, levando-o a contratar um tutor."
+    },
+    {
+      "id": "losing-a-million:cap-02:a14",
+      "conceptId": "tax-straddle",
+      "blockIndex": 82,
+      "anchor": "tax-straddle",
+      "bookContext": "A especialidade de Tom O'Hare mostrava o volume gigantesco gerado por futuros em Nova York e preparou a cena da oferta salarial que Jim recusou com audácia."
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "part-01",
+  "annotations": [
+    {
+      "id": "losing-a-million:part-01:a01",
+      "conceptId": "under-water",
+      "blockIndex": 4,
+      "anchor": "under water",
+      "bookContext": "Na narrativa de abertura de Jim Paul, a expressão retrata a perda acumulada em outubro, quando sua conta já havia afundado abaixo do capital inicial."
+    },
+    {
+      "id": "losing-a-million:part-01:a02",
+      "conceptId": "margin-call",
+      "blockIndex": 4,
+      "anchor": "margin calls",
+      "bookContext": "Em vez de encerrar a operação perdedora quando a corretora exigiu depósito adicional, Jim Paul torcia por um repique e pedia dinheiro emprestado a amigos."
+    },
+    {
+      "id": "losing-a-million:part-01:a03",
+      "conceptId": "big-wheel",
+      "blockIndex": 4,
+      "anchor": "big wheel",
+      "bookContext": "O prestígio institucional de Jim Paul funcionou como armadilha: a corretora tolerou atrasos na chamada de margem porque confiava no status dele."
+    },
+    {
+      "id": "losing-a-million:part-01:a04",
+      "conceptId": "bean-oil",
+      "blockIndex": 5,
+      "anchor": "Bean oil",
+      "bookContext": "A queda do óleo de soja de cerca de 36 centavos para 25 centavos por libra-peso detonou o prejuízo catastrófico descrito na abertura da Parte 1."
+    },
+    {
+      "id": "losing-a-million:part-01:a05",
+      "conceptId": "pulled-the-plug",
+      "blockIndex": 6,
+      "anchor": "pulled the plug",
+      "bookContext": "Em 17 de novembro, incapaz de zerar sua própria posição perdedora, Jim Paul precisou que um gerente sênior encerrasse tudo à força."
+    },
+    {
+      "id": "losing-a-million:part-01:a06",
+      "conceptId": "blackjack",
+      "blockIndex": 7,
+      "anchor": "blackjack",
+      "bookContext": "A comparação com o jogo de 21 revela a reação inicial de Jim Paul após a falência: desistir de perder, não de operar nos mercados."
+    },
+    {
+      "id": "losing-a-million:part-01:a07",
+      "conceptId": "peter-drucker",
+      "blockIndex": 9,
+      "anchor": "Peter F. Drucker",
+      "bookContext": "Citado para mostrar que a mesma distorção psicológica que derrubou Jim Paul também abalou gigantes corporativas como General Motors, Sears e IBM."
+    },
+    {
+      "id": "losing-a-million:part-01:a08",
+      "conceptId": "an-wang",
+      "blockIndex": 10,
+      "anchor": "An Wang",
+      "bookContext": "Sua frase resume o fenômeno central do livro: muitas pessoas brilhantes se sabotam após uma ascensão rápida quando passam a acreditar na própria genialidade."
+    },
+    {
+      "id": "losing-a-million:part-01:a09",
+      "conceptId": "herb-kelleher",
+      "blockIndex": 10,
+      "anchor": "Herb Kelleher",
+      "bookContext": "Reforça a tese de Jim Paul no mundo empresarial: convencer-se de que você é bem-sucedido é o atalho mais rápido para perder o sucesso."
+    }
+  ]
+}

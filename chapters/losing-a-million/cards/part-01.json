@@ -1,0 +1,56 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "part-01",
+  "number": 3,
+  "title": "Part One: Reminiscences of a Trader",
+  "part": "Part One: Reminiscences of a Trader",
+  "starterConcepts": [
+    "margin-call",
+    "bean-oil",
+    "peter-drucker",
+    "an-wang",
+    "herb-kelleher"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:part-01:p1",
+      "type": "passage",
+      "section": "Part One: Reminiscences of a Trader",
+      "blockIndex": 0,
+      "quote": "Experience is the worst teacher. It gives the test before giving the lesson.",
+      "context": "Epígrafe da Parte 1: nos mercados, aprender apenas pela própria experiência cobra primeiro a perda financeira."
+    },
+    {
+      "id": "losing-a-million:part-01:p2",
+      "type": "passage",
+      "section": "Part One: Reminiscences of a Trader",
+      "blockIndex": 3,
+      "quote": "Fortunately, I started getting the clients out of the market. Most of the clients got out with some profit, some with small losses. Naturally, I didn’t get out.",
+      "context": "Contraste revelador entre proteger os clientes com lucros e recusar-se a zerar a própria aposta por ego."
+    },
+    {
+      "id": "losing-a-million:part-01:p3",
+      "type": "passage",
+      "section": "Part One: Reminiscences of a Trader",
+      "blockIndex": 9,
+      "quote": "Success always obsoletes the behavior that achieved it.",
+      "context": "Frase de Peter Drucker que explica por que empresas dominantes como IBM e Sears perdem relevância ao repetir fórmulas antigas."
+    },
+    {
+      "id": "losing-a-million:part-01:p4",
+      "type": "passage",
+      "section": "Part One: Reminiscences of a Trader",
+      "blockIndex": 10,
+      "quote": "I think the easiest way to lose success is to become convinced that you are successful.",
+      "context": "Citação de Herb Kelleher sintetizando o risco de transformar conquistas em identidade pessoal."
+    },
+    {
+      "id": "losing-a-million:part-01:p5",
+      "type": "passage",
+      "section": "Part One: Reminiscences of a Trader",
+      "blockIndex": 11,
+      "quote": "Smart people learn from their mistakes and wise people learn from somebody else’s mistakes.",
+      "context": "Conselho do pai de Jim Paul que convida o leitor a se tornar sábio usando o prejuízo real do autor como lição."
+    }
+  ]
+}

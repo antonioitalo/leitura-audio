@@ -1,0 +1,83 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-03",
+  "annotations": [
+    {
+      "id": "losing-a-million:cap-03:a01",
+      "conceptId": "cleveland",
+      "blockIndex": 0,
+      "anchor": "Cleveland",
+      "bookContext": "Foi para essa cidade que a corretora transferiu Jim em 1970 para operar na nova unidade regional de futuros, afastando-o da tutela direta de Ed Cohan."
+    },
+    {
+      "id": "losing-a-million:cap-03:a02",
+      "conceptId": "500-pound-canary",
+      "blockIndex": 0,
+      "anchor": "500-pound canary",
+      "bookContext": "Descreve o peso comercial de Ed Cohan dentro da corretora: por gerar comissões enormes, ele tinha força para impor decisões, mas acabou não retendo Jim."
+    },
+    {
+      "id": "losing-a-million:cap-03:a03",
+      "conceptId": "lumber-futures",
+      "blockIndex": 1,
+      "anchor": "lumber",
+      "bookContext": "Em Cleveland, Jim concentrou sua carteira em madeira serrada e superou, com apenas quatro colegas, o faturamento somado de 112 corretores de ações da agência."
+    },
+    {
+      "id": "losing-a-million:cap-03:a04",
+      "conceptId": "terminated-for-cause",
+      "blockIndex": 4,
+      "anchor": "for cause",
+      "bookContext": "Ao misturar o dinheiro de clientes em uma conta individual sem seguir as normas da casa, Jim sofreu uma demissão manchada no registro que o bloqueou nas grandes corretoras."
+    },
+    {
+      "id": "losing-a-million:cap-03:a05",
+      "conceptId": "gold-standard-1971",
+      "blockIndex": 7,
+      "anchor": "off the gold standard in 1971",
+      "bookContext": "O fim do padrão-ouro disparou a volatilidade das commodities agrícolas e industriais nos anos 1970, alimentando os ganhos fáceis que reforçaram o excesso de confiança de Jim."
+    },
+    {
+      "id": "losing-a-million:cap-03:a06",
+      "conceptId": "chicago-mercantile-exchange",
+      "blockIndex": 9,
+      "anchor": "Chicago Mercantile Exchange",
+      "bookContext": "Em 1976, a criação de uma membresia específica nessa bolsa permitiu que Jim realizasse o objetivo de operar madeira direto no pregão em Chicago."
+    },
+    {
+      "id": "losing-a-million:cap-03:a07",
+      "conceptId": "leo-melamed",
+      "blockIndex": 9,
+      "anchor": "Leo Melamed",
+      "bookContext": "Para financiar o novo prédio da bolsa sem diluir os membros antigos, Melamed criou a membresia NLM para madeira e ovos, abrindo a porta da CME para Jim Paul."
+    },
+    {
+      "id": "losing-a-million:cap-03:a08",
+      "conceptId": "exchange-seat",
+      "blockIndex": 12,
+      "anchor": "buy a seat on the exchange",
+      "bookContext": "Ao adquirir seu assento por 20 mil dólares, Jim pôde gravar as letras \"LUCK\" no crachá, apostando que a sorte e a memorização fácil lhe dariam vantagem no pregão."
+    },
+    {
+      "id": "losing-a-million:cap-03:a09",
+      "conceptId": "trading-pit",
+      "blockIndex": 12,
+      "anchor": "in the pit",
+      "bookContext": "No fosso viva-voz da CME, visibilidade e reputação eram vitais para atrair contrapartes, motivo pelo qual Jim cuidou tanto do terno quanto das letras do crachá."
+    },
+    {
+      "id": "losing-a-million:cap-03:a10",
+      "conceptId": "pork-bellies",
+      "blockIndex": 18,
+      "anchor": "pork bellies",
+      "bookContext": "Um dos mercados mais célebres e intensos da bolsa, onde atuava Joe Siegel, um dos dois mentores de pregão dos quais Jim se aproximou rapidamente."
+    },
+    {
+      "id": "losing-a-million:cap-03:a11",
+      "conceptId": "cash-market",
+      "blockIndex": 27,
+      "anchor": "cash lumber business",
+      "bookContext": "A parceria com Larry Broderick uniu a rede física de madeira à vista com a execução de Jim no pregão, levando a dupla a concentrar cerca de 20% do volume diário do mercado."
+    }
+  ]
+}

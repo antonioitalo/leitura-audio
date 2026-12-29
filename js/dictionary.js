@@ -1,6 +1,152 @@
-const DICT_CACHE_KEY = 'leitura.dict.cache.v2';
+const DICT_CACHE_KEY = 'leitura.dict.cache.v3';
+const TRANSLATE_CACHE_KEY = 'leitura.translate.cache.v1';
+const TRANSLATE_CACHE_MAX = 400;
+const TRANSLATE_CACHE_TRIM_TO = 320;
 const CACHE_MAX = 300;
 const CACHE_TRIM_TO = 240;
+
+export function normalizeLang(lang) {
+  const raw = String(lang || 'pt-BR').trim().toLowerCase();
+  if (!raw) return 'pt';
+  const base = raw.split(/[-_]/)[0];
+  return /^[a-z]{2,3}$/.test(base) ? base : 'pt';
+}
+
+export function isForeignLang(lang) {
+  return normalizeLang(lang) !== 'pt';
+}
+
+function loadTranslateCache() {
+  try { return JSON.parse(localStorage.getItem(TRANSLATE_CACHE_KEY) || '{}'); } catch { return {}; }
+}
+
+function saveTranslateCache(cache) {
+  try {
+    const entries = Object.entries(cache);
+    if (entries.length > TRANSLATE_CACHE_MAX) {
+      localStorage.setItem(TRANSLATE_CACHE_KEY, JSON.stringify(Object.fromEntries(entries.slice(-TRANSLATE_CACHE_TRIM_TO))));
+      return;
+    }
+    localStorage.setItem(TRANSLATE_CACHE_KEY, JSON.stringify(cache));
+  } catch {}
+}
+
+let activeAudioEl = null;
+export function speakText(text, lang = 'en-US', audioUrl = '') {
+  const clean = String(text || '').trim();
+  if (!clean && !audioUrl) return false;
+  try {
+    if (activeAudioEl) {
+      activeAudioEl.pause();
+      activeAudioEl = null;
+    }
+  } catch {}
+  try {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  } catch {}
+
+  const fallbackSynth = () => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window) || !clean) return false;
+    try {
+      const utt = new SpeechSynthesisUtterance(clean);
+      const norm = normalizeLang(lang);
+      const targetTag = norm === 'en' ? 'en-US' : norm === 'pt' ? 'pt-BR' : String(lang || 'en-US');
+      utt.lang = targetTag;
+      utt.rate = norm === 'en' ? 0.94 : 1.0;
+      const voices = window.speechSynthesis.getVoices?.() || [];
+      const exact = voices.find(v => String(v.lang || '').toLowerCase() === targetTag.toLowerCase());
+      const prefix = voices.find(v => String(v.lang || '').toLowerCase().startsWith(norm));
+      if (exact || prefix) utt.voice = exact || prefix;
+      window.speechSynthesis.speak(utt);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  if (audioUrl && typeof Audio !== 'undefined') {
+    try {
+      const audio = new Audio(audioUrl);
+      activeAudioEl = audio;
+      audio.play().catch(() => { fallbackSynth(); });
+      return true;
+    } catch {
+      return fallbackSynth();
+    }
+  }
+  return fallbackSynth();
+}
+
+export async function translateText(rawText, { from = 'auto', to = 'pt' } = {}) {
+  const text = String(rawText || '').replace(/\s+/g, ' ').trim();
+  if (!text) return null;
+  const sl = from && from !== 'auto' ? normalizeLang(from) : 'auto';
+  const tl = normalizeLang(to || 'pt');
+  if (sl !== 'auto' && sl === tl) return { text, alternatives: [], detectedLang: sl, source: 'Original' };
+
+  const cacheKey = `${sl}>${tl}:${fold(text).slice(0, 260)}:${text.length}`;
+  const cache = loadTranslateCache();
+  if (cache[cacheKey]) return cache[cacheKey];
+
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return null;
+
+  let result = null;
+  // Primary: Google Translate public GTX endpoint
+  try {
+    const gtxUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${encodeURIComponent(sl)}&tl=${encodeURIComponent(tl)}&dt=t&dt=bd&q=${encodeURIComponent(text.slice(0, 900))}`;
+    const data = await fetchJson(gtxUrl, 5500);
+    if (Array.isArray(data) && Array.isArray(data[0])) {
+      const translated = data[0].map(seg => (Array.isArray(seg) ? seg[0] || '' : '')).join('').trim();
+      const alts = [];
+      if (Array.isArray(data[1])) {
+        for (const group of data[1]) {
+          if (Array.isArray(group?.[1])) {
+            for (const candidate of group[1]) {
+              const s = String(candidate || '').trim();
+              if (s && fold(s) !== fold(translated) && !alts.some(a => fold(a) === fold(s))) {
+                alts.push(s);
+              }
+            }
+          }
+        }
+      }
+      if (translated) {
+        result = {
+          text: translated.replace(/[\u2014\u2013]/g, ', '),
+          alternatives: alts.slice(0, 5),
+          detectedLang: typeof data[2] === 'string' ? data[2] : sl,
+          source: 'Google Tradutor',
+        };
+      }
+    }
+  } catch {}
+
+  // Fallback: MyMemory API
+  if (!result) {
+    try {
+      const pairFrom = sl === 'auto' ? 'en' : sl;
+      const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 500))}&langpair=${encodeURIComponent(`${pairFrom}|${tl}`)}`;
+      const data = await fetchJson(mmUrl, 5500);
+      const translated = String(data?.responseData?.translatedText || '').trim();
+      if (translated && !/MYMEMORY WARNING/i.test(translated)) {
+        result = {
+          text: translated.replace(/[\u2014\u2013]/g, ', '),
+          alternatives: [],
+          detectedLang: pairFrom,
+          source: 'MyMemory',
+        };
+      }
+    } catch {}
+  }
+
+  if (result) {
+    cache[cacheKey] = result;
+    saveTranslateCache(cache);
+  }
+  return result;
+}
 
 const GRAM_LABELS = {
   'm.': 'Substantivo masculino',
@@ -356,6 +502,222 @@ export function generatePortugueseLemmas(rawWord) {
   }
 
   return [...out].slice(0, 12);
+}
+
+export function generateEnglishLemmas(rawWord) {
+  const word = cleanWord(rawWord);
+  if (!word || word.length < 3) return [];
+  const out = new Set();
+  const add = cand => {
+    const c = cleanWord(cand);
+    if (c && c.length >= 2 && c !== word) out.add(c);
+  };
+
+  if (word.endsWith('ies') && word.length >= 5) add(word.slice(0, -3) + 'y');
+  if (word.endsWith('ied') && word.length >= 5) add(word.slice(0, -3) + 'y');
+  if (word.endsWith('es') && word.length >= 4 && /(?:sh|ch|ss|x|z|o)es$/.test(word)) {
+    add(word.slice(0, -2));
+  }
+  if (word.endsWith('s') && !word.endsWith('ss') && !word.endsWith('us') && word.length >= 4) {
+    add(word.slice(0, -1));
+  }
+  if (word.endsWith('ing') && word.length >= 6) {
+    const stem = word.slice(0, -3);
+    add(stem);
+    add(stem + 'e');
+    if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+      add(stem.slice(0, -1));
+    }
+  }
+  if (word.endsWith('ed') && word.length >= 5) {
+    const stem = word.slice(0, -2);
+    add(stem);
+    add(stem + 'e');
+    if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+      add(stem.slice(0, -1));
+    }
+  }
+  if (word.endsWith('er') && word.length >= 5) {
+    const stem = word.slice(0, -2);
+    add(stem);
+    add(stem + 'e');
+  }
+  if (word.endsWith('est') && word.length >= 6) {
+    const stem = word.slice(0, -3);
+    add(stem);
+    add(stem + 'e');
+  }
+  if (word.endsWith('ly') && word.length >= 5) {
+    const stem = word.slice(0, -2);
+    add(stem);
+    if (stem.endsWith('i')) add(stem.slice(0, -1) + 'y');
+  }
+  if (word.endsWith('d') && word.length >= 4) add(word.slice(0, -1));
+
+  return [...out].slice(0, 10);
+}
+
+async function queryFreeDictionaryEn(word) {
+  const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`;
+  const data = await fetchJson(url, 4500);
+  if (!Array.isArray(data) || !data.length) return null;
+  const entry = data[0];
+  let phonetic = String(entry.phonetic || '').trim();
+  let audioUrl = '';
+  for (const ph of (entry.phonetics || [])) {
+    if (!phonetic && ph?.text) phonetic = String(ph.text).trim();
+    if (!audioUrl && ph?.audio && /^https?:\/\//i.test(ph.audio)) audioUrl = String(ph.audio).trim();
+  }
+  const senses = [];
+  const synonyms = [];
+  const antonyms = [];
+  const posMap = {
+    noun: 'Substantivo',
+    verb: 'Verbo',
+    adjective: 'Adjetivo',
+    adverb: 'Advérbio',
+    pronoun: 'Pronome',
+    preposition: 'Preposição',
+    conjunction: 'Conjunção',
+    interjection: 'Interjeição',
+  };
+  for (const m of (entry.meanings || [])) {
+    const rawPos = String(m.partOfSpeech || '').toLowerCase();
+    const pos = posMap[rawPos] || capitalizeFirst(rawPos);
+    for (const s of (m.synonyms || []).slice(0, 4)) {
+      if (s && !synonyms.includes(s)) synonyms.push(s);
+    }
+    for (const a of (m.antonyms || []).slice(0, 3)) {
+      if (a && !antonyms.includes(a)) antonyms.push(a);
+    }
+    for (const d of (m.definitions || []).slice(0, 2)) {
+      if (!d?.definition) continue;
+      senses.push({
+        pos,
+        def: trimToLen(normalizeDefText(d.definition), 220),
+        example: d.example ? trimToLen(normalizeDefText(d.example), 150) : '',
+      });
+      if (senses.length >= 4) break;
+    }
+    if (senses.length >= 4) break;
+  }
+  if (!senses.length) return null;
+  return {
+    word: String(entry.word || word).trim(),
+    phonetic,
+    audioUrl,
+    senses,
+    synonyms: synonyms.slice(0, 5),
+    antonyms: antonyms.slice(0, 4),
+    origin: entry.origin ? trimToLen(normalizeDefText(entry.origin), 160) : '',
+    source: 'Free Dictionary',
+  };
+}
+
+async function queryWikipediaByTitleLang(title, langCode = 'pt') {
+  const host = `${normalizeLang(langCode)}.wikipedia.org`;
+  const url = `https://${host}/w/api.php?action=query&titles=${encodeURIComponent(title)}&redirects=1&prop=pageimages|coordinates|description|extracts|pageprops&exintro=1&explaintext=1&exsentences=3&piprop=thumbnail&pithumbsize=520&ppprop=wikibase_item|disambiguation&format=json&origin=*`;
+  const data = await fetchJson(url, 4500);
+  const pages = data?.query?.pages || {};
+  const page = Object.values(pages)[0];
+  if (!page || page.missing !== undefined) return null;
+  return page;
+}
+
+async function queryWikipediaSearchLang(query, langCode = 'pt') {
+  const host = `${normalizeLang(langCode)}.wikipedia.org`;
+  const url = `https://${host}/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&srlimit=4&format=json&origin=*`;
+  const data = await fetchJson(url, 4500);
+  return Array.isArray(data?.query?.search) ? data.query.search : [];
+}
+
+async function queryForeignWiktionary(word, langCode = 'en') {
+  const host = `${normalizeLang(langCode)}.wiktionary.org`;
+  const url = `https://${host}/w/api.php?action=query&titles=${encodeURIComponent(word)}&redirects=1&prop=extracts&explaintext=1&exintro=0&format=json&origin=*`;
+  const data = await fetchJson(url, 4500);
+  const pages = data?.query?.pages || {};
+  const page = Object.values(pages)[0];
+  if (!page || page.missing !== undefined || !page.extract) return null;
+  const lines = String(page.extract).split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('=') && l.length > 14);
+  if (!lines.length) return null;
+  return {
+    word: page.title || word,
+    phonetic: '',
+    audioUrl: '',
+    senses: lines.slice(0, 2).map(l => ({ pos: '', def: trimToLen(normalizeDefText(l), 220) })),
+    synonyms: [],
+    antonyms: [],
+    origin: '',
+    source: `Wiktionary (${normalizeLang(langCode).toUpperCase()})`,
+  };
+}
+
+async function resolveWikipediaEntityLang(query, langCode = 'en', { preferEntity = false } = {}) {
+  // Prefer Portuguese summary when available, fallback to source language and translate
+  const isDisambig = p => Boolean(p?.pageprops && 'disambiguation' in p.pageprops);
+  let page = await queryWikipediaByTitleLang(query, 'pt');
+  let usedLang = 'pt';
+  if (!page || isDisambig(page)) {
+    page = await queryWikipediaByTitleLang(query, langCode);
+    usedLang = normalizeLang(langCode);
+  }
+  if ((!page || isDisambig(page)) && preferEntity) {
+    const hits = await queryWikipediaSearchLang(query, langCode);
+    for (const h of hits.slice(0, 3)) {
+      const cand = await queryWikipediaByTitleLang(h.title, langCode);
+      if (!cand || isDisambig(cand)) continue;
+      page = cand;
+      usedLang = normalizeLang(langCode);
+      break;
+    }
+  }
+  if (!page || isDisambig(page)) return null;
+  const rawExtract = cleanWikiExtract(page.extract || '', 2);
+  let extract = rawExtract;
+  if (usedLang !== 'pt' && rawExtract) {
+    const tr = await translateText(rawExtract, { from: usedLang, to: 'pt' });
+    if (tr?.text) extract = tr.text;
+  }
+  const title = page.title || query;
+  const desc = page.description || '';
+  const coord = page.coordinates?.[0] ? { lat: page.coordinates[0].lat, lon: page.coordinates[0].lon } : null;
+  const qid = page.pageprops?.wikibase_item || '';
+  let wdClaims = null;
+  let wdDesc = desc;
+  if (qid && (!coord || !desc || preferEntity)) {
+    const ent = await queryWikidataEntity(qid);
+    if (ent) {
+      wdClaims = ent.claims || null;
+      if (ent.descriptions?.pt?.value) wdDesc = ent.descriptions.pt.value;
+    }
+  }
+  const classified = classifyEntity({
+    title,
+    description: wdDesc,
+    extract,
+    coordinates: coord,
+    wdClaims,
+    isProper: preferEntity,
+  });
+  const thumbUrl = page.thumbnail?.source || '';
+  const visual = isGoodIllustrationUrl(thumbUrl, { allowPlacePhotos: classified.kind === 'lugar' })
+    ? {
+        src: thumbUrl,
+        caption: wdDesc ? capitalizeFirst(wdDesc) : title,
+        credit: 'Wikimedia Commons',
+        kind: classified.imageKind,
+      }
+    : null;
+  return {
+    title,
+    description: wdDesc,
+    extract,
+    kind: classified.kind,
+    geo: classified.geo,
+    personMeta: classified.personMeta,
+    visual,
+    source: usedLang === 'pt' ? 'Wikipédia' : `Wikipedia (${usedLang.toUpperCase()}) · Traduzido`,
+  };
 }
 
 function isSyllableLine(line) {
@@ -906,8 +1268,12 @@ export async function lookupWord(rawWord, opts = {}) {
     isSentenceStart = false,
     bookGlossary = null,
     forceSingleWord = false,
+    lang = 'pt-BR',
+    contextSentence = '',
   } = opts || {};
 
+  const langCode = normalizeLang(lang);
+  const foreign = langCode !== 'pt';
   const key = cleanWord(rawWord);
   if (!key || key.length < 2) return null;
 
@@ -918,10 +1284,14 @@ export async function lookupWord(rawWord, opts = {}) {
 
   // 1. Instant offline per-book glossary match
   const glossaryHit = lookupInBookGlossary(bookGlossary, [phraseClean, surface, rawWord, key]);
-  if (glossaryHit) return glossaryHit;
+  if (glossaryHit) {
+    return foreign ? { ...glossaryHit, lang: langCode } : glossaryHit;
+  }
 
-  // 2. Cache check
-  const cacheKey = phraseClean ? `p:${fold(phraseClean)}` : (hasProperSignal ? `e:${fold(surface || key)}` : `w:${key}`);
+  // 2. Cache check (language-scoped)
+  const cacheKey = phraseClean
+    ? `${langCode}:p:${fold(phraseClean)}`
+    : (hasProperSignal ? `${langCode}:e:${fold(surface || key)}` : `${langCode}:w:${key}`);
   const cache = loadCache();
   if (cache[cacheKey]) return cache[cacheKey];
 
@@ -930,7 +1300,98 @@ export async function lookupWord(rawWord, opts = {}) {
 
   let result = null;
 
-  // 3. Proper phrase or mid-sentence capitalized word -> prioritize Wikipedia/Wikidata entity lookup
+  // 2B. Foreign-language lookup (e.g. English books -> Free Dictionary + PT translation + Wikipedia)
+  if (foreign) {
+    if (hasProperSignal) {
+      const targetQuery = phraseClean || String(surface || rawWord).trim();
+      const wp = await resolveWikipediaEntityLang(targetQuery, langCode, { preferEntity: true });
+      if (wp && wp.extract) {
+        result = {
+          word: wp.title,
+          lang: langCode,
+          kind: wp.kind,
+          personMeta: wp.personMeta || '',
+          senses: [{ pos: '', def: wp.extract }],
+          geo: wp.geo || null,
+          visual: wp.visual || null,
+          etymology: '',
+          synonyms: [],
+          expressions: [],
+          alternateWord: phraseClean && fold(phraseClean) !== fold(key) ? key : '',
+          source: wp.source,
+        };
+      }
+    }
+
+    if (!result) {
+      const trPromise = translateText(surface || rawWord, { from: langCode, to: 'pt' }).catch(() => null);
+      const dictPromise = (async () => {
+        if (langCode === 'en') {
+          let hit = await queryFreeDictionaryEn(key);
+          let matchedLemma = '';
+          if (!hit) {
+            for (const lem of generateEnglishLemmas(key).slice(0, 5)) {
+              const cand = await queryFreeDictionaryEn(lem);
+              if (cand) { hit = cand; matchedLemma = lem; break; }
+            }
+          }
+          if (hit) return { ...hit, lemma: matchedLemma };
+        }
+        return queryForeignWiktionary(key, langCode);
+      })().catch(() => null);
+
+      const [tr, lex] = await Promise.all([trPromise, dictPromise]);
+      if (tr || lex) {
+        const sourceParts = [];
+        if (lex?.source) sourceParts.push(lex.source);
+        if (tr?.source) sourceParts.push(tr.source);
+        result = {
+          word: lex?.word || String(surface || rawWord).trim(),
+          lang: langCode,
+          lemma: lex?.lemma || '',
+          phonetic: lex?.phonetic || '',
+          audioUrl: lex?.audioUrl || '',
+          translation: tr?.text || '',
+          translationAlts: tr?.alternatives || [],
+          kind: 'vocabulario',
+          personMeta: '',
+          senses: lex?.senses || (tr?.text ? [{ pos: '', def: tr.text }] : []),
+          etymology: lex?.origin || '',
+          synonyms: lex?.synonyms || [],
+          antonyms: lex?.antonyms || [],
+          expressions: [],
+          geo: null,
+          visual: null,
+          contextSentence: contextSentence || '',
+          source: sourceParts.join(' · ') || 'Tradutor',
+        };
+      }
+    }
+
+    if (!result) {
+      const wp = await resolveWikipediaEntityLang(String(surface || rawWord).trim(), langCode, { preferEntity: isCapitalized });
+      if (wp && wp.extract) {
+        result = {
+          word: wp.title,
+          lang: langCode,
+          kind: wp.kind,
+          personMeta: wp.personMeta || '',
+          senses: [{ pos: '', def: wp.extract }],
+          geo: wp.geo || null,
+          visual: wp.visual || null,
+          source: wp.source,
+        };
+      }
+    }
+
+    if (result) {
+      cache[cacheKey] = result;
+      saveCache(cache);
+    }
+    return result;
+  }
+
+  // 3. Portuguese proper phrase or mid-sentence capitalized word -> prioritize Wikipedia/Wikidata entity lookup
   if (hasProperSignal) {
     const targetQuery = phraseClean || String(surface || rawWord).trim();
     const wp = await resolveWikipediaEntity(targetQuery, { preferEntity: true });

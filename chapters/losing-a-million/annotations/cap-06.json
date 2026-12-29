@@ -1,0 +1,90 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-06",
+  "annotations": [
+    {
+      "id": "losing-a-million:cap-06:a01",
+      "conceptId": "perda-externa-vs-interna",
+      "blockIndex": 11,
+      "anchor": "internalize an external loss",
+      "bookContext": "Jim Paul usa o jogo de basquete de Kentucky para mostrar o exato momento em que um fato objetivo do placar se transforma em ferida de ego."
+    },
+    {
+      "id": "losing-a-million:cap-06:a02",
+      "conceptId": "equanimity",
+      "blockIndex": 12,
+      "anchor": "equanimity",
+      "bookContext": "Aqui a equanimidade contrapõe a reação emocional do investidor à postura pragmática do fabricante de lâmpadas que já conta com quebras no custo."
+    },
+    {
+      "id": "losing-a-million:cap-06:a03",
+      "conceptId": "20-20-hindsight",
+      "blockIndex": 16,
+      "anchor": "20/20 hindsight",
+      "bookContext": "Como o futuro ainda está aberto quando decidimos, o autor insiste que decisões só podem ser boas ou más, nunca 'certas' ou 'erradas' olhando pelo retrovisor."
+    },
+    {
+      "id": "losing-a-million:cap-06:a04",
+      "conceptId": "net-worth-vs-self-worth",
+      "blockIndex": 16,
+      "anchor": "confuse net worth with self-worth",
+      "bookContext": "Esta frase sintetiza por que tanta gente realiza lucros rápido e segura prejuízos: encerrar a perda parece admitir falta de inteligência."
+    },
+    {
+      "id": "losing-a-million:cap-06:a05",
+      "conceptId": "elisabeth-kubler-ross",
+      "blockIndex": 19,
+      "anchor": "Elisabeth Kübler-Ross",
+      "bookContext": "Durante a doença terminal do pai, Jim Paul recebeu o livro da psiquiatra e reconheceu nele as mesmas reações que vivera no mercado de óleo de soja."
+    },
+    {
+      "id": "losing-a-million:cap-06:a06",
+      "conceptId": "on-death-and-dying",
+      "blockIndex": 19,
+      "anchor": "On Death and Dying",
+      "bookContext": "O livro de 1969 fornece a ponte inesperada do capítulo entre o luto pela morte e a dor de ver uma posição ruinosa derreter o patrimônio."
+    },
+    {
+      "id": "losing-a-million:cap-06:a07",
+      "conceptId": "five-stages-of-internal-loss",
+      "blockIndex": 18,
+      "anchor": "Five Stages of Internal Loss",
+      "bookContext": "A expressão batiza a adaptação feita pelo autor do modelo clínico do luto para explicar a espiral emocional dentro de uma operação perdedora."
+    },
+    {
+      "id": "losing-a-million:cap-06:a08",
+      "conceptId": "under-water",
+      "blockIndex": 22,
+      "anchor": "under water",
+      "bookContext": "Em outubro de 1983, saber que estava 'submerso' mas recusar-se a calcular exatamente quanto resume o estágio de negação vivido por Jim Paul."
+    },
+    {
+      "id": "losing-a-million:cap-06:a09",
+      "conceptId": "avoided-me-like-the-plague",
+      "blockIndex": 24,
+      "anchor": "avoided me like the plague",
+      "bookContext": "No estágio de raiva, o autor admite que descarregou na esposa Pat e nos filhos a frustração que não aceitava enfrentar na própria posição."
+    },
+    {
+      "id": "losing-a-million:cap-06:a10",
+      "conceptId": "breakeven",
+      "blockIndex": 26,
+      "anchor": "breakeven",
+      "bookContext": "Em novembro, a barganha de Jim Paul havia encolhido de um sonho milionário para uma súplica silenciosa: apenas voltar ao zero a zero."
+    },
+    {
+      "id": "losing-a-million:cap-06:a11",
+      "conceptId": "continuous-process-vs-discrete-event",
+      "blockIndex": 38,
+      "anchor": "continuous process",
+      "bookContext": "É esta distinção que explica por que ninguém faz luto longo por uma rodada de roleta, mas perde a razão em posições abertas sem prazo final."
+    },
+    {
+      "id": "losing-a-million:cap-06:a12",
+      "conceptId": "limit-up",
+      "blockIndex": 42,
+      "anchor": "limit up",
+      "bookContext": "Na história do escritório de Cleveland, quatro pregões seguidos travados no teto diário impediram os clientes vendidos em madeira de encerrar o estrago."
+    }
+  ]
+}

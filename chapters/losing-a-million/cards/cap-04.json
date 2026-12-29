@@ -1,0 +1,57 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-04",
+  "number": 7,
+  "title": "Spectacular Speculator",
+  "part": "Part One: Reminiscences of a Trader",
+  "starterConcepts": [
+    "trading-pit",
+    "bull-spread-commodities",
+    "marcacao-a-mercado",
+    "limit-down-futuros",
+    "chicago-board-of-trade",
+    "chamada-de-margem"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:cap-04:p1",
+      "type": "passage",
+      "section": "Road to Riches",
+      "blockIndex": 46,
+      "quote": "There’s nothing worse than two people who have on the same position talking to each other about the position.",
+      "context": "A câmara de eco entre Jim Paul e Kirby Smith reforçava a convicção mútua justamente quando precisavam de ceticismo."
+    },
+    {
+      "id": "losing-a-million:cap-04:p2",
+      "type": "passage",
+      "section": "Road to Riches",
+      "blockIndex": 59,
+      "quote": "If a market is hit with very bullish news and instead of going up, the market goes down, get out if you’re long.",
+      "context": "Uma das regras mais antigas de leitura de mercado, que Jim Paul violou após dois limit downs seguidos depois de um relatório altista."
+    },
+    {
+      "id": "losing-a-million:cap-04:p3",
+      "type": "passage",
+      "section": "The Death-Knell Phone Call",
+      "blockIndex": 65,
+      "quote": "We immediately accepted the money we had made and assumed that it was in our bank accounts.",
+      "context": "Tratar lucros ainda não realizados como riqueza garantida destruiu qualquer disciplina para encerrar o spread."
+    },
+    {
+      "id": "losing-a-million:cap-04:p4",
+      "type": "passage",
+      "section": "Vertigo",
+      "blockIndex": 88,
+      "quote": "When I was making money, I couldn’t wait for the market to open. When I was losing money, I couldn’t wait for it to close.",
+      "context": "Retrato exato da inversão emocional que acompanha uma posição fora de controle."
+    },
+    {
+      "id": "losing-a-million:cap-04:p5",
+      "type": "passage",
+      "section": "Nadir",
+      "blockIndex": 102,
+      "quote": "I wasn’t going to quit playing, but I was going to quit losing.",
+      "context": "Fecho humilde da Parte Um narrativa: o ponto de partida da investigação que move o restante do livro."
+    }
+  ]
+}

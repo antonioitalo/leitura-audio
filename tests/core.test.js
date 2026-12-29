@@ -17,7 +17,7 @@ const { gradeCard, previewIntervals, isCardDue, projectLatLon, pickConceptDrill,
 const { renderRichText, renderBlockWithHighlights } = await import('../js/reader.js');
 const { cleanWord } = await import('../js/dictionary.js');
 const { formatStudyTime, computeStreak, last7DaysActivity } = await import('../js/telemetry.js');
-const { catalogToFolioBooks, chapterLabel } = await import('../js/notebooklm-catalog.js');
+const { catalogToFolioBooks, chapterLabel, chapterShortLabel, chapterBadge } = await import('../js/notebooklm-catalog.js');
 const { buildLexicon, buildChapterConceptIndex, resolveTermInLexicon } = await import('../js/concept-engine.js');
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -298,6 +298,11 @@ test('Catalog, 21 editorial chapters, Pessoa concepts, maps, drills, visual summ
   assert.equal(books[0].chapters.length, catalog.books[0].chapters.length);
   assert.equal(books[0].tracks.length, catalog.books[0].chapters.filter(c => c.audioUrl).length);
   assert.equal(chapterLabel({ code: 'prologo', number: 0, title: 'Aves' }), 'Prólogo: Aves');
+  assert.equal(chapterShortLabel({ code: 'cap-01', number: 4 }), 'Cap 01');
+  assert.equal(chapterBadge({ code: 'cap-01', number: 4 }), '01');
+  assert.equal(chapterShortLabel({ code: 'foreword', number: 0 }), 'Prefácio');
+  assert.equal(chapterBadge({ code: 'part-02', number: 9 }), 'P2');
+  assert.equal(chapterBadge({ code: 'conclusion', number: 14 }), 'CL');
 
   for (const ch of books[0].chapters) {
     assert.ok(ch.textUrl, `Missing textUrl on ${ch.code}`);
@@ -333,7 +338,10 @@ test('Catalog, 21 editorial chapters, Pessoa concepts, maps, drills, visual summ
   for (const pc of personConcepts) {
     assert.ok(pc.personMeta);
     const fmts = new Set(pc.drills.map(d => d.format));
-    assert.ok(fmts.has('person-portrait') && fmts.has('person-deed') && fmts.has('person-who'));
+    assert.ok(fmts.has('person-deed') && fmts.has('person-who'), `Missing deed/who drill on ${pc.id}`);
+    if (pc.visual?.src) {
+      assert.ok(fmts.has('person-portrait'), `Missing person-portrait drill on ${pc.id} despite having visual`);
+    }
   }
 
   for (const con of conceptsJson.concepts) {
@@ -1080,6 +1088,160 @@ test('Workspace rules: AGENTS.md, PROMPT-PC-LOCAL.md, and Audio Studio SKILL.md 
     }
   }
 });
+
+test('Multilingual dictionary & concept helpers: language normalization, English lemmas, translation cache, and bilingual lookup', async () => {
+  const { normalizeLang, isForeignLang, generateEnglishLemmas, translateText, lookupWord } = await import('../js/dictionary.js');
+  const { singularCandidatesEn, expandPortugueseForms } = await import('../js/concept-engine.js');
+
+  assert.equal(normalizeLang('en-US'), 'en');
+  assert.equal(normalizeLang('pt-BR'), 'pt');
+  assert.equal(normalizeLang('fr_FR'), 'fr');
+  assert.equal(isForeignLang('en'), true);
+  assert.equal(isForeignLang('en-US'), true);
+  assert.equal(isForeignLang('pt-BR'), false);
+  assert.equal(isForeignLang(''), false);
+
+  const enLemmas = generateEnglishLemmas('trading');
+  assert.ok(enLemmas.includes('trade') || enLemmas.includes('trading'));
+  assert.ok(generateEnglishLemmas('losses').includes('loss'));
+  assert.ok(generateEnglishLemmas('commodities').includes('commodity'));
+  assert.ok(generateEnglishLemmas('stopped').includes('stop'));
+
+  assert.ok(singularCandidatesEn('commodities').has('commodity'));
+  assert.ok(singularCandidatesEn('losses').has('loss'));
+  assert.ok(expandPortugueseForms('commodity', 'plural').includes('commodities'));
+
+  // Mocked translateText with primary Google GTX + cache hit + MyMemory fallback
+  store.clear();
+  const origFetch = globalThis.fetch;
+  let fetchCount = 0;
+  try {
+    globalThis.fetch = async url => {
+      fetchCount += 1;
+      const u = String(url);
+      if (u.includes('translate.googleapis.com')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [[['Nunca personalize uma perda.', 'Never personalize a loss.']], [['verbo', ['individualizar']]], 'en'],
+        };
+      }
+      if (u.includes('api.mymemory.translated.net')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({ responseData: { translatedText: 'risco criado' } }),
+        };
+      }
+      if (u.includes('api.dictionaryapi.dev/api/v2/entries/en/hubris')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => [{
+            word: 'hubris',
+            phonetic: '/ˈhjuːbrɪs/',
+            phonetics: [{ text: '/ˈhjuːbrɪs/', audio: 'https://api.dictionaryapi.dev/media/hubris.mp3' }],
+            meanings: [{ partOfSpeech: 'noun', definitions: [{ definition: 'Excessive pride or self-confidence.', example: 'His hubris led to ruin.' }], synonyms: ['arrogance'] }],
+          }],
+        };
+      }
+      return { ok: false, status: 404, json: async () => ({}) };
+    };
+
+    const tr1 = await translateText('Never personalize a loss.', { from: 'en', to: 'pt' });
+    assert.equal(tr1.text, 'Nunca personalize uma perda.');
+    assert.equal(tr1.source, 'Google Tradutor');
+    assert.equal(fetchCount, 1);
+
+    const tr2 = await translateText('Never personalize a loss.', { from: 'en', to: 'pt' });
+    assert.equal(tr2.text, tr1.text);
+    assert.equal(fetchCount, 1, 'Expected translation cache hit');
+
+    // Bilingual English lookup with Free Dictionary API + translation
+    const enRes = await lookupWord('hubris', { lang: 'en', surface: 'hubris' });
+    assert.equal(enRes.phonetic, '/ˈhjuːbrɪs/');
+    assert.equal(enRes.audioUrl, 'https://api.dictionaryapi.dev/media/hubris.mp3');
+    assert.ok(enRes.translation && enRes.translation.length > 0);
+    assert.ok(enRes.senses.length >= 1);
+
+    // Offline book glossary hit in English book
+    const glRes = await lookupWord('bean-oil', {
+      lang: 'en',
+      surface: 'bean-oil',
+      bookGlossary: { entries: [{ title: 'bean-oil', category: 'vocabulario', definition: 'Óleo de soja: commodity agrícola.' }] },
+    });
+    assert.equal(glRes.source, 'Glossário do livro');
+    assert.match(glRes.senses[0].def, /Óleo de soja/);
+
+    // Fallback to MyMemory when Google GTX fails
+    store.clear();
+    globalThis.fetch = async url => {
+      if (String(url).includes('translate.googleapis.com')) throw new Error('CORS blocked');
+      return { ok: true, status: 200, json: async () => ({ responseData: { translatedText: 'risco criado' } }) };
+    };
+    const fb = await translateText('created risk', { from: 'en', to: 'pt' });
+    assert.equal(fb.text, 'risco criado');
+    assert.equal(fb.source, 'MyMemory');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
+
+test('Catalog losing-a-million: 17 EN chapters, 84 footnotes, embedded fig-09-01, glossary, mind maps, and clean annotations/cards', () => {
+  const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library.json'), 'utf8'));
+  const conceptsJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/concepts.json'), 'utf8'));
+  const book = catalog.books.find(b => b.id === 'losing-a-million');
+  assert.ok(book, 'Expected losing-a-million in data/library.json');
+  assert.equal(book.language, 'en');
+  assert.equal(book.chapters.length, 17);
+  assert.ok(fs.existsSync(path.join(ROOT, book.cover.replace(/^\.\//, ''))));
+  assert.ok(conceptsJson.maps['eua-midwest'], 'Expected eua-midwest map in data/concepts.json');
+
+  const glossaryRaw = fs.readFileSync(path.join(ROOT, book.glossaryUrl.replace(/^\.\//, '')), 'utf8');
+  assert.doesNotMatch(glossaryRaw, /[—–]/);
+  const glossary = JSON.parse(glossaryRaw);
+  assert.equal(glossary.entries.length, 55);
+
+  const conceptById = new Map(conceptsJson.concepts.map(c => [c.id, c]));
+  let totalFootnotes = 0;
+  let mindMapCount = 0;
+  let figureFound = false;
+
+  for (const ch of book.chapters) {
+    const td = JSON.parse(fs.readFileSync(path.join(ROOT, ch.textUrl.replace(/^\.\//, '')), 'utf8'));
+    totalFootnotes += (td.footnotes || []).length;
+    for (const b of td.blocks || []) {
+      if (b.type === 'figure') {
+        assert.ok(fs.existsSync(path.join(ROOT, b.src.replace(/^\.\//, ''))));
+        if (ch.code === 'cap-09' && b.src.includes('fig-09-01.webp')) figureFound = true;
+      }
+    }
+    if (ch.visualSummary?.length) {
+      mindMapCount += ch.visualSummary.length;
+      for (const vs of ch.visualSummary) {
+        assert.ok(fs.existsSync(path.join(ROOT, vs.src.replace(/^\.\//, ''))), `Missing mind map ${vs.src}`);
+      }
+    }
+    const ad = JSON.parse(fs.readFileSync(path.join(ROOT, ch.annotationsUrl.replace(/^\.\//, '')), 'utf8'));
+    for (const a of ad.annotations || []) {
+      assert.ok(conceptById.has(a.conceptId), `Missing concept ${a.conceptId}`);
+      const blk = td.blocks[a.blockIndex];
+      const hay = blk.text || (blk.items || []).map(it => (typeof it === 'string' ? it : it.text || '')).join(' ');
+      assert.ok(hay.includes(a.anchor), `Missing anchor "${a.anchor}" in ${ch.code} block ${a.blockIndex}`);
+    }
+    const cd = JSON.parse(fs.readFileSync(path.join(ROOT, ch.cardsUrl.replace(/^\.\//, '')), 'utf8'));
+    for (const card of cd.cards || []) {
+      assert.equal(card.type, 'passage');
+      const blk = td.blocks[card.blockIndex];
+      const hay = blk.text || (blk.items || []).map(it => (typeof it === 'string' ? it : it.text || '')).join(' ');
+      assert.ok(hay.includes(card.quote), `Missing quote in ${ch.code} block ${card.blockIndex}`);
+    }
+  }
+  assert.equal(totalFootnotes, 84);
+  assert.equal(figureFound, true, 'Expected fig-09-01.webp embedded in cap-09');
+  assert.equal(mindMapCount, 10, 'Expected 10 square mind maps for losing-a-million');
+});
+
 
 
 

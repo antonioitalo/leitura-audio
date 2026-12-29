@@ -1,0 +1,47 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "foreword",
+  "number": 0,
+  "title": "Foreword",
+  "part": "Introdução",
+  "starterConcepts": [
+    "jack-schwager",
+    "edge-trading",
+    "rank-amateur",
+    "winning-streak"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:foreword:p1",
+      "type": "passage",
+      "section": "Foreword",
+      "blockIndex": 2,
+      "quote": "Trading, as far as I know, is the only endeavor in which the rank amateur has a 50/50 chance of being right.",
+      "context": "O paradoxo de Jack Schwager: diferente da cirurgia ou do violino, o mercado premia temporariamente quem não tem habilidade nenhuma."
+    },
+    {
+      "id": "losing-a-million:foreword:p2",
+      "type": "passage",
+      "section": "Foreword",
+      "blockIndex": 2,
+      "quote": "This potential for temporary success by pure luck beguiles people into thinking that trading is a lot easier than it is.",
+      "context": "A armadilha inicial dos mercados é a confusão entre sorte passageira e vantagem estatística real."
+    },
+    {
+      "id": "losing-a-million:foreword:p3",
+      "type": "passage",
+      "section": "Foreword",
+      "blockIndex": 4,
+      "quote": "As Jim Paul ultimately learns through a very expensive lesson taught by the market, successful trading is not about discovering a great strategy for making money but rather a matter of learning how to lose.",
+      "context": "Síntese central do prefácio: consistência no trading nasce de saber perder, não de buscar a fórmula mágica de ganho."
+    },
+    {
+      "id": "losing-a-million:foreword:p4",
+      "type": "passage",
+      "section": "Foreword",
+      "blockIndex": 4,
+      "quote": "What winning traders share, however, is that they all understand that losing is part of the game, and they all have learned how to lose.",
+      "context": "Grandes operadores usam métodos contraditórios, mas convergem na aceitação disciplinada das perdas."
+    }
+  ]
+}

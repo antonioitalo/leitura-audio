@@ -1,0 +1,90 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "appendix",
+  "annotations": [
+    {
+      "id": "losing-a-million:appendix:a01",
+      "conceptId": "jim-rogers",
+      "blockIndex": 0,
+      "anchor": "Jim Rogers",
+      "bookContext": "Abre a lista dos onze grandes investidores do Apêndice, lembrado pelo salto de 3.365% ao lado de Soros."
+    },
+    {
+      "id": "losing-a-million:appendix:a02",
+      "conceptId": "george-soros",
+      "blockIndex": 0,
+      "anchor": "George Soros",
+      "bookContext": "A outra metade da parceria no Soros Fund entre 1969 e 1980, símbolo de apostas macro combinadas a agilidade."
+    },
+    {
+      "id": "losing-a-million:appendix:a03",
+      "conceptId": "marty-schwartz",
+      "blockIndex": 1,
+      "anchor": "Marty Schwartz",
+      "bookContext": "Exemplo de trader de curto prazo que venceu nove de dez campeonatos americanos e empatou no décimo."
+    },
+    {
+      "id": "losing-a-million:appendix:a04",
+      "conceptId": "john-templeton",
+      "blockIndex": 2,
+      "anchor": "John Templeton",
+      "bookContext": "Representa o polo oposto de horizonte: 31 anos de investimento global paciente com o dobro da média do S&P."
+    },
+    {
+      "id": "losing-a-million:appendix:a05",
+      "conceptId": "william-oneil",
+      "blockIndex": 3,
+      "anchor": "William O’Neil",
+      "bookContext": "Combinou análise técnica, piramidação de ganhos e pesquisa publicada no Investor's Business Daily."
+    },
+    {
+      "id": "losing-a-million:appendix:a06",
+      "conceptId": "warren-buffett",
+      "blockIndex": 4,
+      "anchor": "Warren Buffett",
+      "bookContext": "Encarna o investimento em valor de longo prazo e a lucidez de encerrar a parceria no topo especulativo de 1969."
+    },
+    {
+      "id": "losing-a-million:appendix:a07",
+      "conceptId": "peter-lynch",
+      "blockIndex": 5,
+      "anchor": "Peter Lynch",
+      "bookContext": "Mostra que gestão de grandes fundos abertos também pode entregar multiplicação extraordinária com método."
+    },
+    {
+      "id": "losing-a-million:appendix:a08",
+      "conceptId": "paul-tudor-jones",
+      "blockIndex": 6,
+      "anchor": "Paul Tudor Jones",
+      "bookContext": "Saído do pregão de commodities, levou a mesma obsessão por limitar perdas para a Tudor Investments."
+    },
+    {
+      "id": "losing-a-million:appendix:a09",
+      "conceptId": "michael-steinhardt",
+      "blockIndex": 7,
+      "anchor": "Michael Steinhardt",
+      "bookContext": "Seu retorno composto de 30% ao ano por duas décadas contrasta com o avanço modesto do S&P 500 no período."
+    },
+    {
+      "id": "losing-a-million:appendix:a10",
+      "conceptId": "roy-neuberger",
+      "blockIndex": 8,
+      "anchor": "Roy Neuberger",
+      "bookContext": "Veterano de 1929 cuja longevidade em Wall Street comprova o valor de nunca se apegar a ações perdedoras."
+    },
+    {
+      "id": "losing-a-million:appendix:a11",
+      "conceptId": "bernard-baruch",
+      "blockIndex": 9,
+      "anchor": "Bernard Baruch",
+      "bookContext": "Clássico especulador dos anos 1920 e 1930 que construiu fortuna imensa separando lucros realizados."
+    },
+    {
+      "id": "losing-a-million:appendix:a12",
+      "conceptId": "wd-gann",
+      "blockIndex": 10,
+      "anchor": "W. D. Gann",
+      "bookContext": "Fecha o Apêndice como lenda da análise de ciclos e preços no início do século XX."
+    }
+  ]
+}

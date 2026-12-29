@@ -1,0 +1,759 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-07",
+  "number": 11,
+  "title": "The Psychological Fallacies of Risk",
+  "part": "Part Two: Lessons Learned",
+  "wordCount": 5244,
+  "readingMinutes": 24,
+  "blocks": [
+    {
+      "type": "quote",
+      "text": "Most people who think they are investing are speculating. And most people who think they are speculating are gambling."
+    },
+    {
+      "type": "quote",
+      "text": "—UNKNOWN"
+    },
+    {
+      "type": "paragraph",
+      "text": "One day in the summer of 1981, my partner Larry Broderick and I met in Las Vegas with one of our best customers—Conrad Pinette, a French Canadian and the manager of a very large lumber company in Canada. He was very wealthy and a big baccarat player. We got to Vegas and checked into the Hilton, since that’s where Conrad liked to stay. This was the first trip to the Las Vegas Hilton for Larry and me, and they didn’t know us from Adam’s off ox; but they knew Conrad. He was a very big player and they loved him. All they want in Vegas is a guy who will play, and Conrad would play.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 583,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "We met Conrad in the hotel lobby and the first thing he said was, “What kind of a line do you boys want?” I said, “I don’t know.” “Well, why don’t I just get you set up for ten thousand?” “Ten thousand? Dollars?” I really didn’t want to lose $10,000. “Ah, we’ll just set you up with a line. Don’t worry about it.” So when I got to the casino all I had to do was sign a piece of paper and they gave me two or three thousand dollars in chips. I just signed and they gave me chips. “Hey, this is kind of neat,” I thought to myself. It’s not like I even had to have the money.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 572,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Conrad wanted to “warm up” before going to play baccarat. His warm-up was to sit down at a blackjack table with a fifty-dollar minimum bet. Now this was at a time when I might have been trading twenty or thirty or forty contracts at a crack as a local trader. On twenty contracts I might be making or losing $1,000, $3,000, or even $5,000 in an hour in the pit.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 361,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Serious money. So in context, fifty-dollar blackjack wasn’t a lot of money. But when I sat down at that table, fifty dollars sure seemed like an awful lot of money. I said to myself, “What am I doing betting fifty dollars? This is nuts.” But he was the customer, and Larry and I wanted to make him happy. Well, in half an hour I was down about $500 playing warm-up. I said, “Eh, this is not good … I’m not having fun here. I’ve had it with this warm-up stuff. Let’s go try this baccarat thing.”",
+      "spans": [
+        {
+          "start": 0,
+          "end": 494,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Baccarat was neat. It’s been a game for the rich in France and Italy since the fifteenth century. I was rich in 1981, so I wanted to play. In the casinos it’s always off to the side. It’s roped off, and they have to unfasten a velvet rope to let you in. It’s where the big guys play. The riffraff was out there throwing craps and playing roulette, and the big boys were in here at the fancy table where the waitresses catered to you and got you anything you wanted to drink. They served you brand-name drinks at the baccarat table. I liked that.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 545,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "A guy met us at the velvet rope and said, “Mr. Pinette, Mr. Paul, Mr. Broderick, we’re glad to have you.” We sat down and signed a little piece of paper, and the guy shoved a whole bunch of chips in front of us. I had never played baccarat before, but I’d read about it in the James Bond book Goldfinger. The first thing you learn about baccarat is that there really are no decisions to make other than which way to bet (Player, House, or Tie) and how much to bet. In blackjack, you’re making choices—do you want a card or not?—in addition to how much you want to bet. In baccarat there are no decisions about the cards; the rules make all the decisions. The game is determined entirely by chance. The dealer deals two cards to the two sides (House and Player) and the rules dictate whether or not a third card is drawn. The object of the game is to draw cards adding to nine (tens and face cards count as zero). The dealer makes sure the bettors follow the inflexible rules.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 292,
+          "mark": "italic"
+        },
+        {
+          "start": 305,
+          "end": 975,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The strategy of baccarat players is similar to what traders use in the markets; they look for trends. The players get a little scorecard. Across the top it says House, Player, and Tie, and it has columns under the headings. After every hand they put a little “x” under the appropriate heading, depending on who won. What they’re looking for is a run of wins by either the House or Player. So if the House wins three straight hands, for instance, they will bet on the House on the fourth hand. Conrad was explaining all this stuff, most of which made little sense to me. But he was the hot-shot gambler and supposedly knew what he was doing.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 640,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "So I started playing the “look for the run” routine and betting the minimum twenty-five dollars. Well, somewhere along the line I was down about $2,000 with this Mickey Mouse looking for runs. I was getting very bored and more than a little upset. Two thousand dollars is real money. I don’t know what else I would have done with two grand but I can think of a lot of things I could have done, like bought two pairs of Lucchese boots or a new shotgun.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 451,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Well, at about three o’clock in the morning we got a new dealer and a new dealing shoe. The first two hands in the new shoe came up Player. Conrad looked at us and said, “Guys. This is it. I feel it. This is it. We’re gonna get a run.” So he doubled his bet (he was betting $100 or $200 at a crack). I still bet my twenty-five dollars and we bet on Player. Player won the third hand. I left the fifty dollars. Player won again. I left the hundred dollars. Player won again! Well, before the run ended Player had won sixteen straight hands. Luckily for us, somewhere around the tenth or eleventh hand we started taking some money off of the table and lowering our bets. Conrad made about $40,000. Broderick and I each made about $7,000.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 735,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Now, it was four o’clock in the morning in Las Vegas, and we had all this free money that had just shown up out of the sky! You can get into a lot of trouble in Las Vegas with that much free money that you don’t need, didn’t expect to have, and don’t care if you have the next day.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 281,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Life is fraught with risk. Crossing the street is a risk, driving a car is a risk, getting married is a risk, and so is having children. Needless to say, starting and operating a business is a risk, and so is participating in the markets. Risk is defined as the possibility of suffering a loss. (It’s called probability only if you can assign a numerical value to the likelihood of the loss occurring.) In none of life’s activities is there a guarantee of success or of having things turn out the way you want. Obviously, the types of risk we are interested in are financial in nature, risk that produces monetary losses.",
+      "spans": [
+        {
+          "start": 262,
+          "end": 273,
+          "mark": "italic"
+        },
+        {
+          "start": 308,
+          "end": 319,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Most people don’t know whether they are investing, speculating, or gambling, and to the untrained eye the activities are very similar. Looking back on my trip to Vegas I can see the similarity between the casino and the brokerage house. The brokers are the croupiers. The commissions are similar to the house percentage. The boardrooms are the casinos themselves. The stock exchange and the ticker tape are the gambling devices. However, the markets and gambling games are similar only in that they each involve the possibility of monetary loss. They are different not only in the legal sense but also in the economic sense. The big difference is: gambling creates risk while investing/speculating assumes and manages risk that already exists.",
+      "fnRefs": [
+        {
+          "offset": 428,
+          "id": "ch07ft1",
+          "marker": "1"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Inherent Risk"
+    },
+    {
+      "type": "paragraph",
+      "text": "Inherent risk is a natural occurrence in both unorganized markets and organized markets. Management guru Peter Drucker calls it “risk which is coincident with the commitment of present resources to future expectations.” Unorganized markets are the everyday markets in which we participate as consumers, such as the department store, the grocery store, and the gas station. The producers bear the financial risks associated with getting the product to the consumer. Organized markets, on the other hand, are the centralized exchanges and over-the-counter markets for stocks, bonds, currencies, options, and futures contracts.",
+      "fnRefs": [
+        {
+          "offset": 219,
+          "id": "ch07ft2",
+          "marker": "2"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Created Risk"
+    },
+    {
+      "type": "paragraph",
+      "text": "Created risk involves the arbitrary invention of a potential monetary loss that otherwise would not have existed. Created risk is risk that is not a natural by-product of an activity itself. The roulette wheel could be spun, the football game played, and the horse race run without monetary loss occurring."
+    },
+    {
+      "type": "paragraph",
+      "text": "Generally speaking, that’s as far as people distinguish between inherent and created risk. However, a closer examination reveals that what determines whether someone is engaging in created or inherent risk is not the activity itself but the characteristics the person exhibits when engaging in the activity."
+    },
+    {
+      "type": "paragraph",
+      "text": "Let’s define what those five activities are and the characteristics associated with each."
+    },
+    {
+      "type": "paragraph",
+      "text": "1. Investing is parting with capital in the expectation of safety of principal and an adequate return on the capital in the form of dividends, interest, or rent. Since the return on capital takes the form of periodic payments of interest or dividends, investing indicates an intention to be separated from the capital for an extended period of time. Therefore, investing is usually associated with relatively long time horizon. Buying stocks in a pension fund with the intention of holding them indefinitely or buying bonds with the intention of holding until maturity is investing."
+    },
+    {
+      "type": "paragraph",
+      "text": "2. Trading is basically an activity in which someone (usually called a dealer) makes a market in a given financial instrument. Traders try to extract the bid-ask spread from a market. An example of a trader is the specialist on the floor of a stock exchange. He matches orders, maintains an orderly market and is willing to buy at the bid and sell at the offer. Traders on the futures and options exchanges make two-sided markets, trying to buy at the bid and sell at the offer. Traders in the over-the-counter stock and bond markets do the same thing. In its most basic definition, trading is market making. The trader essentially tries to stay net flat (neither long nor short) and makes money by extracting the bid-ask spread. In this sense, Stu Gimble, my friend from the lumber and Eurodollar pits, was the consummate mechanical trader."
+    },
+    {
+      "type": "paragraph",
+      "text": "3. Speculating in its simplest form is buying for resale rather than for use or income as is the case for commodities or financial instruments, respectively. Speculating is parting with capital in the expectation of capital appreciation. This capital appreciation is the sole extent of “return” for the speculator. He does not anticipate return in the form of periodic dividends or interest payments because he does not intend to hold the position for an extended period of time. The word speculation is derived from the Latin word specere, which means “to see.” Speculating means vision, perception, the faculty of intellectual examination.",
+      "spans": [
+        {
+          "start": 532,
+          "end": 539,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "4. Betting is an agreement between two parties where the party proved wrong about the outcome of an uncertain event will forfeit a stipulated thing or sum to the other party. Therefore, a bet is about being right or wrong. For example, people bet on the result of an election or a football game. More often than not, they bet on whom they want to win rather than on whom they think will win. I always bet on Kentucky in basketball games. If I took into account the point spread, that would be speculating. If I had been a bookie taking bets either way, trying to keep my exposure even and extracting my commission, I would have been more like a trader who tries to stay net flat and extracts the bid-ask spread.",
+      "spans": [
+        {
+          "start": 70,
+          "end": 75,
+          "mark": "italic"
+        },
+        {
+          "start": 207,
+          "end": 212,
+          "mark": "italic"
+        },
+        {
+          "start": 216,
+          "end": 221,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "5. Gambling is a derivative of betting. To gamble is to wager money on the outcome of a game, contest, or event or to play a game of chance for money or other stakes. Gambling usually involves a game or event of chance; sometimes it involves games of both skill and chance. While gambling is popularly regarded as a vice that is injurious to public morals, it is actually a form of entertainment. Compulsive gambling might be injurious, but so is compulsive behavior of any kind. Gamblers may make money, but they are not deprived of enjoyment or entertainment if they do not make money. Individuals who lose a couple of hundred dollars in casinos are paying an entertainment fee, and they know it and have decided it’s worth it. They engage in the activity for the action and the excitement of participation."
+    },
+    {
+      "type": "heading",
+      "text": "Behavioral Characteristics Determine the Activity"
+    },
+    {
+      "type": "paragraph",
+      "text": "Don’t make the mistake of assuming that just because you’re participating in the market you are automatically investing, trading, or speculating. The markets don’t make you immune from betting or gambling. Determining which of the five activities you are doing is a function of the behavioral characteristics you exhibit. Gambling, investing, and trading are not defined by any particular activity itself (i.e., playing cards, buying stocks, or trading futures) but by how the person approaches the activity. All card playing is not gambling, all stock purchases are not investing, and all futures transactions are not trading."
+    },
+    {
+      "type": "paragraph",
+      "text": "Gambling and betting are most often associated with contests or games, such as casino games, sports games, horse racing, slot machines, and bingo, to name a few. Bettors and gamblers can be either spectators or participants in the event on which they wager. But the distinguishing characteristic of a bettor or a gambler is whether he wants the satisfaction of being right in his prediction or the entertainment of participating, respectively.",
+      "spans": [
+        {
+          "start": 398,
+          "end": 411,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The bettor is interested in being right. His ego is on the line. He has a stalwart fealty to a team, a market position, or an opinion. Very often, market analysts are subject to this pitfall. Having expressed an opinion either on market direction or the value of a particular stock, it becomes difficult, if not impossible, to abandon that opinion. The analyst doesn’t want to be wrong or look stupid; he wants to be right. He is betting."
+    },
+    {
+      "type": "paragraph",
+      "text": "The immediate aim of gambling is entertainment, betting for excitement. People gamble to escape the humdrum of everyday life. It fulfills the desire for stimulus (e.g., increased adrenaline and a rise in blood pressure) replacing the painful boredom of everyday life with thrill or excitement. The distinguishing feature of gambling is that it deals with the unknown, with pure chance. Money is only the ticket to this game, and, therefore, winning or losing is relatively unimportant. It’s the excitement that’s important in gambling, the way right and wrong are important in betting, the way money is important in investing, trading, and speculating. In gambling, winning is desired only in that money is needed to enter the game or continue playing; money is good for only one thing and that is to gamble."
+    },
+    {
+      "type": "paragraph",
+      "text": "Conventional gambling serves no purposes other than those common to other forms of play. The gambler isn’t playing a game; he is just playing. To a gambler, all normal criteria of odds (respective return, probability of winning, etc.) are irrelevant. At the poker table you always see some guy who stays in every hand, going for the inside straight even though the odds are he’s not going to hit it. In a best case situation, the odds are twelve to one against him and deteriorate from there if one of the cards he needs has already been played or is in another player’s hand. When I was in Las Vegas with Larry and Conrad, I saw gamblers at the roulette table just throwing money away. But they didn’t care; they were interested in entertainment and excitement, not money."
+    },
+    {
+      "type": "paragraph",
+      "text": "It is important to understand that not all participants in gambling games are gamblers. The aim of the “professional gambler,” as he is called, is to make money. He can be recognized by deliberate and extremely disciplined wagering. His wagering is systematic and usually limited to infrequent but highly favorable opportunities. The behavior of the professional gambler is highly controlled and usually the result of a studied approach to his chosen game. He concentrates on games where the element of skill is sufficient to produce the possibility of a player advantage, such as blackjack and parimutuel betting. The professional gambler is similar to the stock arbitrageur in that they both take calculated risks. They are dealing with an uncertain outcome and seek to profit from their ability to anticipate the future or to see the future—in other words, to speculate. Professional gamblers are actually speculators because of the characteristics they exhibit when risking money. They are not seeking entertainment at the tables like gamblers do, and they are not trying to be right. They are trying to make money.",
+      "spans": [
+        {
+          "start": 829,
+          "end": 843,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Consider Edward O. Thorp, the author of Beat the Dealer and a mathematics professor who devised a winning card-counting system on a high-speed computer. He won so much money in Las Vegas playing blackjack that the Vegas Resort Hotel Association changed the rules of the game. Thorp wasn’t gambling, even though he was playing cards. He was a professional speculator. Or consider a story reported in Business Week about an entrepreneur who started a small service company, took it public, made $20 million, and then turned around and lost it in another business venture. He said “the relationship between gambling and entrepreneurship was an uneasy one” and confessed to behaving like a gambler in a business enterprise. This guy wasn’t speculating on a business venture—he was gambling and fell prey to “gambler’s ruin.” That is, he wagered it all on that one venture just as I had wagered disproportionately on the bean-oil trade. If a person approaches a business risk or a risk in the financial markets for excitement, then he is gambling—regardless of how much control he supposedly has over the outcome.",
+      "spans": [
+        {
+          "start": 40,
+          "end": 55,
+          "mark": "italic"
+        },
+        {
+          "start": 399,
+          "end": 412,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 719,
+          "id": "ch07ft3",
+          "marker": "3"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "If you can find speculators in casinos, then you can also find gamblers and bettors in the stock and commodity markets either as customers, brokers, or analysts. Whether they are betting or gambling is a function of how they go about participating in the markets. Are they exhibiting the characteristics of a bettor or gambler? If so, then they are betting or gambling—regardless of what they think they are doing or say they are doing."
+    },
+    {
+      "type": "heading",
+      "text": "A Dangerous Combination"
+    },
+    {
+      "type": "paragraph",
+      "text": "As the epigraph to this chapter indicates, most people don’t know whether they are engaging in inherent- or created-risk activities. Couple this with people’s failure to distinguish between the two types of loss-producing events, continuous and discrete, introduced at the end of the last chapter, and you have a disaster waiting to happen. Recall that in discrete events, such as gambling and betting games, there is a defined end to the risk activity. But inherent-risk activities are continuous processes with no predetermined end. For instance, running a business keeps you continuously exposed to the risks coincident with the commitment of resources to future expectations. A single sales transaction may be a defined event with a beginning and an end, but the business operation itself is a continuous process. Likewise, a market position is a continuous process, which introduces the possibility of internal losses because of the uncertainty of when the process will end. On the other hand, created-risk activities are associated with discrete events, such as sports games, political contests, or the rolls of the dice; the game ends, the contest finishes, and the dice stop rolling."
+    },
+    {
+      "type": "paragraph",
+      "text": "Betting and gambling are suitable for discrete events but not for continuous processes. If you introduce the behavioral characteristics of betting or gambling into a continuous process, you are leaving yourself open to enormous losses. In betting and gambling games, you wager and wait to see if you are right or to experience some excitement, respectively. Any resulting monetary losses are real, but they are also passive because the discrete event ends all by itself. On the other hand, a position in the market is a continuous process that doesn’t end until you make it end. If you “wager and wait” in the market, you can lose a lot of money. In betting and gambling games if you stop acting and do nothing, the losses will stop. But when investing, trading, or speculating, if you’re losing and stop acting, the losses don’t stop; they can continue to grow almost indefinitely."
+    },
+    {
+      "type": "heading",
+      "text": "Psychological Fallacies"
+    },
+    {
+      "type": "paragraph",
+      "text": "We’ve already seen that everyday life involves risk. Likewise, estimating and managing those risks is a necessary part of everyday life. Probability is the mathematics of estimating risk, and you know how I feel about math. I’m not going into a long dissertation on the subject. I am, however, going to point out some of the more common misunderstandings about probability and how we psychologically distort situations to make the odds seem more in our favor. In this section, I want to point out a few examples of the fallacies in popularly held beliefs about probability and how market participants apply the same fallacies to their market strategies and positions. Succumbing to the fallacies is harmful enough when applied to discrete events, but it is catastrophic when applied to continuous processes. Below are a few examples of the psychological fallacies most people have when it comes to risk and probability.",
+      "fnRefs": [
+        {
+          "offset": 919,
+          "id": "ch07ft4",
+          "marker": "4"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "1. The first psychological fallacy is the tendency to overvalue wagers involving a low probability of a high gain and to undervalue wagers involving a relatively high probability of low gain. The best examples are the favorites and the long shots at racetracks."
+    },
+    {
+      "type": "paragraph",
+      "text": "2. The second is a tendency to interpret the probability of successive independent events as additive rather than multiplicative. In other words, people view the chance of throwing a given number on a die to be twice as large with two throws as it is with a single throw—like throwing sixes four times in a row in craps and thinking that must mean their chances of throwing a seven next have improved."
+    },
+    {
+      "type": "paragraph",
+      "text": "3. The third is the belief that after a run of successes, a failure is mathematically inevitable, and vice versa. This is known as the Monte Carlo fallacy. A person can throw double sixes in craps ten times in a row and not violate any laws of probability because each of the throws is independent of all others."
+    },
+    {
+      "type": "paragraph",
+      "text": "4. Fourth is the perception that the psychological probability of the occurrence of an event exceeds the mathematical probability if the event is favorable and vice versa. For example, the probability of success of drawing the winning ticket in the lottery and the probability of being killed by lightning may both be one in 10,000, yet from a personal viewpoint, buying the winning lottery ticket is considered much more probable than getting hit by lightning."
+    },
+    {
+      "type": "paragraph",
+      "text": "5. Fifth is people’s tendency to overestimate the frequency of the occurrence of infrequent events and to underestimate that of comparatively frequent ones after observing a series of randomly generated events of different kinds with an interest in the frequency with which each kind of event occurs. Thus, they remember the “streaks” in a long series of wins and losses and tend to minimize the number of short-term runs."
+    },
+    {
+      "type": "paragraph",
+      "text": "6. Sixth is people’s tendency to confuse the occurrence of “unusual” events with the occurrence of low-probability events. For example, the remarkable feature of a bridge hand of thirteen spades is its apparent regularity, not its rarity (all hands are equally probable). As another example, if one holds a number close to the winning number in a lottery, he tends to feel that a terrible bad stroke of misfortune has caused him just to miss the prize."
+    },
+    {
+      "type": "heading",
+      "text": "Some Examples"
+    },
+    {
+      "type": "heading",
+      "text": "Independent Events"
+    },
+    {
+      "type": "paragraph",
+      "text": "A dealing shoe in baccarat doesn’t know anything about what cards have already been dealt. Cards coming out of a deck are statistically independent events. In fact, one might argue that according to the law of large numbers, each side has a fifty-fifty probability of winning and one should bet against the run in baccarat. Nevertheless, people bet in baccarat on the premise that the random events of drawing cards from a dealing shoe are somehow related to one another and will tend to create a string of runs."
+    },
+    {
+      "type": "heading",
+      "text": "Risk, Exposure, and Probability"
+    },
+    {
+      "type": "paragraph",
+      "text": "The definition of risk is to expose to the chance or possibility of loss. Most people erroneously try to assign a numerical value to that chance, which simply confuses risk with probability. In the markets we are talking about unique, nonrepeatable events, so we can’t assign a frequency probability to their occurrence. In statistical terminology, such events are categorized under case probability, not class probability. This means the probability of market events is not open to any kind of numerical evaluation. All you can actually determine is the amount of your exposure as opposed to the probability that the market will or will not go to a certain price. Therefore, all you can do is manage your exposure and losses, not predict profits.",
+      "spans": [
+        {
+          "start": 43,
+          "end": 49,
+          "mark": "italic"
+        },
+        {
+          "start": 53,
+          "end": 64,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Money Odds vs. Probability Odds"
+    },
+    {
+      "type": "paragraph",
+      "text": "Perhaps the most common fallacy to which market participants are susceptible is money odds vs. probability odds. Many market participants express the probability of success in terms of a risk-reward ratio. For example, if I bought my famous takeover stock (which you will hear about in the next chapter) at twenty-six dollars and placed a sell stop below the market at twenty-three dollars with an upside objective of thirty-six dollars, my risk-reward ratio would be three to ten. Risk three dollars to make ten dollars. It is clear that I don’t understand probability. Couching my rationalizations in arithmetic terms does not automatically lend credibility to my position. The three-to-ten ratio has nothing to do with the probability that the stock can or will get to thirty-six dollars. All the ratio does is compare the dollar amount of what I think I might lose to the dollar amount of what I think I might make. But it doesn’t say anything about the probability of either event occurring.",
+      "spans": [
+        {
+          "start": 726,
+          "end": 737,
+          "mark": "italic"
+        },
+        {
+          "start": 848,
+          "end": 868,
+          "mark": "italic"
+        },
+        {
+          "start": 898,
+          "end": 918,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Some Dollars Are Bigger Than Others"
+    },
+    {
+      "type": "paragraph",
+      "text": "Why did the dollars seem so big at the blackjack table? Because I was accustomed to dealing with price ticks in the market, not tokens with $25 or $100 printed on them. Ordinarily, the use of chips is a psychological gimmick to minimize the importance of money, and it works on most people. But I was used to handling hundreds of thousands of dollars of market transactions on the simple shout of my voice, which made it seem like money wasn’t actually involved. When I had to physically take two twenty-five-dollar chips and throw them on the blackjack table, it felt like real money."
+    },
+    {
+      "type": "paragraph",
+      "text": "Being down $2,000 in ticks in the market doesn’t feel the same as being down $2,000 at that baccarat table. It hurt a lot in baccarat. Also, the $7,000 in baccarat winnings felt like a lot more money than $7,000 in the market. Why? In the pit I was supposed to be working to try to make that kind of money, but in baccarat it was like free money. That means spending the $7,000 won in the casino was a lot easier than spending money made in the markets. The night after we’d won all the money, Conrad, Broderick, and I met a broker friend of Conrad’s who was trying to get some of Conrad’s business. We wanted to go to the best restaurant in town. The broker swore we wouldn’t be able to get a table on such short notice and without a reservation. Well, we went to the restaurant anyway and I slipped the maitre d’ hundred-dollar bills until he got us a table. It cost $600 but it was worth it to upstage the other broker. The money wasn’t important because we hadn’t worked for it. Those hundred-dollar bills were not nearly as big as the ones I had to work for in the pit."
+    },
+    {
+      "type": "heading",
+      "text": "Profit Motive or Prophet Motive?"
+    },
+    {
+      "type": "paragraph",
+      "text": "There are two kinds of reward in the world: recognition and money. Are you in the market for recognition, congratulating yourself for calling every market move ahead of time and explaining the move after the fact, or are you in the market to make money? Are you more interested in the psychological reward of gold stars than the financial reward of gold coins? Are you trying to be right or to make money? Are you motivated by the prophet motive or the profit motive? To answer, you have to figure out which type of participant you are: bettor, gambler, investor, trader, or speculator. You do this by examining the characteristics and behaviors you are exhibiting, not the activity, i.e., opining on the outcome of a political race, playing at a blackjack table, buying stocks, trading in the pit, or buying/selling commodity futures from your Blue Bird Wanderlodge. The characteristics displayed determine the activity.",
+      "spans": [
+        {
+          "start": 616,
+          "end": 631,
+          "mark": "italic"
+        },
+        {
+          "start": 636,
+          "end": 645,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Embarking upon games or entering the markets can be either an end or a means. It is an end for people who yearn for the stimulation and excitement that the vicissitudes of a game or the market provide them (e.g., gamblers) or those whose vanity is flattered by the display of their superiority in playing a game that requires cunning and skill (e.g., bettors). It is a means for professionals who want to make money (e.g., speculators, investors, and traders).",
+      "spans": [
+        {
+          "start": 87,
+          "end": 90,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 77,
+          "id": "ch07ft5",
+          "marker": "5"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "One morning Joe Siegel and I were on the trading floor when one of my accounts called in from vacation.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 103,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "“What’s lumber doing today?”",
+      "spans": [
+        {
+          "start": 0,
+          "end": 28,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "“It’s limit up.”",
+      "spans": [
+        {
+          "start": 0,
+          "end": 16,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "“Why?”",
+      "spans": [
+        {
+          "start": 0,
+          "end": 6,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "“The cash market is a lot stronger because storms in the Northwest are making it hard to get the lumber out from the mills.”",
+      "spans": [
+        {
+          "start": 0,
+          "end": 124,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "“Where’s cash?”",
+      "spans": [
+        {
+          "start": 0,
+          "end": 15,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "I told him prices for two-by-fours of white fir, western SPF, and green Douglas fir, and continued reading the news wire. The “green” in green Douglas fir refers to the fact that it has been newly cut (it has not been dried), just like someone who is new at something is referred to as green.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 292,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Siegel looked over at me and said, “I never have understood why they get such a premium price for lumber that they paint green.”",
+      "spans": [
+        {
+          "start": 0,
+          "end": 128,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "I couldn’t believe it. Here was Joe Siegel, easily trading more lumber futures than anyone else on the floor, and he didn’t even know the difference between green and kiln-dried lumber in the cash market. I wasn’t sure if he was kidding me or not. But looking back, I can only now see how it was possible for him to be such a successful trader without knowing that green lumber isn’t actually painted green. He was a trader, and he relied on short-term information like order flow and price action to make his decisions because his time frame was short-term. He didn’t let longer-term information more suited for investor types interfere with his trading. He knew the difference between traders and investors.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 709,
+          "mark": "italic"
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "ch07ft1",
+      "marker": "1",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Edward O. Thorp, Beat the Dealer: A Winning Strategy for the Game of Twenty-one (New York: Vintage, 1966), p. 182.",
+          "spans": [
+            {
+              "start": 17,
+              "end": 21,
+              "mark": "italic"
+            },
+            {
+              "start": 22,
+              "end": 25,
+              "mark": "italic"
+            },
+            {
+              "start": 26,
+              "end": 33,
+              "mark": "italic"
+            },
+            {
+              "start": 34,
+              "end": 35,
+              "mark": "italic"
+            },
+            {
+              "start": 36,
+              "end": 43,
+              "mark": "italic"
+            },
+            {
+              "start": 44,
+              "end": 52,
+              "mark": "italic"
+            },
+            {
+              "start": 53,
+              "end": 56,
+              "mark": "italic"
+            },
+            {
+              "start": 57,
+              "end": 60,
+              "mark": "italic"
+            },
+            {
+              "start": 61,
+              "end": 65,
+              "mark": "italic"
+            },
+            {
+              "start": 66,
+              "end": 68,
+              "mark": "italic"
+            },
+            {
+              "start": 69,
+              "end": 79,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch07ft2",
+      "marker": "2",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Peter Drucker, Management (New York: Harper Row, 1985), p. 512.",
+          "spans": [
+            {
+              "start": 15,
+              "end": 25,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch07ft3",
+      "marker": "3",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "“Confessions of a Compulsive High-Roller,” Business Week, July 29, 1991, p. 78.",
+          "spans": [
+            {
+              "start": 43,
+              "end": 51,
+              "mark": "italic"
+            },
+            {
+              "start": 52,
+              "end": 56,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch07ft4",
+      "marker": "4",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Richard A. Epstein, The Theory of Gambling and Statistical Logic (New York: Academic Press, 1977), pp. 393–94.",
+          "spans": [
+            {
+              "start": 20,
+              "end": 23,
+              "mark": "italic"
+            },
+            {
+              "start": 24,
+              "end": 30,
+              "mark": "italic"
+            },
+            {
+              "start": 31,
+              "end": 33,
+              "mark": "italic"
+            },
+            {
+              "start": 34,
+              "end": 42,
+              "mark": "italic"
+            },
+            {
+              "start": 43,
+              "end": 46,
+              "mark": "italic"
+            },
+            {
+              "start": 47,
+              "end": 58,
+              "mark": "italic"
+            },
+            {
+              "start": 59,
+              "end": 64,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch07ft5",
+      "marker": "5",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ludwig von Mises, Human Action: A Treatise on Economics (Chicago: Contemporary, 1966), p. 116.",
+          "spans": [
+            {
+              "start": 18,
+              "end": 23,
+              "mark": "italic"
+            },
+            {
+              "start": 24,
+              "end": 31,
+              "mark": "italic"
+            },
+            {
+              "start": 32,
+              "end": 33,
+              "mark": "italic"
+            },
+            {
+              "start": 34,
+              "end": 42,
+              "mark": "italic"
+            },
+            {
+              "start": 43,
+              "end": 45,
+              "mark": "italic"
+            },
+            {
+              "start": 46,
+              "end": 55,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

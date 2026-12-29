@@ -1,0 +1,57 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-08",
+  "number": 12,
+  "title": "The Psychological Crowd",
+  "part": "Part Two: Lessons Learned",
+  "starterConcepts": [
+    "gustave-le-bon",
+    "charles-mackay",
+    "tulip-mania",
+    "minsky-model",
+    "delusion-vs-illusion-model",
+    "jesse-livermore"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:cap-08:p1",
+      "type": "passage",
+      "section": "Emotions and the Crowd",
+      "blockIndex": 11,
+      "quote": "Emotions are neither good nor bad; they simply are. They cannot be avoided. But emotionalism (i.e., decision making based on emotions) is bad, can be controlled, and should be avoided.",
+      "context": "A distinção central entre sentir emoções humanas inevitáveis e deixar o emocionalismo comandar as decisões."
+    },
+    {
+      "id": "losing-a-million:cap-08:p2",
+      "type": "passage",
+      "section": "What Is a Crowd?",
+      "blockIndex": 23,
+      "quote": "It is my contention that this process does not require a gathering of people; an isolated individual who displays those characteristics is, for all intents and purposes, a member of the crowd.",
+      "context": "A tese original de Jim Paul: uma única pessoa diante da tela já pode agir como multidão psicológica."
+    },
+    {
+      "id": "losing-a-million:cap-08:p3",
+      "type": "passage",
+      "section": "3. Suggestibility",
+      "blockIndex": 34,
+      "quote": "One of the most incomprehensible features of a crowd is the tenacity with which the members adhere to erroneous assumptions despite mounting evidence to challenge them. So when an individual adheres to a market position despite the mounting losses, he is a crowd.",
+      "context": "O elo direto entre cegueira de massa e teimosia individual diante de prejuízos acumulados."
+    },
+    {
+      "id": "losing-a-million:cap-08:p4",
+      "type": "passage",
+      "section": "Hope/Fear Paradox",
+      "blockIndex": 54,
+      "quote": "Ordinarily, greed and fear are cited as the two driving emotions of market participants. However, hope and fear are the primary emotions; greed is simply hope run amok.",
+      "context": "Redefinição precisa da dupla clássica do mercado: a ganância nasce quando a esperança escapa do controle."
+    },
+    {
+      "id": "losing-a-million:cap-08:p5",
+      "type": "passage",
+      "section": "Mania and Panic: Where Hope and Fear Meet the Crowd",
+      "blockIndex": 77,
+      "quote": "And I had told him that if it rained the trade was over. So he got out and he made money. But me? No! I had to stick and stay and tell myself it hadn’t rained enough. I was not going to be tricked out of one of the best trades of the decade by “a little rain.” I had my own solitary mania going on.",
+      "context": "O contraste concreto entre o sócio disciplinado e a mania solitária que reescreve a própria regra quando o fato contraria a esperança."
+    }
+  ]
+}

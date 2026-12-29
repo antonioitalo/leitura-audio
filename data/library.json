@@ -526,6 +526,299 @@
           "cardsUrl": "./chapters/ivan-ilitch/cards/cap-12.json"
         }
       ]
+    },
+    {
+      "id": "losing-a-million",
+      "notebookId": "8062d5af-3d7b-442c-b259-ed6ca791d91e",
+      "title": "What I Learned Losing a Million Dollars",
+      "subtitle": "O que aprendi perdendo 1 milhão de dólares",
+      "author": "Jim Paul & Brendan Moynihan",
+      "year": 1994,
+      "language": "en",
+      "genres": [
+        "Finanças",
+        "Psicologia",
+        "Risco"
+      ],
+      "cover": "./assets/covers/losing-a-million.webp",
+      "accent": "#1e2e26",
+      "glossaryUrl": "./chapters/losing-a-million/glossary.json",
+      "chapters": [
+        {
+          "number": 0,
+          "code": "foreword",
+          "part": "Introdução",
+          "title": "Foreword",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/foreword.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/foreword.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/foreword.json",
+          "wordCount": 699,
+          "readingMinutes": 3
+        },
+        {
+          "number": 1,
+          "code": "preface-columbia",
+          "part": "Introdução",
+          "title": "Preface to the Columbia Edition",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/preface-columbia.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/preface-columbia.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/preface-columbia.json",
+          "wordCount": 465,
+          "readingMinutes": 2
+        },
+        {
+          "number": 2,
+          "code": "preface",
+          "part": "Introdução",
+          "title": "Preface",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/preface.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/preface.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/preface.json",
+          "wordCount": 1700,
+          "readingMinutes": 8
+        },
+        {
+          "number": 3,
+          "code": "part-01",
+          "part": "Part One: Reminiscences of a Trader",
+          "title": "Part One: Reminiscences of a Trader",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/part-01.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/part-01.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/part-01.json",
+          "wordCount": 1096,
+          "readingMinutes": 5
+        },
+        {
+          "number": 4,
+          "code": "cap-01",
+          "part": "Part One: Reminiscences of a Trader",
+          "title": "From Hunger",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/cap-01.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/cap-01.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/cap-01.json",
+          "wordCount": 2304,
+          "readingMinutes": 10,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/losing-a-million/summary/cap-01-01.webp",
+              "title": "A fome de vencer",
+              "caption": "Origens em Kentucky, trabalho cedo e a determinação que moldou o operador."
+            }
+          ]
+        },
+        {
+          "number": 5,
+          "code": "cap-02",
+          "part": "Part One: Reminiscences of a Trader",
+          "title": "To the Real World",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/cap-02.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/cap-02.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/cap-02.json",
+          "wordCount": 8082,
+          "readingMinutes": 37,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/losing-a-million/summary/cap-02-01.webp",
+              "title": "O mundo real",
+              "caption": "Entrada nos mercados de Chicago, primeiros lucros e a confiança crescente."
+            }
+          ]
+        },
+        {
+          "number": 6,
+          "code": "cap-03",
+          "part": "Part One: Reminiscences of a Trader",
+          "title": "Wood That I Would Trade",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/cap-03.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/cap-03.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/cap-03.json",
+          "wordCount": 2957,
+          "readingMinutes": 13,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/losing-a-million/summary/cap-03-01.webp",
+              "title": "Contratos de madeira",
+              "caption": "Ascensão no pregão de madeira serrada e leitura prática de oferta e demanda."
+            }
+          ]
+        },
+        {
+          "number": 7,
+          "code": "cap-04",
+          "part": "Part One: Reminiscences of a Trader",
+          "title": "Spectacular Speculator",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/cap-04.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/cap-04.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/cap-04.json",
+          "wordCount": 6946,
+          "readingMinutes": 32,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/losing-a-million/summary/cap-04-01.webp",
+              "title": "A queda no óleo de soja",
+              "caption": "Excesso de confiança, perda no óleo de soja e a espiral emocional."
+            }
+          ]
+        },
+        {
+          "number": 8,
+          "code": "cap-05",
+          "part": "Part One: Reminiscences of a Trader",
+          "title": "The Quest",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/cap-05.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/cap-05.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/cap-05.json",
+          "wordCount": 1638,
+          "readingMinutes": 7,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/losing-a-million/summary/cap-05-01.webp",
+              "title": "A busca pelo porquê",
+              "caption": "A pesquisa junto a grandes operadores revelou que o erro está em como perder."
+            }
+          ]
+        },
+        {
+          "number": 9,
+          "code": "part-02",
+          "part": "Part Two: Lessons Learned",
+          "title": "Part Two: Lessons Learned",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/part-02.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/part-02.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/part-02.json",
+          "wordCount": 1540,
+          "readingMinutes": 7
+        },
+        {
+          "number": 10,
+          "code": "cap-06",
+          "part": "Part Two: Lessons Learned",
+          "title": "The Psychological Dynamics of Loss",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/cap-06.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/cap-06.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/cap-06.json",
+          "wordCount": 4276,
+          "readingMinutes": 19,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/losing-a-million/summary/cap-06-01.webp",
+              "title": "Dinâmica psicológica da perda",
+              "caption": "Perdas internas e externas, personalização do ego e os estágios do luto."
+            }
+          ]
+        },
+        {
+          "number": 11,
+          "code": "cap-07",
+          "part": "Part Two: Lessons Learned",
+          "title": "The Psychological Fallacies of Risk",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/cap-07.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/cap-07.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/cap-07.json",
+          "wordCount": 5244,
+          "readingMinutes": 24,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/losing-a-million/summary/cap-07-01.webp",
+              "title": "Falácias do risco",
+              "caption": "Risco inerente vs criado, Monte Carlo, odds financeiras e lucro vs profeta."
+            }
+          ]
+        },
+        {
+          "number": 12,
+          "code": "cap-08",
+          "part": "Part Two: Lessons Learned",
+          "title": "The Psychological Crowd",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/cap-08.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/cap-08.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/cap-08.json",
+          "wordCount": 4810,
+          "readingMinutes": 22,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/losing-a-million/summary/cap-08-01.webp",
+              "title": "A multidão psicológica",
+              "caption": "Contágio, delusão vs ilusão e o paradoxo entre esperança e medo."
+            }
+          ]
+        },
+        {
+          "number": 13,
+          "code": "cap-09",
+          "part": "Part Three: Tying It All Together",
+          "title": "Rules, Tools, and Fools",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/cap-09.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/cap-09.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/cap-09.json",
+          "wordCount": 9991,
+          "readingMinutes": 45,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/losing-a-million/summary/cap-09-01.webp",
+              "title": "Regras, ferramentas e tolos",
+              "caption": "Plano escrito antes da entrada, stop prévio e objetividade contra o ego."
+            }
+          ]
+        },
+        {
+          "number": 14,
+          "code": "conclusion",
+          "part": "Part Three: Tying It All Together",
+          "title": "Conclusion",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/conclusion.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/conclusion.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/conclusion.json",
+          "wordCount": 2538,
+          "readingMinutes": 12,
+          "visualSummary": [
+            {
+              "src": "./assets/visuals/losing-a-million/summary/conclusion-01.webp",
+              "title": "Disciplina e sobrevivência",
+              "caption": "Pôquer vs mercado, reforço variável e o stop do ouro em 1979."
+            }
+          ]
+        },
+        {
+          "number": 15,
+          "code": "postscript",
+          "part": "Part Three: Tying It All Together",
+          "title": "Postscript",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/postscript.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/postscript.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/postscript.json",
+          "wordCount": 3146,
+          "readingMinutes": 14
+        },
+        {
+          "number": 16,
+          "code": "appendix",
+          "part": "Apêndice",
+          "title": "Appendix",
+          "status": "pending",
+          "textUrl": "./chapters/losing-a-million/text/appendix.json",
+          "annotationsUrl": "./chapters/losing-a-million/annotations/appendix.json",
+          "cardsUrl": "./chapters/losing-a-million/cards/appendix.json",
+          "wordCount": 591,
+          "readingMinutes": 3
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,57 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "part-02",
+  "number": 9,
+  "title": "Part Two: Lessons Learned",
+  "part": "Part Two: Lessons Learned",
+  "starterConcepts": [
+    "robert-lovett",
+    "walter-wriston",
+    "market-saws-idioma",
+    "personalizacao-da-perda",
+    "cinco-estagios-perda",
+    "multidao-psicologica"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:part-02:p1",
+      "type": "passage",
+      "section": "Opening Epigraph",
+      "blockIndex": 0,
+      "quote": "Good judgment is usually the result of experience, and experience frequently the result of bad judgment.",
+      "context": "Epígrafe de Robert Lovett que enquadra a queda de Jim Paul como matéria-prima de lucidez."
+    },
+    {
+      "id": "losing-a-million:part-02:p2",
+      "type": "passage",
+      "section": "Opening",
+      "blockIndex": 3,
+      "quote": "there are as many ways to make money in the markets as there are people in the markets, but there are relatively few ways to lose money.",
+      "context": "Justifica estudar as causas recorrentes das grandes perdas em vez de colecionar técnicas de ganho."
+    },
+    {
+      "id": "losing-a-million:part-02:p3",
+      "type": "passage",
+      "section": "Market Lore to Ignore?",
+      "blockIndex": 7,
+      "quote": "Memorizing and repeating clichés is easy; grasping their underlying principles is more difficult.",
+      "context": "Crítica direta aos ditados prontos de mercado repetidos sem compreensão prática."
+    },
+    {
+      "id": "losing-a-million:part-02:p4",
+      "type": "passage",
+      "section": "Market Lore to Ignore?",
+      "blockIndex": 11,
+      "quote": "losses caused by psychological factors presuppose your ego’s involvement in the market position in the first place, which means you have personalized the market.",
+      "context": "Definição precisa do mecanismo central que transforma uma perda financeira em drama pessoal."
+    },
+    {
+      "id": "losing-a-million:part-02:p5",
+      "type": "passage",
+      "section": "3. Emotions of an Individual or Group",
+      "blockIndex": 19,
+      "quote": "Being a member of the crowd is not a function of quantity of people. Rather, it is a function of the characteristics displayed.",
+      "context": "Amplia o conceito de efeito manada para incluir o comportamento emocional de quem opera isolado."
+    }
+  ]
+}

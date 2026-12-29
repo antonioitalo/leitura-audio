@@ -1,0 +1,62 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "conclusion",
+  "annotations": [
+    {
+      "id": "losing-a-million:conclusion:a01",
+      "conceptId": "t-s-eliot",
+      "blockIndex": 1,
+      "anchor": "T. S. Eliot",
+      "bookContext": "A epígrafe fecha a obra lembrando que só se deve quebrar regras depois de dominar de fato como cumpri-las."
+    },
+    {
+      "id": "losing-a-million:conclusion:a02",
+      "conceptId": "the-cincinnati-kid",
+      "blockIndex": 2,
+      "anchor": "The Cincinnati Kid",
+      "bookContext": "A cena final de pôquer ilustra o sedutor engano de fazer a jogada errada e ainda assim sair vencedor."
+    },
+    {
+      "id": "losing-a-million:conclusion:a03",
+      "conceptId": "marker-iou",
+      "blockIndex": 4,
+      "anchor": "marker (an IOU)",
+      "bookContext": "Sem dinheiro na mesa, The Kid recorre ao crédito informal para seguir apostando, espelhando quem financia perdas no mercado."
+    },
+    {
+      "id": "losing-a-million:conclusion:a04",
+      "conceptId": "jogador-lockjaw",
+      "blockIndex": 7,
+      "anchor": "lockjaw player",
+      "bookContext": "Do pôquer, o investidor deve aproveitar somente a seletividade do lockjaw: ficar na posição boa e largar rápido a ruim."
+    },
+    {
+      "id": "losing-a-million:conclusion:a05",
+      "conceptId": "take-to-the-cleaners",
+      "blockIndex": 8,
+      "anchor": "take someone to the cleaners",
+      "bookContext": "A gíria traduz como um jogador solto lucra pesado quando o adversário duvida demais de sua mão forte."
+    },
+    {
+      "id": "losing-a-million:conclusion:a06",
+      "conceptId": "esquema-recompensa-aleatoria",
+      "blockIndex": 11,
+      "anchor": "random reward schedule",
+      "bookContext": "É a razão psicológica pela qual quebrar o plano e ganhar às vezes torna o hábito indisciplinado quase viciante."
+    },
+    {
+      "id": "losing-a-million:conclusion:a07",
+      "conceptId": "stop-ouro-1979",
+      "blockIndex": 12,
+      "anchor": "gold market shot above $300",
+      "bookContext": "A disparada histórica do ouro em 1979 salvou Paul apenas porque a vergonha o impediu de cancelar o stop deixado com um amigo."
+    },
+    {
+      "id": "losing-a-million:conclusion:a08",
+      "conceptId": "limiar-de-dor-trading",
+      "blockIndex": 19,
+      "anchor": "threshold of pain",
+      "bookContext": "Na lição derradeira para quando alguém fugir do plano, aguentar mais dor reduz drasticamente as chances de sucesso."
+    }
+  ]
+}

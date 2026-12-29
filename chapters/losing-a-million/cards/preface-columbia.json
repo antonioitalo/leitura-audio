@@ -1,0 +1,39 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "preface-columbia",
+  "number": 1,
+  "title": "Preface to the Columbia Edition",
+  "part": "Introdução",
+  "starterConcepts": [
+    "open-outcry",
+    "nick-leeson",
+    "barings-bank",
+    "hedge-strategy"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:preface-columbia:p1",
+      "type": "passage",
+      "section": "Preface to the Columbia Edition",
+      "blockIndex": 1,
+      "quote": "One thing that has not changed over the past twenty years is the decision-making mistakes that traders and investors make in the markets.",
+      "context": "A tecnologia e os instrumentos financeiros evoluem rapidamente, mas os vieses humanos permanecem idênticos."
+    },
+    {
+      "id": "losing-a-million:preface-columbia:p2",
+      "type": "passage",
+      "section": "Preface to the Columbia Edition",
+      "blockIndex": 2,
+      "quote": "While lax controls may have enabled these losses to occur and questionable hedging strategies may have contributed to the losses, neither factor caused the losses; traders did.",
+      "context": "Distinção central da edição da Columbia: falhas de controle permitem o estrago, mas quem causa a perda é a mente do operador."
+    },
+    {
+      "id": "losing-a-million:preface-columbia:p3",
+      "type": "passage",
+      "section": "Preface to the Columbia Edition",
+      "blockIndex": 2,
+      "quote": "And to understand and prevent losses we need to get inside the mind of the individual.",
+      "context": "Justifica o foco psicológico do livro em vez de uma análise puramente técnica de controles internos."
+    }
+  ]
+}

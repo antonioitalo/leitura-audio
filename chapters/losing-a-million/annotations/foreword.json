@@ -1,0 +1,48 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "foreword",
+  "annotations": [
+    {
+      "id": "losing-a-million:foreword:a01",
+      "conceptId": "jack-schwager",
+      "blockIndex": 0,
+      "anchor": "Jack Schwager",
+      "bookContext": "Autor do prefácio, Schwager usa sua experiência entrevistando grandes operadores para destacar o paradoxo central do livro: quase ninguém tenta operar um cérebro após ler um livro no fim de semana, mas muitos fazem isso nos mercados."
+    },
+    {
+      "id": "losing-a-million:foreword:a02",
+      "conceptId": "rank-amateur",
+      "blockIndex": 2,
+      "anchor": "rank amateur",
+      "bookContext": "Schwager mostra que apenas no mercado financeiro um iniciante absoluto tem 50% de chance de acertar uma operação isolada (comprar ou vender), criando uma falsa impressão de competência."
+    },
+    {
+      "id": "losing-a-million:foreword:a03",
+      "conceptId": "beguiles",
+      "blockIndex": 2,
+      "anchor": "beguiles",
+      "bookContext": "O ganho inicial por pura sorte seduz o novato e mascara a dificuldade real do trading, levando-o a confundir acaso com habilidade."
+    },
+    {
+      "id": "losing-a-million:foreword:a04",
+      "conceptId": "edge-trading",
+      "blockIndex": 2,
+      "anchor": "an edge",
+      "bookContext": "Sem vantagem estatística real nem disciplina, um operador pode ter lucro temporário apenas pela aleatoriedade, mas uma perda severa torna-se questão de tempo."
+    },
+    {
+      "id": "losing-a-million:foreword:a05",
+      "conceptId": "heady-run",
+      "blockIndex": 3,
+      "anchor": "heady run",
+      "bookContext": "Descreve a fase eufórica em que Jim Paul acumulou lucros seguidos e atribuiu tudo à própria inteligência, sem perceber o papel da sorte."
+    },
+    {
+      "id": "losing-a-million:foreword:a06",
+      "conceptId": "winning-streak",
+      "blockIndex": 3,
+      "anchor": "winning streak",
+      "bookContext": "Mesmo durando anos, a sequência vencedora de Jim Paul escondeu falhas graves de gestão de risco que tornariam o colapso inevitável."
+    }
+  ]
+}

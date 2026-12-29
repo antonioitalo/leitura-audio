@@ -1,0 +1,352 @@
+{
+  "version": 1,
+  "bookId": "losing-a-million",
+  "entries": [
+    {
+      "title": "Chicago Mercantile Exchange",
+      "aliases": ["CME", "the Merc", "Merc"],
+      "category": "lugar",
+      "definition": "Bolsa de futuros e derivativos de Chicago onde Jim Paul operou e chegou ao cargo de governador e presidente do comitê executivo.",
+      "geo": { "lat": 41.8781, "lon": -87.6365, "zoom": 10, "region": "Chicago, EUA" }
+    },
+    {
+      "title": "Chicago Board of Trade",
+      "aliases": ["CBOT", "Board of Trade"],
+      "category": "lugar",
+      "definition": "Uma das bolsas de commodities mais antigas do mundo, fundada em Chicago em 1848, referência histórica para contratos de grãos e soja.",
+      "geo": { "lat": 41.8781, "lon": -87.6322, "zoom": 10, "region": "Chicago, EUA" }
+    },
+    {
+      "title": "Elsmere, Kentucky",
+      "aliases": ["Elsmere", "Kentucky"],
+      "category": "lugar",
+      "definition": "Cidade no norte do Kentucky, próxima a Cincinnati, onde Jim Paul cresceu e trabalhou como caddie aos nove anos.",
+      "geo": { "lat": 39.0001, "lon": -84.6002, "zoom": 8, "region": "Kentucky, EUA" }
+    },
+    {
+      "title": "Cincinnati",
+      "aliases": ["Cincinnati, Ohio"],
+      "category": "lugar",
+      "definition": "Cidade em Ohio separada do norte do Kentucky pelo rio Ohio, importante centro regional na juventude de Jim Paul.",
+      "geo": { "lat": 39.1031, "lon": -84.5120, "zoom": 8, "region": "Ohio, EUA" }
+    },
+    {
+      "title": "Las Vegas",
+      "aliases": ["Vegas"],
+      "category": "lugar",
+      "definition": "Capital mundial dos cassinos em Nevada, usada no livro para contrastar apostas emocionais com especulação disciplinada.",
+      "geo": { "lat": 36.1699, "lon": -115.1398, "zoom": 7, "region": "Nevada, EUA" }
+    },
+    {
+      "title": "Wall Street",
+      "aliases": ["Wall St."],
+      "category": "lugar",
+      "definition": "Centro financeiro em Manhattan, Nova York, símbolo dos mercados de ações e bancos de investimento norte-americanos.",
+      "geo": { "lat": 40.7069, "lon": -74.0113, "zoom": 11, "region": "Nova York, EUA" }
+    },
+    {
+      "title": "Jim Paul",
+      "aliases": ["James Paul"],
+      "category": "pessoa",
+      "personMeta": "Coautor · Operador e ex-executivo da CME",
+      "definition": "Trader de commodities e membro do comitê executivo da Chicago Mercantile Exchange que perdeu cerca de 1,6 milhão de dólares no óleo de soja e escreveu o livro para dissecar o erro."
+    },
+    {
+      "title": "Brendan Moynihan",
+      "aliases": ["Moynihan"],
+      "category": "pessoa",
+      "personMeta": "Coautor · Jornalista financeiro",
+      "definition": "Jornalista e autor especializado em mercados financeiros que estruturou, pesquisou e coescreveu o livro junto com Jim Paul."
+    },
+    {
+      "title": "Jack Schwager",
+      "aliases": ["Schwager"],
+      "category": "pessoa",
+      "personMeta": "Autor de Market Wizards · Prefaciador",
+      "definition": "Especialista em futuros e autor da série Market Wizards, que assina o prefácio destacando que se aprende mais com o fracasso honesto de Paul do que com fórmulas de sucesso."
+    },
+    {
+      "title": "Jim Rogers",
+      "aliases": ["Rogers"],
+      "category": "pessoa",
+      "personMeta": "Investidor · Cofundador do Quantum Fund",
+      "definition": "Investidor americano famoso pela parceria com George Soros no Quantum Fund e por sua abordagem contrária em commodities."
+    },
+    {
+      "title": "George Soros",
+      "aliases": ["Soros"],
+      "category": "pessoa",
+      "personMeta": "Investidor · Quantum Fund",
+      "definition": "Megainvestidor e filantropo conhecido pela teoria da reflexividade e pela aposta contra a libra esterlina em 1992."
+    },
+    {
+      "title": "Jesse Livermore",
+      "aliases": ["Livermore"],
+      "category": "pessoa",
+      "personMeta": "1877 a 1940 · Especulador clássico",
+      "definition": "Lendário trader americano imortalizado em Reminiscences of a Stock Operator; fez e perdeu fortunas várias vezes por quebrar suas próprias regras."
+    },
+    {
+      "title": "Gustave Le Bon",
+      "aliases": ["Le Bon"],
+      "category": "pessoa",
+      "personMeta": "1841 a 1931 · Psicólogo social francês",
+      "definition": "Autor de Psicologia das Multidões (1895), obra central usada no Capítulo 8 para explicar como o indivíduo perde a razão dentro de uma massa emocional."
+    },
+    {
+      "title": "Charles Mackay",
+      "aliases": ["Mackay"],
+      "category": "pessoa",
+      "personMeta": "1814 a 1889 · Escritor escocês",
+      "definition": "Autor de Extraordinary Popular Delusions and the Madness of Crowds (1841), crônica clássica de bolhas como a tulipomania e a Companhia dos Mares do Sul."
+    },
+    {
+      "title": "Elisabeth Kubler-Ross",
+      "aliases": ["Kubler-Ross", "Kübler-Ross"],
+      "category": "pessoa",
+      "personMeta": "1926 a 2004 · Psiquiatra suíço-americana",
+      "definition": "Criadora do modelo dos cinco estágios do luto (negação, raiva, barganha, depressão e aceitação), aplicado por Paul às posições perdedoras no mercado."
+    },
+    {
+      "title": "Daniel Kahneman",
+      "aliases": ["Kahneman"],
+      "category": "pessoa",
+      "personMeta": "1934 a 2024 · Psicólogo e Nobel de Economia",
+      "definition": "Coautor da teoria dos prospectos ao lado de Amos Tversky, demonstrando que a dor da perda pesa muito mais do que o prazer de um ganho equivalente."
+    },
+    {
+      "title": "futures",
+      "aliases": ["futures contract", "futures market", "future"],
+      "category": "vocabulario",
+      "definition": "Contratos futuros: acordos padronizados em bolsa para comprar ou vender uma commodity ou ativo em data futura a preço definido hoje."
+    },
+    {
+      "title": "bean-oil",
+      "aliases": ["soybean oil", "bean oil"],
+      "category": "vocabulario",
+      "definition": "Óleo de soja: commodity agrícola negociada em contratos futuros na CBOT, ativo central da operação que custou a fortuna de Jim Paul."
+    },
+    {
+      "title": "commodity",
+      "aliases": ["commodities"],
+      "category": "vocabulario",
+      "definition": "Matéria-prima básica e padronizada negociada em grande escala, como soja, madeira, petróleo, ouro e gado."
+    },
+    {
+      "title": "lumber",
+      "aliases": ["timber"],
+      "category": "vocabulario",
+      "definition": "Madeira serrada para construção civil, contrato futuro negociado em Chicago no qual Jim Paul começou sua carreira como corretor e analista."
+    },
+    {
+      "title": "pit",
+      "aliases": ["trading pit", "pits"],
+      "category": "vocabulario",
+      "definition": "Pregão viva-voz: área octogonal em degraus no chão da bolsa onde operadores gritavam e faziam sinais manuais para negociar contratos."
+    },
+    {
+      "title": "floor trader",
+      "aliases": ["floor brokers", "floor broker", "locals", "local"],
+      "category": "vocabulario",
+      "definition": "Operador de pregão que atua fisicamente no chão da bolsa, comprando e vendendo contratos por conta própria (local) ou para clientes (broker)."
+    },
+    {
+      "title": "margin call",
+      "aliases": ["margin", "margins"],
+      "category": "vocabulario",
+      "definition": "Chamada de margem: exigência da corretora para depositar mais dinheiro quando o prejuízo em uma posição alavancada reduz a garantia abaixo do mínimo."
+    },
+    {
+      "title": "leverage",
+      "aliases": ["leveraged"],
+      "category": "vocabulario",
+      "definition": "Alavancagem: uso de pequena garantia para controlar contratos de valor muito maior, multiplicando tanto os ganhos quanto as perdas."
+    },
+    {
+      "title": "limit down",
+      "aliases": ["limit up", "limit move", "locked limit"],
+      "category": "vocabulario",
+      "definition": "Queda no limite diário: trava da bolsa que impede negociação abaixo de certo preço no dia, prendendo quem está comprado sem liquidez para sair."
+    },
+    {
+      "title": "stop-loss",
+      "aliases": ["stop loss", "stop order", "stops", "stop"],
+      "category": "vocabulario",
+      "definition": "Ordem automática de proteção que encerra uma operação se o preço atingir um nível máximo de perda aceitável."
+    },
+    {
+      "title": "long",
+      "aliases": ["go long", "going long", "long position"],
+      "category": "vocabulario",
+      "definition": "Posição comprada: operar apostando na alta do preço de um ativo ou contrato futuro."
+    },
+    {
+      "title": "short",
+      "aliases": ["go short", "going short", "short position", "shorting"],
+      "category": "vocabulario",
+      "definition": "Posição vendida: operar apostando na queda do preço de um ativo ou contrato futuro."
+    },
+    {
+      "title": "hedge",
+      "aliases": ["hedger", "hedgers", "hedging"],
+      "category": "vocabulario",
+      "definition": "Proteção financeira contra oscilações adversas de preço, muito usada por produtores e indústrias que lidam fisicamente com a commodity."
+    },
+    {
+      "title": "speculator",
+      "aliases": ["speculators", "speculate", "speculation"],
+      "category": "vocabulario",
+      "definition": "Especulador: participante que assume risco de preço buscando lucro com movimentos do mercado, fornecendo liquidez aos hedgers."
+    },
+    {
+      "title": "drawdown",
+      "aliases": ["drawdowns"],
+      "category": "vocabulario",
+      "definition": "Queda acumulada do capital de um topo anterior até o fundo mais baixo antes de nova recuperação."
+    },
+    {
+      "title": "wipeout",
+      "aliases": ["wiped out"],
+      "category": "vocabulario",
+      "definition": "Quebra total do capital de investimento; perder praticamente todo o dinheiro acumulado em uma ou poucas operações mal geridas."
+    },
+    {
+      "title": "seat",
+      "aliases": ["exchange seat", "membership"],
+      "category": "vocabulario",
+      "definition": "Título de membro da bolsa (cadeira) que dava direito a operar diretamente no pregão e votar nas decisões da instituição."
+    },
+    {
+      "title": "bull market",
+      "aliases": ["bullish", "bulls", "bull"],
+      "category": "vocabulario",
+      "definition": "Mercado em tendência de alta, associado ao otimismo dos compradores (o touro ataca de baixo para cima)."
+    },
+    {
+      "title": "bear market",
+      "aliases": ["bearish", "bears", "bear"],
+      "category": "vocabulario",
+      "definition": "Mercado em tendência de queda, associado ao pessimismo dos vendedores (o urso ataca de cima para baixo)."
+    },
+    {
+      "title": "caddy",
+      "aliases": ["caddie"],
+      "category": "vocabulario",
+      "definition": "Ajudante que carrega os tacos de golfe no campo e acompanha os jogadores; primeiro emprego de Jim Paul aos nove anos."
+    },
+    {
+      "title": "windfall",
+      "aliases": ["windfall profit"],
+      "category": "vocabulario",
+      "definition": "Lucro inesperado e fácil, muitas vezes fruto de sorte ou timing momentâneo, que costuma enganar o operador sobre sua real habilidade."
+    },
+    {
+      "title": "personalizing the loss",
+      "aliases": ["personalize", "personalized", "personalizing"],
+      "category": "conceito",
+      "definition": "Tese central de Jim Paul: tratar um prejuízo no mercado como ataque ao próprio ego e identidade, em vez de apenas um evento financeiro objetivo."
+    },
+    {
+      "title": "internal losses",
+      "aliases": ["internal loss"],
+      "category": "conceito",
+      "definition": "Perdas emocionais e psicológicas (ego, vergonha, medo de parecer errado) que geralmente levam o operador a segurar posições ruins."
+    },
+    {
+      "title": "external losses",
+      "aliases": ["external loss"],
+      "category": "conceito",
+      "definition": "Perdas estritamente financeiras e objetivas, mensuráveis em dinheiro, que fazem parte natural de qualquer estratégia de risco."
+    },
+    {
+      "title": "investing vs speculating vs gambling",
+      "aliases": ["gambling", "gambler", "gamblers"],
+      "category": "conceito",
+      "definition": "Distinção do Capítulo 7: investir foca em fluxo de caixa e propriedade; especular busca lucro em oscilação com plano e gestão de risco; apostar depende de emoção e sorte."
+    },
+    {
+      "title": "psychological crowd",
+      "aliases": ["crowd", "crowds", "mob"],
+      "category": "conceito",
+      "definition": "Multidão psicológica (Le Bon): estado coletivo em que pessoas perdem senso crítico individual e agem por sugestão, prestígio e contágio emocional."
+    },
+    {
+      "title": "contagion",
+      "aliases": ["mental contagion"],
+      "category": "conceito",
+      "definition": "Contágio emocional em uma multidão ou bolha: a tendência de imitar sentimentos e ordens dos outros sem análise independente."
+    },
+    {
+      "title": "affirmation",
+      "aliases": ["repetition", "prestige"],
+      "category": "conceito",
+      "definition": "Três mecanismos descritos por Le Bon (afirmação, repetição e prestígio) pelos quais uma ideia simplista convence a multidão sem prova racional."
+    },
+    {
+      "title": "spread",
+      "aliases": ["spreads", "spreading"],
+      "category": "vocabulario",
+      "definition": "Operação simultânea comprando um contrato e vendendo outro relacionado para lucrar com a diferença relativa de preço entre eles."
+    },
+    {
+      "title": "rally",
+      "aliases": ["rallied", "rallies"],
+      "category": "vocabulario",
+      "definition": "Subida rápida e consistente nos preços de um mercado ou ativo após um período de queda ou lateralização."
+    },
+    {
+      "title": "tape",
+      "aliases": ["ticker tape", "read the tape"],
+      "category": "vocabulario",
+      "definition": "Fluxo contínuo de preços e volumes negociados em tempo real, tradicionalmente exibido na fita de papel das bolsas."
+    },
+    {
+      "title": "tip",
+      "aliases": ["tips", "hot tip"],
+      "category": "vocabulario",
+      "definition": "Dica quente de mercado dada por terceiros sem análise própria; uma das principais armadilhas que alimentam o contágio emocional."
+    },
+    {
+      "title": "money management",
+      "aliases": ["risk management"],
+      "category": "conceito",
+      "definition": "Gestão de risco e tamanho de posição: define quanto se pode perder por operação e como sair antes que um erro destrua o capital."
+    },
+    {
+      "title": "discipline",
+      "aliases": ["disciplined"],
+      "category": "conceito",
+      "definition": "Na definição de Jim Paul, forçar-se conscientemente a NÃO fazer o que suas emoções mandam fazer no calor da operação."
+    },
+    {
+      "title": "hubris",
+      "aliases": ["arrogance", "overconfidence"],
+      "category": "vocabulario",
+      "definition": "Excesso de confiança e soberba após uma sequência de acertos, que leva o operador a achar que está acima das leis do mercado."
+    },
+    {
+      "title": "remuneration",
+      "aliases": ["salary", "commission", "commissions"],
+      "category": "vocabulario",
+      "definition": "Corretagem ou remuneração paga por transação executada, diferente de lucro direto assumindo risco de mercado."
+    },
+    {
+      "title": "equity",
+      "aliases": ["net worth"],
+      "category": "vocabulario",
+      "definition": "Patrimônio líquido ou saldo real da conta de operações já descontadas dívidas e prejuízos em aberto."
+    },
+    {
+      "title": "whipsaw",
+      "aliases": ["whipsawed"],
+      "category": "vocabulario",
+      "definition": "Movimento brusco de ida e volta do mercado que aciona o stop de compra e logo em seguida o de venda, gerando perdas duplas."
+    },
+    {
+      "title": "chartist",
+      "aliases": ["technical analysis", "technician"],
+      "category": "vocabulario",
+      "definition": "Analista gráfico que estuda padrões de preço, tendências e volume históricos para decidir pontos de entrada e saída."
+    }
+  ]
+}

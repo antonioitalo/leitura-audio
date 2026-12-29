@@ -1,0 +1,57 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-05",
+  "number": 8,
+  "title": "The Quest",
+  "part": "Part One: Reminiscences of a Trader",
+  "starterConcepts": [
+    "jim-rogers",
+    "marty-schwartz",
+    "paul-tudor-jones",
+    "warren-buffett",
+    "william-oneil",
+    "santo-graal-trading"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:cap-05:p1",
+      "type": "passage",
+      "section": "Advice and Dissent",
+      "blockIndex": 7,
+      "quote": "I used fundamentals for nine years and then got rich as a technician.",
+      "context": "A resposta de Marty Schwartz a Jim Rogers escancarou que nenhum método exclusivo explica o sucesso no mercado."
+    },
+    {
+      "id": "losing-a-million:cap-05:p2",
+      "type": "passage",
+      "section": "Top and Bottom Picking",
+      "blockIndex": 31,
+      "quote": "I believe the very best money is made at the market turns.",
+      "context": "Paul Tudor Jones quebra a máxima de seguir apenas o meio da tendência, mantendo sucesso graças ao controle rígido de perdas."
+    },
+    {
+      "id": "losing-a-million:cap-05:p3",
+      "type": "passage",
+      "section": "Spreading Up",
+      "blockIndex": 43,
+      "quote": "And then it began to occur to me: there was no secret. They didn’t all do the same thing to make money.",
+      "context": "Momento de virada intelectual ao perceber que os maiores operadores do mundo contradiziam uns aos outros."
+    },
+    {
+      "id": "losing-a-million:cap-05:p4",
+      "type": "passage",
+      "section": "Losses",
+      "blockIndex": 50,
+      "quote": "Don’t focus on making money; focus on protecting what you have.",
+      "context": "Síntese de Paul Tudor Jones que resume a única convergência real entre todos os profissionais estudados."
+    },
+    {
+      "id": "losing-a-million:cap-05:p5",
+      "type": "passage",
+      "section": "Losses",
+      "blockIndex": 61,
+      "quote": "Learning how not to lose money is more important than learning how to make money.",
+      "context": "Conclusão definitiva da Parte Um e premissa que abre toda a investigação psicológica da Parte Dois."
+    }
+  ]
+}

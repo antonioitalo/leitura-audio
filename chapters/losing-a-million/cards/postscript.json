@@ -1,0 +1,57 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "postscript",
+  "number": 15,
+  "title": "Postscript",
+  "part": "Part Three: Tying It All Together",
+  "starterConcepts": [
+    "henry-ford",
+    "roberto-goizueta",
+    "new-coke-1985",
+    "craig-mccaw",
+    "bear-stearns",
+    "steve-jobs"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:postscript:p1",
+      "type": "passage",
+      "section": "Humildade no auge",
+      "blockIndex": 6,
+      "quote": "There is a danger when a company is doing as well as we are. And that is, to think that we can do no wrong: we can do wrong and we can do wrong big.",
+      "context": "O alerta de Roberto Goizueta mostra consciência do risco de soberba após vitórias seguidas."
+    },
+    {
+      "id": "losing-a-million:postscript:p2",
+      "type": "passage",
+      "section": "Ego fora do resultado",
+      "blockIndex": 10,
+      "quote": "He distinguished external successes and losses from internal ones, and he didn’t personalize his previous accomplishments.",
+      "context": "Separar valor pessoal de acertos passados permitiu à Coca-Cola recuar rápido no erro da New Coke."
+    },
+    {
+      "id": "losing-a-million:postscript:p3",
+      "type": "passage",
+      "section": "Perseverança objetiva",
+      "blockIndex": 15,
+      "quote": "The decision is supported by the facts, and you have a pragmatic exit discipline—a defined set of circumstances that will cause you to determine the idea is no longer a good one, because the evidence no longer supports the original decision.",
+      "context": "Insistir com base em evidências e critérios de saída difere de defender uma opinião por orgulho."
+    },
+    {
+      "id": "losing-a-million:postscript:p4",
+      "type": "passage",
+      "section": "Definição de trader",
+      "blockIndex": 21,
+      "quote": "The definition of a trader is a guy who takes losses.",
+      "context": "A frase de Alan Greenberg resume a aceitação profissional de perdas planejadas sem surpresas."
+    },
+    {
+      "id": "losing-a-million:postscript:p5",
+      "type": "passage",
+      "section": "A fórmula do fracasso",
+      "blockIndex": 23,
+      "quote": "The formula for failure is not lack of knowledge, brains, skill, or hard work, and it’s not lack of luck; it’s personalizing losses, especially if preceded by a string of wins or profits.",
+      "context": "O livro encerra invertendo a busca por segredos de sucesso: basta evitar o erro que destrói capital."
+    }
+  ]
+}

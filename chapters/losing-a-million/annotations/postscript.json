@@ -1,0 +1,76 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "postscript",
+  "annotations": [
+    {
+      "id": "losing-a-million:postscript:a01",
+      "conceptId": "henry-ford",
+      "blockIndex": 0,
+      "anchor": "Henry Ford",
+      "bookContext": "Retomando o prefácio, Ford abre a galeria de grandes líderes que perderam fortunas por personalizar triunfos passados."
+    },
+    {
+      "id": "losing-a-million:postscript:a02",
+      "conceptId": "freddie-laker",
+      "blockIndex": 1,
+      "anchor": "Sir Freddie Laker",
+      "bookContext": "Depois de desafiar o cartel aéreo com sucesso, Laker negou a falência iminente da Skytrain até o último instante."
+    },
+    {
+      "id": "losing-a-million:postscript:a03",
+      "conceptId": "steve-jobs",
+      "blockIndex": 3,
+      "anchor": "Steve Jobs",
+      "bookContext": "Na fotografia de 1994, a fase da NeXT ilustra como a fé na própria genialidade dificulta ouvir alertas sobre uma estratégia falha."
+    },
+    {
+      "id": "losing-a-million:postscript:a04",
+      "conceptId": "roberto-goizueta",
+      "blockIndex": 5,
+      "anchor": "Roberto Goizueta",
+      "bookContext": "O CEO da Coca-Cola surge como o modelo positivo do Posfácio por separar seu ego do resultado comercial."
+    },
+    {
+      "id": "losing-a-million:postscript:a05",
+      "conceptId": "new-coke-1985",
+      "blockIndex": 7,
+      "anchor": "New Coke",
+      "bookContext": "Em vez de brigar até o fim pela fórmula nova, a Coca-Cola cortou a perda rápido e retomou a receita original."
+    },
+    {
+      "id": "losing-a-million:postscript:a06",
+      "conceptId": "toque-de-midas",
+      "blockIndex": 8,
+      "anchor": "Midas touch",
+      "bookContext": "A mesma metáfora do capítulo 9 reaparece para perguntar se Goizueta cairia na arrogância após sucessos em sequência."
+    },
+    {
+      "id": "losing-a-million:postscript:a07",
+      "conceptId": "bill-gates",
+      "blockIndex": 9,
+      "anchor": "Bill Gates",
+      "bookContext": "Citado para desmontar o mito de que empreendedores fundadores são naturalmente incapazes de virar bons gestores."
+    },
+    {
+      "id": "losing-a-million:postscript:a08",
+      "conceptId": "craig-mccaw",
+      "blockIndex": 19,
+      "anchor": "Craig McCaw",
+      "bookContext": "O bilionário da telefonia celular revela o equivalente empresarial do stop-loss: criar uma porta dos fundos em todo acordo."
+    },
+    {
+      "id": "losing-a-million:postscript:a09",
+      "conceptId": "bear-stearns",
+      "blockIndex": 21,
+      "anchor": "Bear Stearns",
+      "bookContext": "A cultura do banco de aceitar perdas dentro do previsto ilustra a gestão fria e profissional do risco."
+    },
+    {
+      "id": "losing-a-million:postscript:a10",
+      "conceptId": "reunioes-cold-sweat",
+      "blockIndex": 21,
+      "anchor": "“cold sweat” meetings",
+      "bookContext": "As sabatinas semanais mantinham os operadores atentos aos cenários de queda antes que virassem surpresas ruinosas."
+    }
+  ]
+}

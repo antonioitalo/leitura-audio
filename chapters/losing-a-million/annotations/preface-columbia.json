@@ -1,0 +1,48 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "preface-columbia",
+  "annotations": [
+    {
+      "id": "losing-a-million:preface-columbia:a01",
+      "conceptId": "open-outcry",
+      "blockIndex": 0,
+      "anchor": "Open outcry",
+      "bookContext": "Marca a transformação estrutural das bolsas desde os anos 1990: embora o pregão físico tenha quase desaparecido, os vieses psicológicos dos operadores permaneceram intactos."
+    },
+    {
+      "id": "losing-a-million:preface-columbia:a02",
+      "conceptId": "nick-leeson",
+      "blockIndex": 1,
+      "anchor": "Nick Leeson",
+      "bookContext": "Primeiro exemplo citado pelo autor para provar que perdas colossais continuaram acontecendo após a primeira edição do livro, movidas por erros humanos de decisão."
+    },
+    {
+      "id": "losing-a-million:preface-columbia:a03",
+      "conceptId": "barings-bank",
+      "blockIndex": 1,
+      "anchor": "Barings Bank",
+      "bookContext": "A queda do banco bicentenário britânico em 1995 ilustra a escala extrema que a recusa em aceitar prejuízos pode atingir em instituições financeiras."
+    },
+    {
+      "id": "losing-a-million:preface-columbia:a04",
+      "conceptId": "jerome-kerviel",
+      "blockIndex": 1,
+      "anchor": "Jerome Kerviel",
+      "bookContext": "Fechando a lista de grandes desastres de gestão de risco, o caso de Kerviel reforça que nem bancos sofisticados estão imunes à mente humana sob pressão."
+    },
+    {
+      "id": "losing-a-million:preface-columbia:a05",
+      "conceptId": "pulling-the-trigger",
+      "blockIndex": 2,
+      "anchor": "pulling the trigger",
+      "bookContext": "O autor critica que as auditorias olham apenas para controles internos e ignoram a psicologia de quem realmente executa as ordens no mercado."
+    },
+    {
+      "id": "losing-a-million:preface-columbia:a06",
+      "conceptId": "hedge-strategy",
+      "blockIndex": 2,
+      "anchor": "hedge-strategy",
+      "bookContext": "Mesmo estratégias de proteção questionáveis contribuem para perdas, mas o autor sustenta que a causa primária do desastre está sempre no comportamento do operador."
+    }
+  ]
+}

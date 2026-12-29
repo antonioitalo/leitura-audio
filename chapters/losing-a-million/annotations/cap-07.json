@@ -1,0 +1,97 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-07",
+  "annotations": [
+    {
+      "id": "losing-a-million:cap-07:a01",
+      "conceptId": "adams-off-ox",
+      "blockIndex": 2,
+      "anchor": "didn’t know us from Adam’s off ox",
+      "bookContext": "O contraste entre o anonimato total de Jim Paul e Larry em Las Vegas e o prestígio VIP de Conrad prepara a sedução psicológica do cassino."
+    },
+    {
+      "id": "losing-a-million:cap-07:a02",
+      "conceptId": "baccarat",
+      "blockIndex": 6,
+      "anchor": "baccarat",
+      "bookContext": "A corda de veludo e as bebidas de grife na área reservada mostram como o cenário transforma um jogo de puro acaso em palco de ego e status."
+    },
+    {
+      "id": "losing-a-million:cap-07:a03",
+      "conceptId": "goldfinger-james-bond",
+      "blockIndex": 7,
+      "anchor": "Goldfinger",
+      "bookContext": "A única referência prévia do autor ao jogo vinha da ficção de James Bond, realçando como ele entrou na mesa pelo charme, não pelo cálculo."
+    },
+    {
+      "id": "losing-a-million:cap-07:a04",
+      "conceptId": "croupier",
+      "blockIndex": 13,
+      "anchor": "croupiers",
+      "bookContext": "A comparação entre corretoras e cassinos mostra a semelhança visual dos ambientes antes de o autor separar o que é risco econômico real e aposta."
+    },
+    {
+      "id": "losing-a-million:cap-07:a05",
+      "conceptId": "peter-drucker",
+      "blockIndex": 15,
+      "anchor": "Peter Drucker",
+      "bookContext": "A definição de Drucker ancora o risco inerente na realidade produtiva, onde comprometer recursos com o futuro é inevitável."
+    },
+    {
+      "id": "losing-a-million:cap-07:a06",
+      "conceptId": "inherent-vs-created-risk",
+      "blockIndex": 15,
+      "anchor": "Inherent risk",
+      "bookContext": "Este bloco inaugura o eixo conceitual do capítulo: diferenciar riscos naturais da economia real dos riscos inventados artificialmente para entretenimento."
+    },
+    {
+      "id": "losing-a-million:cap-07:a07",
+      "conceptId": "bid-ask-spread",
+      "blockIndex": 21,
+      "anchor": "bid-ask spread",
+      "bookContext": "Jim Paul define o trading em seu sentido estrito como formação de mercado neutra para capturar o spread, como fazia seu amigo Stu Gimble."
+    },
+    {
+      "id": "losing-a-million:cap-07:a08",
+      "conceptId": "beat-the-dealer",
+      "blockIndex": 32,
+      "anchor": "Beat the Dealer",
+      "bookContext": "O exemplo de Edward O. Thorp prova a tese central do capítulo: mesmo em um cassino, método disciplinado com vantagem transforma jogo em especulação."
+    },
+    {
+      "id": "losing-a-million:cap-07:a09",
+      "conceptId": "gamblers-ruin",
+      "blockIndex": 32,
+      "anchor": "gambler’s ruin",
+      "bookContext": "O autor liga diretamente a quebra do empreendedor citado na Business Week ao próprio erro de arriscar patrimônio desproporcional no óleo de soja."
+    },
+    {
+      "id": "losing-a-million:cap-07:a10",
+      "conceptId": "monte-carlo-fallacy",
+      "blockIndex": 41,
+      "anchor": "Monte Carlo fallacy",
+      "bookContext": "É a terceira falácia listada pelo autor para mostrar como intuímos padrões falsos em sequências independentes, tanto nos dados quanto nas cotações."
+    },
+    {
+      "id": "losing-a-million:cap-07:a11",
+      "conceptId": "case-vs-class-probability",
+      "blockIndex": 49,
+      "anchor": "case probability",
+      "bookContext": "Como cada movimento de mercado é único, Jim Paul conclui que só podemos gerenciar exposição e perdas, não prever probabilidades numéricas exatas."
+    },
+    {
+      "id": "losing-a-million:cap-07:a12",
+      "conceptId": "prophet-vs-profit-motive",
+      "blockIndex": 56,
+      "anchor": "prophet motive",
+      "bookContext": "Este contraste fecha a psicologia do capítulo: quem quer aplauso por acertar previsões está apostando o ego em vez de operar para lucrar."
+    },
+    {
+      "id": "losing-a-million:cap-07:a13",
+      "conceptId": "green-lumber-fallacy",
+      "blockIndex": 64,
+      "anchor": "green Douglas fir",
+      "bookContext": "O diálogo cômico com Joe Siegel, que ganhava muito sem saber que madeira verde não é pintada, ilustra a diferença entre foco de trader e de investidor."
+    }
+  ]
+}

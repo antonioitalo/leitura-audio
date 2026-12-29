@@ -1,0 +1,104 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-09",
+  "annotations": [
+    {
+      "id": "losing-a-million:cap-09:a01",
+      "conceptId": "william-cowper",
+      "blockIndex": 1,
+      "anchor": "William Cowper",
+      "bookContext": "A epígrafe de Cowper resume a ironia de Jim Paul: um tolo acerta por acaso às vezes, o que alimenta a soberba antes da queda."
+    },
+    {
+      "id": "losing-a-million:cap-09:a02",
+      "conceptId": "alan-greenspan",
+      "blockIndex": 10,
+      "anchor": "Alan Greenspan",
+      "bookContext": "Paul cita o chefe do Federal Reserve para provar que até bancos tradicionais especulam ao emprestar sob incerteza."
+    },
+    {
+      "id": "losing-a-million:cap-09:a03",
+      "conceptId": "analise-fundamentalista",
+      "blockIndex": 23,
+      "anchor": "Fundamental analysis",
+      "bookContext": "O capítulo lembra que fundamentos descrevem condições da empresa, mas não entregam o momento exato de entrar ou sair."
+    },
+    {
+      "id": "losing-a-million:cap-09:a04",
+      "conceptId": "indice-pl",
+      "blockIndex": 23,
+      "anchor": "P/E ratio",
+      "bookContext": "Equivalente ao nosso índice P/L, aparece como exemplo de dado fundamentalista que sozinho não vira regra operacional."
+    },
+    {
+      "id": "losing-a-million:cap-09:a05",
+      "conceptId": "peter-drucker",
+      "blockIndex": 25,
+      "anchor": "Drucker",
+      "bookContext": "Paul apoia-se em Drucker para mostrar que toda decisão cobra um preço e que controles de saída precisam ser coerentes com a estratégia."
+    },
+    {
+      "id": "losing-a-million:cap-09:a06",
+      "conceptId": "trailing-stop",
+      "blockIndex": 33,
+      "anchor": "trailing stop",
+      "bookContext": "Definido o stop inicial antes da entrada, o único ajuste válido na técnica é movê-lo a favor para travar mais lucro."
+    },
+    {
+      "id": "losing-a-million:cap-09:a07",
+      "conceptId": "planejamento-cenarios",
+      "blockIndex": 35,
+      "anchor": "scenario planning",
+      "bookContext": "O autor compara um plano de trading ao método da RAND e da Shell: preparar reações para futuros alternativos em vez de adivinhar um só."
+    },
+    {
+      "id": "losing-a-million:cap-09:a08",
+      "conceptId": "analise-tecnica",
+      "blockIndex": 36,
+      "anchor": "technical-analysis",
+      "bookContext": "Aqui a técnica é reduzida ao essencial: o preço sobe ou desce, cabendo ao operador gerir o prejuízo tolerável."
+    },
+    {
+      "id": "losing-a-million:cap-09:a09",
+      "conceptId": "brownie-points",
+      "blockIndex": 37,
+      "anchor": "brownie points",
+      "bookContext": "A expressão ironiza quem precisa saber o porquê da alta ou da queda: entender o motivo não rende crédito nem reembolso."
+    },
+    {
+      "id": "losing-a-million:cap-09:a10",
+      "conceptId": "toque-de-midas",
+      "blockIndex": 39,
+      "anchor": "Midas touch",
+      "bookContext": "Paul aproxima sua ilusão na soja à de John Kluge na Ponderosa: ambos acreditavam transformar qualquer aposta em ouro."
+    },
+    {
+      "id": "losing-a-million:cap-09:a11",
+      "conceptId": "prophet-vs-profit-motive",
+      "blockIndex": 39,
+      "anchor": "prophet motive",
+      "bookContext": "O trocadilho resume o dilema do livro: perseguir o reconhecimento de acertar a previsão ou perseguir o lucro disciplinado."
+    },
+    {
+      "id": "losing-a-million:cap-09:a12",
+      "conceptId": "edward-de-bono",
+      "blockIndex": 57,
+      "anchor": "Edward de Bono",
+      "bookContext": "A frase de de Bono sobre o intelecto como suporte do ego explica por que pessoas inteligentes costumam defender perdas por mais tempo."
+    },
+    {
+      "id": "losing-a-million:cap-09:a13",
+      "conceptId": "ayn-rand",
+      "blockIndex": 58,
+      "anchor": "Ayn Rand",
+      "bookContext": "Seu simples 'não sei' serve como antídoto contra a mania de emitir opiniões prontas e personalizar o mercado."
+    },
+    {
+      "id": "losing-a-million:cap-09:a14",
+      "conceptId": "tom-dick-and-harry",
+      "blockIndex": 71,
+      "anchor": "Tom, Dick, and Harry",
+      "bookContext": "Ao discutir o Vietnã, Paul esclarece que LBJ não precisava ouvir qualquer palpite aleatório, mas ter um plano objetivo e critério de saída."
+    }
+  ]
+}

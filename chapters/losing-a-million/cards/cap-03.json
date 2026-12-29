@@ -1,0 +1,49 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-03",
+  "number": 6,
+  "title": "Wood That I Would Trade",
+  "part": "Part One: Reminiscences of a Trader",
+  "starterConcepts": [
+    "cleveland",
+    "lumber-futures",
+    "gold-standard-1971",
+    "chicago-mercantile-exchange",
+    "leo-melamed",
+    "trading-pit"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:cap-03:p1",
+      "type": "passage",
+      "section": "Chicago",
+      "blockIndex": 12,
+      "quote": "I’d rather be lucky than good anyway. I thought by calling myself lucky maybe I’d be lucky; plus, it was very easy to remember.",
+      "context": "A escolha das letras \"LUCK\" para o crachá do pregão da CME, ironicamente prefigurando a confusão entre sorte e competência."
+    },
+    {
+      "id": "losing-a-million:cap-03:p2",
+      "type": "passage",
+      "section": "Life in the Fast Lane",
+      "blockIndex": 22,
+      "quote": "Self, whether you lose because you didn’t run for the Board of Governors or whether you lose because you ran hard, it’s the same outcome. So let’s really run hard.",
+      "context": "O cálculo simples que permitiu a Jim vencer por goleada a eleição para o conselho da CME após apenas seis meses em Chicago."
+    },
+    {
+      "id": "losing-a-million:cap-03:p3",
+      "type": "passage",
+      "section": "Life in the Fast Lane",
+      "blockIndex": 24,
+      "quote": "Anytime you see a committee of more than ten, it isn’t the real committee. There’s a subcommittee somewhere making the decisions.",
+      "context": "Observação prática de governança descoberta ao entrar de surpresa no Comitê Executivo de seis membros da bolsa."
+    },
+    {
+      "id": "losing-a-million:cap-03:p4",
+      "type": "passage",
+      "section": "Zenith",
+      "blockIndex": 30,
+      "quote": "The successes in my life had given me a false sense of omniscience and infallibility. The vast majority of the successes in my life were because I got lucky, not because I was particularly smart or better or different.",
+      "context": "Fecho autocrítico da Parte 1: Jim reconhece que confundiu sorte histórica e timing com genialidade pessoal."
+    }
+  ]
+}

@@ -1,0 +1,880 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-05",
+  "number": 8,
+  "title": "The Quest",
+  "part": "Part One: Reminiscences of a Trader",
+  "wordCount": 1638,
+  "readingMinutes": 7,
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "How Do the Pros Make Money?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Not only did I lose all of my money because of the stupid way I handled the bean-oil position, but I also discovered that I’d never really been a trader. Sure, I had made money in the markets, but it turned out that I really didn’t know how or why I had made it. I couldn’t duplicate the profits when I had to make a living strictly by trading. The money I’d made over the years “trading” wasn’t because I was a good trader. I’d made money because of being a good sales man, being at the right place at the right time, and knowing the right people, rather than because of some innate trading ability."
+    },
+    {
+      "type": "paragraph",
+      "text": "It was a painful realization to discover that I wasn’t a trader. I didn’t have the patience or mechanical skills to be a successful floor trader nor the consistency to be a successful upstairs trader. If I was going to learn how to make money trading I was going to have to find out how others had done it. I went and read the books and articles about and interviews with successful market professionals. I studied the best investors and traders from Wall Street and La Salle Street: Peter Lynch, Bernard Baruch, Jim Rogers, Paul Tudor Jones, Richard Dennis, and many more. After all, when you’re sick you want to consult the best doctors, and when you’re in trouble you want the advice of the best lawyers. So I consulted what the successful pros had to say about making money in the markets. If I could figure out how they did it, I could still pull off getting rich again. And this time I would keep the money."
+    },
+    {
+      "type": "paragraph",
+      "text": "Here is some of the advice the pros offered for making money. Appendix A has brief dossier on these pros for those of you not familiar with their names."
+    },
+    {
+      "type": "heading",
+      "text": "Advice and Dissent"
+    },
+    {
+      "type": "quote",
+      "text": "I haven’t met a rich technician.",
+      "fnRefs": [
+        {
+          "offset": 32,
+          "id": "ch05ft1",
+          "marker": "1"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Jim Rogers)"
+    },
+    {
+      "type": "quote",
+      "text": "I always laugh at people who say, ‘I’ve never met a rich technician.’ I love that! It is such an arrogant, nonsensical response. I used fundamentals for nine years and then got rich as a technician.",
+      "fnRefs": [
+        {
+          "offset": 198,
+          "id": "ch05ft2",
+          "marker": "2"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Marty Schwartz)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Not very encouraging! Okay, so maybe the key to success wasn’t whether you were a fundamentalist or a technician. I mean, I had made a lot of money using both of these methods. While I found technical analysis indispensable, there was nothing like a good fundamental situation to really make a market move. Maybe another topic would begin to reveal the pros’ secret."
+    },
+    {
+      "type": "quote",
+      "text": "Diversify your investments.",
+      "fnRefs": [
+        {
+          "offset": 27,
+          "id": "ch05ft3",
+          "marker": "3"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(John Templeton)"
+    },
+    {
+      "type": "paragraph",
+      "text": "All right! Now I was getting somewhere. This was striking a familiar chord. Maybe I had placed too much emphasis on the soybean-oil spreads. I had too large a percentage of my capital committed to that market and that trade. Even afterwards, I was trading only one market at a time. This looked like my first lesson from the masters: diversify. Or it looked that way until I read the following:"
+    },
+    {
+      "type": "quote",
+      "text": "Diversification is a hedge for ignorance.",
+      "fnRefs": [
+        {
+          "offset": 41,
+          "id": "ch05ft4",
+          "marker": "4"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(William O’Neil)"
+    },
+    {
+      "type": "quote",
+      "text": "Concentrate your investments. If you have a harem of 40 women you never get to know any of them very well.",
+      "fnRefs": [
+        {
+          "offset": 106,
+          "id": "ch05ft5",
+          "marker": "5"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Warren Buffett)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Buffett has made more than $1 billion in the market. Who was I to disagree with him? But Templeton is also one of the greatest investors alive, and he said something totally opposite of Buffett."
+    },
+    {
+      "type": "paragraph",
+      "text": "Okay, so maybe diversification wasn’t the answer either. Maybe you could put all of your eggs in one basket and still get rich by watching the basket very closely. Perhaps the topics I had selected so far were too broad in their implications. Certainly, the pros would agree on the more specific and practical applications of investment and trading mechanics."
+    },
+    {
+      "type": "heading",
+      "text": "Averaging a Loss"
+    },
+    {
+      "type": "quote",
+      "text": "You have to understand the business of a company you have invested in, or you will not know whether to buy more if it goes down.",
+      "fnRefs": [
+        {
+          "offset": 128,
+          "id": "ch05ft6",
+          "marker": "6"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Peter Lynch)"
+    },
+    {
+      "type": "quote",
+      "text": "Averaging down is an amateur strategy that can produce serious losses.",
+      "fnRefs": [
+        {
+          "offset": 70,
+          "id": "ch05ft7",
+          "marker": "7"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(William O’Neil)"
+    },
+    {
+      "type": "heading",
+      "text": "Top and Bottom Picking"
+    },
+    {
+      "type": "quote",
+      "text": "Don’t bottom fish.",
+      "fnRefs": [
+        {
+          "offset": 18,
+          "id": "ch05ft8",
+          "marker": "8"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Peter Lynch)"
+    },
+    {
+      "type": "quote",
+      "text": "Don’t try to buy at the bottom or sell at the top.",
+      "fnRefs": [
+        {
+          "offset": 50,
+          "id": "ch05ft9",
+          "marker": "9"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Bernard Baruch)"
+    },
+    {
+      "type": "quote",
+      "text": "Maybe the trend is your friend for a few minutes in Chicago, but for the most part it is rarely a way to get rich.",
+      "fnRefs": [
+        {
+          "offset": 114,
+          "id": "ch05ft10",
+          "marker": "10"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Jim Rogers)"
+    },
+    {
+      "type": "quote",
+      "text": "I believe the very best money is made at the market turns. Everyone says you get killed trying to pick tops and bottoms and you make all the money by catching the trends in the middle. Well, for twelve years I have often been missing the meat in the middle, but I have caught a lot of bottoms and tops.",
+      "fnRefs": [
+        {
+          "offset": 302,
+          "id": "ch05ft11",
+          "marker": "11"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Paul Tudor Jones)"
+    },
+    {
+      "type": "heading",
+      "text": "Spreading Up"
+    },
+    {
+      "type": "quote",
+      "text": "When you’re not sure what is going to happen in the market it is wise to protect yourself by going short in something you think is overvalued.",
+      "fnRefs": [
+        {
+          "offset": 142,
+          "id": "ch05ft12",
+          "marker": "12"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Roy Neuberger)"
+    },
+    {
+      "type": "quote",
+      "text": "Whether I am bullish or bearish, I always try to have both long and short positions—just in case I’m wrong.",
+      "fnRefs": [
+        {
+          "offset": 107,
+          "id": "ch05ft13",
+          "marker": "13"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Jim Rogers)"
+    },
+    {
+      "type": "quote",
+      "text": "I have tried being long a stock and short a stock in the same industry but generally found it to be unsuccessful.",
+      "fnRefs": [
+        {
+          "offset": 113,
+          "id": "ch05ft14",
+          "marker": "14"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Michael Steinhardt)"
+    },
+    {
+      "type": "quote",
+      "text": "Many traders have the idea that when they are in a commodity (or stock), and it starts to decline, they can hedge and protect themselves, that is, short some other commodity (or stock) and make up the loss. There is no greater mistake than this.",
+      "fnRefs": [
+        {
+          "offset": 245,
+          "id": "ch05ft15",
+          "marker": "15"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(W. D. Gann)"
+    },
+    {
+      "type": "paragraph",
+      "text": "I had expected there might be some subtle differences among the pros. After all, some were stock-market moguls, while others traded options or futures contracts. But didn’t these guys agree on anything? Based on the examples above, they sounded more like members of a debate team trying to score points against one another."
+    },
+    {
+      "type": "paragraph",
+      "text": "I had to find out how the pros made money in the markets. I had to learn the secret that all of them must know. But if the pros couldn’t agree on how to make money, how was I going to learn their secret? And then it began to occur to me: there was no secret. They didn’t all do the same thing to make money. What one guy said not to do, another guy said you should do. Why didn’t they agree? I mean, here was a group of individuals who had collectively taken billions of dollars out of the markets and kept it. Weren’t they all doing at least a few things the same when they made their money? Think about it this way; if one guy did what another said not to do, how come the first guy didn’t lose his money? And if the first guy hadn’t lost, why didn’t the second guy?"
+    },
+    {
+      "type": "paragraph",
+      "text": "If imitating the pros was supposed to make you rich and not imitating them was supposed to make you poor, then each one of these guys should have lost all his money because none of them imitated the others. They all should be flat broke because they very often did things opposite of one another. It finally occurred to me that maybe studying losses was more important than searching for some Holy Grail to making money. So I started reading through all the material on the pros again and noted what they had to say about losses."
+    },
+    {
+      "type": "heading",
+      "text": "Losses"
+    },
+    {
+      "type": "quote",
+      "text": "My basic advice is don’t lose money.",
+      "fnRefs": [
+        {
+          "offset": 36,
+          "id": "ch05ft16",
+          "marker": "16"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Jim Rogers)"
+    },
+    {
+      "type": "quote",
+      "text": "I’m more concerned about controlling the downside. Learn to take the losses. The most important thing in making money is not letting your losses get out of hand.",
+      "fnRefs": [
+        {
+          "offset": 161,
+          "id": "ch05ft17",
+          "marker": "17"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Marty Schwartz)"
+    },
+    {
+      "type": "quote",
+      "text": "I’m always thinking about losing money as opposed to making money. Don’t focus on making money; focus on protecting what you have.",
+      "fnRefs": [
+        {
+          "offset": 130,
+          "id": "ch05ft18",
+          "marker": "18"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Paul Tudor Jones)"
+    },
+    {
+      "type": "paragraph",
+      "text": "One investor’s two rules of investing:"
+    },
+    {
+      "type": "quote",
+      "text": "Never lose money."
+    },
+    {
+      "type": "quote",
+      "text": "Never forget rule #1.",
+      "fnRefs": [
+        {
+          "offset": 21,
+          "id": "ch05ft19",
+          "marker": "19"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Warren Buffett)"
+    },
+    {
+      "type": "quote",
+      "text": "The majority of unskilled investors stubbornly hold onto their losses when the losses are small and reasonable. They could get out cheaply, but being emotionally involved and human, they keep waiting and hoping until their loss gets much bigger and costs them dearly.",
+      "fnRefs": [
+        {
+          "offset": 267,
+          "id": "ch05ft20",
+          "marker": "20"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(William O’Neil)"
+    },
+    {
+      "type": "quote",
+      "text": "Learn how to take losses quickly and cleanly. Don’t expect to be right all the time. If you have a mistake, cut your loss as quickly as possible.",
+      "fnRefs": [
+        {
+          "offset": 145,
+          "id": "ch05ft21",
+          "marker": "21"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(Bernard Baruch)"
+    },
+    {
+      "type": "paragraph",
+      "text": "Now I was getting somewhere. Why was I trying to learn the secret to making money when it could be done in so many different ways? I knew something about how to make money; I had made a million dollars in the market. But I didn’t know anything about how not to lose. The pros could all make money in contradictory ways because they all knew how to control their losses. While one person’s method was making money, another person with an opposite approach would be losing—if the second person was in the market. And that’s just it; the second person wouldn’t be in the market. He’d be on the sidelines with a nominal loss. The pros consider it their primary responsibility not to lose money."
+    },
+    {
+      "type": "paragraph",
+      "text": "The moral, of course, is that just as there is more than one way to deal blackjack, there is more than one way to make money in the markets. Obviously, there is no secret way to make money because the pros have done it using very different and often contradictory approaches. Learning how not to lose money is more important than learning how to make money. Unfortunately, the pros didn’t explain how to go about acquiring this skill. So I decided to study loss in general, and my losses in particular, to see if I could determine the root causes of losing money in the markets. As I said at the beginning of the book, I may not be wise, but I am now very smart. I eventually did learn from my mistakes.",
+      "spans": [
+        {
+          "start": 285,
+          "end": 306,
+          "mark": "italic"
+        },
+        {
+          "start": 339,
+          "end": 356,
+          "mark": "italic"
+        }
+      ]
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "ch05ft1",
+      "marker": "1",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Jack Schwager, Market Wizards: Interviews with Top Traders (New York: New York Institute of Finance, 1989), p. 317.",
+          "spans": [
+            {
+              "start": 15,
+              "end": 21,
+              "mark": "italic"
+            },
+            {
+              "start": 22,
+              "end": 30,
+              "mark": "italic"
+            },
+            {
+              "start": 31,
+              "end": 41,
+              "mark": "italic"
+            },
+            {
+              "start": 42,
+              "end": 46,
+              "mark": "italic"
+            },
+            {
+              "start": 47,
+              "end": 50,
+              "mark": "italic"
+            },
+            {
+              "start": 51,
+              "end": 58,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft2",
+      "marker": "2",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 265."
+        }
+      ]
+    },
+    {
+      "id": "ch05ft3",
+      "marker": "3",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Madelon DeVoe Talley, The Passionate Investors (New York: Crown, 1987), pp. 70–72.",
+          "spans": [
+            {
+              "start": 22,
+              "end": 25,
+              "mark": "italic"
+            },
+            {
+              "start": 26,
+              "end": 36,
+              "mark": "italic"
+            },
+            {
+              "start": 37,
+              "end": 46,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft4",
+      "marker": "4",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Schwager, Market Wizards, p. 229.",
+          "spans": [
+            {
+              "start": 10,
+              "end": 16,
+              "mark": "italic"
+            },
+            {
+              "start": 17,
+              "end": 24,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft5",
+      "marker": "5",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Talley, The Passionate Investors, pp. 75–78.",
+          "spans": [
+            {
+              "start": 8,
+              "end": 11,
+              "mark": "italic"
+            },
+            {
+              "start": 12,
+              "end": 22,
+              "mark": "italic"
+            },
+            {
+              "start": 23,
+              "end": 32,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft6",
+      "marker": "6",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 110."
+        }
+      ]
+    },
+    {
+      "id": "ch05ft7",
+      "marker": "7",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Schwager, Market Wizards, p. 232.",
+          "spans": [
+            {
+              "start": 10,
+              "end": 16,
+              "mark": "italic"
+            },
+            {
+              "start": 17,
+              "end": 24,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft8",
+      "marker": "8",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Talley, The Passionate Investors, p. 110.",
+          "spans": [
+            {
+              "start": 8,
+              "end": 11,
+              "mark": "italic"
+            },
+            {
+              "start": 12,
+              "end": 22,
+              "mark": "italic"
+            },
+            {
+              "start": 23,
+              "end": 32,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft9",
+      "marker": "9",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 29."
+        }
+      ]
+    },
+    {
+      "id": "ch05ft10",
+      "marker": "10",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Schwager, Market Wizards, pp. 314–15.",
+          "spans": [
+            {
+              "start": 10,
+              "end": 16,
+              "mark": "italic"
+            },
+            {
+              "start": 17,
+              "end": 24,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft11",
+      "marker": "11",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 129."
+        }
+      ]
+    },
+    {
+      "id": "ch05ft12",
+      "marker": "12",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Talley, The Passionate Investors, p. 52.",
+          "spans": [
+            {
+              "start": 8,
+              "end": 11,
+              "mark": "italic"
+            },
+            {
+              "start": 12,
+              "end": 22,
+              "mark": "italic"
+            },
+            {
+              "start": 23,
+              "end": 32,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft13",
+      "marker": "13",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Schwager, Market Wizards, p. 291.",
+          "spans": [
+            {
+              "start": 10,
+              "end": 16,
+              "mark": "italic"
+            },
+            {
+              "start": 17,
+              "end": 24,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft14",
+      "marker": "14",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., p. 197."
+        }
+      ]
+    },
+    {
+      "id": "ch05ft15",
+      "marker": "15",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "W. D. Gann, How to Make Profits in Commodities (Pomeroy, Wash.: Lambert-Gann, 1951), p. 18.",
+          "spans": [
+            {
+              "start": 12,
+              "end": 15,
+              "mark": "italic"
+            },
+            {
+              "start": 16,
+              "end": 18,
+              "mark": "italic"
+            },
+            {
+              "start": 19,
+              "end": 23,
+              "mark": "italic"
+            },
+            {
+              "start": 24,
+              "end": 31,
+              "mark": "italic"
+            },
+            {
+              "start": 32,
+              "end": 34,
+              "mark": "italic"
+            },
+            {
+              "start": 35,
+              "end": 46,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft16",
+      "marker": "16",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "John Train, The New Money Masters (New York: Harper and Row, 1989), p. 22.",
+          "spans": [
+            {
+              "start": 12,
+              "end": 15,
+              "mark": "italic"
+            },
+            {
+              "start": 16,
+              "end": 19,
+              "mark": "italic"
+            },
+            {
+              "start": 20,
+              "end": 25,
+              "mark": "italic"
+            },
+            {
+              "start": 26,
+              "end": 33,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft17",
+      "marker": "17",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Schwager, Market Wizards, pp. 276, 279.",
+          "spans": [
+            {
+              "start": 10,
+              "end": 16,
+              "mark": "italic"
+            },
+            {
+              "start": 17,
+              "end": 24,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft18",
+      "marker": "18",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., pp. 126, 136."
+        }
+      ]
+    },
+    {
+      "id": "ch05ft19",
+      "marker": "19",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "“Where’s the Buffet? I Missed Warren at His Favorite Steakhouse,” Money (August 1991): p. 72.",
+          "spans": [
+            {
+              "start": 66,
+              "end": 71,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft20",
+      "marker": "20",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Schwager, Market Wizards, p. 233.",
+          "spans": [
+            {
+              "start": 10,
+              "end": 16,
+              "mark": "italic"
+            },
+            {
+              "start": 17,
+              "end": 24,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05ft21",
+      "marker": "21",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Talley, The Passionate Investors, p. 29.",
+          "spans": [
+            {
+              "start": 8,
+              "end": 11,
+              "mark": "italic"
+            },
+            {
+              "start": 12,
+              "end": 22,
+              "mark": "italic"
+            },
+            {
+              "start": 23,
+              "end": 32,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-04",
+  "annotations": [
+    {
+      "id": "losing-a-million:cap-04:a01",
+      "conceptId": "trading-pit",
+      "blockIndex": 2,
+      "anchor": "lumber pit",
+      "bookContext": "É neste pit de madeira na CME que Jim Paul construiu fama e fortuna inicial operando por sinais manuais, antes de migrar para o escritório com telas."
+    },
+    {
+      "id": "losing-a-million:cap-04:a02",
+      "conceptId": "alavancagem-financeira",
+      "blockIndex": 6,
+      "anchor": "leverage",
+      "bookContext": "O plano mirabolante de Gleasman com a ilha de teca já mostra o apetite descontrolado de Jim Paul por alavancagem antes mesmo da aposta fatal na soja."
+    },
+    {
+      "id": "losing-a-million:cap-04:a03",
+      "conceptId": "bull-spread-commodities",
+      "blockIndex": 24,
+      "anchor": "bull spread",
+      "bookContext": "Influenciado por Kirby Smith, Jim Paul encheu a própria conta e a de amigos com esse tipo de spread em óleo de soja apostando numa escassez iminente."
+    },
+    {
+      "id": "losing-a-million:cap-04:a04",
+      "conceptId": "marcacao-a-mercado",
+      "blockIndex": 24,
+      "anchor": "marked to the market",
+      "bookContext": "Apesar de abrir os spreads sem depósito inicial, o ajuste diário obrigava Jim Paul a pagar em dinheiro cada ponto perdido no fechamento."
+    },
+    {
+      "id": "losing-a-million:cap-04:a05",
+      "conceptId": "chicago-board-of-trade",
+      "blockIndex": 24,
+      "anchor": "Chicago Board of Trade",
+      "bookContext": "A própria bolsa da soja (futura parceira de fusão da CME) precisou ligar para forçá-lo a respeitar o limite máximo de 540 spreads especulativos."
+    },
+    {
+      "id": "losing-a-million:cap-04:a06",
+      "conceptId": "dust-bowl",
+      "blockIndex": 32,
+      "anchor": "Dust Bowl",
+      "bookContext": "A comparação com a pior seca histórica dos EUA inflou ainda mais a fantasia de enriquecer na estrada enquanto a safra torrava."
+    },
+    {
+      "id": "losing-a-million:cap-04:a07",
+      "conceptId": "limit-down-futuros",
+      "blockIndex": 34,
+      "anchor": "limit down",
+      "bookContext": "O primeiro alerta vem na madeira travada no piso de baixa; dias depois, o mesmo fenômeno voltaria com força total contra o óleo de soja."
+    },
+    {
+      "id": "losing-a-million:cap-04:a08",
+      "conceptId": "trading-places-filme",
+      "blockIndex": 37,
+      "anchor": "Trading Places",
+      "bookContext": "O sucesso do filme alimentou o glamour em volta das histórias de guerra de Jim Paul, reforçando sua sensação de protagonista invencível."
+    },
+    {
+      "id": "losing-a-million:cap-04:a09",
+      "conceptId": "paul-volcker",
+      "blockIndex": 50,
+      "anchor": "Volker",
+      "bookContext": "Nota editorial: o original grafa Volker, mas refere-se a Paul Volcker, cujos juros altos já haviam esfriado a madeira e cuja ação no dólar empolgava os altistas da soja."
+    },
+    {
+      "id": "losing-a-million:cap-04:a10",
+      "conceptId": "richard-dennis",
+      "blockIndex": 63,
+      "anchor": "Richard Dennis",
+      "bookContext": "Saber que o maior trader de commodities da época estava na ponta contrária deveria soar como alarme, mas virou troféu para a vaidade de Jim Paul."
+    },
+    {
+      "id": "losing-a-million:cap-04:a11",
+      "conceptId": "chutzpah",
+      "blockIndex": 69,
+      "anchor": "chutzpah",
+      "bookContext": "Jim Paul reconhece com amarga ironia a audácia desmedida de comemorar um confronto direto contra Richard Dennis bem no topo do ciclo."
+    },
+    {
+      "id": "losing-a-million:cap-04:a12",
+      "conceptId": "voo-kal-007",
+      "blockIndex": 76,
+      "anchor": "Korean Air Lines passenger plane",
+      "bookContext": "Mesmo quando o temido embargo de grãos contra os soviéticos não se confirmou, os spreads de óleo continuaram derretendo sem que Jim Paul aceitasse sair."
+    },
+    {
+      "id": "losing-a-million:cap-04:a13",
+      "conceptId": "chamada-de-margem",
+      "blockIndex": 87,
+      "anchor": "margin calls",
+      "bookContext": "Seu prestígio no Comitê Executivo da CME adiou a execução das primeiras chamadas de margem, permitindo que o rombo se multiplicasse até a liquidação forçada em novembro."
+    }
+  ]
+}

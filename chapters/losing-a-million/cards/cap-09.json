@@ -1,0 +1,58 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-09",
+  "number": 13,
+  "title": "Rules, Tools, and Fools",
+  "part": "Part Three: Tying It All Together",
+  "starterConcepts": [
+    "analise-fundamentalista",
+    "analise-tecnica",
+    "trailing-stop",
+    "planejamento-cenarios",
+    "prophet-vs-profit-motive",
+    "peter-drucker",
+    "ayn-rand"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:cap-09:p1",
+      "type": "passage",
+      "section": "Especulação diante da incerteza",
+      "blockIndex": 9,
+      "quote": "Speculating is the application of intellectual examination and systematic analysis to the problem of the uncertain future.",
+      "context": "O autor diferencia especular de apostar no puro acaso ou buscar a certeza impossível da engenharia."
+    },
+    {
+      "id": "losing-a-million:cap-09:p2",
+      "type": "passage",
+      "section": "Ordem real do plano",
+      "blockIndex": 31,
+      "quote": "However, to be effective as a loss-control tool, the plan must be derived by deciding STOP, ENTRY, then PRICE OBJECTIVE.",
+      "context": "A regra central de controle de risco inverte o hábito comum de definir a saída só depois de entrar."
+    },
+    {
+      "id": "losing-a-million:cap-09:p3",
+      "type": "passage",
+      "section": "Profeta ou lucro",
+      "blockIndex": 39,
+      "quote": "Remember, there are two kinds of reward in the world: recognition and money. Are you being motivated by the prophet motive or the profit motive?",
+      "context": "Estar certo na tese não impede perdas quando o ego exige validação em vez de disciplina."
+    },
+    {
+      "id": "losing-a-million:cap-09:p4",
+      "type": "passage",
+      "section": "Último instante de objetividade",
+      "blockIndex": 53,
+      "quote": "For the market participant, the last moment of objectivity is the moment before he enters the market, after which he can still do plenty to lose more money.",
+      "context": "Antes de abrir a posição a mente ainda está fria; depois, a exposição contamina o julgamento."
+    },
+    {
+      "id": "losing-a-million:cap-09:p5",
+      "type": "passage",
+      "section": "Plano no papel",
+      "blockIndex": 75,
+      "quote": "To prevent unintentional and implicit violation of your plan, no device is more effective than setting down that plan before your eyes explicitly in black and white.",
+      "context": "Escrever as regras tira o plano do terreno nebuloso da memória e reduz violações emocionais."
+    }
+  ]
+}

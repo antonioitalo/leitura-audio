@@ -1,0 +1,48 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "preface",
+  "number": 2,
+  "title": "Preface",
+  "part": "Introdução",
+  "starterConcepts": [
+    "parable",
+    "thomas-edison",
+    "henry-ford",
+    "hubris",
+    "chicago-mercantile-exchange"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:preface:p1",
+      "type": "passage",
+      "section": "Preface",
+      "blockIndex": 1,
+      "quote": "Success can be built upon repeated failures when the failures aren’t taken personally; likewise, failure can be built upon repeated successes when the successes are taken personally.",
+      "context": "A moral central do livro, ilustrada pelo contraste entre Thomas Edison e Henry Ford."
+    },
+    {
+      "id": "losing-a-million:preface:p2",
+      "type": "passage",
+      "section": "Preface",
+      "blockIndex": 2,
+      "quote": "They begin to treat the successes totally as a personal reflection of their abilities rather than the result of capitalizing on a good opportunity, being at the right place at the right time, or even being just plain lucky.",
+      "context": "Explica o mecanismo psicológico que transforma uma sequência positiva em excesso de confiança perigoso."
+    },
+    {
+      "id": "losing-a-million:preface:p3",
+      "type": "passage",
+      "section": "Why a Book on Losing?",
+      "blockIndex": 9,
+      "quote": "One of the premises of this book is that the rise sets up the fall; the winning sets up the losing. You can’t really be set up for disaster without having it preceded by success.",
+      "context": "A vitória prolongada cria as distorções mentais necessárias para preparar um grande desastre."
+    },
+    {
+      "id": "losing-a-million:preface:p4",
+      "type": "passage",
+      "section": "Why a Book on Losing?",
+      "blockIndex": 11,
+      "quote": "Namely, there are as many ways to make money in the markets as there are people participating in the markets, but there are relatively few ways to lose money in the markets.",
+      "context": "Princípio organizador da segunda parte do livro: vale mais mapear os poucos padrões de ruína do que perseguir mil fórmulas de ganho."
+    }
+  ]
+}

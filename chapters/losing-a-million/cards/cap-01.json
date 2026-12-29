@@ -1,0 +1,49 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-01",
+  "number": 4,
+  "title": "From Hunger",
+  "part": "Part One: Reminiscences of a Trader",
+  "starterConcepts": [
+    "elsmere-kentucky",
+    "caddy",
+    "cadillac-eldorado",
+    "pitch-nickels",
+    "joe-lunch-box",
+    "lowered-and-shaved"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:cap-01:p1",
+      "type": "passage",
+      "section": "Goose Nickels",
+      "blockIndex": 4,
+      "quote": "As far as I could see, it wasn’t what you did for a living that was important in life; it was how much you got paid for doing it.",
+      "context": "A crença fundadora que guiou toda a trajetória de Jim Paul desde os nove anos no clube de golfe."
+    },
+    {
+      "id": "losing-a-million:cap-01:p2",
+      "type": "passage",
+      "section": "No Little League",
+      "blockIndex": 10,
+      "quote": "If you weren’t exposed to this “other life,” you didn’t know it existed and you didn’t know you were missing it.",
+      "context": "Como o contraste entre Elsmere e o clube de golfe despertou a ambição ao revelar um padrão de vida desconhecido."
+    },
+    {
+      "id": "losing-a-million:cap-01:p3",
+      "type": "passage",
+      "section": "No Little League",
+      "blockIndex": 12,
+      "quote": "I could work hard like Joe Lunch Box or I could work smart like Charlie Robkey.",
+      "context": "O dilema juvenil entre esforço físico repetitivo e alavancagem financeira."
+    },
+    {
+      "id": "losing-a-million:cap-01:p4",
+      "type": "passage",
+      "section": "No Little League",
+      "blockIndex": 15,
+      "quote": "Once you know what the rules are, it’s easy; just follow the rules and win.",
+      "context": "A mentalidade pragmática de enxergar a escola e a vida social como jogos com regras decifráveis."
+    }
+  ]
+}

@@ -5,11 +5,11 @@ import { Player } from './player.js';
 import { bindBookSheet } from './book-sheet.js';
 import { bindPortraitMode } from './portrait.js';
 import { escapeHTML as e, clock, duration, bytes, sumDuration, playbackChapter } from './utils.js';
-import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFolioBooks, chapterShortLabel, cacheBookExtras, removeBookExtras } from './notebooklm-catalog.js';
+import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFolioBooks, chapterShortLabel, chapterBadge, cacheBookExtras, removeBookExtras } from './notebooklm-catalog.js';
 import { GistSync, SYNCED_PREF_KEYS } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
 import { BookReader } from './reader.js';
-import { lookupWord, cleanWord, extractContextSentence } from './dictionary.js';
+import { lookupWord, cleanWord, extractContextSentence, translateText, speakText, isForeignLang, normalizeLang } from './dictionary.js';
 import { renderLiveMapHTML } from './live-map.js';
 import { cleanTermText } from './concept-engine.js';
 import { ReadingTelemetry, formatStudyTime, computeStreak, last7DaysActivity, todayKey } from './telemetry.js';
@@ -54,6 +54,7 @@ const paths = {
   trash: 'M10 11v6m4-6v6m5-11v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',
   cloud: 'M12 13v8m-7-4.25A7 7 0 1 1 15.71 9h1.79a4.5 4.5 0 0 1 1.5 8.742M9 16l3-3l3 3',
   volume: 'M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298zM16 9a5 5 0 0 1 0 6m3.364 3.364a9 9 0 0 0 0-12.728',
+  languages: 'M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6',
   previous: 'M5 4v16m14-16L7 12l12 8z',
   next: 'M19 4v16M5 4l12 8-12 8z',
   copy: 'M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2',
@@ -491,7 +492,7 @@ function bookCard(book) {
       <button class="book-card-btn" data-act="detail" data-id="${e(book.id)}" aria-label="Abrir ${e(book.title)}">
         <div class="cover-wrap">${image(book)}${badge}</div>
         <div class="book-meta">
-          <h3>${e(book.title)}</h3>
+          <h3>${e(book.title)}${isForeignLang(book.language) ? ` <span class="lang-badge">${e(normalizeLang(book.language).toUpperCase())}</span>` : ''}</h3>
           <p>${e(book.author)}</p>
           <small>${e(metaLine)}</small>
         </div>
@@ -1194,7 +1195,12 @@ function getConceptJumpLocation(item) {
 
 function composeSelfContainedDef(dictResult) {
   if (!dictResult) return '';
+  const trText = String(dictResult.translation || '').trim();
   const firstDef = String(dictResult.senses?.[0]?.def || '').trim();
+  if (trText && firstDef && trText.toLowerCase() !== firstDef.toLowerCase()) {
+    return `${trText} (${firstDef})`;
+  }
+  if (trText) return trText;
   const root = dictResult.rootConcept;
   if (root?.title && root?.summary) {
     if (!firstDef) return `${root.title}: ${root.summary}`;
@@ -1230,6 +1236,9 @@ function ensurePopoverConceptSaved(patch = {}) {
     category: dr?.kind || (isSingle ? 'vocabulario' : 'conceito'),
     personMeta: dr?.personMeta || '',
     etymology: dr?.etymology || '',
+    translation: dr?.translation || '',
+    phonetic: dr?.phonetic || '',
+    lang: dr?.lang || reader.book?.language || '',
     synonyms: dr?.synonyms || [],
     contextSentence: st.contextSentence || '',
     visual: dr?.visual || null,
@@ -1292,6 +1301,11 @@ function renderActiveConceptPopover() {
   const userNote = rec?.userNote || '';
   const personMeta = conEntry?.personMeta || rec?.personMeta || dr?.personMeta || '';
   const syllables = dr?.syllables || '';
+  const phonetic = dr?.phonetic || rec?.phonetic || '';
+  const translationText = dr?.translation || rec?.translation || '';
+  const translationAlts = Array.isArray(dr?.translationAlts) ? dr.translationAlts : [];
+  const bookLang = reader.book?.language || rec?.lang || dr?.lang || 'pt-BR';
+  const isForeignItem = isForeignLang(bookLang) || Boolean(translationText) || Boolean(phonetic);
   const lemmaNote = dr?.lemma && dr.lemma.toLowerCase() !== String(st.term || '').toLowerCase() ? `Forma de ${dr.lemma}` : '';
   const rootConcept = dr?.rootConcept || rec?.rootConcept || null;
   const etymology = dr?.etymology || rec?.etymology || '';
@@ -1337,7 +1351,24 @@ function renderActiveConceptPopover() {
   };
 
   let bodyHtml = '';
-  if (st.loadingDict) {
+  if (st.isTranslationSheet) {
+    const tr = st.translationResult;
+    bodyHtml = `
+      <div class="pop-tr-source">
+        <p>${e(st.term)}</p>
+        <button type="button" class="pop-speak-btn" data-reader-act="pop-speak" data-word="${e(st.term)}" data-lang="${e(bookLang)}" aria-label="Ouvir trecho">${I('volume')} Ouvir</button>
+      </div>
+      <div class="pop-tr-box">
+        ${st.loadingDict ? '<p class="pop-muted">Traduzindo...</p>' : tr?.text ? `<p class="pop-tr-text">${e(tr.text)}</p>${tr.source ? `<span class="dict-source">Fonte: ${e(tr.source)}</span>` : ''}` : '<p class="pop-muted">Tradução indisponível agora.</p>'}
+      </div>
+      ${!st.loadingDict && tr?.text ? `
+        <div class="pop-tr-actions">
+          <button type="button" class="button secondary" data-reader-act="pop-tr-highlight">${I('highlighter')} Grifar</button>
+          <button type="button" class="button" data-reader-act="pop-tr-card">${I('review')} Card</button>
+        </div>
+      ` : ''}
+    `;
+  } else if (st.loadingDict) {
     bodyHtml = '<p class="pop-muted">Buscando definição...</p>';
   } else if (st.isNewCustom && !dr) {
     const isMulti = st.term.includes(' ');
@@ -1353,21 +1384,39 @@ function renderActiveConceptPopover() {
     const altHtml = altWord
       ? `<button type="button" class="pop-alt-chip" data-reader-act="pop-lookup-alt" data-word="${e(altWord)}">Ver "${e(altWord)}"</button>`
       : '';
+    const trRowHtml = translationText
+      ? `<div class="pop-tr-inline">
+          <strong class="pop-tr-main">${e(translationText)}</strong>
+          ${translationAlts.length ? `<span class="pop-tr-alts">${e(translationAlts.slice(0, 4).join(', '))}</span>` : ''}
+        </div>`
+      : '';
     const sensesHtml = (dr.senses || []).slice(0, 3).map(s => `
       <div class="dict-sense">
         ${s.pos ? `<span class="dict-pos">${e(s.pos)}</span>` : ''}
         <p class="dict-def">${e(s.def)}</p>
+        ${s.example ? `<p class="dict-example">${e(s.example)}</p>` : ''}
       </div>
     `).join('');
+    const ctxTrHtml = isForeignItem && st.contextSentence
+      ? `<div class="pop-ctx-wrap">
+          <blockquote class="pop-quote-cue">${e(st.contextSentence)}</blockquote>
+          ${st.contextTranslation
+            ? `<p class="pop-ctx-tr">${e(st.contextTranslation)}</p>`
+            : `<button type="button" class="pop-ctx-btn" data-reader-act="pop-translate-ctx">${I('languages')} ${st.translatingCtx ? 'Traduzindo...' : 'Traduzir frase'}</button>`}
+        </div>`
+      : '';
     bodyHtml = `
+      ${trRowHtml}
       ${altHtml}
       ${buildMediaHtml()}
       ${sensesHtml}
       ${renderEnrichedDictExtras({ rootConcept, etymology, synonyms, expressions, contextSentence: '' })}
+      ${ctxTrHtml}
       <p class="dict-source">Fonte: ${e(dr.source)}</p>
     `;
   } else {
     bodyHtml = `
+      ${translationText ? `<div class="pop-tr-inline"><strong class="pop-tr-main">${e(translationText)}</strong></div>` : ''}
       ${buildMediaHtml()}
       ${general ? `<p class="pop-body">${e(general)}</p>` : ''}
       ${renderEnrichedDictExtras({ rootConcept, etymology, synonyms, expressions, contextSentence: rec?.contextSentence || '' })}
@@ -1381,7 +1430,7 @@ function renderActiveConceptPopover() {
     `;
   }
 
-  const statesBar = (!st.isNewCustom || dr) ? `
+  const statesBar = (!st.isTranslationSheet && (!st.isNewCustom || dr)) ? `
     <div class="pop-footer">
       <div class="pop-state-group" role="group" aria-label="Estado">
         ${[
@@ -1400,13 +1449,17 @@ function renderActiveConceptPopover() {
     </div>
   ` : '';
 
+  const speakBtnHtml = !st.isTranslationSheet && isForeignItem && title
+    ? `<button type="button" class="pop-speak-icon" data-reader-act="pop-speak" data-word="${e(title)}" data-lang="${e(bookLang)}" data-audio="${e(dr?.audioUrl || '')}" aria-label="Ouvir pronúncia">${I('volume')}</button>`
+    : '';
   const html = `
     <div class="pop-handle" aria-hidden="true"></div>
     <div class="pop-head">
       <div class="pop-head-info">
-        <h3>${e(title)}</h3>
+        <div class="pop-title-row"><h3>${e(st.isTranslationSheet ? 'Tradução' : title)}</h3>${speakBtnHtml}</div>
         <div class="pop-meta">
-          <span class="ann-cat">${e(catLabel)}</span>
+          <span class="ann-cat">${e(st.isTranslationSheet ? `${normalizeLang(bookLang).toUpperCase()} para PT` : catLabel)}</span>
+          ${phonetic ? `<span class="pop-phonetic">${e(phonetic)}</span>` : ''}
           ${personMeta ? `<span class="pop-person-meta">${e(personMeta)}</span>` : ''}
           ${syllables ? `<span class="pop-syllables">${e(syllables)}</span>` : ''}
           ${lemmaNote ? `<span class="pop-lemma-note">${e(lemmaNote)}</span>` : ''}
@@ -1508,6 +1561,7 @@ function openReaderWordLookup(hitOrTerm, opts = {}) {
       contextSentence,
       bookGlossary: reader.bookGlossary,
       forceSingleWord,
+      lang: reader.book?.language || 'pt-BR',
     }).then(res => {
       if (version !== conceptPopoverVersion || !reader.popoverOpen || !conceptPopoverState) return;
       if (res?.lemma || res?.word) {
@@ -2412,7 +2466,7 @@ async function showDetail(id) {
     const isPlaying = isReady && player.book?.id === id && player.index === tIdx;
     const hasSummary = Boolean(ch.visualSummary?.length);
     const hasCards = chapterHasSavedCards(id, ch.code);
-    const numLabel = ch.code === 'prologo' ? 'PR' : ch.code === 'epilogo' ? 'EP' : String(ch.number).padStart(2, '0');
+    const numLabel = chapterBadge(ch);
     const metaText = [
       isReady && ch.duration ? clock(ch.duration) : '',
       ch.readingMinutes ? `${ch.readingMinutes} min leitura` : '',
@@ -2463,7 +2517,7 @@ async function showDetail(id) {
     <div class="detail-hero">
       ${image(book)}
       <div>
-        <h3>${e(book.title)}</h3>
+        <h3>${e(book.title)}${isForeignLang(book.language) ? ` <span class="lang-badge">${e(normalizeLang(book.language).toUpperCase())}</span>` : ''}</h3>
         <p>${e(book.author)}${book.year ? ` · ${book.year}` : ''}</p>
         <p>${hasAudio ? `${stats.readyChapters}/${stats.totalChapters} áudios · ` : ''}${stats.doneCount}/${stats.totalChapters} concluídos</p>
       </div>
@@ -3175,6 +3229,85 @@ $('#reader').addEventListener('click', async event => {
           contextSentence,
         });
       }
+    } else if (act === 'hl-translate') {
+      haptics.tap();
+      soundscape.conceptOpen();
+      const sel = reader.pendingSelection;
+      if (!sel?.quote) return;
+      const selCopy = { ...sel };
+      const bookLang = reader.book?.language || 'en';
+      try { window.getSelection?.()?.removeAllRanges(); } catch {}
+      reader._hideSelectionBar();
+      const version = ++conceptPopoverVersion;
+      conceptPopoverState = {
+        conceptId: '',
+        term: selCopy.quote,
+        blockIndex: selCopy.blockIndex ?? 0,
+        isTranslationSheet: true,
+        selectionData: selCopy,
+        loadingDict: true,
+        translationResult: null,
+      };
+      reader.showConceptPopover('<p class="pop-muted">Traduzindo...</p>', { rect: selCopy.rect || null });
+      renderActiveConceptPopover();
+      void translateText(selCopy.quote, { from: normalizeLang(bookLang), to: 'pt' }).then(tr => {
+        if (version !== conceptPopoverVersion || !reader.popoverOpen || !conceptPopoverState) return;
+        conceptPopoverState.loadingDict = false;
+        conceptPopoverState.translationResult = tr;
+        renderActiveConceptPopover();
+      });
+    } else if (act === 'pop-speak') {
+      haptics.tap();
+      const word = btn.dataset.word || conceptPopoverState?.term || '';
+      const lang = btn.dataset.lang || reader.book?.language || 'en-US';
+      const audioUrl = btn.dataset.audio || '';
+      speakText(word, lang, audioUrl);
+    } else if (act === 'pop-translate-ctx') {
+      if (!conceptPopoverState || !conceptPopoverState.contextSentence || conceptPopoverState.translatingCtx) return;
+      haptics.tap();
+      const version = conceptPopoverVersion;
+      conceptPopoverState.translatingCtx = true;
+      renderActiveConceptPopover();
+      void translateText(conceptPopoverState.contextSentence, { from: normalizeLang(reader.book?.language || 'en'), to: 'pt' }).then(tr => {
+        if (version !== conceptPopoverVersion || !reader.popoverOpen || !conceptPopoverState) return;
+        conceptPopoverState.translatingCtx = false;
+        conceptPopoverState.contextTranslation = tr?.text || 'Tradução indisponível.';
+        renderActiveConceptPopover();
+      });
+    } else if (act === 'pop-tr-highlight' || act === 'pop-tr-card') {
+      if (!conceptPopoverState?.selectionData || !conceptPopoverState?.translationResult?.text) return;
+      const sel = conceptPopoverState.selectionData;
+      const trText = conceptPopoverState.translationResult.text;
+      const isCard = act === 'pop-tr-card';
+      const saved = gistSync.saveHighlight({
+        bookId: reader.book.id,
+        bookTitle: reader.book.title,
+        chapterCode: reader.chapter.code,
+        chapterNumber: reader.chapter.number,
+        section: sel.section,
+        blockIndex: sel.blockIndex,
+        quote: sel.quote,
+        startOffset: sel.startOffset,
+        endOffset: sel.endOffset,
+        isCard,
+        cardFront: isCard ? sel.quote : '',
+        cardBack: isCard ? trText : '',
+      });
+      if (saved) {
+        if (gistSync.state?.highlights?.[saved.id]) {
+          gistSync.state.highlights[saved.id].ai = { explanation: trText, updatedAt: new Date().toISOString() };
+          gistSync._saveState();
+          gistSync._markDirty();
+          gistSync.scheduleSync(800);
+        }
+        reader.refreshBlock(sel.blockIndex);
+        reader.refreshReviewButton();
+        updateReviewBadge();
+        haptics.success();
+        soundscape.highlight();
+        reader.closeConceptPopover({ restoreFocus: false });
+        toast(isCard ? 'Card bilingue criado.' : 'Grifo com tradução salvo.');
+      }
     } else if (act === 'pop-map-zoom') {
       if (!conceptPopoverState) return;
       haptics.tap();
@@ -3336,6 +3469,7 @@ document.addEventListener('click', async event => {
       case 'reader-spacing': haptics.tap(); soundscape.tap(); settings.readerLineHeight = Number(value); await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
       case 'reader-width': haptics.tap(); soundscape.tap(); settings.readerWidth = value; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); break;
       case 'reader-guides': haptics.tap(); soundscape.tap(); settings.readerGuides = value === '1'; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
+      case 'reader-auto-translate': haptics.tap(); soundscape.tap(); settings.autoTranslate = value === '1'; await saveSettings(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
       case 'toggle': haptics.tap(); await player.toggle(); break;
       case 'back': haptics.tap(); await player.skip(-15); break;
       case 'forward': haptics.tap(); await player.skip(30); break;
@@ -4266,7 +4400,7 @@ async function reloadState() {
   progress = new Map(savedProgress.map(p => [p.id, p]));
   bookmarks = savedBookmarks;
   historyList = savedHistory;
-  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, haptics: true, uiSounds: true, readerFontSize: 18.5, readerLineHeight: 1.72, readerWidth: 'standard', readerGuides: true, ...savedSettings };
+  settings = { speed: 1, smartRewind: true, rewindSeconds: 10, volume: 1, darkMode: false, haptics: true, uiSounds: true, readerFontSize: 18.5, readerLineHeight: 1.72, readerWidth: 'standard', readerGuides: true, autoTranslate: true, ...savedSettings };
   Object.assign(player.settings, settings);
   haptics.setEnabled(settings.haptics !== false);
   soundscape.setEnabled(settings.uiSounds !== false);

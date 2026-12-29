@@ -1,0 +1,57 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-06",
+  "number": 10,
+  "title": "The Psychological Dynamics of Loss",
+  "part": "Part Two: Lessons Learned",
+  "starterConcepts": [
+    "perda-externa-vs-interna",
+    "five-stages-of-internal-loss",
+    "elisabeth-kubler-ross",
+    "net-worth-vs-self-worth",
+    "continuous-process-vs-discrete-event",
+    "limit-up"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:cap-06:p1",
+      "type": "passage",
+      "section": "External vs. Internal Losses",
+      "blockIndex": 13,
+      "quote": "Market losses are external, objective losses. It’s only when you internalize the loss that it becomes subjective. This involves your ego and causes you to view it in a negative way, as a failure, something that is wrong or bad.",
+      "context": "O divisor de águas entre prejuízo financeiro suportável e trauma emocional está na entrada do ego na avaliação do resultado."
+    },
+    {
+      "id": "losing-a-million:cap-06:p2",
+      "type": "passage",
+      "section": "How Market Losses Become Internal Losses",
+      "blockIndex": 16,
+      "quote": "It’s as if profits and losses were a reflection of their intelligence or self-worth; if they take the loss it will make them feel stupid or wrong. They confuse net worth with self-worth.",
+      "context": "Misturar patrimônio líquido com valor pessoal explica por que encerrar uma operação perdedora dói como humilhação."
+    },
+    {
+      "id": "losing-a-million:cap-06:p3",
+      "type": "passage",
+      "section": "1. Denial",
+      "blockIndex": 22,
+      "quote": "If you can’t even, or don’t dare, sit down and calculate how much you’re losing in a position, but you know to the exact penny how much you’re making on your profitable positions, then you’re denying the loss.",
+      "context": "O teste prático da negação: medir cada centavo no ganho e evitar abrir a conta quando a perda cresce."
+    },
+    {
+      "id": "losing-a-million:cap-06:p4",
+      "type": "passage",
+      "section": "The Five Stages of Internal Loss and the Market Participant",
+      "blockIndex": 34,
+      "quote": "The market participant doesn’t have to move directly to the acceptance stage. He can loop back to denial after each and every temporary reprieve the market gives him.",
+      "context": "Cada pequena alta temporária reinicia o ciclo emocional e multiplica o prejuízo total."
+    },
+    {
+      "id": "losing-a-million:cap-06:p5",
+      "type": "passage",
+      "section": "Discrete Events vs. Continuous Processes",
+      "blockIndex": 40,
+      "quote": "So as long as your money holds out, you can continue to kid yourself that the position is a winner that just hasn’t gone your way yet.",
+      "context": "Por não ter prazo automático de término, uma posição aberta permite autoengano até o limite do dinheiro ou da margem."
+    }
+  ]
+}

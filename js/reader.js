@@ -1,11 +1,11 @@
 import { escapeHTML as e } from './utils.js';
-import { fetchChapterText, fetchChapterAnnotations, fetchBookGlossary, fetchChapterSync, peekCachedJson, chapterShortLabel } from './notebooklm-catalog.js';
+import { fetchChapterText, fetchChapterAnnotations, fetchBookGlossary, fetchChapterSync, peekCachedJson, chapterShortLabel, chapterBadge } from './notebooklm-catalog.js';
 import { isSyncUsable, findActiveSyncSegment, findBlockTimestamp } from './audio-sync.js';
 import { computePosition, flip, shift, offset } from './vendor/floating-ui-dom.mjs';
 import { haptics } from './haptics.js';
 import { soundscape } from './soundscape.js';
 import { buildChapterConceptIndex, cleanTermText } from './concept-engine.js';
-import { extractContextSentence } from './dictionary.js';
+import { extractContextSentence, isForeignLang, normalizeLang, translateText } from './dictionary.js';
 
 const THEME_BAR = {
   paper: '#F7F6F2',
@@ -446,6 +446,7 @@ export class BookReader {
       lineHeight: Number(s.readerLineHeight) || 1.72,
       width: COLUMN_WIDTHS[s.readerWidth] ? s.readerWidth : 'standard',
       guides: s.readerGuides !== false,
+      autoTranslate: s.autoTranslate !== false,
     };
   }
 
@@ -646,7 +647,7 @@ export class BookReader {
       }
       const isCurrent = ch.code === this.chapter?.code;
       const isDone = doneSet.has(ch.code);
-      const numLabel = ch.code === 'prologo' ? 'PR' : ch.code === 'epilogo' ? 'EP' : String(ch.number).padStart(2, '0');
+      const numLabel = chapterBadge(ch);
       const mins = ch.readingMinutes ? `${ch.readingMinutes} min` : '';
       const words = ch.wordCount ? `${ch.wordCount.toLocaleString('pt-BR')} palavras` : '';
       const meta = [mins, words].filter(Boolean).join(' · ');
@@ -926,8 +927,10 @@ export class BookReader {
       ],
     }).then(({ x, y }) => {
       if (this.popoverOpen && !pop.hidden && this._isDesktopMode()) {
-        pop.style.left = `${Math.round(x)}px`;
-        pop.style.top = `${Math.round(y)}px`;
+        const clampedY = Math.max(12, Math.min(Math.round(y), window.innerHeight - pop.offsetHeight - 14));
+        const clampedX = Math.max(12, Math.min(Math.round(x), window.innerWidth - pop.offsetWidth - 14));
+        pop.style.left = `${clampedX}px`;
+        pop.style.top = `${clampedY}px`;
       }
     }).catch(() => {});
   }
@@ -1258,7 +1261,7 @@ export class BookReader {
     let words = 0;
     for (let i = 0; i <= Math.min(cur, this.textData.blocks.length - 1); i++) {
       const b = this.textData.blocks[i];
-      if (!b || b.type === 'synopsis') continue;
+      if (!b || b.type === 'synopsis' || b.type === 'figure') continue;
       if (b.type === 'table') {
         const flat = [b.caption || '', ...(b.headers || []), ...((b.rows || []).flat()), b.note || ''].join(' ');
         words += flat.split(/\s+/).filter(Boolean).length;
@@ -1489,6 +1492,7 @@ export class BookReader {
       el.innerHTML = this._renderTableInner(block, blockIndex);
       return;
     }
+    if (block.type === 'figure') return;
     const hls = this.gistSync.listHighlights(this.book.id, this.chapter.code)
       .filter(h => Number(h.blockIndex) === Number(blockIndex));
     const occs = this.conceptIndex?.byBlock.get(Number(blockIndex)) || [];
@@ -1538,6 +1542,12 @@ export class BookReader {
       bar.style.left = '';
       bar.style.top = '';
     }
+    const prev = this.root.querySelector('#reader-hl-preview');
+    if (prev) {
+      prev.hidden = true;
+      prev.textContent = '';
+    }
+    this._previewSeq = (this._previewSeq || 0) + 1;
     if (this.pendingSyncRefresh && this.isOpen && this.loaded) {
       this.refreshAllBlocks();
     }
@@ -1615,7 +1625,7 @@ export class BookReader {
 
     const blockIndex = Number(blockEl.dataset.block) || 0;
     const blockObj = this.textData?.blocks?.[blockIndex];
-    if (!blockObj || blockObj.type === 'table' || !blockObj.text) {
+    if (!blockObj || blockObj.type === 'table' || blockObj.type === 'figure' || !blockObj.text) {
       this.pendingSelection = null;
       this._hideSelectionBar();
       return;
@@ -1637,15 +1647,43 @@ export class BookReader {
       rect: rect ? { top: rect.top, left: rect.left, right: rect.right, bottom: rect.bottom, width: rect.width, height: rect.height } : null,
     };
     const wordCount = exact.quote.split(/\s+/).filter(Boolean).length;
+    const foreignBook = isForeignLang(this.book?.language);
     const defBtn = this.root.querySelector('[data-reader-act="hl-define"]');
     if (defBtn) {
       defBtn.hidden = wordCount > 10;
-      defBtn.innerHTML = `${this.icon('search')} ${wordCount <= 1 ? 'Conceito' : 'Salvar termo'}`;
+      defBtn.innerHTML = `${this.icon('search')} ${wordCount <= 1 ? 'Conceito' : 'Termo'}`;
+    }
+    const trBtn = this.root.querySelector('[data-reader-act="hl-translate"]');
+    if (trBtn) {
+      trBtn.hidden = !(foreignBook || wordCount >= 2);
     }
     const listenBtn = this.root.querySelector('[data-reader-act="hl-listen"]');
     if (listenBtn) {
       const hasTrack = Boolean(this.book?.tracks?.some(t => t.chapterCode === this.chapter?.code));
       listenBtn.hidden = !(hasTrack && this.getBlockTimestamp(blockIndex));
+    }
+    const previewEl = this.root.querySelector('#reader-hl-preview');
+    if (previewEl) {
+      if (foreignBook && this.prefs.autoTranslate && wordCount >= 2 && wordCount <= 45) {
+        const seq = (this._previewSeq = (this._previewSeq || 0) + 1);
+        previewEl.hidden = false;
+        previewEl.textContent = 'Traduzindo...';
+        void translateText(exact.quote, { from: normalizeLang(this.book?.language), to: 'pt' }).then(tr => {
+          if (seq !== this._previewSeq || bar.hidden) return;
+          if (tr?.text) {
+            previewEl.textContent = tr.text;
+            previewEl.hidden = false;
+            this._positionSelectionBar(bar, range);
+          } else {
+            previewEl.hidden = true;
+          }
+        }).catch(() => {
+          if (seq === this._previewSeq) previewEl.hidden = true;
+        });
+      } else {
+        previewEl.hidden = true;
+        previewEl.textContent = '';
+      }
     }
     bar.hidden = false;
     this._positionSelectionBar(bar, range);
@@ -1876,10 +1914,14 @@ export class BookReader {
         <article class="reader-article" id="reader-article">${articleInnerHtml}</article>
       </div>
       <div class="reader-hl-bar" id="reader-hl-bar" hidden>
-        <button type="button" data-reader-act="hl-define">${this.icon('search')} Conceito</button>
-        <button type="button" data-reader-act="hl-listen" hidden>${this.icon('headphones')} Ouvir</button>
-        <button type="button" data-reader-act="hl-save">${this.icon('highlighter')} Grifar</button>
-        <button type="button" class="is-primary" data-reader-act="hl-card">${this.icon('review')} Card</button>
+        <div class="reader-hl-preview" id="reader-hl-preview" hidden></div>
+        <div class="reader-hl-actions">
+          <button type="button" data-reader-act="hl-define">${this.icon('search')} Conceito</button>
+          <button type="button" data-reader-act="hl-translate" hidden>${this.icon('languages')} Traduzir</button>
+          <button type="button" data-reader-act="hl-listen" hidden>${this.icon('headphones')} Ouvir</button>
+          <button type="button" data-reader-act="hl-save">${this.icon('highlighter')} Grifar</button>
+          <button type="button" class="is-primary" data-reader-act="hl-card">${this.icon('review')} Card</button>
+        </div>
       </div>
       <button type="button" class="reader-sync-return" id="reader-sync-return" data-reader-act="sync-return" hidden>${this.icon('headphones')} Ir para voz</button>
       <div class="reader-quiet-footer" id="reader-quiet-footer" aria-hidden="true"></div>
@@ -2036,6 +2078,10 @@ export class BookReader {
       if (b.type === 'table') {
         return `<figure class="reader-table-wrap" data-block="${idx}">${this._renderTableInner(b, idx)}</figure>`;
       }
+      if (b.type === 'figure') {
+        const cap = b.caption ? `<figcaption class="reader-figure-cap">${e(b.caption)}</figcaption>` : '';
+        return `<figure class="reader-figure" data-block="${idx}"><img src="${e(b.src)}" alt="${e(b.alt || b.caption || '')}" loading="lazy" data-act="zoom-img" data-src="${e(b.src)}" data-title="${e(b.caption || b.alt || 'Figura')}">${cap}</figure>`;
+      }
       const inner = renderRichText(b.text, {
         spans: b.spans,
         fnRefs: b.fnRefs,
@@ -2051,6 +2097,7 @@ export class BookReader {
 
     const metaLine = [
       chapterShortLabel(ch),
+      isForeignLang(this.book?.language) ? normalizeLang(this.book.language).toUpperCase() : '',
       d?.readingMinutes ? `${d.readingMinutes} min` : '',
       d?.wordCount ? `${d.wordCount.toLocaleString('pt-BR')} palavras` : '',
     ].filter(Boolean).join(' · ');
@@ -2270,6 +2317,13 @@ export class BookReader {
         <div class="aa-spacing-grid">
           <button class="${p.guides ? 'active' : ''}" data-act="reader-guides" data-value="1">Guiada</button>
           <button class="${!p.guides ? 'active' : ''}" data-act="reader-guides" data-value="0">Pura</button>
+        </div>
+      </div>
+      <div class="aa-sheet-group">
+        <span class="aa-label">Tradução automática</span>
+        <div class="aa-spacing-grid">
+          <button class="${p.autoTranslate ? 'active' : ''}" data-act="reader-auto-translate" data-value="1">Ativa</button>
+          <button class="${!p.autoTranslate ? 'active' : ''}" data-act="reader-auto-translate" data-value="0">Manual</button>
         </div>
       </div>
     `;

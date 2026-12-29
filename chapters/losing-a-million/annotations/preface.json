@@ -1,0 +1,69 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "preface",
+  "annotations": [
+    {
+      "id": "losing-a-million:preface:a01",
+      "conceptId": "parable",
+      "blockIndex": 0,
+      "anchor": "parable",
+      "bookContext": "Brendan Moynihan explica por que o livro une educação e entretenimento: uma história real de perda fixa lições de mercado muito melhor do que teoria abstrata."
+    },
+    {
+      "id": "losing-a-million:preface:a02",
+      "conceptId": "thomas-edison",
+      "blockIndex": 1,
+      "anchor": "Thomas Edison",
+      "bookContext": "Serve de contraponto positivo no prefácio: por não levar falhas e incêndios para o lado pessoal, Edison transformou erros repetidos em aprendizado e sucesso."
+    },
+    {
+      "id": "losing-a-million:preface:a03",
+      "conceptId": "henry-ford",
+      "blockIndex": 1,
+      "anchor": "Henry Ford",
+      "bookContext": "Usado como contraponto a Edison: após uma ascensão meteórica, sua teimosia e apego às próprias opiniões sugerem o perigo de personalizar o sucesso."
+    },
+    {
+      "id": "losing-a-million:preface:a04",
+      "conceptId": "in-shambles",
+      "blockIndex": 1,
+      "anchor": "in shambles",
+      "bookContext": "Descreve como o império industrial da Ford, aparentemente invencível após quinze anos de crescimento, desabou para quase duas décadas de prejuízos."
+    },
+    {
+      "id": "losing-a-million:preface:a05",
+      "conceptId": "hubris",
+      "blockIndex": 3,
+      "anchor": "hubris",
+      "bookContext": "O autor aponta que a arrogância e o excesso de confiança têm vários nomes, mas raramente alguém explica o processo exato pelo qual o sucesso vira queda."
+    },
+    {
+      "id": "losing-a-million:preface:a06",
+      "conceptId": "warren-buffett",
+      "blockIndex": 3,
+      "anchor": "Warren Buffettt",
+      "bookContext": "Nota de revisão: a edição original grafou Buffettt com três letras t. A frase de Buffett conecta gestão de empresas e investimentos, mostrando que erros de ambos têm a mesma raiz."
+    },
+    {
+      "id": "losing-a-million:preface:a07",
+      "conceptId": "horatio-alger",
+      "blockIndex": 6,
+      "anchor": "Horatio Alger",
+      "bookContext": "Alusão cultural aos romances americanos de ascensão meteórica da pobreza à riqueza, criticados por alimentar a ilusão de fórmulas fáceis nos mercados."
+    },
+    {
+      "id": "losing-a-million:preface:a08",
+      "conceptId": "old-saws",
+      "blockIndex": 8,
+      "anchor": "old saws",
+      "bookContext": "O livro evita tanto o jargão psicanalítico denso quanto coleções banais de ditados repetidos sobre prejuízo, preferindo uma narrativa anedótica clara."
+    },
+    {
+      "id": "losing-a-million:preface:a09",
+      "conceptId": "chicago-mercantile-exchange",
+      "blockIndex": 9,
+      "anchor": "Chicago Mercantile Exchange",
+      "bookContext": "Mostra o ápice da carreira de Jim Paul como membro do Comitê Executivo de uma das maiores bolsas de futuros do mundo antes do colapso de US$ 1,6 milhão."
+    }
+  ]
+}

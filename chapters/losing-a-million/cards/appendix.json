@@ -1,0 +1,49 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "appendix",
+  "number": 16,
+  "title": "Appendix",
+  "part": "Apêndice",
+  "starterConcepts": [
+    "jim-rogers",
+    "george-soros",
+    "warren-buffett",
+    "peter-lynch",
+    "john-templeton",
+    "paul-tudor-jones"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:appendix:p1",
+      "type": "passage",
+      "section": "Soros Fund (1969 a 1980)",
+      "blockIndex": 0,
+      "quote": "During his tenure, 1969–1980, the fund was up 3,365 percent vs. the S&P composite’s gain of 47 percent.",
+      "context": "O histórico de Jim Rogers e George Soros ilustra a assimetria de uma gestão disciplinada de longo prazo."
+    },
+    {
+      "id": "losing-a-million:appendix:p2",
+      "type": "passage",
+      "section": "Buffett Partnership",
+      "blockIndex": 4,
+      "quote": "In 1969 when he liquidated the partnership at the speculative market peak, it had grown to $100,000,000.",
+      "context": "Warren Buffett encerrou a parceria no topo especulativo de 1969 após multiplicar o capital inicial."
+    },
+    {
+      "id": "losing-a-million:appendix:p3",
+      "type": "passage",
+      "section": "Tudor Investments",
+      "blockIndex": 6,
+      "quote": "Each $1,000 invested with him as chairman of Tudor Investments in 1984 had grown to more than $17,000 by 1988.",
+      "context": "O desempenho de Paul Tudor Jones exemplifica domínio de risco em contratos futuros."
+    },
+    {
+      "id": "losing-a-million:appendix:p4",
+      "type": "passage",
+      "section": "W. D. Gann",
+      "blockIndex": 10,
+      "quote": "An analysis of his trading record over twenty-five market days revealed that he made 286 trades, 264 of which were profitable.",
+      "context": "O apêndice cita o célebre registro atribuído a Gann como referência clássica de consistência operacional."
+    }
+  ]
+}

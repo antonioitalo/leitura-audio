@@ -1,0 +1,97 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-08",
+  "annotations": [
+    {
+      "id": "losing-a-million:cap-08:a01",
+      "conceptId": "tao-jones-averages",
+      "blockIndex": 1,
+      "anchor": "THE TAO JONES AVERAGES",
+      "bookContext": "A epígrafe de abertura resume o gatilho emocional do capítulo: o desconforto com a incerteza leva o ser humano a se abrigar no instinto de manada."
+    },
+    {
+      "id": "losing-a-million:cap-08:a02",
+      "conceptId": "out-of-the-money",
+      "blockIndex": 3,
+      "anchor": "out of the money",
+      "bookContext": "O baixo preço das opções de compra fora do dinheiro seduziu Jim Paul e seus conhecidos a comprar milhares de contratos apostando em um único rumor."
+    },
+    {
+      "id": "losing-a-million:cap-08:a03",
+      "conceptId": "concorde",
+      "blockIndex": 8,
+      "anchor": "Concorde",
+      "bookContext": "Cotar o fretamento de um avião supersônico para comemorar um lucro ainda não realizado retrata com nitidez o contágio eufórico de um fim de semana."
+    },
+    {
+      "id": "losing-a-million:cap-08:a04",
+      "conceptId": "waldorf-astoria",
+      "blockIndex": 8,
+      "anchor": "Waldorf-Astoria",
+      "bookContext": "O encontro marcado no hotel de luxo de Manhattan reforça o abismo entre a fantasia de riqueza instantânea e o desfecho de segunda-feira."
+    },
+    {
+      "id": "losing-a-million:cap-08:a05",
+      "conceptId": "gustave-le-bon",
+      "blockIndex": 12,
+      "anchor": "Gustave Le Bon",
+      "bookContext": "O pensador francês fornece a espinha dorsal teórica do capítulo, usada para mostrar como até um operador sozinho em casa pode virar multidão."
+    },
+    {
+      "id": "losing-a-million:cap-08:a06",
+      "conceptId": "charles-mackay",
+      "blockIndex": 15,
+      "anchor": "Charles Mackay",
+      "bookContext": "O autor cita Mackay para ilustrar a visão histórica tradicional das multidões como grandes surtos coletivos, antes de propor seu modelo individual."
+    },
+    {
+      "id": "losing-a-million:cap-08:a07",
+      "conceptId": "tulip-mania",
+      "blockIndex": 15,
+      "anchor": "tulip mania",
+      "bookContext": "O paralelo entre os bulbos de tulipa de 1637 e a especulação artística dos anos 1980 mostra como a euforia de um mercado transborda para outros."
+    },
+    {
+      "id": "losing-a-million:cap-08:a08",
+      "conceptId": "minsky-model",
+      "blockIndex": 16,
+      "anchor": "Minsky Model",
+      "bookContext": "Citado via Charles Kindleberger, o modelo mapeia as fases macroeconômicas de uma bolha, ainda que Jim Paul busque sinais internos do indivíduo."
+    },
+    {
+      "id": "losing-a-million:cap-08:a09",
+      "conceptId": "contrarian-approach",
+      "blockIndex": 20,
+      "anchor": "contrarian approach",
+      "bookContext": "O autor desmonta o clichê de 'ir sempre contra a multidão', lembrando que o preço só caminha a seu favor quando a maioria adere à mesma ponta."
+    },
+    {
+      "id": "losing-a-million:cap-08:a10",
+      "conceptId": "collective-mind-groupthink",
+      "blockIndex": 34,
+      "anchor": "collective mind",
+      "bookContext": "Na nota 6 deste trecho, o livro cita 'Victims of Groupthink' grafando 'Irving L. Janus', mas a grafia correta do psicólogo americano é Irving L. Janis."
+    },
+    {
+      "id": "losing-a-million:cap-08:a11",
+      "conceptId": "delusion-vs-illusion-model",
+      "blockIndex": 41,
+      "anchor": "delusion model",
+      "bookContext": "O modelo ajuda o leitor a reconhecer a vulnerabilidade psicológica antes de comprar uma dica, quando a ansiedade por lucro abre espaço ao contágio."
+    },
+    {
+      "id": "losing-a-million:cap-08:a12",
+      "conceptId": "jesse-livermore",
+      "blockIndex": 54,
+      "anchor": "Jesse Livermore",
+      "bookContext": "No paradoxo esperança/medo, a máxima de Livermore inverte o instinto comum: temer prejuízos pequenos e ter esperança nos lucros em curso."
+    },
+    {
+      "id": "losing-a-million:cap-08:a13",
+      "conceptId": "leitmotiv",
+      "blockIndex": 78,
+      "anchor": "leitmotiv",
+      "bookContext": "O fecho amarra todos os capítulos anteriores sob um tema condutor único: grandes quebras decorrem de fatores psicológicos, não analíticos."
+    }
+  ]
+}

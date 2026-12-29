@@ -1,0 +1,934 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-08",
+  "number": 12,
+  "title": "The Psychological Crowd",
+  "part": "Part Two: Lessons Learned",
+  "wordCount": 4810,
+  "readingMinutes": 22,
+  "blocks": [
+    {
+      "type": "quote",
+      "text": "Man is extremely uncomfortable with uncertainty. To deal with his discomfort, man tends to create a false sense of security by substituting certainty for uncertainty. It becomes the herd instinct."
+    },
+    {
+      "type": "quote",
+      "text": "—BENNETT W. GOODSPEED, THE TAO JONES AVERAGES",
+      "spans": [
+        {
+          "start": 23,
+          "end": 45,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "One day in the summer of 1980, my partner Larry Broderick called me and said, “Hey, Jim, my stockbroker just called me with a tip, and we gotta buy this stock.” Some company I can’t even remember the name of (I told you I made investments that I couldn’t remember) was a rumored takeover candidate. The broker said the “talk” was if the takeover happens, it would probably be within sixty days and probably at $60 a share. At the time, the stock was at trading $25.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 465,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "So we checked to see if there were options on the stock. The 35 strike calls were trading way out of the money and with very little time premium. They were trading for 1/16 or 1/8. You could buy thousands of these things for very little money. Well, we liked buying thousands of anything, so we bought thousands of these call options. And I did exactly the same thing I would do later in the bean oil; almost everybody I knew had to have a couple of hundred of these options. Among all of our clients and acquaintances, we had tens of thousands of the 35 strike calls. I’d call my futures customers and say, “Look, I can’t sell you this stuff but trust me, go call your stockbroker and buy some.” Now, who’s not going to believe me when I tell them to buy something I can’t even sell them or make any money on? They believe!",
+      "spans": [
+        {
+          "start": 0,
+          "end": 824,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "So, they bought the options. They all bought them. Everybody we knew bought them. Then the stock started to move, $25 … $26 … $27 … $28 … $29 …, and volume started picking up, too. Pretty soon the options started moving even though they were still trading for less than $1. When an option goes from 1/16 to 3/4, if you own 2,000 or 3,000 of them, you’re talking some serious money. I had control of 300,000 shares at $35. At the $60 takeover price that’s a $7,500,000 profit.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 475,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Naturally, once something starts to work it’s real easy to get people to believe you. “Okay, I told you to buy these options two weeks ago when they were at 1/16. Now they are at 3/4. Do you want to get in or do you want to stay stupid?” If I knew you, you had to have at least of couple of hundred of these things just for health insurance. What do I mean by health insurance? If I tell you that something which costs 1/16 today might be worth $25 inside of one month, you have to buy some of it. It’s health insurance because once I tell you a story like that and you don’t buy some and it happens, you’re going to kill yourself. That’s health insurance.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 656,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "In three weeks the stock was up to $37 or $38 and our options were in the money. We had paid 1/16 for them and now they were worth $3 or $4. Then one Friday afternoon after the futures markets had closed, we were all up in my office and I was holding court. The phone rang. It was my partner, Larry. “Holy shit! They just stopped trading in our stock, Jim! News to follow!”",
+      "spans": [
+        {
+          "start": 0,
+          "end": 373,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "“That’s it! That’s it!” I screamed. “It’s done. Holy … it’s done.”",
+      "spans": [
+        {
+          "start": 0,
+          "end": 66,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "They had ceased trading in “our stock”—news pending. Somebody was going to pay $60 for this stock that we owned at $35. We went home for the weekend thinking that Monday morning we were going to be millionaires. One of our biggest customers had 10,000 or 15,000 of these options, and he called British Airways to find out what it would cost to rent the Concorde—just for us! He actually wanted to lease the Concorde and fly to London to celebrate. We were all going to meet in New York at the Waldorf-Astoria, get on the Concorde and go to London and have a good time. I don’t remember the exact figure, but the rental would have been like $200,000 or $300,000. That kind of money wouldn’t have been a problem considering that we were all going to be multimillionaires come Monday morning.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 789,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Well, Monday morning the stock was still under the news pending restriction, but the options opened and they were higher. After about half an hour, the stock finally opened—down $6! The news that came out was “the pending, potential buyout” had been killed. Our options expired worthless. But for a weekend, I thought I was going to be a real six-million-dollar man.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 366,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Emotions and the Crowd"
+    },
+    {
+      "type": "paragraph",
+      "text": "Perhaps the most frequently cited reason for losses in the markets is emotion. These explanations run the gamut from simply citing greed and fear to others that go into great detail on emotions, their source from early childhood, and their effect on you. But examining individual emotions misses the point. Emotions are neither good nor bad; they simply are. They cannot be avoided. But emotionalism (i.e., decision making based on emotions) is bad, can be controlled, and should be avoided. So instead of examining each of the many individual emotions, this chapter will focus on the entity that epitomizes emotionalism: the crowd."
+    },
+    {
+      "type": "paragraph",
+      "text": "Emotions are very strong feelings arising subjectively rather than through conscious mental effort. As will be shown shortly, the fundamental characteristic of a crowd is that it is exclusively guided by unconscious motives. In other words, it is guided by emotions. If you don’t have conscious control of your actions, then your emotions have control of you. Therefore, in order to understand how emotionalism adversely affects you as an investor, trader, or speculator, you have to know the characteristics and behaviors of the crowd. The nineteenth-century philosopher Gustave Le Bon put it this way: “Crowds are somewhat like the sphinx of ancient fable: it is necessary to arrive at a solution to the problem offered by their psychology or resign ourselves to being devoured by them.”",
+      "spans": [
+        {
+          "start": 75,
+          "end": 84,
+          "mark": "italic"
+        },
+        {
+          "start": 204,
+          "end": 215,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 789,
+          "id": "ch08ft1",
+          "marker": "1"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Conventional Views of the Crowd"
+    },
+    {
+      "type": "heading",
+      "text": "1. Runaway Markets"
+    },
+    {
+      "type": "paragraph",
+      "text": "All of us are familiar with the old market sayings about the public and the crowd such as: “Don’t follow the crowd,” “Be contrarian,” “Trade opposite the general public.” But most people don’t really know what a crowd is, much less how to recognize it, and still less whether they are a part of the crowd. Most explanations of the crowd are actually studies of, or references to, the investing frenzies that have gripped mankind throughout history. For example, in his 1841 book Extraordinary Popular Delusions and the Madness of Crowds, British historian Charles Mackay recounts, among other manias, one of the more famous times in history when the crowd lost its collective head: Holland’s tulip mania. In 1634 a speculative boom in Holland’s primitive stock market spilled over into the flower marts, similar to the manner in which the speculative boom in the world stock markets in the 1980s spilled over into the art market. People in all stations of life converted their property into cash and invested it in tulip bulbs. At the peak of the tulip market in February 1637, single bulbs sold for prices equal to ten years’ wages of the average worker.",
+      "spans": [
+        {
+          "start": 479,
+          "end": 536,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Looking at such historical speculative episodes in search of common patterns has produced various models that describe the stages of the process at work when a market is driven by a crowd. For instance, in Manias, Panics, and Crashes by Charles P. Kindleberger we find the Minsky Model: (1) Displacement—some exogenous event (war, crop failure, etc.) shocks the macroeconomic system. (2) Opportunities—the displacement creates profitable opportunities in some sectors of the economy and closes down other sectors. Investment and production focuses on the profitable sectors and a boom is underway. (3) Credit expansion—an expansion of credit feeds the boom. (4) Euphoria—speculation for price increases couples with investment for production/sale.",
+      "spans": [
+        {
+          "start": 206,
+          "end": 233,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 747,
+          "id": "ch08ft2",
+          "marker": "2"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Another common pattern used to describe the crowd overtaking a market is (1) speculation, (2) credit expansion, (3) financial distress, (4) crisis, (5) panic and crash."
+    },
+    {
+      "type": "paragraph",
+      "text": "There are variations on these models, but essentially the crowd has been studied, described, and explained in terms of historical events rather than as a mental process that can happen to individuals. Thus, the crowd is seen as some kind of anonymous they who got caught up in a runaway market.",
+      "spans": [
+        {
+          "start": 251,
+          "end": 255,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "2. Contrarian Approach"
+    },
+    {
+      "type": "paragraph",
+      "text": "Another way of viewing the crowd is the contrarian approach to the market, in which people look for universal endorsement at market tops and capitulation at market bottoms. Contrarians take market positions opposite the crowd. But you can’t always be positioned opposite the crowd. In fact, you probably will be positioned the same way as the crowd at least some of the time because it’s the only way your idea can become profitable; the crowd must come in and move the market the way you were positioned for it to go."
+    },
+    {
+      "type": "paragraph",
+      "text": "These conventional views of the crowd do not serve our purpose. Knowing the patterns of manias, panics, and crashes may be helpful in recognizing when such episodes are beginning to repeat themselves in the market, but these patterns reveal little about an individual’s decision-making process. The patterns describe market events, not the mental state of an individual forming part of a crowd. Since our focus is on market participants rather than historians or economists, we don’t need models to warn us of impending manias or panics in a market. Rather, we need a model to alert us to when we are becoming part of a crowd."
+    },
+    {
+      "type": "heading",
+      "text": "What Is a Crowd?"
+    },
+    {
+      "type": "paragraph",
+      "text": "In the ordinary sense, the word crowd means a gathering of individuals regardless of what has brought them together. But according to Le Bon, in his book The Crowd, from a psychological perspective the word means something entirely different. When the sentiments and ideas of all the people in the gathering take one and the same direction and their conscious individual personality disappears, then the gathering has become a psychological crowd. It is my contention that this process does not require a gathering of people; an isolated individual who displays those characteristics is, for all intents and purposes, a member of the crowd.",
+      "spans": [
+        {
+          "start": 32,
+          "end": 37,
+          "mark": "italic"
+        },
+        {
+          "start": 154,
+          "end": 163,
+          "mark": "italic"
+        },
+        {
+          "start": 427,
+          "end": 446,
+          "mark": "italic"
+        }
+      ],
+      "fnRefs": [
+        {
+          "offset": 447,
+          "id": "ch08ft3",
+          "marker": "3"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Can you be classified as part of the crowd even if you’re sitting alone in your den following the markets? Yes—if you’re wavering back and forth like a candle in the wind, swayed by every news story or price change on the screen. Are you displaying the characteristics of a crowd in your individual decision-making process? If you are evidencing the tendencies, emotions, and characteristics of the crowd in your actions and reactions to the market, then you are making a crowd trade.",
+      "spans": [
+        {
+          "start": 472,
+          "end": 483,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The basic distinction between the individual and the crowd is that the individual acts after reasoning, deliberation, and analysis; a crowd acts on feeling, emotion, and impulses. An individual will think out his opinions whereas a crowd is swayed by emotional viewpoints rather than by reasoning. In the crowd, emotional and thoughtless opinions spread widely via imitation and contagion. Learning the characteristics of a crowd and how it forms will provide a structure that shows how emotionalism affects your decision making. Once you know the structure, you’ll know what to avoid in order to prevent emotionalism.",
+      "fnRefs": [
+        {
+          "offset": 389,
+          "id": "ch08ft4",
+          "marker": "4"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Characteristics of a Crowd"
+    },
+    {
+      "type": "paragraph",
+      "text": "There are three main characteristics that describe the mental state of an individual forming a part of a crowd. As you will see, the same characteristics can also be exhibited by an individual making investment and trading decisions."
+    },
+    {
+      "type": "heading",
+      "text": "1. A Sentiment of Invincible Power"
+    },
+    {
+      "type": "paragraph",
+      "text": "The individual forming part of a crowd acquires a sentiment of invincible power; the improbable doesn’t exist for the crowd or its members. According to Webster’s dictionary, sentiment is a complex combination of feelings and opinions as a basis for judgment. This feeling of invincible power tends to make a person yield to instincts and emotions that he would ordinarily keep in check. But the crowd is anonymous, and anyone in the crowd will shirk responsibility for his actions. In a crowd people do things they wouldn’t ordinarily do because they are anonymous and feed off the power provided by the crowd. The responsibility that keeps individuals in control vanishes in the crowd. (Witness the actions of fans who storm the football field after a victory and tear down the goal posts.) This is how I was in the bean-oil trade. I was invincible. I could do no wrong. As far as I was concerned, there was no question that the trade was going to make $10 million.",
+      "spans": [
+        {
+          "start": 153,
+          "end": 162,
+          "mark": "italic"
+        },
+        {
+          "start": 175,
+          "end": 184,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "2. Contagion"
+    },
+    {
+      "type": "paragraph",
+      "text": "The American Heritage Dictionary defines contagion as the tendency to spread as an influence or emotional state. This is like the spontaneous wave at a football stadium or the riots that break out in a city after a home team’s championship victory. It’s like being hypnotized or mesmerized. Watching prices change on the computer screen, getting quotes from your broker throughout the day, seeing the stock ticker on the bottom of your TV screen, or just being in the market and experiencing prices going up and down can serve as the hypnotist’s watch swinging back and forth in front of his subject. This describes my mental state in the motor home when I was keeping up with the markets on the telephone.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 32,
+          "mark": "italic"
+        },
+        {
+          "start": 41,
+          "end": 50,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "3. Suggestibility"
+    },
+    {
+      "type": "paragraph",
+      "text": "The best way to describe this is the way a hypnotized subject, in the hands of his hypnotizer, responds to the power of suggestion. He is highly suggestible and no longer conscious of his acts. Under the influence of a suggestion, he will undertake the accomplishment of certain acts with irresistible impetuosity. This sounds just like me when I was driving down the Jersey Turnpike, glued to my telephone and listening to the changing prices, and when I took the suggestions on the bean oil-trade and the stock trades and ran with them. In the special state of fascination (contagion), an individual is in the hands of the price changes on the screen, the words and suggestions of whoever got him into the market in the first place, or anyone else from whom he seeks opinions."
+    },
+    {
+      "type": "paragraph",
+      "text": "The most striking peculiarity presented by a psychological crowd is the following: Once individuals have formed a crowd, however like or unlike their mode of life, their occupation, their character, or their intelligence, that fact that they have been transformed into a crowd puts them in possession of a sort of collective mind that makes them act in a manner quite different from that in which each individual would act, were he in a state of isolation. A person in a crowd also allows himself to be induced to commit acts contrary to his most obvious interests. One of the most incomprehensible features of a crowd is the tenacity with which the members adhere to erroneous assumptions despite mounting evidence to challenge them. So when an individual adheres to a market position despite the mounting losses, he is a crowd.",
+      "fnRefs": [
+        {
+          "offset": 456,
+          "id": "ch08ft5",
+          "marker": "5"
+        },
+        {
+          "offset": 734,
+          "id": "ch08ft6",
+          "marker": "6"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "These observations explain what happens when you do something you said you weren’t going to do or fail to do something you said you would do. They also explain why I stayed in bean oil after I began losing more than I ever had made in the position. It was obviously not in my best interest to take money from other ventures and borrow money to pay for the losses that were accumulating. Why would I let a once-profitable position go to the point where I actually had to borrow money to stay in the position? If you had posed that possibility to me in 1973 or 1976, or even in August 1983, I would have completely rejected the notion that I could ever do such a thing. If you have ever had a position on and intended to do one thing but actually did something else, then you were a member of the psychological crowd and made a crowd trade—whether you knew it or not. Otherwise, you would have done what you originally intended.",
+      "spans": [
+        {
+          "start": 826,
+          "end": 837,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The point is that in addition to the traditional views of the crowd in the markets, there is also such thing as a crowd investment or a crowd trade that an individual can make, even without the presence or influence of other people. The similarities between a psychological crowd and a losing market participant are striking. Remember, it is not a function of a quantity of individuals that determines if a psychological crowd has formed. Rather, it is a function of the characteristics displayed. If a person is exhibiting these characteristics, then he is part of a psychological crowd and is making crowd trades.",
+      "spans": [
+        {
+          "start": 602,
+          "end": 614,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The market doesn’t even have to be frothy for an individual to make a crowd trade, nor does it have to fall into either of the crowd models described earlier. The market can just be going sideways, and he can still be making a crowd trade, if he is exhibiting the special characteristics of crowds such as impulsiveness, irritability, incapacity to reason, exaggeration of sentiments, absence of critical judgment, etc. If this isn’t the profile of an emotional (and losing) market participant, then nothing is. It describes me perfectly when I was in the bean-oil trade and the takeover-stock trade, not to mention many other trades."
+    },
+    {
+      "type": "paragraph",
+      "text": "The two models below are adapted from Le Bon’s book The Crowd. While he was interested in the processes and characteristics of mob behavior from a sociological point of view, we are interested in how those processes and characteristics exhibit themselves in individuals making market decisions.",
+      "spans": [
+        {
+          "start": 52,
+          "end": 61,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Two Psychological Crowd Models"
+    },
+    {
+      "type": "heading",
+      "text": "Delusion Model"
+    },
+    {
+      "type": "paragraph",
+      "text": "The delusion model describes the process an individual becoming part of a psychological crowd before he has a position on.",
+      "spans": [
+        {
+          "start": 94,
+          "end": 100,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "(1) Expectant Attention (2) Suggestion Made (3) Process of Contagion (4) Acceptance by All Present."
+    },
+    {
+      "type": "paragraph",
+      "text": "This model illustrates exactly how the net loser participates in the markets. He is ready! Because he is so anxious to make money, he is in a state of expectant attention. He hears a tip or a casual comment about the market; enthusiasm is contagious and he goes into a hypnotic-like trance, takes the tip as gospel, and acts on it. Compare this to when you’ve made hasty, impulsive, spur-of-the-moment decisions or followed someone else’s tip to get in or out of the market. I went through the same process when I entered the takeover-stock trade and the bean-oil position. In both of these instances, as well as many others, I was in an expectant state of attention, ready to make money. Once the trades were suggested to me, a process of contagion took over, and I acted."
+    },
+    {
+      "type": "paragraph",
+      "text": "The reason people who try to make back losses quickly lose again is because they are in an expectant state of attention ready to pounce on any trade suggested. This makes them part of the crowd, emotional to the extreme, and bound to lose."
+    },
+    {
+      "type": "heading",
+      "text": "The Illusion Model"
+    },
+    {
+      "type": "paragraph",
+      "text": "The illusion model accurately describes the process of an individual becoming part of a psychological crowd after he has a position on.",
+      "spans": [
+        {
+          "start": 108,
+          "end": 113,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "quote",
+      "text": "(1) Affirmation (2) Repetition (3) Prestige (4) Contagion"
+    },
+    {
+      "type": "paragraph",
+      "text": "Consider the following scenario. An opinion about the market is expressed (affirmation) either by you or someone else. It gets repeated (repetition) to others. Friends ask what you think about the markets, and you repeat the opinion, selling yourself on the idea once again. Next, prestige comes into play. Prestige is a sort of domination exercised over us by an individual, a work, an idea, or a wish. It entirely paralyzes our critical faculty and fills us with wonderment. The market is going your way; you look like a hero; you’re so smart (prestige); you have the adulation of your peers. Emotionalism overwhelms you (contagion). You’re hypnotized."
+    },
+    {
+      "type": "paragraph",
+      "text": "The illusion model can also be applied to losing trades if the prestige involved comes from your daring actions and being able to take the punishment of a losing position. Sure, the market is against you, but you’re courageous and you can take it. The market is wrong and will turn around. You take pride in your courage to go against the crowd because, according to market lore, the crowd is supposed to be wrong. People marvel at your ability to stay with a losing position. Once again, you become hypnotized (contagion) and are out of control. The trade will end only when you are forced out by external forces (e.g., money, family, margin clerk). This is exactly what I did once the bean-oil position started going against me. Why else would I let the once profitable bean-oil position erode to the point where I’d basically lost my prior life?"
+    },
+    {
+      "type": "heading",
+      "text": "Emotions"
+    },
+    {
+      "type": "paragraph",
+      "text": "Recall from basic economics that markets exist to satisfy the wants and needs of consumers. This means people make purchases for only one of two reasons: to feel better (satisfying a want) or to solve a problem (satisfying a need). Trying to do the former in the financial markets is dangerous. If you are in the markets to achieve a certain emotional state or create self-esteem, then you have some psychological disorders and need to see a therapist. Just as compulsive gambling, which is a personality disorder, isn’t the focus of this book, neither are the other psychological pathologies. Our discussion only addresses the normal emotional ups and downs of participating in the markets, not the psychological disorders. Remember, emotions per se are neither good nor bad; they just are. It’s emotionalism we are trying to avoid.",
+      "spans": [
+        {
+          "start": 62,
+          "end": 67,
+          "mark": "italic"
+        },
+        {
+          "start": 72,
+          "end": 77,
+          "mark": "italic"
+        },
+        {
+          "start": 154,
+          "end": 168,
+          "mark": "italic"
+        },
+        {
+          "start": 195,
+          "end": 210,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Hope/Fear Paradox"
+    },
+    {
+      "type": "paragraph",
+      "text": "Psychologists and psychiatrists usually advise against suppressing emotions, and suppression usually involves negative emotions. Rarely, if ever, are patients treated for suppressing positive emotions. Surprising as it may sound, however, both positive and negative emotions can have detrimental effects on your decisions and performance in the markets. To see why this is true, let’s examine the ailments of hope and fear and their unique link to the crowd."
+    },
+    {
+      "type": "paragraph",
+      "text": "Ordinarily, greed and fear are cited as the two driving emotions of market participants. However, hope and fear are the primary emotions; greed is simply hope run amok. The advice on hope and fear is almost as conflicting as the advice the pros give us on making money. We have all been told not to buy/sell a stock or make a trade based on hope or fear: never hope that a position will go our way and never fear that a position won’t go our way. We’ve been told that hope causes us to buy a stock after it has already gone up and we buy it at the top; fear causes us to sell a stock after it has already gone down a lot and we wind up selling at the bottom. Or in the words of the father of contrary thinking, Humphrey Neil, “The crowd is most enthusiastic and optimistic when it should be cautious and prudent, and it is most fearful when it should be bold.” On the other hand, we read Jesse Livermore’s advice that we should hope when we would fear and fear when we would hope. That is, we should hope our profits will become bigger profits instead of fearing the profits will turn around, and we should fear our losses will become bigger losses instead of hoping the losses will turn around.",
+      "fnRefs": [
+        {
+          "offset": 860,
+          "id": "ch08ft7",
+          "marker": "7"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The conflicting advice is explained by the paradox that hope and fear are merely two sides of the same coin. In other words, more often than not you are likely to experience both hope and fear simultaneously."
+    },
+    {
+      "type": "paragraph",
+      "text": "When you’re long and the market is going up, you"
+    },
+    {
+      "type": "paragraph",
+      "text": "(1) hope it will keep going but"
+    },
+    {
+      "type": "paragraph",
+      "text": "(2) fear it won’t."
+    },
+    {
+      "type": "paragraph",
+      "text": "If your fear is great enough, you will get out and hope the market turns down."
+    },
+    {
+      "type": "paragraph",
+      "text": "When you’re long and the market goes down, you"
+    },
+    {
+      "type": "paragraph",
+      "text": "(1) hope it will turn around but"
+    },
+    {
+      "type": "paragraph",
+      "text": "(2) fear it won’t."
+    },
+    {
+      "type": "paragraph",
+      "text": "If your fear is great enough, you’ll get out and hope that it keeps going down."
+    },
+    {
+      "type": "paragraph",
+      "text": "When you’re not long in the market but want to be and the market goes up, you",
+      "spans": [
+        {
+          "start": 12,
+          "end": 15,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "(1) hope it will temporarily turn around to let you in but"
+    },
+    {
+      "type": "paragraph",
+      "text": "(2) fear it will keep going."
+    },
+    {
+      "type": "paragraph",
+      "text": "If your fear is great enough, you will buy and hope the market keeps going up."
+    },
+    {
+      "type": "paragraph",
+      "text": "The point is: focusing on individual emotions can be quite confusing, and it is better to focus on emotionalism instead. The best way to do that is by understanding the psychological crowd."
+    },
+    {
+      "type": "heading",
+      "text": "Mania and Panic: Where Hope and Fear Meet the Crowd"
+    },
+    {
+      "type": "paragraph",
+      "text": "As the epigraph to this chapter states, man is extremely uncomfortable with uncertainty, tries to substitute certainty for uncertainty, and, in doing so, succumbs to the herd instinct. That uncertainty about the future also elicits two primary emotional responses: hope and fear. We hope the future will turn out well, but we fear it won’t. As members of the crowd we will always take these emotions to extremes. When the herd instinct combines with hope and fear in a market environment, we get panics and manias."
+    },
+    {
+      "type": "paragraph",
+      "text": "According to The American Heritage Dictionary, a mania is an inordinately intense enthusiasm or hope for something; a craze, a fad, or a behavior that enjoys brief popularity and pertains to the common people or people at large. It defines a panic as a sudden, overpowering terror often affecting many people at once. (It also says to see the synonym, fear.) Notice that the definitions of both mania and panic have direct references to hope and fear and the crowd.",
+      "spans": [
+        {
+          "start": 13,
+          "end": 45,
+          "mark": "italic"
+        },
+        {
+          "start": 49,
+          "end": 54,
+          "mark": "italic"
+        },
+        {
+          "start": 242,
+          "end": 247,
+          "mark": "italic"
+        },
+        {
+          "start": 352,
+          "end": 356,
+          "mark": "italic"
+        },
+        {
+          "start": 395,
+          "end": 400,
+          "mark": "italic"
+        },
+        {
+          "start": 405,
+          "end": 410,
+          "mark": "italic"
+        },
+        {
+          "start": 437,
+          "end": 441,
+          "mark": "italic"
+        },
+        {
+          "start": 446,
+          "end": 450,
+          "mark": "italic"
+        },
+        {
+          "start": 459,
+          "end": 464,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Manias and panics don’t have to be full-scale mass population events like the tulips in Holland; they can occur on the scale of an individual making decisions about entering and exiting the market. Since an isolated individual can be classified as a crowd, then the same individual can get involved in a solitary panic or mania. And the market doesn’t even have to be frothy for this to happen. It can be going sideways, and the individual can experience a solitary panic or mania simply by exhibiting the characteristics of a crowd coupled with hope or fear."
+    },
+    {
+      "type": "paragraph",
+      "text": "In a solitary panic, crowd behavior combines with an individual’s fear of losing money or fear of missing an opportunity to profit and becomes the primary reason for acting or failing to act. In a solitary mania, crowd behavior combines with an individual’s intense hope for profit or hope that a losing position will turn around and becomes the primary reason for acting or failing to act."
+    },
+    {
+      "type": "paragraph",
+      "text": "So instead of trying to monitor yourself for all the different emotions and what they might mean, simply monitor yourself for the few stages of crowd formation. By avoiding the tell-tale symptoms that accompany becoming part of the crowd, you will automatically avoid emotionalism."
+    },
+    {
+      "type": "paragraph",
+      "text": "The day after my $248,000 Thursday in August of 1983, Broderick and I were sitting on the dock at his lake house. He turned to me and said, “What’s the only thing that can keep this market from really going?” I thought a minute and said, “Well … if it rains that’ll change things.”",
+      "spans": [
+        {
+          "start": 0,
+          "end": 281,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "That night we were watching the news, and the weather report called for rain over the weekend. Broderick looked at me and said, “Well? That’s it, right?” I said, “Well … no … it ain’t … it may not be enough rain … and it’s not really getting Indiana …” It only took me about half an hour to decide that the rain didn’t matter. There wasn’t enough rain in the right places, and the market had already shrugged off that little bit of rain by closing higher that day.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 464,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Broderick got out of the market on Monday—because it had rained. And I had told him that if it rained the trade was over. So he got out and he made money. But me? No! I had to stick and stay and tell myself it hadn’t rained enough. I was not going to be tricked out of one of the best trades of the decade by “a little rain.” I had my own solitary mania going on.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 363,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "To repeat the leitmotiv of the book thus far: people lose (really lose, not just have occasional losing trades) because of psychological factors, not analytical ones (chapter 5). They personalize the market and their positions (chapters 1 through 4), internalizing what should be external losses (chapter 6), confusing the different types of risk activities (chapter 7), and making crowd trades (chapter 8). Is there a single factor common to all of these errors, and can we determine a way to address that factor in order to avoid the errors?"
+    }
+  ],
+  "footnotes": [
+    {
+      "id": "ch08ft1",
+      "marker": "1",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Gustave Le Bon, The Crowd: A Study of the Popular Mind (New York: The Macmillan Co., 1896).",
+          "spans": [
+            {
+              "start": 16,
+              "end": 19,
+              "mark": "italic"
+            },
+            {
+              "start": 20,
+              "end": 26,
+              "mark": "italic"
+            },
+            {
+              "start": 27,
+              "end": 28,
+              "mark": "italic"
+            },
+            {
+              "start": 29,
+              "end": 34,
+              "mark": "italic"
+            },
+            {
+              "start": 35,
+              "end": 37,
+              "mark": "italic"
+            },
+            {
+              "start": 38,
+              "end": 41,
+              "mark": "italic"
+            },
+            {
+              "start": 42,
+              "end": 49,
+              "mark": "italic"
+            },
+            {
+              "start": 50,
+              "end": 54,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch08ft2",
+      "marker": "2",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Charles P. Kindleberger, Manias, Panics, and Crashes: A History of Financial Crises (New York: Basic, 1989), pp. 17–18.",
+          "spans": [
+            {
+              "start": 25,
+              "end": 32,
+              "mark": "italic"
+            },
+            {
+              "start": 33,
+              "end": 40,
+              "mark": "italic"
+            },
+            {
+              "start": 41,
+              "end": 44,
+              "mark": "italic"
+            },
+            {
+              "start": 45,
+              "end": 53,
+              "mark": "italic"
+            },
+            {
+              "start": 54,
+              "end": 55,
+              "mark": "italic"
+            },
+            {
+              "start": 56,
+              "end": 63,
+              "mark": "italic"
+            },
+            {
+              "start": 64,
+              "end": 66,
+              "mark": "italic"
+            },
+            {
+              "start": 67,
+              "end": 76,
+              "mark": "italic"
+            },
+            {
+              "start": 77,
+              "end": 83,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch08ft3",
+      "marker": "3",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Le Bon, The Crowd, pp. 2–3.",
+          "spans": [
+            {
+              "start": 8,
+              "end": 11,
+              "mark": "italic"
+            },
+            {
+              "start": 12,
+              "end": 17,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch08ft4",
+      "marker": "4",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Humphrey Neil, The Art of Contrary Thinking (Caldwell, Idaho: Caxton Printers, 1954), p. 137.",
+          "spans": [
+            {
+              "start": 15,
+              "end": 18,
+              "mark": "italic"
+            },
+            {
+              "start": 19,
+              "end": 22,
+              "mark": "italic"
+            },
+            {
+              "start": 23,
+              "end": 25,
+              "mark": "italic"
+            },
+            {
+              "start": 26,
+              "end": 34,
+              "mark": "italic"
+            },
+            {
+              "start": 35,
+              "end": 43,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch08ft5",
+      "marker": "5",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Ibid., pp. 8–10."
+        }
+      ]
+    },
+    {
+      "id": "ch08ft6",
+      "marker": "6",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Irving L. Janus, Victims of Groupthink: A Psychological Study of Foreign-Policy Decisions and Fiascoes (Boston: Houghton Mifflin, 1972), p. 87.",
+          "spans": [
+            {
+              "start": 17,
+              "end": 24,
+              "mark": "italic"
+            },
+            {
+              "start": 25,
+              "end": 27,
+              "mark": "italic"
+            },
+            {
+              "start": 28,
+              "end": 39,
+              "mark": "italic"
+            },
+            {
+              "start": 40,
+              "end": 41,
+              "mark": "italic"
+            },
+            {
+              "start": 42,
+              "end": 55,
+              "mark": "italic"
+            },
+            {
+              "start": 56,
+              "end": 61,
+              "mark": "italic"
+            },
+            {
+              "start": 62,
+              "end": 64,
+              "mark": "italic"
+            },
+            {
+              "start": 65,
+              "end": 79,
+              "mark": "italic"
+            },
+            {
+              "start": 80,
+              "end": 89,
+              "mark": "italic"
+            },
+            {
+              "start": 90,
+              "end": 93,
+              "mark": "italic"
+            },
+            {
+              "start": 94,
+              "end": 102,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch08ft7",
+      "marker": "7",
+      "kind": "author",
+      "paragraphs": [
+        {
+          "text": "Neil, The Art of Contrary Thinking, p. 134.",
+          "spans": [
+            {
+              "start": 6,
+              "end": 9,
+              "mark": "italic"
+            },
+            {
+              "start": 10,
+              "end": 13,
+              "mark": "italic"
+            },
+            {
+              "start": 14,
+              "end": 16,
+              "mark": "italic"
+            },
+            {
+              "start": 17,
+              "end": 25,
+              "mark": "italic"
+            },
+            {
+              "start": 26,
+              "end": 34,
+              "mark": "italic"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

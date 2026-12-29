@@ -61,6 +61,7 @@ export const SYNCED_PREF_KEYS = [
   'readerLineHeight',
   'readerWidth',
   'readerGuides',
+  'autoTranslate',
   'darkMode',
   'speed',
   'haptics',
@@ -974,6 +975,12 @@ export class GistSync extends EventTarget {
     if (personMeta) target.personMeta = personMeta;
     const etym = pickStr(opts.etymology, existing?.etymology, 120);
     if (etym) target.etymology = etym;
+    const translation = pickStr(opts.translation, existing?.translation, 160);
+    if (translation) target.translation = translation;
+    const phonetic = pickStr(opts.phonetic, existing?.phonetic, 64);
+    if (phonetic) target.phonetic = phonetic;
+    const lang = pickStr(opts.lang, existing?.lang, 16);
+    if (lang) target.lang = lang;
     const ctx = pickStr(opts.contextSentence, existing?.contextSentence, 220);
     if (ctx) target.contextSentence = ctx;
     const syns = Array.isArray(opts.synonyms) && opts.synonyms.length

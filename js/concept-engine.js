@@ -127,6 +127,32 @@ function pluralCandidatesPt(word) {
   return out;
 }
 
+export function singularCandidatesEn(word) {
+  const out = new Set();
+  if (!word || word.length < 4) return out;
+  if (word.endsWith('ies') && word.length >= 5) {
+    out.add(word.slice(0, -3) + 'y');
+  } else if (word.endsWith('es') && word.length >= 5 && /(?:sh|ch|ss|x|z)es$/.test(word)) {
+    out.add(word.slice(0, -2));
+  } else if (word.endsWith('s') && !word.endsWith('ss') && !word.endsWith('us')) {
+    out.add(word.slice(0, -1));
+  }
+  return out;
+}
+
+function pluralCandidatesEn(word) {
+  const out = new Set();
+  if (!word || word.length < 4) return out;
+  if (/[^aeiou]y$/.test(word)) {
+    out.add(word.slice(0, -1) + 'ies');
+  } else if (/(?:s|sh|ch|x|z)$/.test(word)) {
+    out.add(word + 'es');
+  } else {
+    out.add(word + 's');
+  }
+  return out;
+}
+
 export function expandPortugueseForms(phrase, inflectMode = 'none') {
   const clean = cleanTermText(phrase);
   if (!clean) return [];
@@ -140,6 +166,8 @@ export function expandPortugueseForms(phrase, inflectMode = 'none') {
 
   for (const pl of pluralCandidatesPt(base)) forms.add(pl);
   for (const sg of singularCandidatesPt(base)) forms.add(sg);
+  for (const pl of pluralCandidatesEn(base)) forms.add(pl);
+  for (const sg of singularCandidatesEn(base)) forms.add(sg);
   return [...forms];
 }
 

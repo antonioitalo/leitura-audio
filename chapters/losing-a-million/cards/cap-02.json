@@ -1,0 +1,57 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-02",
+  "number": 5,
+  "title": "To the Real World",
+  "part": "Part One: Reminiscences of a Trader",
+  "starterConcepts": [
+    "lexington-kentucky",
+    "bass-weejuns",
+    "chutzpah",
+    "commodity-futures",
+    "cincinnati",
+    "tax-straddle"
+  ],
+  "cards": [
+    {
+      "id": "losing-a-million:cap-02:p1",
+      "type": "passage",
+      "section": "Frat Life",
+      "blockIndex": 6,
+      "quote": "We had the chutzpah to invite ourselves to be Kappa Sigs instead of their inviting us. We simply didn’t know any better. We were breaking the rules and didn’t even know it.",
+      "context": "A ignorância das convenções virou vantagem social e ajudou a consolidar a crença de que Jim era exceção."
+    },
+    {
+      "id": "losing-a-million:cap-02:p2",
+      "type": "passage",
+      "section": "Is Gin a Drink or a Card Game?",
+      "blockIndex": 22,
+      "quote": "I had followed the rules of the game in freshman English and succeeded. Then I had unknowingly broken the rules for entering a fraternity but still succeeded. I was a little different.",
+      "context": "O nascimento da ilusão de excepcionalidade que mais tarde cobraria um preço alto no mercado."
+    },
+    {
+      "id": "losing-a-million:cap-02:p3",
+      "type": "passage",
+      "section": "You’re in the Army Now",
+      "blockIndex": 51,
+      "quote": "You can either play the system or you can let the system play you. Pick one.",
+      "context": "Síntese de como Jim lidou com a pressão psicológica do Exército tratando exigências rígidas como um jogo impessoal."
+    },
+    {
+      "id": "losing-a-million:cap-02:p4",
+      "type": "passage",
+      "section": "The Brain Watchers and the Butterfly",
+      "blockIndex": 79,
+      "quote": "I like the idea that I’m not at the mercy of the market only going up; I like the idea of being able to make money when the market goes down, too.",
+      "context": "A virada profissional que atraiu Jim das ações para os contratos futuros durante a queda da bolsa em 1968."
+    },
+    {
+      "id": "losing-a-million:cap-02:p5",
+      "type": "passage",
+      "section": "You’re in the Army Now",
+      "blockIndex": 63,
+      "quote": "If you can’t do something, pay someone else who can and don’t worry about it.",
+      "context": "A lição aprendida após tirar 38 em cálculo no MBA e contratar um tutor para sobreviver à matéria."
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "appendix",
+  "number": 16,
+  "title": "Appendix",
+  "part": "Apêndice",
+  "wordCount": 591,
+  "readingMinutes": 3,
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Jim Rogers formed one half (George Soros was the other half) of the phenomenally successful Soros Fund. During his tenure, 1969–1980, the fund was up 3,365 percent vs. the S&P composite’s gain of 47 percent.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 10,
+          "mark": "bold"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Marty Schwartz is an independent professional trader. He attained a degree of fame from his performance in the U.S. Trading Championships. He entered ten four-month contests and in nine of those contests (in one contest he broke even) he has made more money than all the other contestants combined, averaging 210 percent nonannualized return.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 14,
+          "mark": "bold"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "John Templeton is the dean of global investing. His investing record shows that for thirty-one years his performance has averaged an annual increases of 15 percent, versus 7 percent for the Standard & Poor’s Index. He managed $6 billion for the Templeton Funds before “retiring.”",
+      "spans": [
+        {
+          "start": 0,
+          "end": 14,
+          "mark": "bold"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "William O’Neil started in the securities business in 1958 as a stock broker. During 1962–63, he pyramided $5,000 into $200,000 in three back-to-back trades. Eventually he launched the Investors Business Daily newspaper. Over the past ten years, his investments have averaged a 40 percent annual return.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 14,
+          "mark": "bold"
+        },
+        {
+          "start": 184,
+          "end": 208,
+          "mark": "italic"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Warren Buffett started Buffett Partnership at the age of twenty-five with $100,000. In 1969 when he liquidated the partnership at the speculative market peak, it had grown to $100,000,000. Buffett’s take—$25,000,000. His investors earned thirty times their original investment. Today he runs Berkshire Hathaway, and his investors continue to benefit from his stellar performance. His personal investing success is evidenced by his inclusion in the Forbes 400 with a personal net worth of $1 billion.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 14,
+          "mark": "bold"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Peter Lynch ran Fidelity Management’s Magellan Fund, the largest mutual fund in history, from 1977 to 1990. Before retiring in January 1990, Lynch was one of the highest paid portfolio investment employees in the world. Ten thousand dollars placed with Lynch in 1977 when he took over management of the fund grew to $200,000 in 1988.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 11,
+          "mark": "bold"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Paul Tudor Jones earned over a million dollars in commissions in his second year in the business as a commodity broker. In 1980 he switched to the floor of the New York Cotton Exchange and made millions during the next few years. Each $1,000 invested with him as chairman of Tudor Investments in 1984 had grown to more than $17,000 by 1988.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 16,
+          "mark": "bold"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Michael Steinhardt has one of the best twenty-year track records in investment history. Ten thousand dollars put in his hedge fund at its 1967 inception grew to over $1,000,000 twenty years later, achieving a compounded annual growth rate of 30 percent. Over the same period, $10,000 invested in the Standard & Poor’s 500 Index grew to only $64,000.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 18,
+          "mark": "bold"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Roy Neuberger is chairman of Neuberger-Berman & Company. He started as a runner on Wall Street in 1929, and when he began investing his own money a few years later, he took $30,000 to several hundred million.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 13,
+          "mark": "bold"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Bernard Baruch had made $3,000,000 on Wall Street by the time he was thirty-two years old—and this was in the 1920s and 1930s. He made a million in the stock market, and put it at risk to earn a second million, and so on, until he amassed $25,000,000.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 14,
+          "mark": "bold"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "W. D. Gann was one of the most successful commodity and stock traders in the 1920s and 1930s—if not all time. An analysis of his trading record over twenty-five market days revealed that he made 286 trades, 264 of which were profitable. During that period, he turned $450 into $37,000.",
+      "spans": [
+        {
+          "start": 0,
+          "end": 10,
+          "mark": "bold"
+        }
+      ]
+    }
+  ],
+  "footnotes": []
+}

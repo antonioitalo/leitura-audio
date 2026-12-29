@@ -1,0 +1,69 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "part-02",
+  "annotations": [
+    {
+      "id": "losing-a-million:part-02:a01",
+      "conceptId": "robert-lovett",
+      "blockIndex": 1,
+      "anchor": "Robert Lovett",
+      "bookContext": "A epígrafe de Lovett resume o espírito de toda a Parte Dois: transformar uma perda devastadora em julgamento maduro."
+    },
+    {
+      "id": "losing-a-million:part-02:a02",
+      "conceptId": "walter-wriston",
+      "blockIndex": 3,
+      "anchor": "Walter Wriston",
+      "bookContext": "A fala do banqueiro separa perdas normais e planejadas das perdas inesperadas que quebram o operador."
+    },
+    {
+      "id": "losing-a-million:part-02:a03",
+      "conceptId": "market-saws-idioma",
+      "blockIndex": 7,
+      "anchor": "old market saws",
+      "bookContext": "Jim Paul abre sua crítica aos provérbios prontos de mercado mostrando por que repeti-los sem entender o princípio não protege ninguém."
+    },
+    {
+      "id": "losing-a-million:part-02:a04",
+      "conceptId": "open-interest-futuros",
+      "blockIndex": 9,
+      "anchor": "open interest",
+      "bookContext": "Serve para provar quão vago é mandar alguém ir contra a multidão sem esclarecer qual indicador realmente mede a posição coletiva."
+    },
+    {
+      "id": "losing-a-million:part-02:a05",
+      "conceptId": "put-call-ratio",
+      "blockIndex": 9,
+      "anchor": "Put-call ratios",
+      "bookContext": "Mais um exemplo concreto da dificuldade de transformar um clichê de sentimento em sinal objetivo e confiável."
+    },
+    {
+      "id": "losing-a-million:part-02:a06",
+      "conceptId": "odd-lot-shorts",
+      "blockIndex": 9,
+      "anchor": "Odd-lot shorts",
+      "bookContext": "Fecha o rol de métricas disputadas que expõem como frases prontas sobre a manada raramente bastam na prática."
+    },
+    {
+      "id": "losing-a-million:part-02:a07",
+      "conceptId": "personalizacao-da-perda",
+      "blockIndex": 11,
+      "anchor": "personalized the market",
+      "bookContext": "Aqui nasce o núcleo teórico do livro: as perdas psicológicas começam quando o ego se mistura à operação aberta."
+    },
+    {
+      "id": "losing-a-million:part-02:a08",
+      "conceptId": "cinco-estagios-perda",
+      "blockIndex": 15,
+      "anchor": "Five Stages of Internal Loss",
+      "bookContext": "Prévia do Capítulo 6, que explica por que o prejuízo cresce à medida que o operador nega e barganha em processos contínuos."
+    },
+    {
+      "id": "losing-a-million:part-02:a09",
+      "conceptId": "multidao-psicologica",
+      "blockIndex": 19,
+      "anchor": "psychological crowd",
+      "bookContext": "Prévia do Capítulo 8: mostra que o contágio emocional pode capturar até um trader solitário diante da tela."
+    }
+  ]
+}

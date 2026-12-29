@@ -1,0 +1,76 @@
+{
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-01",
+  "annotations": [
+    {
+      "id": "losing-a-million:cap-01:a01",
+      "conceptId": "elsmere-kentucky",
+      "blockIndex": 0,
+      "anchor": "Elsmere, Kentucky",
+      "bookContext": "É a cidade suburbana modesta onde Jim Paul cresceu nos anos 1950, um ambiente de classe trabalhadora muito distante do luxo que ele descobriu no clube de golfe vizinho."
+    },
+    {
+      "id": "losing-a-million:cap-01:a02",
+      "conceptId": "caddy",
+      "blockIndex": 0,
+      "anchor": "caddy",
+      "bookContext": "Aos nove anos, esse primeiro emprego apresentou a Jim Paul um universo de dinheiro e status social que seus pais, com um salário de agrimensor, não podiam pagar."
+    },
+    {
+      "id": "losing-a-million:cap-01:a03",
+      "conceptId": "cadillac-eldorado",
+      "blockIndex": 2,
+      "anchor": "Cadillac Eldorado",
+      "bookContext": "Símbolo visual do sucesso de Charlie Robkey: Jim não fazia ideia da profissão de Charlie, mas concluiu ali que o que importava era quanto se ganhava, não o que se fazia."
+    },
+    {
+      "id": "losing-a-million:cap-01:a04",
+      "conceptId": "pitch-nickels",
+      "blockIndex": 4,
+      "anchor": "pitch nickels",
+      "bookContext": "Vendo Goose ganhar mais moedas apostando contra a parede do que ele carregando bolsas pesadas por quatro horas, Jim gravou a distinção entre trabalhar duro e ganhar dinheiro."
+    },
+    {
+      "id": "losing-a-million:cap-01:a05",
+      "conceptId": "little-league",
+      "blockIndex": 6,
+      "anchor": "Little League",
+      "bookContext": "O episódio em que os pais o obrigaram a abandonar o time após o primeiro jogo reforçou na infância que atividades sem retorno financeiro não eram consideradas práticas."
+    },
+    {
+      "id": "losing-a-million:cap-01:a06",
+      "conceptId": "shortstop",
+      "blockIndex": 6,
+      "anchor": "Shortstop",
+      "bookContext": "Jim escolheu a posição mais difícil do campo interno só porque era baixinho e achou o nome legal, um retrato bem-humorado de como entrava em jogos sem conhecer todas as regras."
+    },
+    {
+      "id": "losing-a-million:cap-01:a07",
+      "conceptId": "grand-slam",
+      "blockIndex": 7,
+      "anchor": "grand slam",
+      "bookContext": "Ironia da narrativa: Jim decide a partida com a rebatida mais valiosa do beisebol justamente no dia em que o uniforme sujo faz sua mãe encerrar sua carreira esportiva."
+    },
+    {
+      "id": "losing-a-million:cap-01:a08",
+      "conceptId": "louisville-kentucky",
+      "blockIndex": 9,
+      "anchor": "Louisville",
+      "bookContext": "Para um menino de treze anos que nunca havia saído de Elsmere, a viagem de 70 milhas até Louisville como caddy do campeão do clube representou sua primeira janela para o mundo maior."
+    },
+    {
+      "id": "losing-a-million:cap-01:a09",
+      "conceptId": "joe-lunch-box",
+      "blockIndex": 10,
+      "anchor": "Joe Lunch Box",
+      "bookContext": "Metáfora central do capítulo para o trabalhador satisfeito por nunca ter visto outra realidade. Ao frequentar o clube, Jim perdeu essa inocência e passou a ambicionar mais."
+    },
+    {
+      "id": "losing-a-million:cap-01:a10",
+      "conceptId": "lowered-and-shaved",
+      "blockIndex": 16,
+      "anchor": "lowered and shaved",
+      "bookContext": "O Chevy 1956 customizado materializa o status adolescente conquistado por Jim com o próprio dinheiro: aos dezessete anos, ele já se sentia a caminho de virar \"Mr. Paul\"."
+    }
+  ]
+}
