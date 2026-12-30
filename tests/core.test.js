@@ -1288,42 +1288,55 @@ test('Catalog losing-a-million: 17 EN chapters, 84 footnotes, embedded fig-09-01
   assert.equal(mindMapCount, 10, 'Expected 10 square mind maps for losing-a-million');
 });
 
-test('losing-a-million cap-01: Higgs TTS 3 audio registered and schemaVersion 3 word/sentence sync valid', () => {
+test('losing-a-million all 17 chapters: Higgs TTS 3 audio registered, schemaVersion 3 word/sentence sync valid, dash-free screenplays', () => {
   const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/library.json'), 'utf8'));
   const book = catalog.books.find(b => b.id === 'losing-a-million');
-  const ch = book.chapters.find(c => c.code === 'cap-01');
-  assert.ok(ch, 'Expected cap-01 in losing-a-million');
-  assert.equal(ch.status, 'ready');
-  assert.equal(ch.audioUrl, './audio/losing-a-million/cap-01.m4a');
-  assert.equal(ch.syncUrl, './chapters/losing-a-million/sync/cap-01.json');
-  assert.ok(ch.duration > 300, `Expected duration > 300, got ${ch.duration}`);
-  assert.ok(fs.existsSync(path.join(ROOT, 'audio/losing-a-million/cap-01.m4a')));
+  assert.ok(book, 'Expected losing-a-million in data/library.json');
+  assert.equal(book.chapters.length, 17, 'Expected all 17 chapters in losing-a-million');
 
-  const td = JSON.parse(fs.readFileSync(path.join(ROOT, ch.textUrl.replace(/^\.\//, '')), 'utf8'));
-  const sync = JSON.parse(fs.readFileSync(path.join(ROOT, ch.syncUrl.replace(/^\.\//, '')), 'utf8'));
-  assert.equal(sync.schemaVersion, 3);
-  assert.equal(sync.stats.coverage, 1.0);
-  assert.equal(sync.stats.confidence, 1.0);
-  assert.equal(sync.stats.wordCoverage, 1.0);
-  assert.equal(Object.keys(sync.blockStart).length, td.blocks.length);
-  assert.ok(Array.isArray(sync.words) && sync.words.length >= 2200);
-  assert.ok(Array.isArray(sync.sentences) && sync.sentences.length >= 100);
+  const skipTypes = new Set(['figure', 'table', 'divider', 'synopsis']);
+  for (const ch of book.chapters) {
+    const code = ch.code;
+    assert.equal(ch.status, 'ready', `${code}: expected status ready`);
+    assert.equal(ch.audioUrl, `./audio/losing-a-million/${code}.m4a`, `${code}: bad audioUrl`);
+    assert.equal(ch.syncUrl, `./chapters/losing-a-million/sync/${code}.json`, `${code}: bad syncUrl`);
+    assert.ok(ch.duration > 10, `${code}: expected duration > 10, got ${ch.duration}`);
+    const m4aPath = path.join(ROOT, `audio/losing-a-million/${code}.m4a`);
+    assert.ok(fs.existsSync(m4aPath) && fs.statSync(m4aPath).size > 50000, `${code}: missing or tiny m4a`);
 
-  let prevEnd = -1;
-  for (const [bi, s, e, ws, we] of sync.words) {
-    assert.ok(bi >= 0 && bi < td.blocks.length);
-    const txt = td.blocks[bi].text || '';
-    assert.ok(s >= 0 && e > s && e <= txt.length, `Invalid UTF-16 offset ${s}:${e} in block ${bi}`);
-    assert.ok(ws >= prevEnd - 1e-6 && we >= ws, `Non-monotonic word ts ${ws}..${we} after ${prevEnd}`);
-    prevEnd = we;
-  }
-  let prevSentEnd = -1;
-  for (const [bi, s, e, ws, we] of sync.sentences) {
-    assert.ok(bi >= 0 && bi < td.blocks.length);
-    const txt = td.blocks[bi].text || '';
-    assert.ok(s >= 0 && e > s && e <= txt.length, `Invalid sentence offset ${s}:${e} in block ${bi}`);
-    assert.ok(ws >= prevSentEnd - 1e-6 && we >= ws);
-    prevSentEnd = we;
+    const td = JSON.parse(fs.readFileSync(path.join(ROOT, ch.textUrl.replace(/^\.\//, '')), 'utf8'));
+    const sync = JSON.parse(fs.readFileSync(path.join(ROOT, ch.syncUrl.replace(/^\.\//, '')), 'utf8'));
+    assert.equal(sync.schemaVersion, 3, `${code}: expected schemaVersion 3`);
+    assert.equal(sync.stats.coverage, 1.0, `${code}: expected coverage 1.0`);
+    assert.equal(sync.stats.confidence, 1.0, `${code}: expected confidence 1.0`);
+    assert.equal(sync.stats.wordCoverage, 1.0, `${code}: expected wordCoverage 1.0`);
+
+    const spokenBlocks = td.blocks.filter(b => !skipTypes.has(b.type) && String(b.text || '').trim().length > 0);
+    assert.equal(Object.keys(sync.blockStart).length, spokenBlocks.length, `${code}: blockStart count mismatch`);
+    assert.ok(Array.isArray(sync.words) && sync.words.length > 0, `${code}: empty words`);
+    assert.ok(Array.isArray(sync.sentences) && sync.sentences.length > 0, `${code}: empty sentences`);
+
+    let prevEnd = -1;
+    for (const [bi, s, e, ws, we] of sync.words) {
+      assert.ok(bi >= 0 && bi < td.blocks.length, `${code}: bad word blockIndex ${bi}`);
+      const txt = td.blocks[bi].text || '';
+      assert.ok(s >= 0 && e > s && e <= txt.length, `${code}: invalid UTF-16 offset ${s}:${e} in block ${bi}`);
+      assert.ok(ws >= prevEnd - 1e-6 && we >= ws, `${code}: non-monotonic word ts ${ws}..${we} after ${prevEnd}`);
+      prevEnd = we;
+    }
+    let prevSentEnd = -1;
+    for (const [bi, s, e, ws, we] of sync.sentences) {
+      assert.ok(bi >= 0 && bi < td.blocks.length, `${code}: bad sentence blockIndex ${bi}`);
+      const txt = td.blocks[bi].text || '';
+      assert.ok(s >= 0 && e > s && e <= txt.length, `${code}: invalid sentence offset ${s}:${e} in block ${bi}`);
+      assert.ok(ws >= prevSentEnd - 1e-6 && we >= ws, `${code}: non-monotonic sentence ts ${ws}..${we} after ${prevSentEnd}`);
+      prevSentEnd = we;
+    }
+
+    const spPath = path.join(ROOT, `chapters/losing-a-million/audio-script/${code}.screenplay.json`);
+    assert.ok(fs.existsSync(spPath), `${code}: missing screenplay`);
+    const spRaw = fs.readFileSync(spPath, 'utf8');
+    assert.equal(/[\u2014\u2013]/.test(spRaw), false, `${code}: screenplay must not contain em/en dashes`);
   }
 });
 

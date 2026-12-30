@@ -1,0 +1,491 @@
+{
+  "schemaVersion": 2,
+  "bookId": "losing-a-million",
+  "chapterCode": "part-01",
+  "chapterTitle": "Part One: Reminiscences of a Trader",
+  "language": "en",
+  "style": "drama",
+  "ambience": "room_tone",
+  "ambienceDb": -32.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "turns": [
+    {
+      "id": "b00_t001",
+      "blockIndex": 0,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 86,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Experience is the worst teacher. It gives the test before giving the lesson., Unknown",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Experience is the worst teacher. It gives the test before giving the lesson., Unknown",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b01_t002",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 206,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I made $248,000. In one day, a quarter of a million dollars. The high was unbelievable. It's literally like you expect God to call up any minute and ask if it's okay to let the sun come up tomorrow morning.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>I made $248,000. In one day, a quarter of a million dollars. The high was unbelievable. It's literally like you expect God to call up any minute and ask if it's okay to let the sun come up tomorrow morning.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b02_t003",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 188,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I had a special desk that was a copper pedestal coming out from the floor, and on top of it was a giant 3' x 6' x 7\" piece of mahogany. The tabletop looked like it was suspended in midair.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I had a special desk that was a copper pedestal coming out from the floor, and on top of it was a giant 3' x 6' x 7\" piece of mahogany. The tabletop looked like it was suspended in midair.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b02_t004",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 189,
+      "charEnd": 494,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The credenza was a matching piece of wood bolted to the wall, also looking like it was suspended in midair. When you walked into the office all you could see was carpet stretching out in front of you, a copper column rising up from the carpet, and two pieces of wood levitating in midair, defying gravity.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The credenza was a matching piece of wood bolted to the wall, also looking like it was suspended in midair. When you walked into the office all you could see was carpet stretching out in front of you, a copper column rising up from the carpet, and two pieces of wood levitating in midair, defying gravity.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b02_t005",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 495,
+      "charEnd": 744,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "And that is just what I thought I was doing: defying gravity. I sat down at my desk on the edge of my chair waiting for the market to open, ready to have another $50,000 day, and thinking life didn't get any better than this. I was right. It didn't.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>And that is just what I thought I was doing: defying gravity. I sat down at my desk on the edge of my chair waiting for the market to open, ready to have another $50,000 day, and thinking life didn't get any better than this. I was right. It didn't.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b03_t006",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 292,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The market opened down that morning and never traded higher than it did on that last Friday in August. It started down that Monday, and I proceeded to lose on average about $20,000 to $25,000 a day, every day, for months. The decline was relentless, with only occasional spasms to the upside.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The market opened down that morning and never traded higher than it did on that last Friday in August. It started down that Monday, and I proceeded to lose on average about $20,000 to $25,000 a day, every day, for months. The decline was relentless, with only occasional spasms to the upside.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b03_t007",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 293,
+      "charEnd": 517,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Fortunately, I started getting the clients out of the market. Most of the clients got out with some profit, some with small losses. Naturally, I didn't get out. I was in for the long pull. This was going to be the Big Trade.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Fortunately, I started getting the clients out of the market. Most of the clients got out with some profit, some with small losses. Naturally, I didn't get out. I was in for the long pull. This was going to be the Big Trade.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b03_t008",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 518,
+      "charEnd": 575,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Kirby and I were going to make $10 million on this trade.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>Kirby and I were going to make $10 million on this trade.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b04_t009",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 185,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:fear|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "By the middle of October I was under water. I didn't know how far under I was, but I knew I'd lost most of my money. As the position got increasingly worse, I began to get margin calls.",
+      "taggedText": "<|emotion:fear|><|prosody:expressive_high|>By the middle of October I was under water. I didn't know how far under I was, but I knew I'd lost most of my money. As the position got increasingly worse, I began to get margin calls.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Controlled tension during crisis moment."
+    },
+    {
+      "id": "b04_t010",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 186,
+      "charEnd": 383,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:fear|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I'd wait a few days to see if the market rallied so I wouldn't have to meet the margin call. If it did, fine. If it didn't, I'd spend the next couple of days trying to borrow money from my friends.",
+      "taggedText": "<|emotion:fear|><|prosody:expressive_high|>I'd wait a few days to see if the market rallied so I wouldn't have to meet the margin call. If it did, fine. If it didn't, I'd spend the next couple of days trying to borrow money from my friends.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Controlled tension during crisis moment."
+    },
+    {
+      "id": "b04_t011",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 384,
+      "charEnd": 591,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:sadness|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I'd be on margin call for two or three days at a time, but the brokerage firm's attitude was, \"We know you're a big wheel. You're on the Board of Governors of the Exchange. You're on the Executive Committee.",
+      "taggedText": "<|emotion:sadness|><|prosody:speed_slow|>I'd be on margin call for two or three days at a time, but the brokerage firm's attitude was, \"We know you're a big wheel. You're on the Board of Governors of the Exchange. You're on the Executive Committee.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Subdued weight for painful loss or ruin."
+    },
+    {
+      "id": "b04_t012",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 592,
+      "charEnd": 664,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "You're an officer of your firm, etc. We know you're good for the money.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>You're an officer of your firm, etc. We know you're good for the money.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b05_t013",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 238,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The first week in November, I was under water big time: $200,000 or $300,000. I didn't even know how much it was. Bean oil had gone from 36 or 37 cents a pound down to 25 cents. So from the high in August, I was down $700,000 or $800,000.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The first week in November, I was under water big time: $200,000 or $300,000. I didn't even know how much it was. Bean oil had gone from 36 or 37 cents a pound down to 25 cents. So from the high in August, I was down $700,000 or $800,000.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b05_t014",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 239,
+      "charEnd": 306,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "To make matters worse, I'd borrowed about $400,000 from my friends.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>To make matters worse, I'd borrowed about $400,000 from my friends.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b06_t015",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 207,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:sadness|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "The firm finally, and mercifully, pulled the plug on me because I couldn't. On November 17, one of the senior managers from the brokerage firm came into my office and proceeded to liquidate all my positions.",
+      "taggedText": "<|emotion:sadness|><|prosody:speed_slow|>The firm finally, and mercifully, pulled the plug on me because I couldn't. On November 17, one of the senior managers from the brokerage firm came into my office and proceeded to liquidate all my positions.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Subdued weight for painful loss or ruin."
+    },
+    {
+      "id": "b07_t016",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 226,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I went from having everything on August 26 to nothing on November 17. However, I didn't intend to give up on trading. I viewed it like blackjack in the caddy pen: I wasn't going to quit playing, but I was going to quit losing.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I went from having everything on August 26 to nothing on November 17. However, I didn't intend to give up on trading. I viewed it like blackjack in the caddy pen: I wasn't going to quit playing, but I was going to quit losing.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b08_t017",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 230,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I didn't lose that kind of money simply because of a faulty method of analysis. That may have played a role, but something else was going on to keep me in a losing position even to the point where I went into debt to hold onto it.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I didn't lose that kind of money simply because of a faulty method of analysis. That may have played a role, but something else was going on to keep me in a losing position even to the point where I went into debt to hold onto it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b08_t018",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 231,
+      "charEnd": 397,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "That something was the psychological distortion accompanying a series of successes, drawing my ego into the market position and setting me up for the disastrous loss.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>That something was the psychological distortion accompanying a series of successes, drawing my ego into the market position and setting me up for the disastrous loss.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b09_t019",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 218,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "As mentioned in the preface, these same distortions afflicted Henry Ford and contributed to his company's downfall in the 1920s and 1930s. And these distortions continue to afflict businesses, managers, and CEOs today.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>As mentioned in the preface, these same distortions afflicted Henry Ford and contributed to his company's downfall in the 1920s and 1930s. And these distortions continue to afflict businesses, managers, and CEOs today.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b09_t020",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 219,
+      "charEnd": 519,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "For example, in 1993 management guru Peter F. Drucker wrote in the Wall Street Journal that \"the past few years have seen the downfall of one once-dominant business after another: General Motors, Sears and IBM, to name just a few\" and that \"IBM's downfall was paradoxically caused by unique success.\"",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>For example, in 1993 management guru Peter F. Drucker wrote in the Wall Street Journal that \"the past few years have seen the downfall of one once-dominant business after another: General Motors, Sears and IBM, to name just a few\" and that \"IBM's downfall was paradoxically caused by unique success.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b09_t021",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 520,
+      "charEnd": 898,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:sadness|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Drucker has also said, \"Success always obsoletes the behavior that achieved it.\" While some of the factors contributing to these downfalls were a function of the particular strategies the firms employed (Drucker called them the Five Deadly Business Sins), there were other factors that were a function individual managers' decision making. This book explores the latter factors.",
+      "taggedText": "<|emotion:sadness|><|prosody:speed_slow|>Drucker has also said, \"Success always obsoletes the behavior that achieved it.\" While some of the factors contributing to these downfalls were a function of the particular strategies the firms employed (Drucker called them the Five Deadly Business Sins), there were other factors that were a function individual managers' decision making. This book explores the latter factors.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Subdued weight for painful loss or ruin."
+    },
+    {
+      "id": "b10_t022",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 257,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Personalizing successes sets people up for disastrous failure. They begin to treat the success as a personal reflection rather than the result of capitalizing on a good opportunity, being at the right place at the right time, or even being just plain lucky.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>Personalizing successes sets people up for disastrous failure. They begin to treat the success as a personal reflection rather than the result of capitalizing on a good opportunity, being at the right place at the right time, or even being just plain lucky.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b10_t023",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 258,
+      "charEnd": 608,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "People begin to think their mere involvement in the undertaking guarantees success. Apparently, this is a common phenomenon. Listen to An Wang, founder of Wang Laboratories: \"I find it somewhat surprising that so many talented people derail themselves one way or another during their lives ... all too often a meteoric rise triggers a precipitous fall.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>People begin to think their mere involvement in the undertaking guarantees success. Apparently, this is a common phenomenon. Listen to An Wang, founder of Wang Laboratories: \"I find it somewhat surprising that so many talented people derail themselves one way or another during their lives ... <|prosody:pause|> all too often a meteoric rise triggers a precipitous fall.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b10_t024",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 609,
+      "charEnd": 788,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "People fail for the most part because they shoot themselves in the foot. If you go for a long time without shooting yourself in the foot, other people start calling you a genius.\"",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>People fail for the most part because they shoot themselves in the foot. If you go for a long time without shooting yourself in the foot, other people start calling you a genius.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b10_t025",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 789,
+      "charEnd": 1094,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Listen to Herb Kelleher, CEO of Southwest Airlines: \"I think the easiest way to lose success is to become convinced that you are successful.\" This \"becoming convinced\" is the process of personalizing achievements or successes. Learning to recognize and prevent that process is what this book is all about.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>Listen to Herb Kelleher, CEO of Southwest Airlines: \"I think the easiest way to lose success is to become convinced that you are successful.\" This \"becoming convinced\" is the process of personalizing achievements or successes. Learning to recognize and prevent that process is what this book is all about.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b11_t026",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 201,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:bitterness|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When I was a kid, my father told me there are two kinds of people in the world: smart people and wise people. Smart people learn from their mistakes and wise people learn from somebody else's mistakes.",
+      "taggedText": "<|emotion:bitterness|><|prosody:expressive_high|>When I was a kid, my father told me there are two kinds of people in the world: smart people and wise people. Smart people learn from their mistakes and wise people learn from somebody else's mistakes.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Wry edge for frustration or sharp mistake."
+    },
+    {
+      "id": "b11_t027",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 202,
+      "charEnd": 398,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:bitterness|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Anyone reading this book has a wonderful opportunity to become wise because I am now very, very smart. I learned a lot from the mistakes that led to a million-and-a-half-dollar loss in the market.",
+      "taggedText": "<|emotion:bitterness|><|prosody:expressive_high|>Anyone reading this book has a wonderful opportunity to become wise because I am now very, very smart. I learned a lot from the mistakes that led to a million-and-a-half-dollar loss in the market.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Wry edge for frustration or sharp mistake."
+    },
+    {
+      "id": "b11_t028",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 399,
+      "charEnd": 655,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:fear|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But there is more to the story than the fantastic fall from the pinnacle of millionaire trader and member of the Executive Committee at the Chicago Mercantile Exchange. There is the almost fantasy-like ascent to the top that set the stage for the collapse.",
+      "taggedText": "<|emotion:fear|><|prosody:expressive_high|>But there is more to the story than the fantastic fall from the pinnacle of millionaire trader and member of the Executive Committee at the Chicago Mercantile Exchange. There is the almost fantasy-like ascent to the top that set the stage for the collapse.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Controlled tension during crisis moment."
+    }
+  ]
+}

@@ -1,0 +1,2582 @@
+{
+  "schemaVersion": 2,
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-07",
+  "chapterTitle": "The Psychological Fallacies of Risk",
+  "language": "en",
+  "style": "drama",
+  "ambience": "room_tone",
+  "ambienceDb": -32.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "turns": [
+    {
+      "id": "b00_t001",
+      "blockIndex": 0,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 118,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Most people who think they are investing are speculating. And most people who think they are speculating are gambling.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Most people who think they are investing are speculating. And most people who think they are speculating are gambling.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b01_t002",
+      "blockIndex": 1,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 8,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "UNKNOWN",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>UNKNOWN",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b02_t003",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 250,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "One day in the summer of 1981, my partner Larry Broderick and I met in Las Vegas with one of our best customers, Conrad Pinette, a French Canadian and the manager of a very large lumber company in Canada. He was very wealthy and a big baccarat player.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>One day in the summer of 1981, my partner Larry Broderick and I met in Las Vegas with one of our best customers, Conrad Pinette, a French Canadian and the manager of a very large lumber company in Canada. He was very wealthy and a big baccarat player.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b02_t004",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 251,
+      "charEnd": 468,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We got to Vegas and checked into the Hilton, since that's where Conrad liked to stay. This was the first trip to the Las Vegas Hilton for Larry and me, and they didn't know us from Adam's off ox; but they knew Conrad.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>We got to Vegas and checked into the Hilton, since that's where Conrad liked to stay. This was the first trip to the Las Vegas Hilton for Larry and me, and they didn't know us from Adam's off ox; but they knew Conrad.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b02_t005",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 469,
+      "charEnd": 583,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He was a very big player and they loved him. All they want in Vegas is a guy who will play, and Conrad would play.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>He was a very big player and they loved him. All they want in Vegas is a guy who will play, and Conrad would play.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b03_t006",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 250,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We met Conrad in the hotel lobby and the first thing he said was, \"What kind of a line do you boys want?\" I said, \"I don't know.\" \"Well, why don't I just get you set up for ten thousand?\" \"Ten thousand? Dollars?\" I really didn't want to lose $10,000.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>We met Conrad in the hotel lobby and the first thing he said was, \"What kind of a line do you boys want?\" I said, \"I don't know.\" \"Well, why don't I just get you set up for ten thousand?\" \"Ten thousand? Dollars?\" I really didn't want to lose $10,000.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b03_t007",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 251,
+      "charEnd": 478,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Ah, we'll just set you up with a line. Don't worry about it.\" So when I got to the casino all I had to do was sign a piece of paper and they gave me two or three thousand dollars in chips. I just signed and they gave me chips.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Ah, we'll just set you up with a line. Don't worry about it.\" So when I got to the casino all I had to do was sign a piece of paper and they gave me two or three thousand dollars in chips. I just signed and they gave me chips.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b03_t008",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 479,
+      "charEnd": 572,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Hey, this is kind of neat,\" I thought to myself. It's not like I even had to have the money.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Hey, this is kind of neat,\" I thought to myself. It's not like I even had to have the money.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b04_t009",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 259,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Conrad wanted to \"warm up\" before going to play baccarat. His warm-up was to sit down at a blackjack table with a fifty-dollar minimum bet. Now this was at a time when I might have been trading twenty or thirty or forty contracts at a crack as a local trader.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Conrad wanted to \"warm up\" before going to play baccarat. His warm-up was to sit down at a blackjack table with a fifty-dollar minimum bet. Now this was at a time when I might have been trading twenty or thirty or forty contracts at a crack as a local trader.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b04_t010",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 260,
+      "charEnd": 361,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "On twenty contracts I might be making or losing $1,000, $3,000, or even $5,000 in an hour in the pit.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>On twenty contracts I might be making or losing $1,000, $3,000, or even $5,000 in an hour in the pit.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b05_t011",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 237,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Serious money. So in context, fifty-dollar blackjack wasn't a lot of money. But when I sat down at that table, fifty dollars sure seemed like an awful lot of money. I said to myself, \"What am I doing betting fifty dollars? This is nuts.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Serious money. So in context, fifty-dollar blackjack wasn't a lot of money. But when I sat down at that table, fifty dollars sure seemed like an awful lot of money. I said to myself, \"What am I doing betting fifty dollars? This is nuts.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b05_t012",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 238,
+      "charEnd": 494,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But he was the customer, and Larry and I wanted to make him happy. Well, in half an hour I was down about $500 playing warm-up. I said, \"Eh, this is not good ... I'm not having fun here. I've had it with this warm-up stuff. Let's go try this baccarat thing.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>But he was the customer, and Larry and I wanted to make him happy. Well, in half an hour I was down about $500 playing warm-up. I said, \"Eh, this is not good ... <|prosody:pause|> I'm not having fun here. I've had it with this warm-up stuff. Let's go try this baccarat thing.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b06_t013",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 253,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Baccarat was neat. It's been a game for the rich in France and Italy since the fifteenth century. I was rich in 1981, so I wanted to play. In the casinos it's always off to the side. It's roped off, and they have to unfasten a velvet rope to let you in.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Baccarat was neat. It's been a game for the rich in France and Italy since the fifteenth century. I was rich in 1981, so I wanted to play. In the casinos it's always off to the side. It's roped off, and they have to unfasten a velvet rope to let you in.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b06_t014",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 254,
+      "charEnd": 545,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It's where the big guys play. The riffraff was out there throwing craps and playing roulette, and the big boys were in here at the fancy table where the waitresses catered to you and got you anything you wanted to drink. They served you brand-name drinks at the baccarat table. I liked that.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>It's where the big guys play. The riffraff was out there throwing craps and playing roulette, and the big boys were in here at the fancy table where the waitresses catered to you and got you anything you wanted to drink. They served you brand-name drinks at the baccarat table. I liked that.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b07_t015",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 211,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "A guy met us at the velvet rope and said, \"Mr. Pinette, Mr. Paul, Mr. Broderick, we're glad to have you.\" We sat down and signed a little piece of paper, and the guy shoved a whole bunch of chips in front of us.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>A guy met us at the velvet rope and said, \"Mr. Pinette, Mr. Paul, Mr. Broderick, we're glad to have you.\" We sat down and signed a little piece of paper, and the guy shoved a whole bunch of chips in front of us.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b07_t016",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 212,
+      "charEnd": 464,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I had never played baccarat before, but I'd read about it in the James Bond book Goldfinger. The first thing you learn about baccarat is that there really are no decisions to make other than which way to bet (Player, House, or Tie) and how much to bet.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I had never played baccarat before, but I'd read about it in the James Bond book Goldfinger. The first thing you learn about baccarat is that there really are no decisions to make other than which way to bet (Player, House, or Tie) and how much to bet.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b07_t017",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 465,
+      "charEnd": 697,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In blackjack, you're making choices, do you want a card or not?, in addition to how much you want to bet. In baccarat there are no decisions about the cards; the rules make all the decisions. The game is determined entirely by chance.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>In blackjack, you're making choices, do you want a card or not?, in addition to how much you want to bet. In baccarat there are no decisions about the cards; the rules make all the decisions. The game is determined entirely by chance.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b07_t018",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 698,
+      "charEnd": 912,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The dealer deals two cards to the two sides (House and Player) and the rules dictate whether or not a third card is drawn. The object of the game is to draw cards adding to nine (tens and face cards count as zero).",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The dealer deals two cards to the two sides (House and Player) and the rules dictate whether or not a third card is drawn. The object of the game is to draw cards adding to nine (tens and face cards count as zero).",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b07_t019",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 913,
+      "charEnd": 975,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The dealer makes sure the bettors follow the inflexible rules.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The dealer makes sure the bettors follow the inflexible rules.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b08_t020",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 223,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The strategy of baccarat players is similar to what traders use in the markets; they look for trends. The players get a little scorecard. Across the top it says House, Player, and Tie, and it has columns under the headings.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The strategy of baccarat players is similar to what traders use in the markets; they look for trends. The players get a little scorecard. Across the top it says House, Player, and Tie, and it has columns under the headings.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b08_t021",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 224,
+      "charEnd": 492,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "After every hand they put a little \"x\" under the appropriate heading, depending on who won. What they're looking for is a run of wins by either the House or Player. So if the House wins three straight hands, for instance, they will bet on the House on the fourth hand.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>After every hand they put a little \"x\" under the appropriate heading, depending on who won. What they're looking for is a run of wins by either the House or Player. So if the House wins three straight hands, for instance, they will bet on the House on the fourth hand.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b08_t022",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 493,
+      "charEnd": 640,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Conrad was explaining all this stuff, most of which made little sense to me. But he was the hot-shot gambler and supposedly knew what he was doing.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Conrad was explaining all this stuff, most of which made little sense to me. But he was the hot-shot gambler and supposedly knew what he was doing.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b09_t023",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 283,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So I started playing the \"look for the run\" routine and betting the minimum twenty-five dollars. Well, somewhere along the line I was down about $2,000 with this Mickey Mouse looking for runs. I was getting very bored and more than a little upset. Two thousand dollars is real money.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>So I started playing the \"look for the run\" routine and betting the minimum twenty-five dollars. Well, somewhere along the line I was down about $2,000 with this Mickey Mouse looking for runs. I was getting very bored and more than a little upset. Two thousand dollars is real money.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b09_t024",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 284,
+      "charEnd": 451,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I don't know what else I would have done with two grand but I can think of a lot of things I could have done, like bought two pairs of Lucchese boots or a new shotgun.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I don't know what else I would have done with two grand but I can think of a lot of things I could have done, like bought two pairs of Lucchese boots or a new shotgun.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b10_t025",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 235,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Well, at about three o'clock in the morning we got a new dealer and a new dealing shoe. The first two hands in the new shoe came up Player. Conrad looked at us and said, \"Guys. This is it. I feel it. This is it. We're gonna get a run.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Well, at about three o'clock in the morning we got a new dealer and a new dealing shoe. The first two hands in the new shoe came up Player. Conrad looked at us and said, \"Guys. This is it. I feel it. This is it. We're gonna get a run.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b10_t026",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 236,
+      "charEnd": 473,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So he doubled his bet (he was betting $100 or $200 at a crack). I still bet my twenty-five dollars and we bet on Player. Player won the third hand. I left the fifty dollars. Player won again. I left the hundred dollars. Player won again!",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>So he doubled his bet (he was betting $100 or $200 at a crack). I still bet my twenty-five dollars and we bet on Player. Player won the third hand. I left the fifty dollars. Player won again. I left the hundred dollars. Player won again!",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b10_t027",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 474,
+      "charEnd": 735,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Well, before the run ended Player had won sixteen straight hands. Luckily for us, somewhere around the tenth or eleventh hand we started taking some money off of the table and lowering our bets. Conrad made about $40,000. Broderick and I each made about $7,000.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Well, before the run ended Player had won sixteen straight hands. Luckily for us, somewhere around the tenth or eleventh hand we started taking some money off of the table and lowering our bets. Conrad made about $40,000. Broderick and I each made about $7,000.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b11_t028",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 123,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Now, it was four o'clock in the morning in Las Vegas, and we had all this free money that had just shown up out of the sky!",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Now, it was four o'clock in the morning in Las Vegas, and we had all this free money that had just shown up out of the sky!",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b11_t029",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 124,
+      "charEnd": 281,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "You can get into a lot of trouble in Las Vegas with that much free money that you don't need, didn't expect to have, and don't care if you have the next day.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>You can get into a lot of trouble in Las Vegas with that much free money that you don't need, didn't expect to have, and don't care if you have the next day.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b12_t030",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 238,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Life is fraught with risk. Crossing the street is a risk, driving a car is a risk, getting married is a risk, and so is having children. Needless to say, starting and operating a business is a risk, and so is participating in the markets.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Life is fraught with risk. Crossing the street is a risk, driving a car is a risk, getting married is a risk, and so is having children. Needless to say, starting and operating a business is a risk, and so is participating in the markets.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b12_t031",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 239,
+      "charEnd": 510,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Risk is defined as the possibility of suffering a loss. (It's called probability only if you can assign a numerical value to the likelihood of the loss occurring.) In none of life's activities is there a guarantee of success or of having things turn out the way you want.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Risk is defined as the possibility of suffering a loss. (It's called probability only if you can assign a numerical value to the likelihood of the loss occurring.) In none of life's activities is there a guarantee of success or of having things turn out the way you want.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b12_t032",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 511,
+      "charEnd": 621,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Obviously, the types of risk we are interested in are financial in nature, risk that produces monetary losses.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Obviously, the types of risk we are interested in are financial in nature, risk that produces monetary losses.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b13_t033",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 267,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Most people don't know whether they are investing, speculating, or gambling, and to the untrained eye the activities are very similar. Looking back on my trip to Vegas I can see the similarity between the casino and the brokerage house. The brokers are the croupiers.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Most people don't know whether they are investing, speculating, or gambling, and to the untrained eye the activities are very similar. Looking back on my trip to Vegas I can see the similarity between the casino and the brokerage house. The brokers are the croupiers.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b13_t034",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 268,
+      "charEnd": 545,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The commissions are similar to the house percentage. The boardrooms are the casinos themselves. The stock exchange and the ticker tape are the gambling devices. However, the markets and gambling games are similar only in that they each involve the possibility of monetary loss.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The commissions are similar to the house percentage. The boardrooms are the casinos themselves. The stock exchange and the ticker tape are the gambling devices. However, the markets and gambling games are similar only in that they each involve the possibility of monetary loss.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b13_t035",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 546,
+      "charEnd": 743,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "They are different not only in the legal sense but also in the economic sense. The big difference is: gambling creates risk while investing/speculating assumes and manages risk that already exists.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>They are different not only in the legal sense but also in the economic sense. The big difference is: gambling creates risk while investing/speculating assumes and manages risk that already exists.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b14_t036",
+      "blockIndex": 14,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 13,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Inherent Risk",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Inherent Risk",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b15_t037",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 219,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Inherent risk is a natural occurrence in both unorganized markets and organized markets. Management guru Peter Drucker calls it \"risk which is coincident with the commitment of present resources to future expectations.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Inherent risk is a natural occurrence in both unorganized markets and organized markets. Management guru Peter Drucker calls it \"risk which is coincident with the commitment of present resources to future expectations.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b15_t038",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 220,
+      "charEnd": 464,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Unorganized markets are the everyday markets in which we participate as consumers, such as the department store, the grocery store, and the gas station. The producers bear the financial risks associated with getting the product to the consumer.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Unorganized markets are the everyday markets in which we participate as consumers, such as the department store, the grocery store, and the gas station. The producers bear the financial risks associated with getting the product to the consumer.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b15_t039",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 465,
+      "charEnd": 624,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Organized markets, on the other hand, are the centralized exchanges and over-the-counter markets for stocks, bonds, currencies, options, and futures contracts.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Organized markets, on the other hand, are the centralized exchanges and over-the-counter markets for stocks, bonds, currencies, options, and futures contracts.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b16_t040",
+      "blockIndex": 16,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 12,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Created Risk",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Created Risk",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b17_t041",
+      "blockIndex": 17,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 306,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Created risk involves the arbitrary invention of a potential monetary loss that otherwise would not have existed. Created risk is risk that is not a natural by-product of an activity itself. The roulette wheel could be spun, the football game played, and the horse race run without monetary loss occurring.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Created risk involves the arbitrary invention of a potential monetary loss that otherwise would not have existed. Created risk is risk that is not a natural by-product of an activity itself. The roulette wheel could be spun, the football game played, and the horse race run without monetary loss occurring.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b18_t042",
+      "blockIndex": 18,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 307,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Generally speaking, that's as far as people distinguish between inherent and created risk. However, a closer examination reveals that what determines whether someone is engaging in created or inherent risk is not the activity itself but the characteristics the person exhibits when engaging in the activity.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Generally speaking, that's as far as people distinguish between inherent and created risk. However, a closer examination reveals that what determines whether someone is engaging in created or inherent risk is not the activity itself but the characteristics the person exhibits when engaging in the activity.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b19_t043",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 89,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Let's define what those five activities are and the characteristics associated with each.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Let's define what those five activities are and the characteristics associated with each.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b20_t044",
+      "blockIndex": 20,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 161,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "1. Investing is parting with capital in the expectation of safety of principal and an adequate return on the capital in the form of dividends, interest, or rent.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>1. Investing is parting with capital in the expectation of safety of principal and an adequate return on the capital in the form of dividends, interest, or rent.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b20_t045",
+      "blockIndex": 20,
+      "blockType": "paragraph",
+      "charStart": 162,
+      "charEnd": 427,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Since the return on capital takes the form of periodic payments of interest or dividends, investing indicates an intention to be separated from the capital for an extended period of time. Therefore, investing is usually associated with relatively long time horizon.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Since the return on capital takes the form of periodic payments of interest or dividends, investing indicates an intention to be separated from the capital for an extended period of time. Therefore, investing is usually associated with relatively long time horizon.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b20_t046",
+      "blockIndex": 20,
+      "blockType": "paragraph",
+      "charStart": 428,
+      "charEnd": 582,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Buying stocks in a pension fund with the intention of holding them indefinitely or buying bonds with the intention of holding until maturity is investing.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Buying stocks in a pension fund with the intention of holding them indefinitely or buying bonds with the intention of holding until maturity is investing.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b21_t047",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 258,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "2. Trading is basically an activity in which someone (usually called a dealer) makes a market in a given financial instrument. Traders try to extract the bid-ask spread from a market. An example of a trader is the specialist on the floor of a stock exchange.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>2. Trading is basically an activity in which someone (usually called a dealer) makes a market in a given financial instrument. Traders try to extract the bid-ask spread from a market. An example of a trader is the specialist on the floor of a stock exchange.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b21_t048",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 259,
+      "charEnd": 478,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He matches orders, maintains an orderly market and is willing to buy at the bid and sell at the offer. Traders on the futures and options exchanges make two-sided markets, trying to buy at the bid and sell at the offer.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>He matches orders, maintains an orderly market and is willing to buy at the bid and sell at the offer. Traders on the futures and options exchanges make two-sided markets, trying to buy at the bid and sell at the offer.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b21_t049",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 479,
+      "charEnd": 729,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Traders in the over-the-counter stock and bond markets do the same thing. In its most basic definition, trading is market making. The trader essentially tries to stay net flat (neither long nor short) and makes money by extracting the bid-ask spread.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Traders in the over-the-counter stock and bond markets do the same thing. In its most basic definition, trading is market making. The trader essentially tries to stay net flat (neither long nor short) and makes money by extracting the bid-ask spread.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear emphasis for core trading rule."
+    },
+    {
+      "id": "b21_t050",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 730,
+      "charEnd": 841,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In this sense, Stu Gimble, my friend from the lumber and Eurodollar pits, was the consummate mechanical trader.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>In this sense, Stu Gimble, my friend from the lumber and Eurodollar pits, was the consummate mechanical trader.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b22_t051",
+      "blockIndex": 22,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 314,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "3. Speculating in its simplest form is buying for resale rather than for use or income as is the case for commodities or financial instruments, respectively. Speculating is parting with capital in the expectation of capital appreciation. This capital appreciation is the sole extent of \"return\" for the speculator.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>3. Speculating in its simplest form is buying for resale rather than for use or income as is the case for commodities or financial instruments, respectively. Speculating is parting with capital in the expectation of capital appreciation. This capital appreciation is the sole extent of \"return\" for the speculator.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b22_t052",
+      "blockIndex": 22,
+      "blockType": "paragraph",
+      "charStart": 315,
+      "charEnd": 641,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He does not anticipate return in the form of periodic dividends or interest payments because he does not intend to hold the position for an extended period of time. The word speculation is derived from the Latin word specere, which means \"to see.\" Speculating means vision, perception, the faculty of intellectual examination.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>He does not anticipate return in the form of periodic dividends or interest payments because he does not intend to hold the position for an extended period of time. The word speculation is derived from the Latin word specere, which means \"to see.\" Speculating means vision, perception, the faculty of intellectual examination.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b23_t053",
+      "blockIndex": 23,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 222,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "4. Betting is an agreement between two parties where the party proved wrong about the outcome of an uncertain event will forfeit a stipulated thing or sum to the other party. Therefore, a bet is about being right or wrong.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>4. Betting is an agreement between two parties where the party proved wrong about the outcome of an uncertain event will forfeit a stipulated thing or sum to the other party. Therefore, a bet is about being right or wrong.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b23_t054",
+      "blockIndex": 23,
+      "blockType": "paragraph",
+      "charStart": 223,
+      "charEnd": 437,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "For example, people bet on the result of an election or a football game. More often than not, they bet on whom they want to win rather than on whom they think will win. I always bet on Kentucky in basketball games.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>For example, people bet on the result of an election or a football game. More often than not, they bet on whom they want to win rather than on whom they think will win. I always bet on Kentucky in basketball games.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b23_t055",
+      "blockIndex": 23,
+      "blockType": "paragraph",
+      "charStart": 438,
+      "charEnd": 711,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If I took into account the point spread, that would be speculating. If I had been a bookie taking bets either way, trying to keep my exposure even and extracting my commission, I would have been more like a trader who tries to stay net flat and extracts the bid-ask spread.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>If I took into account the point spread, that would be speculating. If I had been a bookie taking bets either way, trying to keep my exposure even and extracting my commission, I would have been more like a trader who tries to stay net flat and extracts the bid-ask spread.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b24_t056",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 273,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "5. Gambling is a derivative of betting. To gamble is to wager money on the outcome of a game, contest, or event or to play a game of chance for money or other stakes. Gambling usually involves a game or event of chance; sometimes it involves games of both skill and chance.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>5. Gambling is a derivative of betting. To gamble is to wager money on the outcome of a game, contest, or event or to play a game of chance for money or other stakes. Gambling usually involves a game or event of chance; sometimes it involves games of both skill and chance.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b24_t057",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 274,
+      "charEnd": 479,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "While gambling is popularly regarded as a vice that is injurious to public morals, it is actually a form of entertainment. Compulsive gambling might be injurious, but so is compulsive behavior of any kind.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>While gambling is popularly regarded as a vice that is injurious to public morals, it is actually a form of entertainment. Compulsive gambling might be injurious, but so is compulsive behavior of any kind.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b24_t058",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 480,
+      "charEnd": 729,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Gamblers may make money, but they are not deprived of enjoyment or entertainment if they do not make money. Individuals who lose a couple of hundred dollars in casinos are paying an entertainment fee, and they know it and have decided it's worth it.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Gamblers may make money, but they are not deprived of enjoyment or entertainment if they do not make money. Individuals who lose a couple of hundred dollars in casinos are paying an entertainment fee, and they know it and have decided it's worth it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b24_t059",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 730,
+      "charEnd": 809,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "They engage in the activity for the action and the excitement of participation.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>They engage in the activity for the action and the excitement of participation.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b25_t060",
+      "blockIndex": 25,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 49,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Behavioral Characteristics Determine the Activity",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Behavioral Characteristics Determine the Activity",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b26_t061",
+      "blockIndex": 26,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 321,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Don't make the mistake of assuming that just because you're participating in the market you are automatically investing, trading, or speculating. The markets don't make you immune from betting or gambling. Determining which of the five activities you are doing is a function of the behavioral characteristics you exhibit.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Don't make the mistake of assuming that just because you're participating in the market you are automatically investing, trading, or speculating. The markets don't make you immune from betting or gambling. Determining which of the five activities you are doing is a function of the behavioral characteristics you exhibit.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b26_t062",
+      "blockIndex": 26,
+      "blockType": "paragraph",
+      "charStart": 322,
+      "charEnd": 627,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Gambling, investing, and trading are not defined by any particular activity itself (i.e., playing cards, buying stocks, or trading futures) but by how the person approaches the activity. All card playing is not gambling, all stock purchases are not investing, and all futures transactions are not trading.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Gambling, investing, and trading are not defined by any particular activity itself (i.e., playing cards, buying stocks, or trading futures) but by how the person approaches the activity. All card playing is not gambling, all stock purchases are not investing, and all futures transactions are not trading.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b27_t063",
+      "blockIndex": 27,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 257,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Gambling and betting are most often associated with contests or games, such as casino games, sports games, horse racing, slot machines, and bingo, to name a few. Bettors and gamblers can be either spectators or participants in the event on which they wager.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Gambling and betting are most often associated with contests or games, such as casino games, sports games, horse racing, slot machines, and bingo, to name a few. Bettors and gamblers can be either spectators or participants in the event on which they wager.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b27_t064",
+      "blockIndex": 27,
+      "blockType": "paragraph",
+      "charStart": 258,
+      "charEnd": 443,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But the distinguishing characteristic of a bettor or a gambler is whether he wants the satisfaction of being right in his prediction or the entertainment of participating, respectively.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>But the distinguishing characteristic of a bettor or a gambler is whether he wants the satisfaction of being right in his prediction or the entertainment of participating, respectively.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b28_t065",
+      "blockIndex": 28,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 191,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The bettor is interested in being right. His ego is on the line. He has a stalwart fealty to a team, a market position, or an opinion. Very often, market analysts are subject to this pitfall.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The bettor is interested in being right. His ego is on the line. He has a stalwart fealty to a team, a market position, or an opinion. Very often, market analysts are subject to this pitfall.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b28_t066",
+      "blockIndex": 28,
+      "blockType": "paragraph",
+      "charStart": 192,
+      "charEnd": 438,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Having expressed an opinion either on market direction or the value of a particular stock, it becomes difficult, if not impossible, to abandon that opinion. The analyst doesn't want to be wrong or look stupid; he wants to be right. He is betting.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Having expressed an opinion either on market direction or the value of a particular stock, it becomes difficult, if not impossible, to abandon that opinion. The analyst doesn't want to be wrong or look stupid; he wants to be right. He is betting.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b29_t067",
+      "blockIndex": 29,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 293,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The immediate aim of gambling is entertainment, betting for excitement. People gamble to escape the humdrum of everyday life. It fulfills the desire for stimulus (e.g., increased adrenaline and a rise in blood pressure) replacing the painful boredom of everyday life with thrill or excitement.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The immediate aim of gambling is entertainment, betting for excitement. People gamble to escape the humdrum of everyday life. It fulfills the desire for stimulus (e.g., increased adrenaline and a rise in blood pressure) replacing the painful boredom of everyday life with thrill or excitement.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b29_t068",
+      "blockIndex": 29,
+      "blockType": "paragraph",
+      "charStart": 294,
+      "charEnd": 485,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The distinguishing feature of gambling is that it deals with the unknown, with pure chance. Money is only the ticket to this game, and, therefore, winning or losing is relatively unimportant.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The distinguishing feature of gambling is that it deals with the unknown, with pure chance. Money is only the ticket to this game, and, therefore, winning or losing is relatively unimportant.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b29_t069",
+      "blockIndex": 29,
+      "blockType": "paragraph",
+      "charStart": 486,
+      "charEnd": 652,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It's the excitement that's important in gambling, the way right and wrong are important in betting, the way money is important in investing, trading, and speculating.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>It's the excitement that's important in gambling, the way right and wrong are important in betting, the way money is important in investing, trading, and speculating.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b29_t070",
+      "blockIndex": 29,
+      "blockType": "paragraph",
+      "charStart": 653,
+      "charEnd": 808,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In gambling, winning is desired only in that money is needed to enter the game or continue playing; money is good for only one thing and that is to gamble.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>In gambling, winning is desired only in that money is needed to enter the game or continue playing; money is good for only one thing and that is to gamble.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b30_t071",
+      "blockIndex": 30,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 250,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Conventional gambling serves no purposes other than those common to other forms of play. The gambler isn't playing a game; he is just playing. To a gambler, all normal criteria of odds (respective return, probability of winning, etc.) are irrelevant.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Conventional gambling serves no purposes other than those common to other forms of play. The gambler isn't playing a game; he is just playing. To a gambler, all normal criteria of odds (respective return, probability of winning, etc.) are irrelevant.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b30_t072",
+      "blockIndex": 30,
+      "blockType": "paragraph",
+      "charStart": 251,
+      "charEnd": 399,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "At the poker table you always see some guy who stays in every hand, going for the inside straight even though the odds are he's not going to hit it.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>At the poker table you always see some guy who stays in every hand, going for the inside straight even though the odds are he's not going to hit it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b30_t073",
+      "blockIndex": 30,
+      "blockType": "paragraph",
+      "charStart": 400,
+      "charEnd": 576,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In a best case situation, the odds are twelve to one against him and deteriorate from there if one of the cards he needs has already been played or is in another player's hand.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>In a best case situation, the odds are twelve to one against him and deteriorate from there if one of the cards he needs has already been played or is in another player's hand.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b30_t074",
+      "blockIndex": 30,
+      "blockType": "paragraph",
+      "charStart": 577,
+      "charEnd": 773,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When I was in Las Vegas with Larry and Conrad, I saw gamblers at the roulette table just throwing money away. But they didn't care; they were interested in entertainment and excitement, not money.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>When I was in Las Vegas with Larry and Conrad, I saw gamblers at the roulette table just throwing money away. But they didn't care; they were interested in entertainment and excitement, not money.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b31_t075",
+      "blockIndex": 31,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 329,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It is important to understand that not all participants in gambling games are gamblers. The aim of the \"professional gambler,\" as he is called, is to make money. He can be recognized by deliberate and extremely disciplined wagering. His wagering is systematic and usually limited to infrequent but highly favorable opportunities.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>It is important to understand that not all participants in gambling games are gamblers. The aim of the \"professional gambler,\" as he is called, is to make money. He can be recognized by deliberate and extremely disciplined wagering. His wagering is systematic and usually limited to infrequent but highly favorable opportunities.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b31_t076",
+      "blockIndex": 31,
+      "blockType": "paragraph",
+      "charStart": 330,
+      "charEnd": 614,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The behavior of the professional gambler is highly controlled and usually the result of a studied approach to his chosen game. He concentrates on games where the element of skill is sufficient to produce the possibility of a player advantage, such as blackjack and parimutuel betting.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The behavior of the professional gambler is highly controlled and usually the result of a studied approach to his chosen game. He concentrates on games where the element of skill is sufficient to produce the possibility of a player advantage, such as blackjack and parimutuel betting.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b31_t077",
+      "blockIndex": 31,
+      "blockType": "paragraph",
+      "charStart": 615,
+      "charEnd": 873,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The professional gambler is similar to the stock arbitrageur in that they both take calculated risks. They are dealing with an uncertain outcome and seek to profit from their ability to anticipate the future or to see the future, in other words, to speculate.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The professional gambler is similar to the stock arbitrageur in that they both take calculated risks. They are dealing with an uncertain outcome and seek to profit from their ability to anticipate the future or to see the future, in other words, to speculate.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b31_t078",
+      "blockIndex": 31,
+      "blockType": "paragraph",
+      "charStart": 874,
+      "charEnd": 1119,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Professional gamblers are actually speculators because of the characteristics they exhibit when risking money. They are not seeking entertainment at the tables like gamblers do, and they are not trying to be right. They are trying to make money.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Professional gamblers are actually speculators because of the characteristics they exhibit when risking money. They are not seeking entertainment at the tables like gamblers do, and they are not trying to be right. They are trying to make money.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b32_t079",
+      "blockIndex": 32,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 275,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Consider Edward O. Thorp, the author of Beat the Dealer and a mathematics professor who devised a winning card-counting system on a high-speed computer. He won so much money in Las Vegas playing blackjack that the Vegas Resort Hotel Association changed the rules of the game.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Consider Edward O. Thorp, the author of Beat the Dealer and a mathematics professor who devised a winning card-counting system on a high-speed computer. He won so much money in Las Vegas playing blackjack that the Vegas Resort Hotel Association changed the rules of the game.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b32_t080",
+      "blockIndex": 32,
+      "blockType": "paragraph",
+      "charStart": 276,
+      "charEnd": 569,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Thorp wasn't gambling, even though he was playing cards. He was a professional speculator. Or consider a story reported in Business Week about an entrepreneur who started a small service company, took it public, made $20 million, and then turned around and lost it in another business venture.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Thorp wasn't gambling, even though he was playing cards. He was a professional speculator. Or consider a story reported in Business Week about an entrepreneur who started a small service company, took it public, made $20 million, and then turned around and lost it in another business venture.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b32_t081",
+      "blockIndex": 32,
+      "blockType": "paragraph",
+      "charStart": 570,
+      "charEnd": 820,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He said \"the relationship between gambling and entrepreneurship was an uneasy one\" and confessed to behaving like a gambler in a business enterprise. This guy wasn't speculating on a business venture, he was gambling and fell prey to \"gambler's ruin.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>He said \"the relationship between gambling and entrepreneurship was an uneasy one\" and confessed to behaving like a gambler in a business enterprise. This guy wasn't speculating on a business venture, he was gambling and fell prey to \"gambler's ruin.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b32_t082",
+      "blockIndex": 32,
+      "blockType": "paragraph",
+      "charStart": 821,
+      "charEnd": 1108,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "That is, he wagered it all on that one venture just as I had wagered disproportionately on the bean-oil trade. If a person approaches a business risk or a risk in the financial markets for excitement, then he is gambling, regardless of how much control he supposedly has over the outcome.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>That is, he wagered it all on that one venture just as I had wagered disproportionately on the bean-oil trade. If a person approaches a business risk or a risk in the financial markets for excitement, then he is gambling, regardless of how much control he supposedly has over the outcome.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b33_t083",
+      "blockIndex": 33,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 263,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If you can find speculators in casinos, then you can also find gamblers and bettors in the stock and commodity markets either as customers, brokers, or analysts. Whether they are betting or gambling is a function of how they go about participating in the markets.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>If you can find speculators in casinos, then you can also find gamblers and bettors in the stock and commodity markets either as customers, brokers, or analysts. Whether they are betting or gambling is a function of how they go about participating in the markets.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b33_t084",
+      "blockIndex": 33,
+      "blockType": "paragraph",
+      "charStart": 264,
+      "charEnd": 436,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Are they exhibiting the characteristics of a bettor or gambler? If so, then they are betting or gambling, regardless of what they think they are doing or say they are doing.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Are they exhibiting the characteristics of a bettor or gambler? If so, then they are betting or gambling, regardless of what they think they are doing or say they are doing.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b34_t085",
+      "blockIndex": 34,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 23,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "A Dangerous Combination",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>A Dangerous Combination",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b35_t086",
+      "blockIndex": 35,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 340,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "As the epigraph to this chapter indicates, most people don't know whether they are engaging in inherent- or created-risk activities. Couple this with people's failure to distinguish between the two types of loss-producing events, continuous and discrete, introduced at the end of the last chapter, and you have a disaster waiting to happen.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>As the epigraph to this chapter indicates, most people don't know whether they are engaging in inherent- or created-risk activities. Couple this with people's failure to distinguish between the two types of loss-producing events, continuous and discrete, introduced at the end of the last chapter, and you have a disaster waiting to happen.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b35_t087",
+      "blockIndex": 35,
+      "blockType": "paragraph",
+      "charStart": 341,
+      "charEnd": 679,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Recall that in discrete events, such as gambling and betting games, there is a defined end to the risk activity. But inherent-risk activities are continuous processes with no predetermined end. For instance, running a business keeps you continuously exposed to the risks coincident with the commitment of resources to future expectations.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Recall that in discrete events, such as gambling and betting games, there is a defined end to the risk activity. But inherent-risk activities are continuous processes with no predetermined end. For instance, running a business keeps you continuously exposed to the risks coincident with the commitment of resources to future expectations.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b35_t088",
+      "blockIndex": 35,
+      "blockType": "paragraph",
+      "charStart": 680,
+      "charEnd": 979,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "A single sales transaction may be a defined event with a beginning and an end, but the business operation itself is a continuous process. Likewise, a market position is a continuous process, which introduces the possibility of internal losses because of the uncertainty of when the process will end.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>A single sales transaction may be a defined event with a beginning and an end, but the business operation itself is a continuous process. Likewise, a market position is a continuous process, which introduces the possibility of internal losses because of the uncertainty of when the process will end.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b35_t089",
+      "blockIndex": 35,
+      "blockType": "paragraph",
+      "charStart": 980,
+      "charEnd": 1191,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "On the other hand, created-risk activities are associated with discrete events, such as sports games, political contests, or the rolls of the dice; the game ends, the contest finishes, and the dice stop rolling.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>On the other hand, created-risk activities are associated with discrete events, such as sports games, political contests, or the rolls of the dice; the game ends, the contest finishes, and the dice stop rolling.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b36_t090",
+      "blockIndex": 36,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 235,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Betting and gambling are suitable for discrete events but not for continuous processes. If you introduce the behavioral characteristics of betting or gambling into a continuous process, you are leaving yourself open to enormous losses.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Betting and gambling are suitable for discrete events but not for continuous processes. If you introduce the behavioral characteristics of betting or gambling into a continuous process, you are leaving yourself open to enormous losses.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b36_t091",
+      "blockIndex": 36,
+      "blockType": "paragraph",
+      "charStart": 236,
+      "charEnd": 470,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In betting and gambling games, you wager and wait to see if you are right or to experience some excitement, respectively. Any resulting monetary losses are real, but they are also passive because the discrete event ends all by itself.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>In betting and gambling games, you wager and wait to see if you are right or to experience some excitement, respectively. Any resulting monetary losses are real, but they are also passive because the discrete event ends all by itself.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b36_t092",
+      "blockIndex": 36,
+      "blockType": "paragraph",
+      "charStart": 471,
+      "charEnd": 733,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "On the other hand, a position in the market is a continuous process that doesn't end until you make it end. If you \"wager and wait\" in the market, you can lose a lot of money. In betting and gambling games if you stop acting and do nothing, the losses will stop.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>On the other hand, a position in the market is a continuous process that doesn't end until you make it end. If you \"wager and wait\" in the market, you can lose a lot of money. In betting and gambling games if you stop acting and do nothing, the losses will stop.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b36_t093",
+      "blockIndex": 36,
+      "blockType": "paragraph",
+      "charStart": 734,
+      "charEnd": 882,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "But when investing, trading, or speculating, if you're losing and stop acting, the losses don't stop; they can continue to grow almost indefinitely.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>But when investing, trading, or speculating, if you're losing and stop acting, the losses don't stop; they can continue to grow almost indefinitely.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b37_t094",
+      "blockIndex": 37,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 23,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Psychological Fallacies",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Psychological Fallacies",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b38_t095",
+      "blockIndex": 38,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 278,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We've already seen that everyday life involves risk. Likewise, estimating and managing those risks is a necessary part of everyday life. Probability is the mathematics of estimating risk, and you know how I feel about math. I'm not going into a long dissertation on the subject.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>We've already seen that everyday life involves risk. Likewise, estimating and managing those risks is a necessary part of everyday life. Probability is the mathematics of estimating risk, and you know how I feel about math. I'm not going into a long dissertation on the subject.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b38_t096",
+      "blockIndex": 38,
+      "blockType": "paragraph",
+      "charStart": 279,
+      "charEnd": 459,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I am, however, going to point out some of the more common misunderstandings about probability and how we psychologically distort situations to make the odds seem more in our favor.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I am, however, going to point out some of the more common misunderstandings about probability and how we psychologically distort situations to make the odds seem more in our favor.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b38_t097",
+      "blockIndex": 38,
+      "blockType": "paragraph",
+      "charStart": 460,
+      "charEnd": 667,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In this section, I want to point out a few examples of the fallacies in popularly held beliefs about probability and how market participants apply the same fallacies to their market strategies and positions.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>In this section, I want to point out a few examples of the fallacies in popularly held beliefs about probability and how market participants apply the same fallacies to their market strategies and positions.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b38_t098",
+      "blockIndex": 38,
+      "blockType": "paragraph",
+      "charStart": 668,
+      "charEnd": 919,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Succumbing to the fallacies is harmful enough when applied to discrete events, but it is catastrophic when applied to continuous processes. Below are a few examples of the psychological fallacies most people have when it comes to risk and probability.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Succumbing to the fallacies is harmful enough when applied to discrete events, but it is catastrophic when applied to continuous processes. Below are a few examples of the psychological fallacies most people have when it comes to risk and probability.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b39_t099",
+      "blockIndex": 39,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 261,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "1. The first psychological fallacy is the tendency to overvalue wagers involving a low probability of a high gain and to undervalue wagers involving a relatively high probability of low gain. The best examples are the favorites and the long shots at racetracks.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>1. The first psychological fallacy is the tendency to overvalue wagers involving a low probability of a high gain and to undervalue wagers involving a relatively high probability of low gain. The best examples are the favorites and the long shots at racetracks.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b40_t100",
+      "blockIndex": 40,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 129,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "2. The second is a tendency to interpret the probability of successive independent events as additive rather than multiplicative.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>2. The second is a tendency to interpret the probability of successive independent events as additive rather than multiplicative.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b40_t101",
+      "blockIndex": 40,
+      "blockType": "paragraph",
+      "charStart": 130,
+      "charEnd": 401,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In other words, people view the chance of throwing a given number on a die to be twice as large with two throws as it is with a single throw, like throwing sixes four times in a row in craps and thinking that must mean their chances of throwing a seven next have improved.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>In other words, people view the chance of throwing a given number on a die to be twice as large with two throws as it is with a single throw, like throwing sixes four times in a row in craps and thinking that must mean their chances of throwing a seven next have improved.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear emphasis for core trading rule."
+    },
+    {
+      "id": "b41_t102",
+      "blockIndex": 41,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 155,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "3. The third is the belief that after a run of successes, a failure is mathematically inevitable, and vice versa. This is known as the Monte Carlo fallacy.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>3. The third is the belief that after a run of successes, a failure is mathematically inevitable, and vice versa. This is known as the Monte Carlo fallacy.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b41_t103",
+      "blockIndex": 41,
+      "blockType": "paragraph",
+      "charStart": 156,
+      "charEnd": 312,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "A person can throw double sixes in craps ten times in a row and not violate any laws of probability because each of the throws is independent of all others.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>A person can throw double sixes in craps ten times in a row and not violate any laws of probability because each of the throws is independent of all others.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b42_t104",
+      "blockIndex": 42,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 171,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "4. Fourth is the perception that the psychological probability of the occurrence of an event exceeds the mathematical probability if the event is favorable and vice versa.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>4. Fourth is the perception that the psychological probability of the occurrence of an event exceeds the mathematical probability if the event is favorable and vice versa.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b42_t105",
+      "blockIndex": 42,
+      "blockType": "paragraph",
+      "charStart": 172,
+      "charEnd": 461,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "For example, the probability of success of drawing the winning ticket in the lottery and the probability of being killed by lightning may both be one in 10,000, yet from a personal viewpoint, buying the winning lottery ticket is considered much more probable than getting hit by lightning.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>For example, the probability of success of drawing the winning ticket in the lottery and the probability of being killed by lightning may both be one in 10,000, yet from a personal viewpoint, buying the winning lottery ticket is considered much more probable than getting hit by lightning.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b43_t106",
+      "blockIndex": 43,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 300,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "5. Fifth is people's tendency to overestimate the frequency of the occurrence of infrequent events and to underestimate that of comparatively frequent ones after observing a series of randomly generated events of different kinds with an interest in the frequency with which each kind of event occurs.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>5. Fifth is people's tendency to overestimate the frequency of the occurrence of infrequent events and to underestimate that of comparatively frequent ones after observing a series of randomly generated events of different kinds with an interest in the frequency with which each kind of event occurs.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b43_t107",
+      "blockIndex": 43,
+      "blockType": "paragraph",
+      "charStart": 301,
+      "charEnd": 422,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Thus, they remember the \"streaks\" in a long series of wins and losses and tend to minimize the number of short-term runs.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Thus, they remember the \"streaks\" in a long series of wins and losses and tend to minimize the number of short-term runs.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b44_t108",
+      "blockIndex": 44,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 271,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:enthusiasm|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "6. Sixth is people's tendency to confuse the occurrence of \"unusual\" events with the occurrence of low-probability events. For example, the remarkable feature of a bridge hand of thirteen spades is its apparent regularity, not its rarity (all hands are equally probable).",
+      "taggedText": "<|emotion:enthusiasm|><|prosody:expressive_high|>6. Sixth is people's tendency to confuse the occurrence of \"unusual\" events with the occurrence of low-probability events. For example, the remarkable feature of a bridge hand of thirteen spades is its apparent regularity, not its rarity (all hands are equally probable).",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Crisp engagement on key concept."
+    },
+    {
+      "id": "b44_t109",
+      "blockIndex": 44,
+      "blockType": "paragraph",
+      "charStart": 272,
+      "charEnd": 452,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "As another example, if one holds a number close to the winning number in a lottery, he tends to feel that a terrible bad stroke of misfortune has caused him just to miss the prize.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>As another example, if one holds a number close to the winning number in a lottery, he tends to feel that a terrible bad stroke of misfortune has caused him just to miss the prize.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b45_t110",
+      "blockIndex": 45,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 13,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Some Examples",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Some Examples",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b46_t111",
+      "blockIndex": 46,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 18,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Independent Events",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Independent Events",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b47_t112",
+      "blockIndex": 47,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 155,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "A dealing shoe in baccarat doesn't know anything about what cards have already been dealt. Cards coming out of a deck are statistically independent events.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>A dealing shoe in baccarat doesn't know anything about what cards have already been dealt. Cards coming out of a deck are statistically independent events.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b47_t113",
+      "blockIndex": 47,
+      "blockType": "paragraph",
+      "charStart": 156,
+      "charEnd": 323,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In fact, one might argue that according to the law of large numbers, each side has a fifty-fifty probability of winning and one should bet against the run in baccarat.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>In fact, one might argue that according to the law of large numbers, each side has a fifty-fifty probability of winning and one should bet against the run in baccarat.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b47_t114",
+      "blockIndex": 47,
+      "blockType": "paragraph",
+      "charStart": 324,
+      "charEnd": 512,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Nevertheless, people bet in baccarat on the premise that the random events of drawing cards from a dealing shoe are somehow related to one another and will tend to create a string of runs.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Nevertheless, people bet in baccarat on the premise that the random events of drawing cards from a dealing shoe are somehow related to one another and will tend to create a string of runs.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b48_t115",
+      "blockIndex": 48,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 31,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Risk, Exposure, and Probability",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Risk, Exposure, and Probability",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b49_t116",
+      "blockIndex": 49,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 320,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The definition of risk is to expose to the chance or possibility of loss. Most people erroneously try to assign a numerical value to that chance, which simply confuses risk with probability. In the markets we are talking about unique, nonrepeatable events, so we can't assign a frequency probability to their occurrence.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The definition of risk is to expose to the chance or possibility of loss. Most people erroneously try to assign a numerical value to that chance, which simply confuses risk with probability. In the markets we are talking about unique, nonrepeatable events, so we can't assign a frequency probability to their occurrence.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b49_t117",
+      "blockIndex": 49,
+      "blockType": "paragraph",
+      "charStart": 321,
+      "charEnd": 516,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In statistical terminology, such events are categorized under case probability, not class probability. This means the probability of market events is not open to any kind of numerical evaluation.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>In statistical terminology, such events are categorized under case probability, not class probability. This means the probability of market events is not open to any kind of numerical evaluation.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b49_t118",
+      "blockIndex": 49,
+      "blockType": "paragraph",
+      "charStart": 517,
+      "charEnd": 747,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "All you can actually determine is the amount of your exposure as opposed to the probability that the market will or will not go to a certain price. Therefore, all you can do is manage your exposure and losses, not predict profits.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>All you can actually determine is the amount of your exposure as opposed to the probability that the market will or will not go to a certain price. Therefore, all you can do is manage your exposure and losses, not predict profits.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b50_t119",
+      "blockIndex": 50,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 31,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Money Odds vs. Probability Odds",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Money Odds vs. Probability Odds",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b51_t120",
+      "blockIndex": 51,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 205,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Perhaps the most common fallacy to which market participants are susceptible is money odds vs. probability odds. Many market participants express the probability of success in terms of a risk-reward ratio.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Perhaps the most common fallacy to which market participants are susceptible is money odds vs. probability odds. Many market participants express the probability of success in terms of a risk-reward ratio.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b51_t121",
+      "blockIndex": 51,
+      "blockType": "paragraph",
+      "charStart": 206,
+      "charEnd": 481,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "For example, if I bought my famous takeover stock (which you will hear about in the next chapter) at twenty-six dollars and placed a sell stop below the market at twenty-three dollars with an upside objective of thirty-six dollars, my risk-reward ratio would be three to ten.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>For example, if I bought my famous takeover stock (which you will hear about in the next chapter) at twenty-six dollars and placed a sell stop below the market at twenty-three dollars with an upside objective of thirty-six dollars, my risk-reward ratio would be three to ten.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b51_t122",
+      "blockIndex": 51,
+      "blockType": "paragraph",
+      "charStart": 482,
+      "charEnd": 791,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Risk three dollars to make ten dollars. It is clear that I don't understand probability. Couching my rationalizations in arithmetic terms does not automatically lend credibility to my position. The three-to-ten ratio has nothing to do with the probability that the stock can or will get to thirty-six dollars.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Risk three dollars to make ten dollars. It is clear that I don't understand probability. Couching my rationalizations in arithmetic terms does not automatically lend credibility to my position. The three-to-ten ratio has nothing to do with the probability that the stock can or will get to thirty-six dollars.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b51_t123",
+      "blockIndex": 51,
+      "blockType": "paragraph",
+      "charStart": 792,
+      "charEnd": 996,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "All the ratio does is compare the dollar amount of what I think I might lose to the dollar amount of what I think I might make. But it doesn't say anything about the probability of either event occurring.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>All the ratio does is compare the dollar amount of what I think I might lose to the dollar amount of what I think I might make. But it doesn't say anything about the probability of either event occurring.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b52_t124",
+      "blockIndex": 52,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 35,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Some Dollars Are Bigger Than Others",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Some Dollars Are Bigger Than Others",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b53_t125",
+      "blockIndex": 53,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 168,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Why did the dollars seem so big at the blackjack table? Because I was accustomed to dealing with price ticks in the market, not tokens with $25 or $100 printed on them.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Why did the dollars seem so big at the blackjack table? Because I was accustomed to dealing with price ticks in the market, not tokens with $25 or $100 printed on them.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b53_t126",
+      "blockIndex": 53,
+      "blockType": "paragraph",
+      "charStart": 169,
+      "charEnd": 462,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Ordinarily, the use of chips is a psychological gimmick to minimize the importance of money, and it works on most people. But I was used to handling hundreds of thousands of dollars of market transactions on the simple shout of my voice, which made it seem like money wasn't actually involved.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Ordinarily, the use of chips is a psychological gimmick to minimize the importance of money, and it works on most people. But I was used to handling hundreds of thousands of dollars of market transactions on the simple shout of my voice, which made it seem like money wasn't actually involved.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b53_t127",
+      "blockIndex": 53,
+      "blockType": "paragraph",
+      "charStart": 463,
+      "charEnd": 585,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When I had to physically take two twenty-five-dollar chips and throw them on the blackjack table, it felt like real money.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>When I had to physically take two twenty-five-dollar chips and throw them on the blackjack table, it felt like real money.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b54_t128",
+      "blockIndex": 54,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 231,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Being down $2,000 in ticks in the market doesn't feel the same as being down $2,000 at that baccarat table. It hurt a lot in baccarat. Also, the $7,000 in baccarat winnings felt like a lot more money than $7,000 in the market. Why?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Being down $2,000 in ticks in the market doesn't feel the same as being down $2,000 at that baccarat table. It hurt a lot in baccarat. Also, the $7,000 in baccarat winnings felt like a lot more money than $7,000 in the market. Why?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b54_t129",
+      "blockIndex": 54,
+      "blockType": "paragraph",
+      "charStart": 232,
+      "charEnd": 453,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In the pit I was supposed to be working to try to make that kind of money, but in baccarat it was like free money. That means spending the $7,000 won in the casino was a lot easier than spending money made in the markets.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>In the pit I was supposed to be working to try to make that kind of money, but in baccarat it was like free money. That means spending the $7,000 won in the casino was a lot easier than spending money made in the markets.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b54_t130",
+      "blockIndex": 54,
+      "blockType": "paragraph",
+      "charStart": 454,
+      "charEnd": 647,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The night after we'd won all the money, Conrad, Broderick, and I met a broker friend of Conrad's who was trying to get some of Conrad's business. We wanted to go to the best restaurant in town.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The night after we'd won all the money, Conrad, Broderick, and I met a broker friend of Conrad's who was trying to get some of Conrad's business. We wanted to go to the best restaurant in town.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b54_t131",
+      "blockIndex": 54,
+      "blockType": "paragraph",
+      "charStart": 648,
+      "charEnd": 860,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The broker swore we wouldn't be able to get a table on such short notice and without a reservation. Well, we went to the restaurant anyway and I slipped the maitre d' hundred-dollar bills until he got us a table.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The broker swore we wouldn't be able to get a table on such short notice and without a reservation. Well, we went to the restaurant anyway and I slipped the maitre d' hundred-dollar bills until he got us a table.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b54_t132",
+      "blockIndex": 54,
+      "blockType": "paragraph",
+      "charStart": 861,
+      "charEnd": 1074,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It cost $600 but it was worth it to upstage the other broker. The money wasn't important because we hadn't worked for it. Those hundred-dollar bills were not nearly as big as the ones I had to work for in the pit.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>It cost $600 but it was worth it to upstage the other broker. The money wasn't important because we hadn't worked for it. Those hundred-dollar bills were not nearly as big as the ones I had to work for in the pit.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b55_t133",
+      "blockIndex": 55,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 32,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Profit Motive or Prophet Motive?",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Profit Motive or Prophet Motive?",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b56_t134",
+      "blockIndex": 56,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 253,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "There are two kinds of reward in the world: recognition and money. Are you in the market for recognition, congratulating yourself for calling every market move ahead of time and explaining the move after the fact, or are you in the market to make money?",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>There are two kinds of reward in the world: recognition and money. Are you in the market for recognition, congratulating yourself for calling every market move ahead of time and explaining the move after the fact, or are you in the market to make money?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b56_t135",
+      "blockIndex": 56,
+      "blockType": "paragraph",
+      "charStart": 254,
+      "charEnd": 467,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Are you more interested in the psychological reward of gold stars than the financial reward of gold coins? Are you trying to be right or to make money? Are you motivated by the prophet motive or the profit motive?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Are you more interested in the psychological reward of gold stars than the financial reward of gold coins? Are you trying to be right or to make money? Are you motivated by the prophet motive or the profit motive?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b56_t136",
+      "blockIndex": 56,
+      "blockType": "paragraph",
+      "charStart": 468,
+      "charEnd": 586,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "To answer, you have to figure out which type of participant you are: bettor, gambler, investor, trader, or speculator.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>To answer, you have to figure out which type of participant you are: bettor, gambler, investor, trader, or speculator.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b56_t137",
+      "blockIndex": 56,
+      "blockType": "paragraph",
+      "charStart": 587,
+      "charEnd": 921,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "You do this by examining the characteristics and behaviors you are exhibiting, not the activity, i.e., opining on the outcome of a political race, playing at a blackjack table, buying stocks, trading in the pit, or buying/selling commodity futures from your Blue Bird Wanderlodge. The characteristics displayed determine the activity.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>You do this by examining the characteristics and behaviors you are exhibiting, not the activity, i.e., opining on the outcome of a political race, playing at a blackjack table, buying stocks, trading in the pit, or buying/selling commodity futures from your Blue Bird Wanderlodge. The characteristics displayed determine the activity.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b57_t138",
+      "blockIndex": 57,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 77,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Embarking upon games or entering the markets can be either an end or a means.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Embarking upon games or entering the markets can be either an end or a means.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b57_t139",
+      "blockIndex": 57,
+      "blockType": "paragraph",
+      "charStart": 78,
+      "charEnd": 360,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It is an end for people who yearn for the stimulation and excitement that the vicissitudes of a game or the market provide them (e.g., gamblers) or those whose vanity is flattered by the display of their superiority in playing a game that requires cunning and skill (e.g., bettors).",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>It is an end for people who yearn for the stimulation and excitement that the vicissitudes of a game or the market provide them (e.g., gamblers) or those whose vanity is flattered by the display of their superiority in playing a game that requires cunning and skill (e.g., bettors).",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b57_t140",
+      "blockIndex": 57,
+      "blockType": "paragraph",
+      "charStart": 361,
+      "charEnd": 460,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It is a means for professionals who want to make money (e.g., speculators, investors, and traders).",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>It is a means for professionals who want to make money (e.g., speculators, investors, and traders).",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b58_t141",
+      "blockIndex": 58,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 103,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "One morning Joe Siegel and I were on the trading floor when one of my accounts called in from vacation.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>One morning Joe Siegel and I were on the trading floor when one of my accounts called in from vacation.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b59_t142",
+      "blockIndex": 59,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 28,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"What's lumber doing today?\"",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>\"What's lumber doing today?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b60_t143",
+      "blockIndex": 60,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"It's limit up.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"It's limit up.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b61_t144",
+      "blockIndex": 61,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 6,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Why?\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Why?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b62_t145",
+      "blockIndex": 62,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 124,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "\"The cash market is a lot stronger because storms in the Northwest are making it hard to get the lumber out from the mills.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>\"The cash market is a lot stronger because storms in the Northwest are making it hard to get the lumber out from the mills.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b63_t146",
+      "blockIndex": 63,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 15,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Where's cash?\"",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>\"Where's cash?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b64_t147",
+      "blockIndex": 64,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 292,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I told him prices for two-by-fours of white fir, western SPF, and green Douglas fir, and continued reading the news wire. The \"green\" in green Douglas fir refers to the fact that it has been newly cut (it has not been dried), just like someone who is new at something is referred to as green.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I told him prices for two-by-fours of white fir, western SPF, and green Douglas fir, and continued reading the news wire. The \"green\" in green Douglas fir refers to the fact that it has been newly cut (it has not been dried), just like someone who is new at something is referred to as green.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b65_t148",
+      "blockIndex": 65,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 128,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Siegel looked over at me and said, \"I never have understood why they get such a premium price for lumber that they paint green.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Siegel looked over at me and said, \"I never have understood why they get such a premium price for lumber that they paint green.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b66_t149",
+      "blockIndex": 66,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 247,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I couldn't believe it. Here was Joe Siegel, easily trading more lumber futures than anyone else on the floor, and he didn't even know the difference between green and kiln-dried lumber in the cash market. I wasn't sure if he was kidding me or not.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I couldn't believe it. Here was Joe Siegel, easily trading more lumber futures than anyone else on the floor, and he didn't even know the difference between green and kiln-dried lumber in the cash market. I wasn't sure if he was kidding me or not.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b66_t150",
+      "blockIndex": 66,
+      "blockType": "paragraph",
+      "charStart": 248,
+      "charEnd": 407,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But looking back, I can only now see how it was possible for him to be such a successful trader without knowing that green lumber isn't actually painted green.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>But looking back, I can only now see how it was possible for him to be such a successful trader without knowing that green lumber isn't actually painted green.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b66_t151",
+      "blockIndex": 66,
+      "blockType": "paragraph",
+      "charStart": 408,
+      "charEnd": 709,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He was a trader, and he relied on short-term information like order flow and price action to make his decisions because his time frame was short-term. He didn't let longer-term information more suited for investor types interfere with his trading. He knew the difference between traders and investors.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>He was a trader, and he relied on short-term information like order flow and price action to make his decisions because his time frame was short-term. He didn't let longer-term information more suited for investor types interfere with his trading. He knew the difference between traders and investors.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 2,
+  "bookId": "losing-a-million",
+  "chapterCode": "foreword",
+  "chapterTitle": "Foreword",
+  "language": "en",
+  "style": "drama",
+  "ambience": "room_tone",
+  "ambienceDb": -32.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "turns": [
+    {
+      "id": "b00_t001",
+      "blockIndex": 0,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 13,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Jack Schwager",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Jack Schwager",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b01_t002",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 180,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "One paradox I often pose to my audiences in talks about the elements of successful trading concerns the dichotomy in human thinking as it relates to trading versus everything else.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>One paradox I often pose to my audiences in talks about the elements of successful trading concerns the dichotomy in human thinking as it relates to trading versus everything else.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b01_t003",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 181,
+      "charEnd": 507,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Specifically, I use the following example: No sane person would walk into a bookstore (assuming you could still find one these days), go to the medical section, find a book on brain surgery, read it over the weekend, and then believe he could walk into an operating room on Monday morning and perform successful brain surgery.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Specifically, I use the following example: No sane person would walk into a bookstore (assuming you could still find one these days), go to the medical section, find a book on brain surgery, read it over the weekend, and then believe he could walk into an operating room on Monday morning and perform successful brain surgery.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b01_t004",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 508,
+      "charEnd": 675,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The operative word here is \"sane.\" Yet how many people do you know who would think that it is perfectly reasonable to walk into a bookstore, go the investment section,",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The operative word here is \"sane.\" Yet how many people do you know who would think that it is perfectly reasonable to walk into a bookstore, go the investment section,",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b01_t005",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 676,
+      "charEnd": 912,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "find a book with a title like How I Made a Million Dollars Trading Stocks Last Year, read it over the weekend, and then start trading Monday morning and expect to beat the professionals at their own game. Why this dichotomy in thinking?",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>find a book with a title like How I Made a Million Dollars Trading Stocks Last Year, read it over the weekend, and then start trading Monday morning and expect to beat the professionals at their own game. Why this dichotomy in thinking?",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b02_t006",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 184,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The foregoing paradox is one that I believe has a satisfactory answer. Trading, as far as I know, is the only endeavor in which the rank amateur has a 50/50 chance of being right. Why?",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The foregoing paradox is one that I believe has a satisfactory answer. Trading, as far as I know, is the only endeavor in which the rank amateur has a 50/50 chance of being right. Why?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b02_t007",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 185,
+      "charEnd": 378,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Because there are only two things you could do in trading: you can buy or you can sell. And, as a consequence, some portion of clueless beginners will get it right simply by chance, for a while.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Because there are only two things you could do in trading: you can buy or you can sell. And, as a consequence, some portion of clueless beginners will get it right simply by chance, for a while.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b02_t008",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 379,
+      "charEnd": 688,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This potential for temporary success by pure luck beguiles people into thinking that trading is a lot easier than it is. The potential for even temporary success doesn't exist in any other profession. If you have never trained as a surgeon, the probability of your performing successful brain surgery is zero.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>This potential for temporary success by pure luck beguiles people into thinking that trading is a lot easier than it is. The potential for even temporary success doesn't exist in any other profession. If you have never trained as a surgeon, the probability of your performing successful brain surgery is zero.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b02_t009",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 689,
+      "charEnd": 996,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If you have never picked up a violin, your chances of playing successful solo violin in front of the New York Philharmonic are zero. It is just that trading has this quirk that allows some people to be successful temporarily without true skill or an edge, and that fools people into mistaking luck for skill.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>If you have never picked up a violin, your chances of playing successful solo violin in front of the New York Philharmonic are zero. It is just that trading has this quirk that allows some people to be successful temporarily without true skill or an edge, and that fools people into mistaking luck for skill.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b03_t010",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 243,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Jim Paul thought that his early success in the markets was caused by his being smart or maybe by his willingness to break the rules. He didn't realize that his heady run was based on luck until he had lost all his profits and a good deal more.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Jim Paul thought that his early success in the markets was caused by his being smart or maybe by his willingness to break the rules. He didn't realize that his heady run was based on luck until he had lost all his profits and a good deal more.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b03_t011",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 244,
+      "charEnd": 454,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "And Paul would be the first to admit that his winning streak was a matter of luck even though it lasted for years. This conclusion is unavoidable because his deficiency as a trader made a total loss inevitable.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>And Paul would be the first to admit that his winning streak was a matter of luck even though it lasted for years. This conclusion is unavoidable because his deficiency as a trader made a total loss inevitable.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b03_t012",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 455,
+      "charEnd": 660,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "As he readily acknowledges, even if had not lost all his money when he did, it would merely have postponed this ultimate outcome, perhaps to a point in time when his loss would have been that much greater.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>As he readily acknowledges, even if had not lost all his money when he did, it would merely have postponed this ultimate outcome, perhaps to a point in time when his loss would have been that much greater.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b04_t013",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 306,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:enthusiasm|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The truth is that trading, both successful and unsuccessful, is more about psychology than tactics. As Jim Paul ultimately learns through a very expensive lesson taught by the market, successful trading is not about discovering a great strategy for making money but rather a matter of learning how to lose.",
+      "taggedText": "<|emotion:enthusiasm|><|prosody:expressive_high|>The truth is that trading, both successful and unsuccessful, is more about psychology than tactics. As Jim Paul ultimately learns through a very expensive lesson taught by the market, successful trading is not about discovering a great strategy for making money but rather a matter of learning how to lose.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Crisp engagement on key concept."
+    },
+    {
+      "id": "b04_t014",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 307,
+      "charEnd": 632,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "From the research he conducts following his catastrophic experience in the markets, Paul realizes that winning traders differ radically, using approaches that often contradict one another. What winning traders share, however, is that they all understand that losing is part of the game, and they all have learned how to lose.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>From the research he conducts following his catastrophic experience in the markets, Paul realizes that winning traders differ radically, using approaches that often contradict one another. What winning traders share, however, is that they all understand that losing is part of the game, and they all have learned how to lose.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b04_t015",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 633,
+      "charEnd": 781,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "By losing everything, Paul becomes an expert on losing, and it is only then that he can become a winning trader rather than a temporarily lucky one.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>By losing everything, Paul becomes an expert on losing, and it is only then that he can become a winning trader rather than a temporarily lucky one.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b05_t016",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 233,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "There is more to be learned from Jim Paul's true story of failure than from a stack of books promising to reveal the secret formula for success. Not only that: What I Learned Losing a Million Dollars is a much more entertaining read.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>There is more to be learned from Jim Paul's true story of failure than from a stack of books promising to reveal the secret formula for success. Not only that: What I Learned Losing a Million Dollars is a much more entertaining read.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b05_t017",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 234,
+      "charEnd": 424,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:enthusiasm|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Although the book can be read simply as a humorous and breezy tale, readers should not lose sight of the fact that this compact volume is filled with a wealth of trading wisdom and insights.",
+      "taggedText": "<|emotion:enthusiasm|><|prosody:expressive_high|>Although the book can be read simply as a humorous and breezy tale, readers should not lose sight of the fact that this compact volume is filled with a wealth of trading wisdom and insights.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Crisp engagement on key concept."
+    },
+    {
+      "id": "b05_t018",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 425,
+      "charEnd": 577,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It cost Paul a fortune to learn these lessons; the reader has the opportunity to benefit from this knowledge for the mere cost of a book, a true bargain.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>It cost Paul a fortune to learn these lessons; the reader has the opportunity to benefit from this knowledge for the mere cost of a book, a true bargain.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    }
+  ]
+}

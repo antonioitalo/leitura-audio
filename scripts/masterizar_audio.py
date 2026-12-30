@@ -606,14 +606,14 @@ def master_file(
         ln = parse_loudnorm_json(p1.stderr)
 
         # Estagio 4 Passo 2 + Estagio 5: normalizacao linear + limiter + codec limpo
-        # Usa margem extra de 1.6 dB linear para compensar overshoot do encoder AAC-LC 56k
-        lim_lin = min(0.95, max(0.25, 10.0 ** ((cfg["target_tp"] - 1.6) / 20.0)))
+        # Usa margem extra de 2.6 dB linear e attack rapido para compensar overshoot do encoder AAC-LC 56k
+        lim_lin = min(0.95, max(0.25, 10.0 ** ((cfg["target_tp"] - 2.6) / 20.0)))
         ln_filter = (
             f"loudnorm=I={cfg['target_lufs']}:TP={cfg['target_tp']}:LRA={cfg['target_lra']}:"
             f"measured_I={ln['input_i']}:measured_TP={ln['input_tp']}:"
             f"measured_LRA={ln['input_lra']}:measured_thresh={ln['input_thresh']}:"
             f"offset={ln['target_offset']}:linear=true,"
-            f"alimiter=limit={lim_lin:.4f}:attack=5:release=50:level=disabled"
+            f"alimiter=limit={lim_lin:.4f}:attack=2:release=50:level=disabled"
         )
 
         tmp_out = dst.with_name(dst.stem + ".tmp" + dst.suffix)

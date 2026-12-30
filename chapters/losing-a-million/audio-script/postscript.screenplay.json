@@ -1,0 +1,1409 @@
+{
+  "schemaVersion": 2,
+  "bookId": "losing-a-million",
+  "chapterCode": "postscript",
+  "chapterTitle": "Postscript",
+  "language": "en",
+  "style": "drama",
+  "ambience": "room_tone",
+  "ambienceDb": -32.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "turns": [
+    {
+      "id": "b00_t001",
+      "blockIndex": 0,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 252,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In the preface, we saw that Henry Ford personalized his successes and lost nearly a billion dollars by following his opinions to the bitter end. But Henry Ford wasn't the only businessperson who personalized his successes and then suffered a huge loss.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>In the preface, we saw that Henry Ford personalized his successes and lost nearly a billion dollars by following his opinions to the bitter end. But Henry Ford wasn't the only businessperson who personalized his successes and then suffered a huge loss.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b01_t002",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 250,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Sir Freddie Laker, the British entrepreneur, started a no-frills transatlantic airline service, Skytrain, in 1977. Laker's story is the classic one of a factory tea boy who, through hard work and effort, turned himself into a jet-setting millionaire.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Sir Freddie Laker, the British entrepreneur, started a no-frills transatlantic airline service, Skytrain, in 1977. Laker's story is the classic one of a factory tea boy who, through hard work and effort, turned himself into a jet-setting millionaire.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b01_t003",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 251,
+      "charEnd": 529,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In order to achieve fortune and fame, he had taken on both the U.S. and British governments and the International Air Transport Association, the international airline cartel. Granted, the service was only across the North Atlantic, but it would spread to all routes, wouldn't it?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>In order to achieve fortune and fame, he had taken on both the U.S. and British governments and the International Air Transport Association, the international airline cartel. Granted, the service was only across the North Atlantic, but it would spread to all routes, wouldn't it?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b01_t004",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 530,
+      "charEnd": 632,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "All this warrior had to do was to take on those representatives of the establishment a few more times.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>All this warrior had to do was to take on those representatives of the establishment a few more times.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b02_t005",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 226,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "A combination of factors, including adverse currency movements and the U.S. government grounding of all DC10 airplanes in 1979 right at the start of the peak holiday traffic season, began to strain Laker's financial situation.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>A combination of factors, including adverse currency movements and the U.S. government grounding of all DC10 airplanes in 1979 right at the start of the peak holiday traffic season, began to strain Laker's financial situation.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b02_t006",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 227,
+      "charEnd": 394,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "As the storm clouds gathered around Laker Airways, Laker dismissed the idea that he was under severe financial strain: \"No, I am not bust!\" (Sound like denial to you?)",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>As the storm clouds gathered around Laker Airways, Laker dismissed the idea that he was under severe financial strain: \"No, I am not bust!\" (Sound like denial to you?)",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b02_t007",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 395,
+      "charEnd": 672,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He maintained this position even after it became obvious that the airline would not be able to meet the $48 million repayment of interest and principal needed between September 1981 and March 1982. Offensively, Laker told the bankers that he was going to teach them their jobs.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>He maintained this position even after it became obvious that the airline would not be able to meet the $48 million repayment of interest and principal needed between September 1981 and March 1982. Offensively, Laker told the bankers that he was going to teach them their jobs.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b02_t008",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 673,
+      "charEnd": 962,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"I have innovated in aviation; now I must innovate in banking,\" he boasted. (Sound like emotionalism, i.e., the prestige in a crowd decision?) Right up until the last minute, Sir Freddie Laker maintained that all was going to turn out satisfactorily; his airline was not going to go broke.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>\"I have innovated in aviation; now I must innovate in banking,\" he boasted. (Sound like emotionalism, i.e., the prestige in a crowd decision?) Right up until the last minute, Sir Freddie Laker maintained that all was going to turn out satisfactorily; his airline was not going to go broke.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear emphasis for core trading rule."
+    },
+    {
+      "id": "b02_t009",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 963,
+      "charEnd": 1059,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But it wasn't to be. On Thursday, February 4, 1982, at eight a.m., the receivers were called in.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>But it wasn't to be. On Thursday, February 4, 1982, at eight a.m., the receivers were called in.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b03_t010",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 253,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Also consider the case of personal-computer pioneer and whiz kid Steve Jobs. With no formal training in computing, Jobs divined the shape of things to come. His once unconventional ideas, which foresaw the personal-computer revolution, proved prescient.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Also consider the case of personal-computer pioneer and whiz kid Steve Jobs. With no formal training in computing, Jobs divined the shape of things to come. His once unconventional ideas, which foresaw the personal-computer revolution, proved prescient.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b03_t011",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 254,
+      "charEnd": 419,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "After creating Apple II, the first wildly successful and popular personal computer, Jobs led and inspired the team that created the most acclaimed PC, the Macintosh.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>After creating Apple II, the first wildly successful and popular personal computer, Jobs led and inspired the team that created the most acclaimed PC, the Macintosh.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b03_t012",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 420,
+      "charEnd": 734,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "His \"faith in his own genius,\" as the Wall Street Journal called it, which served him well at Apple, helped precipitate his fall from a very lofty perch when he started his subsequent computer company, NeXT. He ignored advisors' repeated warnings about flaws in NeXT's strategy and stuck tenaciously to his vision.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>His \"faith in his own genius,\" as the Wall Street Journal called it, which served him well at Apple, helped precipitate his fall from a very lofty perch when he started his subsequent computer company, NeXT. He ignored advisors' repeated warnings about flaws in NeXT's strategy and stuck tenaciously to his vision.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b03_t013",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 735,
+      "charEnd": 863,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This time, however, Jobs's vision proved flawed. NeXT has never turned a net profit and has exhausted $250 million from backers.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>This time, however, Jobs's vision proved flawed. NeXT has never turned a net profit and has exhausted $250 million from backers.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b04_t014",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 215,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "As a final example, look at the story of Roy Raymond, who started the highly successful chain of seductive and elegant lingerie stores, Victoria's Secret. In 1982, he sold the business to The Limited for $2 million.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>As a final example, look at the story of Roy Raymond, who started the highly successful chain of seductive and elegant lingerie stores, Victoria's Secret. In 1982, he sold the business to The Limited for $2 million.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b04_t015",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 216,
+      "charEnd": 449,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Says a friend of Mr. Raymond's, \"Roy had that feeling that he was bulletproof and that whatever he touched would turn to gold.\" His next endeavor was an upscale children's clothing store which plunged him into bankruptcy proceedings.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Says a friend of Mr. Raymond's, \"Roy had that feeling that he was bulletproof and that whatever he touched would turn to gold.\" His next endeavor was an upscale children's clothing store which plunged him into bankruptcy proceedings.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b05_t016",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 162,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Each of these men personalized his successes and began to believe he would only ever have success. On the other hand, consider Roberto Goizueta, CEO of Coca-Cola.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Each of these men personalized his successes and began to believe he would only ever have success. On the other hand, consider Roberto Goizueta, CEO of Coca-Cola.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b05_t017",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 163,
+      "charEnd": 495,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When Goizueta became president in 1981, he created a \"Strategy for the 1980s,\" which spelled out his intention to \"diversify Coca-Cola into services that complement our product lines and that are compatible with our consumer image.\" Few people, including the media, took him seriously. Then in 1983 Coke purchased Columbia Pictures.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>When Goizueta became president in 1981, he created a \"Strategy for the 1980s,\" which spelled out his intention to \"diversify Coca-Cola into services that complement our product lines and that are compatible with our consumer image.\" Few people, including the media, took him seriously. Then in 1983 Coke purchased Columbia Pictures.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b05_t018",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 496,
+      "charEnd": 691,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "People were aghast. \"Financial analysts dumped on the deal claiming Coke had paid too much, and besides, what did Coke know about making movies?\" Coke's stock dropped 10 percent within a few days.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>People were aghast. \"Financial analysts dumped on the deal claiming Coke had paid too much, and besides, what did Coke know about making movies?\" Coke's stock dropped 10 percent within a few days.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b05_t019",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 692,
+      "charEnd": 885,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "During the rest of that year, however, critics had to admit that Coke (and Goizueta) hadn't been so dumb after all. Columbia cranked out three smash hits in a row: Tootsie, Ghandi, and The Toy.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>During the rest of that year, however, critics had to admit that Coke (and Goizueta) hadn't been so dumb after all. Columbia cranked out three smash hits in a row: Tootsie, Ghandi, and The Toy.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b05_t020",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 886,
+      "charEnd": 1174,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Goizueta also introduced the idea of lending the magical Coke name to another soft drink, an idea most people at the Company viewed as heretical. In fact, when a few daring men suggested the same idea in the early 1960s while developing Tab, then-CEO J. Paul Austin condemned them for it.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Goizueta also introduced the idea of lending the magical Coke name to another soft drink, an idea most people at the Company viewed as heretical. In fact, when a few daring men suggested the same idea in the early 1960s while developing Tab, then-CEO J. Paul Austin condemned them for it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b05_t021",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 1175,
+      "charEnd": 1350,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Two decades later here was Austin's replacement proposing to lend the Coke name to a diet soft drink. Diet Coke was an instant phenomenon, surpassing all company expectations.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Two decades later here was Austin's replacement proposing to lend the Coke name to a diet soft drink. Diet Coke was an instant phenomenon, surpassing all company expectations.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b06_t022",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 167,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"By the end of 1983, Goizueta felt vindicated in the eyes of the world. Columbia, a money machine, earned $91 million in its first full year as a Coca-Cola subsidiary.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>\"By the end of 1983, Goizueta felt vindicated in the eyes of the world. Columbia, a money machine, earned $91 million in its first full year as a Coca-Cola subsidiary.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b06_t023",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 168,
+      "charEnd": 431,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In 1983, following hard on the heels of diet Coke's unparalleled achievement, the company introduced caffeine-free versions of Coca-Cola, diet Coke and TaB. Goizueta proved that Coke could adapt, and once the giant stirred, it usually dominated a market segment.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>In 1983, following hard on the heels of diet Coke's unparalleled achievement, the company introduced caffeine-free versions of Coca-Cola, diet Coke and TaB. Goizueta proved that Coke could adapt, and once the giant stirred, it usually dominated a market segment.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b06_t024",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 432,
+      "charEnd": 736,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Goizueta's triumph intensified, dominating a 1983 spring issue of Business Week, being named by Ad-Week \"marketer of the year\" and being praised by Dun's Business Month for running one of America's five best-managed companies. It would seem that Roberto Goizueta had every reason for self-congratulation.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Goizueta's triumph intensified, dominating a 1983 spring issue of Business Week, being named by Ad-Week \"marketer of the year\" and being praised by Dun's Business Month for running one of America's five best-managed companies. It would seem that Roberto Goizueta had every reason for self-congratulation.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b06_t025",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 737,
+      "charEnd": 908,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Yet in 1983 he said, \"There is a danger when a company is doing as well as we are. And that is, to think that we can do no wrong: we can do wrong and we can do wrong big.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Yet in 1983 he said, \"There is a danger when a company is doing as well as we are. And that is, to think that we can do no wrong: we can do wrong and we can do wrong big.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b07_t026",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 251,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In 1985, Goizueta decided to change Coke's secret formula. He had been a chemist at Coke for many years, and the idea of changing the formula had been around for a long time. He announced the change to New Coke at a press conference on April 19, 1985.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>In 1985, Goizueta decided to change Coke's secret formula. He had been a chemist at Coke for many years, and the idea of changing the formula had been around for a long time. He announced the change to New Coke at a press conference on April 19, 1985.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b07_t027",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 252,
+      "charEnd": 553,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Goizueta called it the \"boldest single marketing move in the history of the packaged consumer goods business,\" and also the \"surest move ever made.\" There was immediate disapproval from the media and public. Business Week called the decision the marketing blunder of the decade and many others agreed.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Goizueta called it the \"boldest single marketing move in the history of the packaged consumer goods business,\" and also the \"surest move ever made.\" There was immediate disapproval from the media and public. Business Week called the decision the marketing blunder of the decade and many others agreed.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b07_t028",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 554,
+      "charEnd": 692,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But \"the ready, fire! aim philosophy had worked so far, and this audacious, bold move would prove Coca-Cola's leadership to any doubters.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>But \"the ready, fire! aim philosophy had worked so far, and this audacious, bold move would prove Coca-Cola's leadership to any doubters.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b08_t029",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 215,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Is it possible Goizueta had personalized his previous successes? Was he experiencing the Midas touch syndrome? He had made several major decisions with which others disagreed, yet each time he had been proven right.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Is it possible Goizueta had personalized his previous successes? Was he experiencing the Midas touch syndrome? He had made several major decisions with which others disagreed, yet each time he had been proven right.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b08_t030",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 216,
+      "charEnd": 449,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Unlike Ford, Laker, Jobs, and Raymond, Goizueta didn't personalize his previous successes, so he was able to recognize and accept the \"loss.\" He didn't make the matter an issue of personal pride and choose to fight to the bitter end.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Unlike Ford, Laker, Jobs, and Raymond, Goizueta didn't personalize his previous successes, so he was able to recognize and accept the \"loss.\" He didn't make the matter an issue of personal pride and choose to fight to the bitter end.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b08_t031",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 450,
+      "charEnd": 758,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He recognized it as a losing proposition to eliminate the original formula altogether. He cut his losses and moved on. He managed the situation brilliantly by reintroducing the original formula under the name Coca-Cola Classic and increased Coca-Cola's market share in the soft drink business in the process.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>He recognized it as a losing proposition to eliminate the original formula altogether. He cut his losses and moved on. He managed the situation brilliantly by reintroducing the original formula under the name Coca-Cola Classic and increased Coca-Cola's market share in the soft drink business in the process.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b09_t032",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 326,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Why was Goizueta able to avoid entering the trap that produces the fatal errors? Was it because managers are exempt from this pitfall? No. We'll see shortly that managers are quite susceptible. Did Ford, Raymond, and the others succumb because they were entrepreneurs and entrepreneurs have difficulty going on to be managers?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Why was Goizueta able to avoid entering the trap that produces the fatal errors? Was it because managers are exempt from this pitfall? No. We'll see shortly that managers are quite susceptible. Did Ford, Raymond, and the others succumb because they were entrepreneurs and entrepreneurs have difficulty going on to be managers?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b09_t033",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 327,
+      "charEnd": 537,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "No. There are numerous cases of the founding entrepreneur going on to successfully manage the company, for example, Fred Smith at Federal Express, William McGowan at MCI Communications, Bill Gates at Microsoft.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>No. There are numerous cases of the founding entrepreneur going on to successfully manage the company, for example, Fred Smith at Federal Express, William McGowan at MCI Communications, Bill Gates at Microsoft.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b10_t034",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 50,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So what was it that separated Goizueta the others?",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>So what was it that separated Goizueta the others?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b10_t035",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 51,
+      "charEnd": 360,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "They fell into a category aptly described by William Sahlman, professor of business administration, Harvard Business School, this way: \"I've seen people who have been at a certain place at a certain point in time with a good idea ... and did [sic] fabulously well, and they haven't a clue about what to do next.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>They fell into a category aptly described by William Sahlman, professor of business administration, Harvard Business School, this way: \"I've seen people who have been at a certain place at a certain point in time with a good idea ... <|prosody:pause|> and did [sic] fabulously well, and they haven't a clue about what to do next.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b10_t036",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 361,
+      "charEnd": 640,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "They're not good advisors and they're not repeat entrepreneurs. And there's a process of assuming, based on what you've succeeded in doing in the past, that you're a genius.\" The process Sahlman is referring to is the process of personalizing successes as explained in this book.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>They're not good advisors and they're not repeat entrepreneurs. And there's a process of assuming, based on what you've succeeded in doing in the past, that you're a genius.\" The process Sahlman is referring to is the process of personalizing successes as explained in this book.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b10_t037",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 641,
+      "charEnd": 986,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Goizueta avoided the process, and the others didn't. He didn't equate his personal worth with whether or not his idea was successful. He distinguished external successes and losses from internal ones, and he didn't personalize his previous accomplishments. He knew the difference between being right and doing right, and he avoided emotionalism.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Goizueta avoided the process, and the others didn't. He didn't equate his personal worth with whether or not his idea was successful. He distinguished external successes and losses from internal ones, and he didn't personalize his previous accomplishments. He knew the difference between being right and doing right, and he avoided emotionalism.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b10_t038",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 987,
+      "charEnd": 1067,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "That's what sets the successful decision maker apart from the not-so-successful.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>That's what sets the successful decision maker apart from the not-so-successful.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b11_t039",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 233,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Even though Goizueta was primarily a manager and the others were primarily entrepreneurs, they were all in the business of making decisions, the goal of which is the profits of managing risk, not the ego gratification of being right.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Even though Goizueta was primarily a manager and the others were primarily entrepreneurs, they were all in the business of making decisions, the goal of which is the profits of managing risk, not the ego gratification of being right.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b11_t040",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 234,
+      "charEnd": 497,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Remember, you don't get any money just because you know why the market is going up or down. You only get money if your plan has positioned you to capitalize on the market's movement, regardless of whether you know why the market is up or down on a particular day.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Remember, you don't get any money just because you know why the market is going up or down. You only get money if your plan has positioned you to capitalize on the market's movement, regardless of whether you know why the market is up or down on a particular day.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b12_t041",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 247,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Harvard Business Review, the bible of management theory, says, \"An essential quality needed by a good salesman is a particular kind of ego drive which makes him want to make the sale in a personal or ego way, not merely for the money to be gained.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Harvard Business Review, the bible of management theory, says, \"An essential quality needed by a good salesman is a particular kind of ego drive which makes him want to make the sale in a personal or ego way, not merely for the money to be gained.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear emphasis for core trading rule."
+    },
+    {
+      "id": "b12_t042",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 248,
+      "charEnd": 452,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "His self-picture improves dramatically by virtue of making the sale and diminishes with failure.\" It is precisely this quality which is so detrimental to a Speculator and any other type of decision maker.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>His self-picture improves dramatically by virtue of making the sale and diminishes with failure.\" It is precisely this quality which is so detrimental to a Speculator and any other type of decision maker.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b12_t043",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 453,
+      "charEnd": 691,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Realizing this helped me understand why I was able to make so much money as a salesman yet couldn't make a dime as a trader. Remember my futile efforts to make all the money back and the realization I had about having never been a trader?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Realizing this helped me understand why I was able to make so much money as a salesman yet couldn't make a dime as a trader. Remember my futile efforts to make all the money back and the realization I had about having never been a trader?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b12_t044",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 692,
+      "charEnd": 774,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I had been a good salesman and at the right place at the right time, not a trader.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I had been a good salesman and at the right place at the right time, not a trader.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b13_t045",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 115,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This doesn't mean salespeople can't be traders, and it doesn't mean salespeople can't be managers or entrepreneurs.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>This doesn't mean salespeople can't be traders, and it doesn't mean salespeople can't be managers or entrepreneurs.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b13_t046",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 116,
+      "charEnd": 384,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But it does mean that given a salesperson's (i.e., a broker's) motivation, he needs to have a plan that will prevent the market position or his client's position from becoming personalized the way I personalized my clients' losses after I blew up the Cleveland office.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>But it does mean that given a salesperson's (i.e., a broker's) motivation, he needs to have a plan that will prevent the market position or his client's position from becoming personalized the way I personalized my clients' losses after I blew up the Cleveland office.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b13_t047",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 385,
+      "charEnd": 619,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The ego drive of a salesperson may also explain why salespeople have a reputation for being lousy traders. How so? A salesperson's goal is to make the sale; to be right by countering objections and negative feedback from the prospect.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The ego drive of a salesperson may also explain why salespeople have a reputation for being lousy traders. How so? A salesperson's goal is to make the sale; to be right by countering objections and negative feedback from the prospect.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b13_t048",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 620,
+      "charEnd": 849,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But the Speculator's goal is to make money, not to be right or counter the negative feedback from the market. A salesman's ego gratification from being right is precisely what the entrepreneur, Speculator, and manager must avoid.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>But the Speculator's goal is to make money, not to be right or counter the negative feedback from the market. A salesman's ego gratification from being right is precisely what the entrepreneur, Speculator, and manager must avoid.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear emphasis for core trading rule."
+    },
+    {
+      "id": "b13_t049",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 850,
+      "charEnd": 1073,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Tying one's self-picture to the success or failure of the business venture or market position means the individual will not want to acknowledge a loss when it occurs and will play out the pattern outlined in the flow chart.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Tying one's self-picture to the success or failure of the business venture or market position means the individual will not want to acknowledge a loss when it occurs and will play out the pattern outlined in the flow chart.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b14_t050",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 231,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This is true for all losses resulting from psychological factors, regardless of the scale of the loss in dollar terms ($1,000 or $1,000,000) or the venue in which the loss takes place (in the markets or in other lines of business).",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>This is true for all losses resulting from psychological factors, regardless of the scale of the loss in dollar terms ($1,000 or $1,000,000) or the venue in which the loss takes place (in the markets or in other lines of business).",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b14_t051",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 232,
+      "charEnd": 439,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "For instance, a 1989 study in the Journal of Accounting Research concluded that managers are \"reluctant to give up on projects they begin because to do so would convey a negative signal about their ability.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>For instance, a 1989 study in the Journal of Accounting Research concluded that managers are \"reluctant to give up on projects they begin because to do so would convey a negative signal about their ability.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b14_t052",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 440,
+      "charEnd": 580,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Moreover, a \"manager might not choose to sell the assets because the potential sale would convey negative information about him personally.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Moreover, a \"manager might not choose to sell the assets because the potential sale would convey negative information about him personally.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b14_t053",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 581,
+      "charEnd": 890,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The study also found that when such a manager was replaced, his \"replacement who does not care about the first manager's reputation, would have no such reason for holding onto the assets, and will tend to sell them relatively quickly.\" The replacement manager was able to be objective; his predecessor wasn't.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The study also found that when such a manager was replaced, his \"replacement who does not care about the first manager's reputation, would have no such reason for holding onto the assets, and will tend to sell them relatively quickly.\" The replacement manager was able to be objective; his predecessor wasn't.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b14_t054",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 891,
+      "charEnd": 1140,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "What does this tell you? Managers and corporate executives can become too attached to a project and personalize it, and they are susceptible to the losses due to psychological factors just like Speculators are when they personalize market positions.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>What does this tell you? Managers and corporate executives can become too attached to a project and personalize it, and they are susceptible to the losses due to psychological factors just like Speculators are when they personalize market positions.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b15_t055",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 244,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "What you have to understand as a Speculator, entrepreneur, or manager is that there is a fine line between perseverance because you think the idea is a good one and perseverance because you think the idea is a good one. The former is objective.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>What you have to understand as a Speculator, entrepreneur, or manager is that there is a fine line between perseverance because you think the idea is a good one and perseverance because you think the idea is a good one. The former is objective.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b15_t056",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 245,
+      "charEnd": 410,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The latter is subjective and often follows personalizing previous successes. In the first case, you arrived at the decision deductively after examining the evidence.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The latter is subjective and often follows personalizing previous successes. In the first case, you arrived at the decision deductively after examining the evidence.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b15_t057",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 411,
+      "charEnd": 652,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The decision is supported by the facts, and you have a pragmatic exit discipline, a defined set of circumstances that will cause you to determine the idea is no longer a good one, because the evidence no longer supports the original decision.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The decision is supported by the facts, and you have a pragmatic exit discipline, a defined set of circumstances that will cause you to determine the idea is no longer a good one, because the evidence no longer supports the original decision.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b15_t058",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 653,
+      "charEnd": 785,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In the second case, the decision is made first; with no exit strategy, you inductively seek evidence that will support the decision.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>In the second case, the decision is made first; with no exit strategy, you inductively seek evidence that will support the decision.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b15_t059",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 786,
+      "charEnd": 1028,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In the former, your thinking is used to explore possibilities and you arrive at a conclusion by default; in the latter, your thinking is used to defend a previously expressed opinion and to protect your ego, which is attached to that opinion.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>In the former, your thinking is used to explore possibilities and you arrive at a conclusion by default; in the latter, your thinking is used to defend a previously expressed opinion and to protect your ego, which is attached to that opinion.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b16_t060",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 273,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If you didn't understand the distinction about perseverance mentioned above, you might think all you had to do to be a successful entrepreneur was believe in your idea and take on the risk of carrying it out. After all, that's what entrepreneurs do, right? They take risks.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>If you didn't understand the distinction about perseverance mentioned above, you might think all you had to do to be a successful entrepreneur was believe in your idea and take on the risk of carrying it out. After all, that's what entrepreneurs do, right? They take risks.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b16_t061",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 274,
+      "charEnd": 411,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Some of them take seemingly huge risks, so huge that entrepreneurs are often compared to daredevils. But are they actually seeking risks?",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Some of them take seemingly huge risks, so huge that entrepreneurs are often compared to daredevils. But are they actually seeking risks?",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b17_t062",
+      "blockIndex": 17,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 270,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Look at Scott Schmidt, the \"entrepreneur\" who popularized what has become known as extreme skiing. Schmidt jumps from 60-foot cliffs for a living. Ski-equipment companies sponsor him, and people make videos of his jumps. From the chairlift, he appears a reckless maniac.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Look at Scott Schmidt, the \"entrepreneur\" who popularized what has become known as extreme skiing. Schmidt jumps from 60-foot cliffs for a living. Ski-equipment companies sponsor him, and people make videos of his jumps. From the chairlift, he appears a reckless maniac.",
+      "pauseAfterMs": 360,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b17_t063",
+      "blockIndex": 17,
+      "blockType": "quote",
+      "charStart": 271,
+      "charEnd": 511,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "But for every jump, he has carefully charted the takeoff point and landing.... His pioneering work has broken a path for an \"industry\" of extreme skiers, some of whom have been more reckless and died. Schmidt doesn't consider himself reckless.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>But for every jump, he has carefully charted the takeoff point and landing.... <|prosody:pause|> His pioneering work has broken a path for an \"industry\" of extreme skiers, some of whom have been more reckless and died. Schmidt doesn't consider himself reckless.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b18_t064",
+      "blockIndex": 18,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 156,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Given his approach, Schmidt isn't reckless, he charts (i.e., plans) his entry and exit to the jump. He doesn't seek risk; he seeks to reduce and manage risk.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Given his approach, Schmidt isn't reckless, he charts (i.e., plans) his entry and exit to the jump. He doesn't seek risk; he seeks to reduce and manage risk.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b19_t065",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 320,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Look at self-made billionaire entrepreneur Craig McCaw. Despite any appearances to the contrary, Craig McCaw, founder and chairman of McCaw Cellular Communications, maintains that he and those at his company \"have always been risk averse.\" And how did his approach to the business develop? From a game. (Sound familiar?)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Look at self-made billionaire entrepreneur Craig McCaw. Despite any appearances to the contrary, Craig McCaw, founder and chairman of McCaw Cellular Communications, maintains that he and those at his company \"have always been risk averse.\" And how did his approach to the business develop? From a game. (Sound familiar?)",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b19_t066",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 321,
+      "charEnd": 560,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "During early business trips and chess games with J. Elroy McCaw, his father, who was also an entrepreneur, Craig \"learned the concept of an exit strategy.... Every deal we ever did had a back door. The public just didn't see the back doors.\"",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>During early business trips and chess games with J. Elroy McCaw, his father, who was also an entrepreneur, Craig \"learned the concept of an exit strategy.... <|prosody:pause|> Every deal we ever did had a back door. The public just didn't see the back doors.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b19_t067",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 561,
+      "charEnd": 797,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This is just another example of what this book has been saying about the need for a stop-loss (i.e., exit strategy) and of the benefits of applying the positive attributes of a game to the continuous process of business and the markets.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>This is just another example of what this book has been saying about the need for a stop-loss (i.e., exit strategy) and of the benefits of applying the positive attributes of a game to the continuous process of business and the markets.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b20_t068",
+      "blockIndex": 20,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 239,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "What's true about the markets is also true for business in general. Just as there are many ways to make money in the markets, there are many ways to make money in business. Sam Walton made his money one way, and Gucci made his another way.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>What's true about the markets is also true for business in general. Just as there are many ways to make money in the markets, there are many ways to make money in business. Sam Walton made his money one way, and Gucci made his another way.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b20_t069",
+      "blockIndex": 20,
+      "blockType": "paragraph",
+      "charStart": 240,
+      "charEnd": 550,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:enthusiasm|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "You can read through the annals of American business and see extraordinary variety in the personalities and methods among the best known entrepreneurs and business people; they come in all shapes and sizes. Some were team efforts, others were individual. Some had a lot of money to get started, others did not.",
+      "taggedText": "<|emotion:enthusiasm|><|prosody:expressive_high|>You can read through the annals of American business and see extraordinary variety in the personalities and methods among the best known entrepreneurs and business people; they come in all shapes and sizes. Some were team efforts, others were individual. Some had a lot of money to get started, others did not.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Crisp engagement on key concept."
+    },
+    {
+      "id": "b20_t070",
+      "blockIndex": 20,
+      "blockType": "paragraph",
+      "charStart": 551,
+      "charEnd": 863,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The differences go on and on. There is no single pattern to how the most successful entrepreneurs or the best managers in business make money. However, there is a common denominator among this group: rather than just taking risks, as is commonly assumed, they excel at judging, minimizing, and controlling risks.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The differences go on and on. There is no single pattern to how the most successful entrepreneurs or the best managers in business make money. However, there is a common denominator among this group: rather than just taking risks, as is commonly assumed, they excel at judging, minimizing, and controlling risks.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b20_t071",
+      "blockIndex": 20,
+      "blockType": "paragraph",
+      "charStart": 864,
+      "charEnd": 1144,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Craig McCaw understood this; did Steve Jobs? Over a period of eight years, NeXT has \"consumed $250 million without producing a successful product or sustained profitability.\" What is the exit point? The original capital infusion from Ross Perot and Cannon, Inc., was $125 million.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Craig McCaw understood this; did Steve Jobs? Over a period of eight years, NeXT has \"consumed $250 million without producing a successful product or sustained profitability.\" What is the exit point? The original capital infusion from Ross Perot and Cannon, Inc., was $125 million.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b20_t072",
+      "blockIndex": 20,
+      "blockType": "paragraph",
+      "charStart": 1145,
+      "charEnd": 1329,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Was it known then that the loss might go to $250 million? If so, fine. But if not, what's to keep it from going to $350 million? Managers of all businesses must be able to take losses.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Was it known then that the loss might go to $250 million? If so, fine. But if not, what's to keep it from going to $350 million? Managers of all businesses must be able to take losses.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear emphasis for core trading rule."
+    },
+    {
+      "id": "b21_t073",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 269,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Alan \"Ace\" Greenburg, CEO of Bear Stearns says, \"The definition of a trader is a guy who takes losses.\" This is exactly the point made earlier about losses being a normal part of business and that trying to avoid losses altogether by not taking them is a loser's curse.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Alan \"Ace\" Greenburg, CEO of Bear Stearns says, \"The definition of a trader is a guy who takes losses.\" This is exactly the point made earlier about losses being a normal part of business and that trying to avoid losses altogether by not taking them is a loser's curse.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b21_t074",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 270,
+      "charEnd": 573,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Bear Stearns has weekly \"cold sweat\" meetings in which traders are grilled about their positions. The firm tolerates losses but not surprises. In one such meeting, a trader was asked about one of his positions and what the downside was. He outlined several scenarios and the losses associated with each.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Bear Stearns has weekly \"cold sweat\" meetings in which traders are grilled about their positions. The firm tolerates losses but not surprises. In one such meeting, a trader was asked about one of his positions and what the downside was. He outlined several scenarios and the losses associated with each.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b21_t075",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 574,
+      "charEnd": 823,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When the position started to deteriorate, the firm took the mounting losses, upward of $10 million, in stride. They were prepared for such an event. The losses never surpassed their stop-loss point and the position soon turned around and made money.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>When the position started to deteriorate, the firm took the mounting losses, upward of $10 million, in stride. They were prepared for such an event. The losses never surpassed their stop-loss point and the position soon turned around and made money.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b21_t076",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 824,
+      "charEnd": 1035,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It is important to understand that they held on not because they wanted to look good, look smart, or be right. They held on because the position remained within previously defined and acceptable loss parameters.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>It is important to understand that they held on not because they wanted to look good, look smart, or be right. They held on because the position remained within previously defined and acceptable loss parameters.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b21_t077",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 1036,
+      "charEnd": 1291,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Remember, people participate in the markets, all markets, either to satisfy a need (i.e., solve a problem) or to satisfy a want (i.e., make them feel good). Managing risk solves a problem and should never be engaged in to feel good, look smart, or be right.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Remember, people participate in the markets, all markets, either to satisfy a need (i.e., solve a problem) or to satisfy a want (i.e., make them feel good). Managing risk solves a problem and should never be engaged in to feel good, look smart, or be right.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b22_t078",
+      "blockIndex": 22,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 250,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In all risk taking, Speculation, business ventures, entrepreneurial activities, it is the loss side on which you must focus first. (This is even true for gambling, the gambler determines how much he's willing to bet, and lose, before the game is played.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>In all risk taking, Speculation, business ventures, entrepreneurial activities, it is the loss side on which you must focus first. (This is even true for gambling, the gambler determines how much he's willing to bet, and lose, before the game is played.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear emphasis for core trading rule."
+    },
+    {
+      "id": "b22_t079",
+      "blockIndex": 22,
+      "blockType": "paragraph",
+      "charStart": 251,
+      "charEnd": 522,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He doesn't wait for the game to end and then let the croupier or dealer assign his wager for him.) How do you determine the downside, and how do you control or minimize it? With objective decision making and a plan that has as its starting point the stop-loss parameters.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>He doesn't wait for the game to end and then let the croupier or dealer assign his wager for him.) How do you determine the downside, and how do you control or minimize it? With objective decision making and a plan that has as its starting point the stop-loss parameters.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b23_t080",
+      "blockIndex": 23,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 221,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Rather than looking for a formula for success to follow, this book has identified the formula for failure to avoid. As An Wang, founder of Wang Laboratories, said, \"It is my belief that there are no 'secrets' to success.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Rather than looking for a formula for success to follow, this book has identified the formula for failure to avoid. As An Wang, founder of Wang Laboratories, said, \"It is my belief that there are no 'secrets' to success.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b23_t081",
+      "blockIndex": 23,
+      "blockType": "paragraph",
+      "charStart": 222,
+      "charEnd": 409,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The formula for failure is not lack of knowledge, brains, skill, or hard work, and it's not lack of luck; it's personalizing losses, especially if preceded by a string of wins or profits.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The formula for failure is not lack of knowledge, brains, skill, or hard work, and it's not lack of luck; it's personalizing losses, especially if preceded by a string of wins or profits.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b23_t082",
+      "blockIndex": 23,
+      "blockType": "paragraph",
+      "charStart": 410,
+      "charEnd": 545,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "It's refusing to acknowledge and accept the reality of a loss when it starts to occur because to do so would reflect negatively on you.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>It's refusing to acknowledge and accept the reality of a loss when it starts to occur because to do so would reflect negatively on you.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    }
+  ]
+}

@@ -1,0 +1,3619 @@
+{
+  "schemaVersion": 2,
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-04",
+  "chapterTitle": "Spectacular Speculator",
+  "language": "en",
+  "style": "drama",
+  "ambience": "room_tone",
+  "ambienceDb": -32.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "turns": [
+    {
+      "id": "b00_t001",
+      "blockIndex": 0,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 14,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Timber Tumbles",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Timber Tumbles",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b01_t002",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 207,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:sadness|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I will never forget the first day I made $5,000 trading. I felt exactly the same way I did the first day I made five dollars caddying when I was ten years old. To make the five bucks, I caddied all day long.",
+      "taggedText": "<|emotion:sadness|><|prosody:speed_slow|>I will never forget the first day I made $5,000 trading. I felt exactly the same way I did the first day I made five dollars caddying when I was ten years old. To make the five bucks, I caddied all day long.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Subdued weight for painful loss or ruin."
+    },
+    {
+      "id": "b01_t003",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 208,
+      "charEnd": 433,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I made five dollars for ten hours of carrying a golf bag. Fifty cents an hour. It was the greatest feeling in the world. Then there was the first day I made $10,000. Same feeling. Then the first day I made $20,000, and so on.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I made five dollars for ten hours of carrying a golf bag. Fifty cents an hour. It was the greatest feeling in the world. Then there was the first day I made $10,000. Same feeling. Then the first day I made $20,000, and so on.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b02_t004",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 187,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I remember one Thanksgiving I was at home in Kentucky with my folks and my brother. The Friday after Thanksgiving my brother and I flew to Chicago so he could see what I did for a living.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I remember one Thanksgiving I was at home in Kentucky with my folks and my brother. The Friday after Thanksgiving my brother and I flew to Chicago so he could see what I did for a living.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b02_t005",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 188,
+      "charEnd": 472,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I was long the lumber market and losing about $40,000 or $50,000 on this position when we arrived in Chicago. We went into the lumber pit and I explained how everything worked. Then to demonstrate how things worked, I bought ten contracts. The market went down and I bought some more.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I was long the lumber market and losing about $40,000 or $50,000 on this position when we arrived in Chicago. We went into the lumber pit and I explained how everything worked. Then to demonstrate how things worked, I bought ten contracts. The market went down and I bought some more.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b02_t006",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 473,
+      "charEnd": 629,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "After a little while the market turned and roared to the upside and I bought it all the way up. We walked out of the pit with $37,000 in an hour of trading.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>After a little while the market turned and roared to the upside and I bought it all the way up. We walked out of the pit with $37,000 in an hour of trading.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b02_t007",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 630,
+      "charEnd": 876,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It was just one of those days when the market was going to go up because I was buying it. Some days you just can't do anything wrong. Including all the money my customers made that day plus all the commissions I generated, we made about $100,000.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>It was just one of those days when the market was going to go up because I was buying it. Some days you just can't do anything wrong. Including all the money my customers made that day plus all the commissions I generated, we made about $100,000.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b02_t008",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 877,
+      "charEnd": 949,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "And it felt just the same as the first day I made five dollars caddying.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>And it felt just the same as the first day I made five dollars caddying.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b03_t009",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 229,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In December 1980 Broderick and I were at the height of our business. We had accounts with everybody who was anybody in the lumber business, so we had a very impressive customer list and an equity run with over $3.5 million on it.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>In December 1980 Broderick and I were at the height of our business. We had accounts with everybody who was anybody in the lumber business, so we had a very impressive customer list and an equity run with over $3.5 million on it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b03_t010",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 230,
+      "charEnd": 417,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We were approached by the new president of another regional firm. He was trying to turn it around and wanted us not only for our customer business but also for my stature in the industry.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>We were approached by the new president of another regional firm. He was trying to turn it around and wanted us not only for our customer business but also for my stature in the industry.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b03_t011",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 418,
+      "charEnd": 657,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If I went with his firm, he would gain some immediate credibility that he was turning this little firm around. So he made us a deal that was just crazy: 50 percent payout, expense accounts, super-neat office, fancy furniture, built-in bar.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>If I went with his firm, he would gain some immediate credibility that he was turning this little firm around. So he made us a deal that was just crazy: 50 percent payout, expense accounts, super-neat office, fancy furniture, built-in bar.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Light amusement for humor and irony."
+    },
+    {
+      "id": "b03_t012",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 658,
+      "charEnd": 821,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I literally told him at the time that there was no way he was going to make any money on the deal, but he did it anyway. This was probably the zenith of my career.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I literally told him at the time that there was no way he was going to make any money on the deal, but he did it anyway. This was probably the zenith of my career.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b03_t013",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 822,
+      "charEnd": 949,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I was making plenty of money, I had good accounts, and I was on the Executive Committee and Board of Governors. Life was great.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I was making plenty of money, I had good accounts, and I was on the Executive Committee and Board of Governors. Life was great.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b04_t014",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 263,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:enthusiasm|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "With interest rates skyrocketing in 1979 and 1980, the housing market, and consequently the lumber market, felt the pinch. The high interest rates depressed new homes sales, the main market for lumber. Lumber prices plunged, and volume in the lumber pit dried up.",
+      "taggedText": "<|emotion:enthusiasm|><|prosody:expressive_high|>With interest rates skyrocketing in 1979 and 1980, the housing market, and consequently the lumber market, felt the pinch. The high interest rates depressed new homes sales, the main market for lumber. Lumber prices plunged, and volume in the lumber pit dried up.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Forward energy for rising momentum."
+    },
+    {
+      "id": "b04_t015",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 264,
+      "charEnd": 507,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It went from about 6,000 contracts a day down to 1,000. I don't care what your market share is; when the market shrinks by that amount, you've got problems. There was no longer enough business in lumber futures for me to maintain my lifestyle.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>It went from about 6,000 contracts a day down to 1,000. I don't care what your market share is; when the market shrinks by that amount, you've got problems. There was no longer enough business in lumber futures for me to maintain my lifestyle.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b05_t016",
+      "blockIndex": 5,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 24,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "The Arabian Horse Fiasco",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>The Arabian Horse Fiasco",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b06_t017",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 231,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I figured I could apply my \"money-making talents\" to other business ventures and maintain my lifestyle. \"I know what I'm doing. I'm smart, and I have the net worth to prove it.\" One of the smartest guys I ever met was Jim Gleasman.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I figured I could apply my \"money-making talents\" to other business ventures and maintain my lifestyle. \"I know what I'm doing. I'm smart, and I have the net worth to prove it.\" One of the smartest guys I ever met was Jim Gleasman.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b06_t018",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 232,
+      "charEnd": 474,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He was also one of the craziest people I ever met. He had this knack of being the big-picture guy. He was always coming up with grand schemes to make money. In one of his schemes, we were going to buy an island off the coast of South America.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>He was also one of the craziest people I ever met. He had this knack of being the big-picture guy. He was always coming up with grand schemes to make money. In one of his schemes, we were going to buy an island off the coast of South America.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b06_t019",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 475,
+      "charEnd": 760,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It cost something like $2 million. But we were going to leverage the purchase by putting down only $100,000 and borrowing the rest using the teakwood grown on the island as collateral. We were going to harvest the teakwood, sell it, make a fortune, and then own the island for nothing.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>It cost something like $2 million. But we were going to leverage the purchase by putting down only $100,000 and borrowing the rest using the teakwood grown on the island as collateral. We were going to harvest the teakwood, sell it, make a fortune, and then own the island for nothing.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b06_t020",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 761,
+      "charEnd": 882,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Gleasman was nuts, he was constantly coming up with these ideas. Every week he'd have a new way to make a million dollars.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>Gleasman was nuts, he was constantly coming up with these ideas. Every week he'd have a new way to make a million dollars.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b07_t021",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 162,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "One day he started talking about Arabian horses. \"You buy these beautiful horses and you breed them and you show them in horse shows and you make a lot of money.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>One day he started talking about Arabian horses. \"You buy these beautiful horses and you breed them and you show them in horse shows and you make a lot of money.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b08_t022",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 28,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Are you sure that's right?\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"Are you sure that's right?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b09_t023",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 7,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Yeah.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"Yeah.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b10_t024",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 284,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I never could get a handle on why or how you made a lot of money with these horses. These things don't do anything. They don't race or run the steeplechase, nothing. They're show horses. You walk them around and somebody pays $2 million for this thing that walks around looking pretty.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>I never could get a handle on why or how you made a lot of money with these horses. These things don't do anything. They don't race or run the steeplechase, nothing. They're show horses. You walk them around and somebody pays $2 million for this thing that walks around looking pretty.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b10_t025",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 285,
+      "charEnd": 359,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Sounded crazy to me, but Gleasman and I started looking at Arabian horses.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>Sounded crazy to me, but Gleasman and I started looking at Arabian horses.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Light amusement for humor and irony."
+    },
+    {
+      "id": "b11_t026",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 225,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He came up to me one day and said, \"I've got it. I found a couple who are getting divorced, and they're selling everything they own in common to settle their divorce decree. They have an Arabian horse we can buy for $22,000.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>He came up to me one day and said, \"I've got it. I found a couple who are getting divorced, and they're selling everything they own in common to settle their divorce decree. They have an Arabian horse we can buy for $22,000.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b11_t027",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 226,
+      "charEnd": 492,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This was the first number he'd mentioned that I could even think about paying for a horse that didn't do anything. So we went and saw this horse. His name was Onyx. Onyx was beautiful. Gorgeous. A dark gray Arabian. He had this pedigree and that pedigree, and so on.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>This was the first number he'd mentioned that I could even think about paying for a horse that didn't do anything. So we went and saw this horse. His name was Onyx. Onyx was beautiful. Gorgeous. A dark gray Arabian. He had this pedigree and that pedigree, and so on.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b11_t028",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 493,
+      "charEnd": 550,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Okay, let's do it. Buy the horse. What's it gonna cost?\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"Okay, let's do it. Buy the horse. What's it gonna cost?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b12_t029",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 285,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The minute you buy one of these things, the cash register just starts running. We had to transport it over to the stables, pay for room and board, pay the vet, and pay for training. After a few months, it was getting to be kind of expensive. We had something like $20,000 each in Onyx.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The minute you buy one of these things, the cash register just starts running. We had to transport it over to the stables, pay for room and board, pay the vet, and pay for training. After a few months, it was getting to be kind of expensive. We had something like $20,000 each in Onyx.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b13_t030",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 40,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Then one day I got a call from Gleasman.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Then one day I got a call from Gleasman.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b14_t031",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 21,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"It's Onyx,\" he said.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"It's Onyx,\" he said.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b15_t032",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 30,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"What do you mean, it's Onyx?\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"What do you mean, it's Onyx?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b16_t033",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 83,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:fear|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"They just checked Onyx into the emergency room of the Ohio State equine hospital.\"",
+      "taggedText": "<|emotion:fear|><|prosody:expressive_high|>\"They just checked Onyx into the emergency room of the Ohio State equine hospital.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Controlled tension during crisis moment."
+    },
+    {
+      "id": "b17_t034",
+      "blockIndex": 17,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 20,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Ah, God. Now what?\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"Ah, God. Now what?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b18_t035",
+      "blockIndex": 18,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 32,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"He's got a rare blood disease.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"He's got a rare blood disease.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b19_t036",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 237,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:sadness|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Naturally, we hadn't insured Onyx yet. We figured that after training him and documenting his pedigree, he was going to be worth more and we'd be able to insure him for a lot more. The SOB ran through another thirty grand before he died.",
+      "taggedText": "<|emotion:sadness|><|prosody:speed_slow|>Naturally, we hadn't insured Onyx yet. We figured that after training him and documenting his pedigree, he was going to be worth more and we'd be able to insure him for a lot more. The SOB ran through another thirty grand before he died.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Subdued weight for painful loss or ruin."
+    },
+    {
+      "id": "b19_t037",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 238,
+      "charEnd": 392,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The Arabian horse fiasco cost me about $50,000 before it was over. Here I was thinking I could make money in Arabian horses, and I couldn't even ride one.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The Arabian horse fiasco cost me about $50,000 before it was over. Here I was thinking I could make money in Arabian horses, and I couldn't even ride one.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b20_t038",
+      "blockIndex": 20,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 19,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Soybean Oil Spreads",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Soybean Oil Spreads",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b21_t039",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 173,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I decided to stay away from horses and stick with the markets where at least I thought I understood what was going on. So as the lumber market dried up, my business changed.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>I decided to stay away from horses and stick with the markets where at least I thought I understood what was going on. So as the lumber market dried up, my business changed.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Firm clarity for resolve or takeaway."
+    },
+    {
+      "id": "b21_t040",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 174,
+      "charEnd": 504,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I gradually moved my business away from the floor and started handling more speculative customer business from upstairs, trading from a quote machine and doing more general futures business instead of just lumber. I started opening some speculative accounts and getting my lumber accounts interested in trading other markets, too.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I gradually moved my business away from the floor and started handling more speculative customer business from upstairs, trading from a quote machine and doing more general futures business instead of just lumber. I started opening some speculative accounts and getting my lumber accounts interested in trading other markets, too.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b22_t041",
+      "blockIndex": 22,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 250,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "With this change in my business, I needed some help. I knew a lot about the lumber market, but not too much about other markets. An old friend of mine, Kirby Smith, had also joined this regional firm. This was the old \"pay someone who knows\" routine.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>With this change in my business, I needed some help. I knew a lot about the lumber market, but not too much about other markets. An old friend of mine, Kirby Smith, had also joined this regional firm. This was the old \"pay someone who knows\" routine.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b22_t042",
+      "blockIndex": 22,
+      "blockType": "paragraph",
+      "charStart": 251,
+      "charEnd": 457,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I knew Kirby from my days at the other regional firm, and we had kept in touch. I had always been impressed with the depth and breadth of his knowledge of the markets. He just knew stuff that I didn't know.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I knew Kirby from my days at the other regional firm, and we had kept in touch. I had always been impressed with the depth and breadth of his knowledge of the markets. He just knew stuff that I didn't know.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b22_t043",
+      "blockIndex": 22,
+      "blockType": "paragraph",
+      "charStart": 458,
+      "charEnd": 686,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It was a classic case of \"anybody who knows more than I do must really be smart, because I know I'm pretty smart.\" Kirby was brilliant; he really knew what he was talking about in a lot of markets, particularly the grain market.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>It was a classic case of \"anybody who knows more than I do must really be smart, because I know I'm pretty smart.\" Kirby was brilliant; he really knew what he was talking about in a lot of markets, particularly the grain market.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b23_t044",
+      "blockIndex": 23,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 228,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In the summer of 1982 Smith started focusing on the soybean market. The beans had been in a bear market since 1979. Kirby had this really big thing for soybean oil. (Soybean oil is made from crushing soybeans into oil and meal.)",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>In the summer of 1982 Smith started focusing on the soybean market. The beans had been in a bear market since 1979. Kirby had this really big thing for soybean oil. (Soybean oil is made from crushing soybeans into oil and meal.)",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Firm clarity for resolve or takeaway."
+    },
+    {
+      "id": "b23_t045",
+      "blockIndex": 23,
+      "blockType": "paragraph",
+      "charStart": 229,
+      "charEnd": 365,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He was talking about how the supply of bean oil was getting tight, there would be a shortage, and the price was going to go straight up.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>He was talking about how the supply of bean oil was getting tight, there would be a shortage, and the price was going to go straight up.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b23_t046",
+      "blockIndex": 23,
+      "blockType": "paragraph",
+      "charStart": 366,
+      "charEnd": 578,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:bitterness|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Now, all I knew about soybean oil was that it was used to make mayonnaise, and as far as I could see there were plenty of jars of Hellmann's on the shelf at the grocery store. But, as I said, Kirby was brilliant.",
+      "taggedText": "<|emotion:bitterness|><|prosody:expressive_high|>Now, all I knew about soybean oil was that it was used to make mayonnaise, and as far as I could see there were plenty of jars of Hellmann's on the shelf at the grocery store. But, as I said, Kirby was brilliant.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Wry edge for frustration or sharp mistake."
+    },
+    {
+      "id": "b23_t047",
+      "blockIndex": 23,
+      "blockType": "paragraph",
+      "charStart": 579,
+      "charEnd": 734,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He knew all there was to know about this market. Pretty soon I began to learn a lot about it, too, and I started following the soybean market very closely.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>He knew all there was to know about this market. Pretty soon I began to learn a lot about it, too, and I started following the soybean market very closely.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b24_t048",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 163,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In early 1983, we started building bull spread positions in bean oil. (We were bullish, so we were long the nearby month of soybean oil and short a deferred month.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>In early 1983, we started building bull spread positions in bean oil. (We were bullish, so we were long the nearby month of soybean oil and short a deferred month.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b24_t049",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 164,
+      "charEnd": 371,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If there was a shortage and supplies got tight, the nearby month price would go up more than the deferred month, and we would make money.) As always, when I started to believe in something I really believed.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>If there was a shortage and supplies got tight, the nearby month price would go up more than the deferred month, and we would make money.) As always, when I started to believe in something I really believed.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b24_t050",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 372,
+      "charEnd": 630,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I called everybody I knew and told them \"our\" story about soybean oil and told them to get involved so they could make some money. If you even thought you knew my name, you had bean-oil spreads on. I called everybody: my brother, traders, friends, customers.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I called everybody I knew and told them \"our\" story about soybean oil and told them to get involved so they could make some money. If you even thought you knew my name, you had bean-oil spreads on. I called everybody: my brother, traders, friends, customers.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b24_t051",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 631,
+      "charEnd": 843,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "My secretary heard me tell the story on the phone so many times she even opened an account and put five spreads on for herself. The neat thing about these spreads was you didn't have to put up any initial margin.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>My secretary heard me tell the story on the phone so many times she even opened an account and put five spreads on for herself. The neat thing about these spreads was you didn't have to put up any initial margin.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b24_t052",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 844,
+      "charEnd": 1056,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "They were marked to the market at the close of each day so you had to cover any paper loss, but it didn't require any money to open a position. That enabled us to build up big positions. And I mean big positions.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>They were marked to the market at the close of each day so you had to cover any paper loss, but it didn't require any money to open a position. That enabled us to build up big positions. And I mean big positions.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b24_t053",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 1057,
+      "charEnd": 1258,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So big that one day the Chicago Board of Trade called to inform me I had exceeded the speculative position limit of 540 spreads. They made me sell out to the point where I was holding only 540 spreads.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>So big that one day the Chicago Board of Trade called to inform me I had exceeded the speculative position limit of 540 spreads. They made me sell out to the point where I was holding only 540 spreads.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b24_t054",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 1259,
+      "charEnd": 1393,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So not only did I have on 540 spreads, but there were another 700 spreads among all these other people to whom I had told \"our\" story.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>So not only did I have on 540 spreads, but there were another 700 spreads among all these other people to whom I had told \"our\" story.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b25_t055",
+      "blockIndex": 25,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 14,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Road to Riches",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Road to Riches",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b26_t056",
+      "blockIndex": 26,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 161,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "That summer Pat and I had planned to do something we had never done: take a real family vacation. We were going to take the kids and travel the upper East Coast.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>That summer Pat and I had planned to do something we had never done: take a real family vacation. We were going to take the kids and travel the upper East Coast.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Firm clarity for resolve or takeaway."
+    },
+    {
+      "id": "b26_t057",
+      "blockIndex": 26,
+      "blockType": "paragraph",
+      "charStart": 162,
+      "charEnd": 396,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Things were going so well with business that before we left on the vacation, I went out and bought a brand-new Porsche 911 convertible. Then I went and spent $11,000 to rent a forty-five-foot motor home for the entire month of August.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Things were going so well with business that before we left on the vacation, I went out and bought a brand-new Porsche 911 convertible. Then I went and spent $11,000 to rent a forty-five-foot motor home for the entire month of August.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b27_t058",
+      "blockIndex": 27,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 208,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The plan was to leave Chicago, go to Washington, D.C., to visit my brother, Terry, and then head up the East Coast. I had a phone installed in the motor home so I could keep up with the markets from the road.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The plan was to leave Chicago, go to Washington, D.C., to visit my brother, Terry, and then head up the East Coast. I had a phone installed in the motor home so I could keep up with the markets from the road.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Firm clarity for resolve or takeaway."
+    },
+    {
+      "id": "b27_t059",
+      "blockIndex": 27,
+      "blockType": "paragraph",
+      "charStart": 209,
+      "charEnd": 350,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We left Chicago the first thing in the morning Monday, August 1, 1983. About lunchtime I called Smith from my mobile phone in the motor home.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>We left Chicago the first thing in the morning Monday, August 1, 1983. About lunchtime I called Smith from my mobile phone in the motor home.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b28_t060",
+      "blockIndex": 28,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 45,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Hey. What's the soybean market doing today?\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Hey. What's the soybean market doing today?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b29_t061",
+      "blockIndex": 29,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 32,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Beans are twenty cents higher.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"Beans are twenty cents higher.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b30_t062",
+      "blockIndex": 30,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 23,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Great! Why are we up?\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Great! Why are we up?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b31_t063",
+      "blockIndex": 31,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 92,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"A weather report calling for unseasonably hot, dry weather for at least the next ten days.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"A weather report calling for unseasonably hot, dry weather for at least the next ten days.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b32_t064",
+      "blockIndex": 32,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 187,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I loved it. While I was on vacation, the soybean crop was going to roast in the worst drought since the Dust Bowl days of 1936, 37. I was going to get paid by the market to be on vacation.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I loved it. While I was on vacation, the soybean crop was going to roast in the worst drought since the Dust Bowl days of 1936, 37. I was going to get paid by the market to be on vacation.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b32_t065",
+      "blockIndex": 32,
+      "blockType": "paragraph",
+      "charStart": 188,
+      "charEnd": 294,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I thought to myself, \"Maybe we'll go all over the country next year and I'll just trade from on the road.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I thought to myself, \"Maybe we'll go all over the country next year and I'll just trade from on the road.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b33_t066",
+      "blockIndex": 33,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 33,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"What's the lumber market doing?\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"What's the lumber market doing?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b34_t067",
+      "blockIndex": 34,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 18,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"It's limit down.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"It's limit down.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b35_t068",
+      "blockIndex": 35,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 7,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Ouch.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"Ouch.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b36_t069",
+      "blockIndex": 36,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 96,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Well, I was up more in the bean oil that I was down in the lumber, so I was still up on the day.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Well, I was up more in the bean oil that I was down in the lumber, so I was still up on the day.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b37_t070",
+      "blockIndex": 37,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 280,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We pulled into my brother's on Wednesday, August 3. The next night some of Terry's friends came over for dinner. They had just seen a new movie about the commodities markets called Trading Places, and they wanted to know all about the commodities markets and the life of a trader.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>We pulled into my brother's on Wednesday, August 3. The next night some of Terry's friends came over for dinner. They had just seen a new movie about the commodities markets called Trading Places, and they wanted to know all about the commodities markets and the life of a trader.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b37_t071",
+      "blockIndex": 37,
+      "blockType": "paragraph",
+      "charStart": 281,
+      "charEnd": 515,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So I stayed up half the night telling them war stories about my experiences in the markets. When they found out about the lumber position I had on that was just killing me, they couldn't believe I could have such a loss and handle it.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>So I stayed up half the night telling them war stories about my experiences in the markets. When they found out about the lumber position I had on that was just killing me, they couldn't believe I could have such a loss and handle it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b37_t072",
+      "blockIndex": 37,
+      "blockType": "paragraph",
+      "charStart": 516,
+      "charEnd": 675,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I also told them about the killing I was making in the soybean-oil market. They were all caught up in the conversation because of the movie they had just seen.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I also told them about the killing I was making in the soybean-oil market. They were all caught up in the conversation because of the movie they had just seen.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b38_t073",
+      "blockIndex": 38,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 257,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:enthusiasm|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The next day lumber was limit down. So I called Smith. \"See if you can call somebody and find out why lumber is down so much.\" He came back with a story that some huge commodities fund was liquidating a large position to keep from taking delivery of lumber.",
+      "taggedText": "<|emotion:enthusiasm|><|prosody:expressive_high|>The next day lumber was limit down. So I called Smith. \"See if you can call somebody and find out why lumber is down so much.\" He came back with a story that some huge commodities fund was liquidating a large position to keep from taking delivery of lumber.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Forward energy for rising momentum."
+    },
+    {
+      "id": "b38_t074",
+      "blockIndex": 38,
+      "blockType": "paragraph",
+      "charStart": 258,
+      "charEnd": 514,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Well, okay,\" I thought to myself, \"that's no big deal. The market will start back up after this clown gets out of the market.\" But the market continued limit down for three days. Limit down for three days on fifty or sixty contracts adds up to real money.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Well, okay,\" I thought to myself, \"that's no big deal. The market will start back up after this clown gets out of the market.\" But the market continued limit down for three days. Limit down for three days on fifty or sixty contracts adds up to real money.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b38_t075",
+      "blockIndex": 38,
+      "blockType": "paragraph",
+      "charStart": 515,
+      "charEnd": 820,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I was down about $70,000. Finally, I started asking Smith some intelligent questions like: \"What are the spreads doing? Where is the cash market trading? What is plywood doing?\" The bull spreads had been deteriorating for about eight days or so, but that day they were starting to turn back around. \"Okay.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I was down about $70,000. Finally, I started asking Smith some intelligent questions like: \"What are the spreads doing? Where is the cash market trading? What is plywood doing?\" The bull spreads had been deteriorating for about eight days or so, but that day they were starting to turn back around. \"Okay.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b38_t076",
+      "blockIndex": 38,
+      "blockType": "paragraph",
+      "charStart": 821,
+      "charEnd": 1017,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Buy twenty contracts at the market.\" With the market turning, I figured I would add on to the position so I could make back the money more quickly. Then we left Terry's and continued the vacation.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Buy twenty contracts at the market.\" With the market turning, I figured I would add on to the position so I could make back the money more quickly. Then we left Terry's and continued the vacation.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b39_t077",
+      "blockIndex": 39,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 251,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Well, it turned out the day I bought those last twenty contracts was the low in the market for a while and the market rallied $13.50 per thousand board feet in about a week. Somewhere around Philadelphia I had gotten about $50,000 of the $70,000 back.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Well, it turned out the day I bought those last twenty contracts was the low in the market for a while and the market rallied $13.50 per thousand board feet in about a week. Somewhere around Philadelphia I had gotten about $50,000 of the $70,000 back.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b39_t078",
+      "blockIndex": 39,
+      "blockType": "paragraph",
+      "charStart": 252,
+      "charEnd": 462,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Victory, out of the jaws of defeat,\" I thought to myself. I was driving down the Jersey Turnpike, drinking Budweiser, talking on the phone, trading commodities, and thinking I was the neatest guy in the world.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>\"Victory, out of the jaws of defeat,\" I thought to myself. I was driving down the Jersey Turnpike, drinking Budweiser, talking on the phone, trading commodities, and thinking I was the neatest guy in the world.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b40_t079",
+      "blockIndex": 40,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 171,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Fortunately, the lumber position didn't force any change in the real position, soybean oil. I'd call Smith a couple of times a day to see how the bean-oil market was doing.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Fortunately, the lumber position didn't force any change in the real position, soybean oil. I'd call Smith a couple of times a day to see how the bean-oil market was doing.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b41_t080",
+      "blockIndex": 41,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"How's it look?\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"How's it look?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b42_t081",
+      "blockIndex": 42,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 21,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Oh, it looks great!\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Oh, it looks great!\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b43_t082",
+      "blockIndex": 43,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 21,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Yeah, I thought so.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Yeah, I thought so.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b44_t083",
+      "blockIndex": 44,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 19,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Yeah, we're fine.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"Yeah, we're fine.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b45_t084",
+      "blockIndex": 45,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 38,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Yeah, I wish we could buy some more.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Yeah, I wish we could buy some more.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b46_t085",
+      "blockIndex": 46,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 204,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We would go back and forth like this with the old \"buddy\" routine, preaching to the converted. There's nothing worse than two people who have on the same position talking to each other about the position.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>We would go back and forth like this with the old \"buddy\" routine, preaching to the converted. There's nothing worse than two people who have on the same position talking to each other about the position.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b47_t086",
+      "blockIndex": 47,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"How's it look?\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"How's it look?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b48_t087",
+      "blockIndex": 48,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 91,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:bitterness|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Oh, it looks great. Beans are limit up and so is bean oil. This thing is bullish as hell.\"",
+      "taggedText": "<|emotion:bitterness|><|prosody:expressive_high|>\"Oh, it looks great. Beans are limit up and so is bean oil. This thing is bullish as hell.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Wry edge for frustration or sharp mistake."
+    },
+    {
+      "id": "b49_t088",
+      "blockIndex": 49,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 41,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Are they still focusing on the weather?\"",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>\"Are they still focusing on the weather?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Firm clarity for resolve or takeaway."
+    },
+    {
+      "id": "b50_t089",
+      "blockIndex": 50,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 206,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Yeah, and also that Fed Chairman Volker and Treasury Secretary Regan have launched a coordinated intervention in the currency markets with European central banks to push down the value of the U.S. dollar.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"Yeah, and also that Fed Chairman Volker and Treasury Secretary Regan have launched a coordinated intervention in the currency markets with European central banks to push down the value of the U.S. dollar.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b51_t090",
+      "blockIndex": 51,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 72,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"That'll help our exports and push grain prices up even more, won't it?\"",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>\"That'll help our exports and push grain prices up even more, won't it?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b52_t091",
+      "blockIndex": 52,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 15,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"That's right.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"That's right.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b53_t092",
+      "blockIndex": 53,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 221,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "After the close on August 11, the Agriculture Department released a crop report indicating damage to the crop as of an August 1 survey. The market had been up strong for several days going into the report. I called Smith.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>After the close on August 11, the Agriculture Department released a crop report indicating damage to the crop as of an August 1 survey. The market had been up strong for several days going into the report. I called Smith.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b54_t093",
+      "blockIndex": 54,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 19,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"How's the market?\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"How's the market?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b55_t094",
+      "blockIndex": 55,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 69,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Limit down and our bull spreads in bean oil are losing some ground.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"Limit down and our bull spreads in bean oil are losing some ground.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b56_t095",
+      "blockIndex": 56,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 64,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Limit down? Why? I thought the report was bullish, didn't you?\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Limit down? Why? I thought the report was bullish, didn't you?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b57_t096",
+      "blockIndex": 57,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 155,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Yeah, but hurricane Alicia has moved into the Gulf of Mexico, and the market thinks the rains from the storm will help the crop in the Mississippi Delta.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Yeah, but hurricane Alicia has moved into the Gulf of Mexico, and the market thinks the rains from the storm will help the crop in the Mississippi Delta.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b58_t097",
+      "blockIndex": 58,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 225,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:bitterness|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"That's the stupidest thing I ever heard. Alicia isn't going to spawn gentle spring showers. Those storms are going to be so violent they'll probably rip the soybeans right out of the ground. I think the market should be up.\"",
+      "taggedText": "<|emotion:bitterness|><|prosody:expressive_high|>\"That's the stupidest thing I ever heard. Alicia isn't going to spawn gentle spring showers. Those storms are going to be so violent they'll probably rip the soybeans right out of the ground. I think the market should be up.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Wry edge for frustration or sharp mistake."
+    },
+    {
+      "id": "b58_t098",
+      "blockIndex": 58,
+      "blockType": "paragraph",
+      "charStart": 226,
+      "charEnd": 321,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The market was limit down again the next day and the bull spreads in oil lost some more ground.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The market was limit down again the next day and the bull spreads in oil lost some more ground.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b59_t099",
+      "blockIndex": 59,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 247,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "One of the oldest rules of trading is: If a market is hit with very bullish news and instead of going up, the market goes down, get out if you're long. An unexpected and opposite reaction means there is something seriously wrong with the position.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>One of the oldest rules of trading is: If a market is hit with very bullish news and instead of going up, the market goes down, get out if you're long. An unexpected and opposite reaction means there is something seriously wrong with the position.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Firm clarity for resolve or takeaway."
+    },
+    {
+      "id": "b59_t100",
+      "blockIndex": 59,
+      "blockType": "paragraph",
+      "charStart": 248,
+      "charEnd": 530,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Two consecutive limit down days following the release of a supposedly bullish government report does not indicate a strong market. Faced with that situation, what did these two bold and committed traders do? Get out or confidently hold onto their position and opinion? That's right!",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Two consecutive limit down days following the release of a supposedly bullish government report does not indicate a strong market. Faced with that situation, what did these two bold and committed traders do? Get out or confidently hold onto their position and opinion? That's right!",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Firm clarity for resolve or takeaway."
+    },
+    {
+      "id": "b59_t101",
+      "blockIndex": 59,
+      "blockType": "paragraph",
+      "charStart": 531,
+      "charEnd": 806,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We decided the market was wrong, and we were not going to let them get us out of this great position. Within days the market turned and was moving our way again. Break the rules, maintain your conviction, and reap the rewards. Our courage under fire was about to be rewarded.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>We decided the market was wrong, and we were not going to let them get us out of this great position. Within days the market turned and was moving our way again. Break the rules, maintain your conviction, and reap the rewards. Our courage under fire was about to be rewarded.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Firm clarity for resolve or takeaway."
+    },
+    {
+      "id": "b60_t102",
+      "blockIndex": 60,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 201,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The evening of Wednesday, August 24, we pulled into Larry Broderick's lake house just outside of Cleveland. We were wrapping up the vacation, and I wanted to be back in the office the following Monday.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The evening of Wednesday, August 24, we pulled into Larry Broderick's lake house just outside of Cleveland. We were wrapping up the vacation, and I wanted to be back in the office the following Monday.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b60_t103",
+      "blockIndex": 60,
+      "blockType": "paragraph",
+      "charStart": 202,
+      "charEnd": 446,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Larry and I got up the next morning, went into his office in the house, made some phone calls, watched the markets a little bit, and then went out onto the dock. At the end of the dock he had a quote machine, a phone, and a little refrigerator.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Larry and I got up the next morning, went into his office in the house, made some phone calls, watched the markets a little bit, and then went out onto the dock. At the end of the dock he had a quote machine, a phone, and a little refrigerator.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b60_t104",
+      "blockIndex": 60,
+      "blockType": "paragraph",
+      "charStart": 447,
+      "charEnd": 617,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We were sitting out in the sun on the last Thursday in August 1983, watching our market positions, drinking a beer, and thinking life couldn't get any better. But it did.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>We were sitting out in the sun on the last Thursday in August 1983, watching our market positions, drinking a beer, and thinking life couldn't get any better. But it did.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b61_t105",
+      "blockIndex": 61,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 183,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Monday, Tuesday, and Wednesday of that week the bean-oil market had closed limit up, so the spreads hadn't made or lost any money for us. But on Thursday the spreads started to trade.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Monday, Tuesday, and Wednesday of that week the bean-oil market had closed limit up, so the spreads hadn't made or lost any money for us. But on Thursday the spreads started to trade.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b61_t106",
+      "blockIndex": 61,
+      "blockType": "paragraph",
+      "charStart": 184,
+      "charEnd": 448,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The September bean oil that we were long went up 150 points, and the January month that we were short went up only 80 points. The contracts further out closed lower on the day. The bull spreads were working like a charm. At the end of the day, I had made $248,000.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The September bean oil that we were long went up 150 points, and the January month that we were short went up only 80 points. The contracts further out closed lower on the day. The bull spreads were working like a charm. At the end of the day, I had made $248,000.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b61_t107",
+      "blockIndex": 61,
+      "blockType": "paragraph",
+      "charStart": 449,
+      "charEnd": 491,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In one day, a quarter of a million dollars!",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>In one day, a quarter of a million dollars!",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b62_t108",
+      "blockIndex": 62,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 211,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Now, remember that all the people I knew in the whole world had these bean-oil spreads on. My secretary made $2,400 that day. (That's real money when you're making $35,000 a year.) Broderick made almost $50,000.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Now, remember that all the people I knew in the whole world had these bean-oil spreads on. My secretary made $2,400 that day. (That's real money when you're making $35,000 a year.) Broderick made almost $50,000.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b62_t109",
+      "blockIndex": 62,
+      "blockType": "paragraph",
+      "charStart": 212,
+      "charEnd": 444,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Including all the people I had told about this bean-oil trade we were up almost $700,000 in one day. I was getting calls from all over the country telling me how great this was and how smart I was. And I agreed, \"Yes, I am so smart.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Including all the people I had told about this bean-oil trade we were up almost $700,000 in one day. I was getting calls from all over the country telling me how great this was and how smart I was. And I agreed, \"Yes, I am so smart.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b62_t110",
+      "blockIndex": 62,
+      "blockType": "paragraph",
+      "charStart": 445,
+      "charEnd": 554,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But this is just the beginning. This bean-oil market has a long way to go, and we are all going to get rich.\"",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>But this is just the beginning. This bean-oil market has a long way to go, and we are all going to get rich.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b63_t111",
+      "blockIndex": 63,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 242,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I also heard through our contacts in the market (since now we were pretty big players in the bean-oil market) that it looked like the primary guy on the other side of this trade from us was none other than the legendary trader Richard Dennis.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>I also heard through our contacts in the market (since now we were pretty big players in the bean-oil market) that it looked like the primary guy on the other side of this trade from us was none other than the legendary trader Richard Dennis.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b63_t112",
+      "blockIndex": 63,
+      "blockType": "paragraph",
+      "charStart": 243,
+      "charEnd": 568,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Richard Dennis, dubbed the \"Prince of the Pit,\" borrowed $1,600 from his family in 1970, bought a seat at the minor-league Mid-America Commodity Exchange for $1,200, and ran the remaining $400 into a reported $200,000,000 over the next fifteen years.) \"Ohhhh,\" I said. \"That's good news. We're gonna take out Richard Dennis.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>(Richard Dennis, dubbed the \"Prince of the Pit,\" borrowed $1,600 from his family in 1970, bought a seat at the minor-league Mid-America Commodity Exchange for $1,200, and ran the remaining $400 into a reported $200,000,000 over the next fifteen years.) \"Ohhhh,\" I said. \"That's good news. We're gonna take out Richard Dennis.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b63_t113",
+      "blockIndex": 63,
+      "blockType": "paragraph",
+      "charStart": 569,
+      "charEnd": 726,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We'll go down in trading history as the guys who took out Rich Dennis. Can you stand it?\" Not only were we going to be rich, we were going to be famous, too.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>We'll go down in trading history as the guys who took out Rich Dennis. Can you stand it?\" Not only were we going to be rich, we were going to be famous, too.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b64_t114",
+      "blockIndex": 64,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 26,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "The Death-Knell Phone Call",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>The Death-Knell Phone Call",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b65_t115",
+      "blockIndex": 65,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 211,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The high from \"being right\" the market and making all that money is unbelievable. It cannot be duplicated with drugs. You are totally invincible. You are impervious to all pain. There's nothing bad in the world.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The high from \"being right\" the market and making all that money is unbelievable. It cannot be duplicated with drugs. You are totally invincible. You are impervious to all pain. There's nothing bad in the world.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b65_t116",
+      "blockIndex": 65,
+      "blockType": "paragraph",
+      "charStart": 212,
+      "charEnd": 410,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It's literally like you expect God to call any minute and ask, \"Is it okay if I let the sun come up tomorrow morning?\" And after thinking about it for a minute you'll probably say, \"Yeah, go ahead.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>It's literally like you expect God to call any minute and ask, \"Is it okay if I let the sun come up tomorrow morning?\" And after thinking about it for a minute you'll probably say, \"Yeah, go ahead.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b65_t117",
+      "blockIndex": 65,
+      "blockType": "paragraph",
+      "charStart": 411,
+      "charEnd": 605,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I called Smith and we mutually congratulated each other on our wisdom and knowledge and for all the money we were now going to make, not the money we had made but the money we were going to make.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I called Smith and we mutually congratulated each other on our wisdom and knowledge and for all the money we were now going to make, not the money we had made but the money we were going to make.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b65_t118",
+      "blockIndex": 65,
+      "blockType": "paragraph",
+      "charStart": 606,
+      "charEnd": 881,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We immediately accepted the money we had made and assumed that it was in our bank accounts. It was ours. We weren't even saying, \"Isn't it neat that we made an unconscionable amount of money today?\" That was a given. We were talking about all the money we were going to make.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>We immediately accepted the money we had made and assumed that it was in our bank accounts. It was ours. We weren't even saying, \"Isn't it neat that we made an unconscionable amount of money today?\" That was a given. We were talking about all the money we were going to make.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b65_t119",
+      "blockIndex": 65,
+      "blockType": "paragraph",
+      "charStart": 882,
+      "charEnd": 1027,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "That day simply confirmed that we were right. I'll never forget going into Larry's house that afternoon and picking up a copy of The Robb Report.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>That day simply confirmed that we were right. I'll never forget going into Larry's house that afternoon and picking up a copy of The Robb Report.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b65_t120",
+      "blockIndex": 65,
+      "blockType": "paragraph",
+      "charStart": 1028,
+      "charEnd": 1311,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Originally a magazine that listed used Rolls Royces for sale, it grew into the magazine to list ridiculously expensive things for sale: real estate for $5,000,000 and up, hunting lodges, estates, whole islands for sale. Everything in this magazine was the most expensive of its kind.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>Originally a magazine that listed used Rolls Royces for sale, it grew into the magazine to list ridiculously expensive things for sale: real estate for $5,000,000 and up, hunting lodges, estates, whole islands for sale. Everything in this magazine was the most expensive of its kind.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Light amusement for humor and irony."
+    },
+    {
+      "id": "b65_t121",
+      "blockIndex": 65,
+      "blockType": "paragraph",
+      "charStart": 1312,
+      "charEnd": 1367,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If it were selling pens, they'd be priced at $500 each.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>If it were selling pens, they'd be priced at $500 each.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b66_t122",
+      "blockIndex": 66,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 233,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "There was a section on motor homes, and the Rolls Royce of motor homes was a thing called a Blue Bird Wanderlodge. I was sitting in the house, looking through The Robb Report, and honestly thinking about buying a $400,000 motor home.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>There was a section on motor homes, and the Rolls Royce of motor homes was a thing called a Blue Bird Wanderlodge. I was sitting in the house, looking through The Robb Report, and honestly thinking about buying a $400,000 motor home.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b66_t123",
+      "blockIndex": 66,
+      "blockType": "paragraph",
+      "charStart": 234,
+      "charEnd": 372,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Why would anyone spend a half a million dollars for a bus? You'd have to be nuts. I was nuts! I was really thinking about buying this bus.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>Why would anyone spend a half a million dollars for a bus? You'd have to be nuts. I was nuts! I was really thinking about buying this bus.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b67_t124",
+      "blockIndex": 67,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 268,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Friday morning I got up, went straight to the quote machine, and sat on the edge of my seat moments before the market opened, saying, \"Come on guys, open this sucker. Let's get going. I want to make some more money.\" I literally assumed I was going to make more money.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Friday morning I got up, went straight to the quote machine, and sat on the edge of my seat moments before the market opened, saying, \"Come on guys, open this sucker. Let's get going. I want to make some more money.\" I literally assumed I was going to make more money.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b67_t125",
+      "blockIndex": 67,
+      "blockType": "paragraph",
+      "charStart": 269,
+      "charEnd": 456,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The question was not whether I was going to make money. The question was how much money was I going to make. There was a total presumption of success; what had gone before would continue.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>The question was not whether I was going to make money. The question was how much money was I going to make. There was a total presumption of success; what had gone before would continue.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b68_t126",
+      "blockIndex": 68,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 278,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:enthusiasm|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The market opened and the spreads corrected about ten points or so from the previous day's huge rally. But that was $30,000 on my position! \"No big deal,\" I thought to myself. (Here's another sign of having lost control. Here's someone who has lost $30,000 and is saying, \"Hmmm.",
+      "taggedText": "<|emotion:enthusiasm|><|prosody:expressive_high|>The market opened and the spreads corrected about ten points or so from the previous day's huge rally. But that was $30,000 on my position! \"No big deal,\" I thought to myself. (Here's another sign of having lost control. Here's someone who has lost $30,000 and is saying, \"Hmmm.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Forward energy for rising momentum."
+    },
+    {
+      "id": "b68_t127",
+      "blockIndex": 68,
+      "blockType": "paragraph",
+      "charStart": 279,
+      "charEnd": 460,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "That's not so bad.\" That's a little nuts. Right? I'd just lost $30,000 in the first five minutes of Friday and I was feeling fine. \"No problem. Too bad we can't buy more of these.\")",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>That's not so bad.\" That's a little nuts. Right? I'd just lost $30,000 in the first five minutes of Friday and I was feeling fine. \"No problem. Too bad we can't buy more of these.\")",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b69_t128",
+      "blockIndex": 69,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 197,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The market came back during the day from down ten to up thirty points, and did it right on the close. Bang! The spreads went our way again. Perfect! You couldn't have written the script any better.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The market came back during the day from down ten to up thirty points, and did it right on the close. Bang! The spreads went our way again. Perfect! You couldn't have written the script any better.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b69_t129",
+      "blockIndex": 69,
+      "blockType": "paragraph",
+      "charStart": 198,
+      "charEnd": 409,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Now we had Richard Dennis trapped over the weekend, or at least we thought we did. We actually had the chutzpah to think it was \"good news\" that wonder-trader Richard Dennis was on the other side of our position.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>Now we had Richard Dennis trapped over the weekend, or at least we thought we did. We actually had the chutzpah to think it was \"good news\" that wonder-trader Richard Dennis was on the other side of our position.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b70_t130",
+      "blockIndex": 70,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 228,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I made $60,000 that day. But the best part of it was that the market moved perfectly. In the last five minutes of trading the front month rallied sharply. I made $60,000, which meant another $150,000 or so was made by the group.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>I made $60,000 that day. But the best part of it was that the market moved perfectly. In the last five minutes of trading the front month rallied sharply. I made $60,000, which meant another $150,000 or so was made by the group.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b70_t131",
+      "blockIndex": 70,
+      "blockType": "paragraph",
+      "charStart": 229,
+      "charEnd": 344,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The clients were calling again, \"Ah, God, this is wonderful. You guys are so smart.\" Naturally, I agreed with them.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>The clients were calling again, \"Ah, God, this is wonderful. You guys are so smart.\" Naturally, I agreed with them.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b71_t132",
+      "blockIndex": 71,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 255,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "On Saturday my family and I drove back to Chicago. When I returned the motor home, I just turned it in and paid them another $500 or $1,000, whatever it was, to take care of the phone, etc. I just didn't want to bother with stuff. I was above all of that.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>On Saturday my family and I drove back to Chicago. When I returned the motor home, I just turned it in and paid them another $500 or $1,000, whatever it was, to take care of the phone, etc. I just didn't want to bother with stuff. I was above all of that.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b71_t133",
+      "blockIndex": 71,
+      "blockType": "paragraph",
+      "charStart": 256,
+      "charEnd": 376,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "My attitude was: \"How much money does it take to make whatever I want to happen, happen? Fine. Do it. Here's the money.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>My attitude was: \"How much money does it take to make whatever I want to happen, happen? Fine. Do it. Here's the money.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b72_t134",
+      "blockIndex": 72,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 25,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Soybean Oil Gets Slippery",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Soybean Oil Gets Slippery",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b73_t135",
+      "blockIndex": 73,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 235,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Monday morning I got in my brand new Porsche 911 convertible, put the top down, and took the outer drive by Lake Michigan to downtown Chicago. I got into the office at about seven-thirty, a full two hours before the bean market opened.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Monday morning I got in my brand new Porsche 911 convertible, put the top down, and took the outer drive by Lake Michigan to downtown Chicago. I got into the office at about seven-thirty, a full two hours before the bean market opened.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b73_t136",
+      "blockIndex": 73,
+      "blockType": "paragraph",
+      "charStart": 236,
+      "charEnd": 468,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The sofa and chair in my office were covered in some special leather from West Germany. I think the set cost $7,000. The stereo was a $4,000 Bang and Olufsen. Everything in this office was about the most expensive you could make it.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The sofa and chair in my office were covered in some special leather from West Germany. I think the set cost $7,000. The stereo was a $4,000 Bang and Olufsen. Everything in this office was about the most expensive you could make it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b73_t137",
+      "blockIndex": 73,
+      "blockType": "paragraph",
+      "charStart": 469,
+      "charEnd": 671,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It was like The Robb Report: \"How much can you spend on a desk? Fine. I'll buy it.\" I had a special desk that was on a copper pedestal coming out from the floor and the carpeting covered the base of it.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>It was like The Robb Report: \"How much can you spend on a desk? Fine. I'll buy it.\" I had a special desk that was on a copper pedestal coming out from the floor and the carpeting covered the base of it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b73_t138",
+      "blockIndex": 73,
+      "blockType": "paragraph",
+      "charStart": 672,
+      "charEnd": 923,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "On top of the pedestal was a giant 3' x 6' x 7\" piece of mahogany. The tabletop looked like it was suspended in midair. The credenza didn't touch the floor either. It was a matching piece of wood bolted to the wall, also looking like it was suspended.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>On top of the pedestal was a giant 3' x 6' x 7\" piece of mahogany. The tabletop looked like it was suspended in midair. The credenza didn't touch the floor either. It was a matching piece of wood bolted to the wall, also looking like it was suspended.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b73_t139",
+      "blockIndex": 73,
+      "blockType": "paragraph",
+      "charStart": 924,
+      "charEnd": 1183,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When you walked into the office all you could see was carpet stretching out in front of you, a copper column rising up from the carpet, and two pieces of wood levitating in midair, defying gravity. And that is just what I thought I was doing: defying gravity.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>When you walked into the office all you could see was carpet stretching out in front of you, a copper column rising up from the carpet, and two pieces of wood levitating in midair, defying gravity. And that is just what I thought I was doing: defying gravity.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b73_t140",
+      "blockIndex": 73,
+      "blockType": "paragraph",
+      "charStart": 1184,
+      "charEnd": 1390,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I sat down at my fancy desk on the edge of my chair waiting for the market to open, ready to have another $50,000 day, and thinking life couldn't get any better than this. This time, I was right. It didn't.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I sat down at my fancy desk on the edge of my chair waiting for the market to open, ready to have another $50,000 day, and thinking life couldn't get any better than this. This time, I was right. It didn't.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b74_t141",
+      "blockIndex": 74,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 250,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When the bean-oil market opened that Monday morning, the spreads opened a little against us. By the close of trading, the bean-oil spreads had given back most of the gains of the previous two days because of rain in the soybean belt over the weekend.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>When the bean-oil market opened that Monday morning, the spreads opened a little against us. By the close of trading, the bean-oil spreads had given back most of the gains of the previous two days because of rain in the soybean belt over the weekend.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b74_t142",
+      "blockIndex": 74,
+      "blockType": "paragraph",
+      "charStart": 251,
+      "charEnd": 484,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I figured it was no big deal since the market had been up so much in recent weeks. \"It's just a correction in a continuing bull market,\" I told myself. \"Besides, it is too late in the growing season for rain to do the crop any good.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I figured it was no big deal since the market had been up so much in recent weeks. \"It's just a correction in a continuing bull market,\" I told myself. \"Besides, it is too late in the growing season for rain to do the crop any good.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b75_t143",
+      "blockIndex": 75,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 210,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "On Wednesday, August 31, the oil spreads got smashed again, despite the fact that soybeans were twenty-five cents higher on rumors the Soviets were negotiating agreements to buy soybeans from the United States.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>On Wednesday, August 31, the oil spreads got smashed again, despite the fact that soybeans were twenty-five cents higher on rumors the Soviets were negotiating agreements to buy soybeans from the United States.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b75_t144",
+      "blockIndex": 75,
+      "blockType": "paragraph",
+      "charStart": 211,
+      "charEnd": 335,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I was sure that with the beans up so much and the Soviet news, it was just a matter of time before the oil market caught up.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I was sure that with the beans up so much and the Soviet news, it was just a matter of time before the oil market caught up.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b76_t145",
+      "blockIndex": 76,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 148,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:fear|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "On Thursday the whole soybean complex (beans, meal, and oil) collapsed on reports a Soviet jet fighter shot down a Korean Air Lines passenger plane.",
+      "taggedText": "<|emotion:fear|><|prosody:expressive_high|>On Thursday the whole soybean complex (beans, meal, and oil) collapsed on reports a Soviet jet fighter shot down a Korean Air Lines passenger plane.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Controlled tension during crisis moment."
+    },
+    {
+      "id": "b77_t146",
+      "blockIndex": 77,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 69,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"What does the KAL downing have to do with the bean market?\" I asked.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"What does the KAL downing have to do with the bean market?\" I asked.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b78_t147",
+      "blockIndex": 78,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 141,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"They think we'll impose a grain embargo against the Soviets just like Carter did when the Russians invaded Afghanistan in 1980,\" said Smith.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"They think we'll impose a grain embargo against the Soviets just like Carter did when the Russians invaded Afghanistan in 1980,\" said Smith.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b79_t148",
+      "blockIndex": 79,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 181,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:bitterness|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"That's stupid. The Russians didn't invade Korea. They accidentally shot down a passenger plane. There's no comparison. The market's wrong; we're not going to have a grain embargo.\"",
+      "taggedText": "<|emotion:bitterness|><|prosody:expressive_high|>\"That's stupid. The Russians didn't invade Korea. They accidentally shot down a passenger plane. There's no comparison. The market's wrong; we're not going to have a grain embargo.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Wry edge for frustration or sharp mistake."
+    },
+    {
+      "id": "b80_t149",
+      "blockIndex": 80,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 258,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I was right. Over the Labor Day weekend President Reagan condemned the Soviet assault but shunned tough retaliation. He refused to disrupt a new grain sales accord. Soybeans rallied sharply on the news, but the bull spreads in the oil market went down again.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I was right. Over the Labor Day weekend President Reagan condemned the Soviet assault but shunned tough retaliation. He refused to disrupt a new grain sales accord. Soybeans rallied sharply on the news, but the bull spreads in the oil market went down again.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b80_t150",
+      "blockIndex": 80,
+      "blockType": "paragraph",
+      "charStart": 259,
+      "charEnd": 444,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Once again, I chalked it up to the fact that the oil market had outperformed the beans in August; the beans were playing catch up, and the oil market was resting before the next leg up.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Once again, I chalked it up to the fact that the oil market had outperformed the beans in August; the beans were playing catch up, and the oil market was resting before the next leg up.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b80_t151",
+      "blockIndex": 80,
+      "blockType": "paragraph",
+      "charStart": 445,
+      "charEnd": 702,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The spreads did stabilize for a couple of days as the market began to focus on the September 12 release of the Agriculture Department's crop report. That report turned out to be wildly bullish: the damage to the crop was more severe than previously thought.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The spreads did stabilize for a couple of days as the market began to focus on the September 12 release of the Agriculture Department's crop report. That report turned out to be wildly bullish: the damage to the crop was more severe than previously thought.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Firm clarity for resolve or takeaway."
+    },
+    {
+      "id": "b80_t152",
+      "blockIndex": 80,
+      "blockType": "paragraph",
+      "charStart": 703,
+      "charEnd": 834,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Beans opened almost limit up the next day, but closed almost limit down. However, the bull spreads in oil closed higher on the day.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Beans opened almost limit up the next day, but closed almost limit down. However, the bull spreads in oil closed higher on the day.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b81_t153",
+      "blockIndex": 81,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 250,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:fear|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Okay,\" I said to myself, \"this oil market is starting to turn back to the upside. This whole bull market was driven by the oil market, and bean oil is starting to rally again. This market is turning.\" But the next day the oil market collapsed again.",
+      "taggedText": "<|emotion:fear|><|prosody:expressive_high|>\"Okay,\" I said to myself, \"this oil market is starting to turn back to the upside. This whole bull market was driven by the oil market, and bean oil is starting to rally again. This market is turning.\" But the next day the oil market collapsed again.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Controlled tension during crisis moment."
+    },
+    {
+      "id": "b81_t154",
+      "blockIndex": 81,
+      "blockType": "paragraph",
+      "charStart": 251,
+      "charEnd": 373,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Limit down in all contract months and more than limit down in the spot month since there were no limits on the spot month.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Limit down in all contract months and more than limit down in the spot month since there were no limits on the spot month.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b82_t155",
+      "blockIndex": 82,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 265,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "On Friday the market stabilized and managed to erase about a third of the week's losses. On Monday, September 19, the bean market and the oil market roared to the upside. Over the weekend a winter storm system in Canada exploded and was drifting toward the Midwest.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>On Friday the market stabilized and managed to erase about a third of the week's losses. On Monday, September 19, the bean market and the oil market roared to the upside. Over the weekend a winter storm system in Canada exploded and was drifting toward the Midwest.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b82_t156",
+      "blockIndex": 82,
+      "blockType": "paragraph",
+      "charStart": 266,
+      "charEnd": 546,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"This is great,\" I thought to myself, \"just a few weeks after the worst drought since the 1930s wreaked havoc with most of the soybean crop, an early frost threatens to damage what remains. Okay, finally the market is going to turn. This frost is going to revive the bull market.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"This is great,\" I thought to myself, \"just a few weeks after the worst drought since the 1930s wreaked havoc with most of the soybean crop, an early frost threatens to damage what remains. Okay, finally the market is going to turn. This frost is going to revive the bull market.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b82_t157",
+      "blockIndex": 82,
+      "blockType": "paragraph",
+      "charStart": 547,
+      "charEnd": 730,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But it wasn't to be. The market just slipped right back down again. I never saw the spread trade better than it had on that last Friday in August when I was at Broderick's lake house.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>But it wasn't to be. The market just slipped right back down again. I never saw the spread trade better than it had on that last Friday in August when I was at Broderick's lake house.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b82_t158",
+      "blockIndex": 82,
+      "blockType": "paragraph",
+      "charStart": 731,
+      "charEnd": 844,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The decline was relentless, with only occasional spasms to the upside: up $10,000 one day, down $25,000 the next.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The decline was relentless, with only occasional spasms to the upside: up $10,000 one day, down $25,000 the next.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b83_t159",
+      "blockIndex": 83,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 267,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The market continued to grind lower, and I proceeded to lose about $20,000 to $25,000 a day, every day, for months. The clients I advised were sophisticated and experienced traders in their own right, and they had been bailing out of the market since early September.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>The market continued to grind lower, and I proceeded to lose about $20,000 to $25,000 a day, every day, for months. The clients I advised were sophisticated and experienced traders in their own right, and they had been bailing out of the market since early September.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Light amusement for humor and irony."
+    },
+    {
+      "id": "b83_t160",
+      "blockIndex": 83,
+      "blockType": "paragraph",
+      "charStart": 268,
+      "charEnd": 378,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "As far as I was concerned, this demonstrated their lack of courage to buy with pride and hold with conviction.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>As far as I was concerned, this demonstrated their lack of courage to buy with pride and hold with conviction.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b84_t161",
+      "blockIndex": 84,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 207,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Naturally, I didn't get out. I was in for the long pull. This was going to be the Big Trade. The world was going to run out of bean oil, maybe even mayonnaise, and Smith and I were going to make $10 million.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>Naturally, I didn't get out. I was in for the long pull. This was going to be the Big Trade. The world was going to run out of bean oil, maybe even mayonnaise, and Smith and I were going to make $10 million.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b85_t162",
+      "blockIndex": 85,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 7,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Vertigo",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Vertigo",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b86_t163",
+      "blockIndex": 86,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 249,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "For the next several weeks Smith and I kept telling each other, \"It's going to be all right. It's gonna turn.\" Every news story we heard about the market we made fit the \"we are going to be okay\" scenario. \"Now we know why the market was down today.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>For the next several weeks Smith and I kept telling each other, \"It's going to be all right. It's gonna turn.\" Every news story we heard about the market we made fit the \"we are going to be okay\" scenario. \"Now we know why the market was down today.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b86_t164",
+      "blockIndex": 86,
+      "blockType": "paragraph",
+      "charStart": 250,
+      "charEnd": 444,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Now that we understand that, it's going to go away. We're going to be okay.\" We rationalized everything. It was like living in Tortilla Flat with Danny and his friends, rationalizing everything.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Now that we understand that, it's going to go away. We're going to be okay.\" We rationalized everything. It was like living in Tortilla Flat with Danny and his friends, rationalizing everything.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b86_t165",
+      "blockIndex": 86,
+      "blockType": "paragraph",
+      "charStart": 445,
+      "charEnd": 591,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Yeah, we just heard that some big commercial firm has just taken some deliveries of bean oil, so if he's stopping them then it must be okay now.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Yeah, we just heard that some big commercial firm has just taken some deliveries of bean oil, so if he's stopping them then it must be okay now.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b87_t166",
+      "blockIndex": 87,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 287,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "By the beginning of October, I was under water. Soybean prices had fallen to the lowest levels in two months, since the August 11 Agriculture Department crop report predicting a curtailed harvest. Bean oil was now at twenty-nine cents, down from the September highs of thirty-seven cents.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>By the beginning of October, I was under water. Soybean prices had fallen to the lowest levels in two months, since the August 11 Agriculture Department crop report predicting a curtailed harvest. Bean oil was now at twenty-nine cents, down from the September highs of thirty-seven cents.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b87_t167",
+      "blockIndex": 87,
+      "blockType": "paragraph",
+      "charStart": 288,
+      "charEnd": 496,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:fear|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I'd lost most of my money. As the position got increasingly worse, I began to get margin calls. I'd be on margin call for two or three days at a time, but the firm's attitude was, \"We know you're a big wheel.",
+      "taggedText": "<|emotion:fear|><|prosody:expressive_high|>I'd lost most of my money. As the position got increasingly worse, I began to get margin calls. I'd be on margin call for two or three days at a time, but the firm's attitude was, \"We know you're a big wheel.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Controlled tension during crisis moment."
+    },
+    {
+      "id": "b87_t168",
+      "blockIndex": 87,
+      "blockType": "paragraph",
+      "charStart": 497,
+      "charEnd": 748,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:fear|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We know you're on the Executive Committee at the CME, and we know you're neat and you've got this fancy car. We know you're good for the money.\" I'd wait a few days to see if the market rallied. If it did, fine, I wouldn't have to meet the margin call.",
+      "taggedText": "<|emotion:fear|><|prosody:expressive_high|>We know you're on the Executive Committee at the CME, and we know you're neat and you've got this fancy car. We know you're good for the money.\" I'd wait a few days to see if the market rallied. If it did, fine, I wouldn't have to meet the margin call.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Controlled tension during crisis moment."
+    },
+    {
+      "id": "b87_t169",
+      "blockIndex": 87,
+      "blockType": "paragraph",
+      "charStart": 749,
+      "charEnd": 868,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:fear|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If it didn't, I'd spend the next couple of days trying to borrow money from my friends so I could meet the margin call.",
+      "taggedText": "<|emotion:fear|><|prosody:expressive_high|>If it didn't, I'd spend the next couple of days trying to borrow money from my friends so I could meet the margin call.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Controlled tension during crisis moment."
+    },
+    {
+      "id": "b88_t170",
+      "blockIndex": 88,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 243,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I gradually began to lose my outward cool. I was fighting with Pat and the kids; they had no idea what was happening. But it's not uncommon for the spouses and families of traders not to know what's going on with the trader's market positions.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I gradually began to lose my outward cool. I was fighting with Pat and the kids; they had no idea what was happening. But it's not uncommon for the spouses and families of traders not to know what's going on with the trader's market positions.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b88_t171",
+      "blockIndex": 88,
+      "blockType": "paragraph",
+      "charStart": 244,
+      "charEnd": 460,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I was skipping dinner so I wouldn't have to face my family. I lost fifteen pounds. I couldn't sleep. I was going to bed every night knowing I had to get up the next day and go watch this thing again. It was horrible.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I was skipping dinner so I wouldn't have to face my family. I lost fifteen pounds. I couldn't sleep. I was going to bed every night knowing I had to get up the next day and go watch this thing again. It was horrible.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b88_t172",
+      "blockIndex": 88,
+      "blockType": "paragraph",
+      "charStart": 461,
+      "charEnd": 697,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It would be a Friday, and I'd say, \"Okay, it's Friday. I can't lose any more on this for another couple of days because the market won't be open.\" Weekends were welcomed. It was exactly opposite of when I was making money on that trade.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>It would be a Friday, and I'd say, \"Okay, it's Friday. I can't lose any more on this for another couple of days because the market won't be open.\" Weekends were welcomed. It was exactly opposite of when I was making money on that trade.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b88_t173",
+      "blockIndex": 88,
+      "blockType": "paragraph",
+      "charStart": 698,
+      "charEnd": 951,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When I was making money, I couldn't wait for the market to open. When I was losing money, I couldn't wait for it to close. Time is very painful when you're losing money. All I wanted was for the market to rally back to the August highs, and I'd get out.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>When I was making money, I couldn't wait for the market to open. When I was losing money, I couldn't wait for it to close. Time is very painful when you're losing money. All I wanted was for the market to rally back to the August highs, and I'd get out.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b89_t174",
+      "blockIndex": 89,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 268,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We refused to accept the obvious: that we were going under. We were holding each other's hands, and every day we went through this little drill of losing an average of $20,000 to $25,000 but telling ourselves that it was going to be all right. Naturally, it never was.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>We refused to accept the obvious: that we were going under. We were holding each other's hands, and every day we went through this little drill of losing an average of $20,000 to $25,000 but telling ourselves that it was going to be all right. Naturally, it never was.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b89_t175",
+      "blockIndex": 89,
+      "blockType": "paragraph",
+      "charStart": 269,
+      "charEnd": 534,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It got to be excruciatingly painful. But I couldn't get out of the market because as long as I had the position on, there was always the belief, the chance, the hope, that I could make back the money. If I got out of the market there wouldn't be any chance anymore.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>It got to be excruciatingly painful. But I couldn't get out of the market because as long as I had the position on, there was always the belief, the chance, the hope, that I could make back the money. If I got out of the market there wouldn't be any chance anymore.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b89_t176",
+      "blockIndex": 89,
+      "blockType": "paragraph",
+      "charStart": 535,
+      "charEnd": 673,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Tomorrow is the first day of the rest of my life. It's going to turn, tomorrow.\" It was always going to turn \"tomorrow.\" But it never did.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"Tomorrow is the first day of the rest of my life. It's going to turn, tomorrow.\" It was always going to turn \"tomorrow.\" But it never did.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b90_t177",
+      "blockIndex": 90,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 271,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "By the first week in November, I was under water big time: $200,000 or $300,000. Bean oil was at twenty-five cents. So from the high of August, I was down about $700,000 or $800,000. What was worse is that I'd borrowed money from my friends to the tune of about $400,000.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>By the first week in November, I was under water big time: $200,000 or $300,000. Bean oil was at twenty-five cents. So from the high of August, I was down about $700,000 or $800,000. What was worse is that I'd borrowed money from my friends to the tune of about $400,000.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b90_t178",
+      "blockIndex": 90,
+      "blockType": "paragraph",
+      "charStart": 272,
+      "charEnd": 487,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:fear|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I got another margin call in mid-November, but I didn't want to borrow any more money from my friends. So I decided to ride out the storm again to see if the market would rally enough to take me off the margin call.",
+      "taggedText": "<|emotion:fear|><|prosody:expressive_high|>I got another margin call in mid-November, but I didn't want to borrow any more money from my friends. So I decided to ride out the storm again to see if the market would rally enough to take me off the margin call.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Controlled tension during crisis moment."
+    },
+    {
+      "id": "b90_t179",
+      "blockIndex": 90,
+      "blockType": "paragraph",
+      "charStart": 488,
+      "charEnd": 699,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:sadness|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "On November 17 one of the senior managers from the brokerage firm came into my office and started liquidating my position. The firm finally, and mercifully, pulled the plug on me because I couldn't do it myself.",
+      "taggedText": "<|emotion:sadness|><|prosody:speed_slow|>On November 17 one of the senior managers from the brokerage firm came into my office and started liquidating my position. The firm finally, and mercifully, pulled the plug on me because I couldn't do it myself.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Subdued weight for painful loss or ruin."
+    },
+    {
+      "id": "b91_t180",
+      "blockIndex": 91,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 281,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "They not only liquidated the account, but they also started seizing whatever assets I had. They took my membership and sold it, which forced me to resign from the Board of Governors and the Executive Committee since you can't be on the board if you're not a member of the exchange.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>They not only liquidated the account, but they also started seizing whatever assets I had. They took my membership and sold it, which forced me to resign from the Board of Governors and the Executive Committee since you can't be on the board if you're not a member of the exchange.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b91_t181",
+      "blockIndex": 91,
+      "blockType": "paragraph",
+      "charStart": 282,
+      "charEnd": 534,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Then they literally started to take the stuff out of the office: the furniture, the stereo, and the levitating desk and credenza. I can remember sitting at my desk crying as they started to strip the office. It was the absolute lowest point in my life.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Then they literally started to take the stuff out of the office: the furniture, the stereo, and the levitating desk and credenza. I can remember sitting at my desk crying as they started to strip the office. It was the absolute lowest point in my life.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b91_t182",
+      "blockIndex": 91,
+      "blockType": "paragraph",
+      "charStart": 535,
+      "charEnd": 763,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I had gone from having everything on August 31 to nothing on November 17. I couldn't stand to watch them take all the stuff away, so I took the pictures of my family off the wall, put them in a box, and walked out of the office.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I had gone from having everything on August 31 to nothing on November 17. I couldn't stand to watch them take all the stuff away, so I took the pictures of my family off the wall, put them in a box, and walked out of the office.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b91_t183",
+      "blockIndex": 91,
+      "blockType": "paragraph",
+      "charStart": 764,
+      "charEnd": 1005,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I vaguely remember wandering the halls of the exchange for a while trying to figure out what I was going to do. I couldn't borrow any more money from friends, and my only hope for making money had been the bean-oil position. Now it was gone.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I vaguely remember wandering the halls of the exchange for a while trying to figure out what I was going to do. I couldn't borrow any more money from friends, and my only hope for making money had been the bean-oil position. Now it was gone.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b91_t184",
+      "blockIndex": 91,
+      "blockType": "paragraph",
+      "charStart": 1006,
+      "charEnd": 1169,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Well, Pat and I had been through some tough times before; surely we'd make it through this one, too. Oh my God! Pat! How was I going to tell Pat what had happened?",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Well, Pat and I had been through some tough times before; surely we'd make it through this one, too. Oh my God! Pat! How was I going to tell Pat what had happened?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b91_t185",
+      "blockIndex": 91,
+      "blockType": "paragraph",
+      "charStart": 1170,
+      "charEnd": 1380,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "How was I going to tell her that my fifteen-year career and all of the money had evaporated in the last two and a half months? I headed for the River Club at the exchange to sort things out over a Jack Daniels.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>How was I going to tell her that my fifteen-year career and all of the money had evaporated in the last two and a half months? I headed for the River Club at the exchange to sort things out over a Jack Daniels.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b92_t186",
+      "blockIndex": 92,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 168,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Several hours, and several drinks, later I weaved my way to the Porsche. I remember deciding the only way I could ever get out of this for my family was to kill myself.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Several hours, and several drinks, later I weaved my way to the Porsche. I remember deciding the only way I could ever get out of this for my family was to kill myself.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b92_t187",
+      "blockIndex": 92,
+      "blockType": "paragraph",
+      "charStart": 169,
+      "charEnd": 426,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I had about a million dollars' worth of life insurance, and the only way I could make it right for my wife and kids was to hit a bridge at 100 m.p.h. I remember thinking to myself, \"Everybody knows I drink too much anyway, so it will look like an accident.\"",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>I had about a million dollars' worth of life insurance, and the only way I could make it right for my wife and kids was to hit a bridge at 100 m.p.h. I remember thinking to myself, \"Everybody knows I drink too much anyway, so it will look like an accident.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b92_t188",
+      "blockIndex": 92,
+      "blockType": "paragraph",
+      "charStart": 427,
+      "charEnd": 657,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I thought the insurance company wouldn't pay if it was suicide. I got on the Kennedy Expressway and started looking for a bridge. I had barely even gotten out of the city when I noticed blue lights flashing in my rear-view mirror.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I thought the insurance company wouldn't pay if it was suicide. I got on the Kennedy Expressway and started looking for a bridge. I had barely even gotten out of the city when I noticed blue lights flashing in my rear-view mirror.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b92_t189",
+      "blockIndex": 92,
+      "blockType": "paragraph",
+      "charStart": 658,
+      "charEnd": 717,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I pulled over and waited for the cop to come to the window.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I pulled over and waited for the cop to come to the window.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b93_t190",
+      "blockIndex": 93,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 79,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"License and registration, please. Any idea how fast you were going, Mr. Paul?\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"License and registration, please. Any idea how fast you were going, Mr. Paul?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b94_t191",
+      "blockIndex": 94,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 33,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Uh ... seventy-five? Eighty-five?\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"Uh ... <|prosody:pause|> seventy-five? Eighty-five?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b95_t192",
+      "blockIndex": 95,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 15,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Try eighteen.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Try eighteen.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b96_t193",
+      "blockIndex": 96,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 210,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I couldn't believe it. I was so drunk and so dazed over what had happened that I hadn't even gotten out of first gear. I didn't get a speeding ticket. I got a non-speeding ticket, a ticket for careless driving.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I couldn't believe it. I was so drunk and so dazed over what had happened that I hadn't even gotten out of first gear. I didn't get a speeding ticket. I got a non-speeding ticket, a ticket for careless driving.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b96_t194",
+      "blockIndex": 96,
+      "blockType": "paragraph",
+      "charStart": 211,
+      "charEnd": 297,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I was a road hazard because I was doing eighteen m.p.h. on an expressway in a Porsche.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I was a road hazard because I was doing eighteen m.p.h. on an expressway in a Porsche.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b97_t195",
+      "blockIndex": 97,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 220,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "After recovering from the temporary bout of insanity of flirting with suicide, I spent the next three weeks in the house. I refinished the living room floor and did a bunch of other little piddly things around the house.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>After recovering from the temporary bout of insanity of flirting with suicide, I spent the next three weeks in the house. I refinished the living room floor and did a bunch of other little piddly things around the house.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b97_t196",
+      "blockIndex": 97,
+      "blockType": "paragraph",
+      "charStart": 221,
+      "charEnd": 503,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I had to act like I was doing something constructive, so I became Mr. Handyman. That was my \"job.\" I'd have the TV on the financial news channel like I was watching the market and staying abreast of things, even though I didn't have two dimes to put together to do anything about it.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I had to act like I was doing something constructive, so I became Mr. Handyman. That was my \"job.\" I'd have the TV on the financial news channel like I was watching the market and staying abreast of things, even though I didn't have two dimes to put together to do anything about it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b97_t197",
+      "blockIndex": 97,
+      "blockType": "paragraph",
+      "charStart": 504,
+      "charEnd": 627,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I even kept my charts updated, but it was all phony. I wasn't doing anything; I was just acting like I was doing something.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I even kept my charts updated, but it was all phony. I wasn't doing anything; I was just acting like I was doing something.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b98_t198",
+      "blockIndex": 98,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 5,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Nadir",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Nadir",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b99_t199",
+      "blockIndex": 99,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 260,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "After about a month I went to see my old friend from the lumber pit, Stu Gimble. I had no job, no money, and no prospect for either. For some reason Stu wasn't discouraged at all. He thought it was the best thing that could have happened to me. \"This is great.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>After about a month I went to see my old friend from the lumber pit, Stu Gimble. I had no job, no money, and no prospect for either. For some reason Stu wasn't discouraged at all. He thought it was the best thing that could have happened to me. \"This is great.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b99_t200",
+      "blockIndex": 99,
+      "blockType": "paragraph",
+      "charStart": 261,
+      "charEnd": 504,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We'll get you back on your feet again. All the great traders have gone bust at least once in their careers. You're gonna be fine.\" He leased and paid the rent on a seat in the Eurodollar pit for me while he tried to teach me to do what he did.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>We'll get you back on your feet again. All the great traders have gone bust at least once in their careers. You're gonna be fine.\" He leased and paid the rent on a seat in the Eurodollar pit for me while he tried to teach me to do what he did.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b99_t201",
+      "blockIndex": 99,
+      "blockType": "paragraph",
+      "charStart": 505,
+      "charEnd": 751,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "A sudden realization was beginning to set in; I wasn't a trader. I couldn't do it. I wasn't good enough. I literally couldn't do what he did, even though I had the best teacher and conceptually understood what he was doing. I wasn't quick enough.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>A sudden realization was beginning to set in; I wasn't a trader. I couldn't do it. I wasn't good enough. I literally couldn't do what he did, even though I had the best teacher and conceptually understood what he was doing. I wasn't quick enough.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b99_t202",
+      "blockIndex": 99,
+      "blockType": "paragraph",
+      "charStart": 752,
+      "charEnd": 966,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He had this fantastic thing for numbers that was unbelievable. But my brain didn't work like his. So there I was in the Eurodollar pit, with no customer business, trying to be a trader and I couldn't make a living.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>He had this fantastic thing for numbers that was unbelievable. But my brain didn't work like his. So there I was in the Eurodollar pit, with no customer business, trying to be a trader and I couldn't make a living.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b100_t203",
+      "blockIndex": 100,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 277,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In September 1984, my accountant figured out that I could refile my previous three years' tax returns, average all three years' income, and get a tax refund. Combining the losses of 1983 with the money I had made in '82 and '81, I got a check from Uncle Sam for about $100,000.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>In September 1984, my accountant figured out that I could refile my previous three years' tax returns, average all three years' income, and get a tax refund. Combining the losses of 1983 with the money I had made in '82 and '81, I got a check from Uncle Sam for about $100,000.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b100_t204",
+      "blockIndex": 100,
+      "blockType": "paragraph",
+      "charStart": 278,
+      "charEnd": 458,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "That wasn't much money relative to my dire financial situation, but it was a grub stake. The Eurodollar market was so slow and efficient that there just wasn't much price movement.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>That wasn't much money relative to my dire financial situation, but it was a grub stake. The Eurodollar market was so slow and efficient that there just wasn't much price movement.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b100_t205",
+      "blockIndex": 100,
+      "blockType": "paragraph",
+      "charStart": 459,
+      "charEnd": 682,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I was used to the lumber market, which really moved a lot, and I thought that whatever I had learned in the lumber pit would apply better to S&Ps than Eurodollars. I bought an IOM (Index and Option Market) seat for $55,000.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I was used to the lumber market, which really moved a lot, and I thought that whatever I had learned in the lumber pit would apply better to S&Ps than Eurodollars. I bought an IOM (Index and Option Market) seat for $55,000.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b100_t206",
+      "blockIndex": 100,
+      "blockType": "paragraph",
+      "charStart": 683,
+      "charEnd": 737,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I was going to try to trade the S&P 500 futures index.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I was going to try to trade the S&P 500 futures index.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b101_t207",
+      "blockIndex": 101,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 161,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I tried that for five months, and I didn't make any money doing that either. I wasn't any good at it. Once again, this validated that I didn't know how to trade.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I tried that for five months, and I didn't make any money doing that either. I wasn't any good at it. Once again, this validated that I didn't know how to trade.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b101_t208",
+      "blockIndex": 101,
+      "blockType": "paragraph",
+      "charStart": 162,
+      "charEnd": 398,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I tried to rationalize that away, i.e., I hadn't traded in the pit for so long, and I was used to trading from a computer screen in an upstairs office. I sold the seat for $60,000, and that was the last $60,000 I had in the whole world.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I tried to rationalize that away, i.e., I hadn't traded in the pit for so long, and I was used to trading from a computer screen in an upstairs office. I sold the seat for $60,000, and that was the last $60,000 I had in the whole world.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b101_t209",
+      "blockIndex": 101,
+      "blockType": "paragraph",
+      "charStart": 399,
+      "charEnd": 629,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:sadness|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I hooked back up with Kirby Smith, who was at a small brokerage firm, and we sat in an office every day acting like we were going to trade and make the money back. I played that game until October 1985 and slowly ate up the money.",
+      "taggedText": "<|emotion:sadness|><|prosody:speed_slow|>I hooked back up with Kirby Smith, who was at a small brokerage firm, and we sat in an office every day acting like we were going to trade and make the money back. I played that game until October 1985 and slowly ate up the money.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Subdued weight for painful loss or ruin."
+    },
+    {
+      "id": "b101_t210",
+      "blockIndex": 101,
+      "blockType": "paragraph",
+      "charStart": 630,
+      "charEnd": 810,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I was still paying for the car, the house, and all the expenses of having a family. You can go through money pretty quickly with those kinds of bills and no money coming in at all.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I was still paying for the car, the house, and all the expenses of having a family. You can go through money pretty quickly with those kinds of bills and no money coming in at all.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b102_t211",
+      "blockIndex": 102,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 231,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If I didn't get it together soon, I'd have to get a real job. I'd have to go back to work to survive and keep my family alive. I didn't want to do it since I had come to believe I was above all that. You gotta do what you gotta do.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>If I didn't get it together soon, I'd have to get a real job. I'd have to go back to work to survive and keep my family alive. I didn't want to do it since I had come to believe I was above all that. You gotta do what you gotta do.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b102_t212",
+      "blockIndex": 102,
+      "blockType": "paragraph",
+      "charStart": 232,
+      "charEnd": 466,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:bitterness|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "However, I didn't intend to give up on trading. I viewed it like blackjack in the caddy pen; I wasn't going to quit playing, but I was going to quit losing. It was time to be a smart man, humbled but resolved to learn from my mistakes.",
+      "taggedText": "<|emotion:bitterness|><|prosody:expressive_high|>However, I didn't intend to give up on trading. I viewed it like blackjack in the caddy pen; I wasn't going to quit playing, but I was going to quit losing. It was time to be a smart man, humbled but resolved to learn from my mistakes.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Wry edge for frustration or sharp mistake."
+    }
+  ]
+}

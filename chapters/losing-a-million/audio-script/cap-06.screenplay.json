@@ -1,0 +1,2191 @@
+{
+  "schemaVersion": 2,
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-06",
+  "chapterTitle": "The Psychological Dynamics of Loss",
+  "language": "en",
+  "style": "drama",
+  "ambience": "room_tone",
+  "ambienceDb": -32.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "turns": [
+    {
+      "id": "b00_t001",
+      "blockIndex": 0,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 42,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I can't get out here; I'm losing too much.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>I can't get out here; I'm losing too much.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b01_t002",
+      "blockIndex": 1,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 26,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "LOSER'S FAMOUS LAST WORDS",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>LOSER'S FAMOUS LAST WORDS",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b02_t003",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 266,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In mid-October 1983, while the bean-oil position was blowing up in my face, I got a call from my mom. \"Dad is going into the hospital for exploratory cancer surgery. It shouldn't be a big deal and they don't expect a problem, but they have to take a look,\" she said.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>In mid-October 1983, while the bean-oil position was blowing up in my face, I got a call from my mom. \"Dad is going into the hospital for exploratory cancer surgery. It shouldn't be a big deal and they don't expect a problem, but they have to take a look,\" she said.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b02_t004",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 267,
+      "charEnd": 534,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "She called back the next day after the surgery, and the news from the doctors was that the cancer had spread through his whole body and he had six months to live. They'd given him a full colostomy and he would start going to start chemo-radiation therapy immediately.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>She called back the next day after the surgery, and the news from the doctors was that the cancer had spread through his whole body and he had six months to live. They'd given him a full colostomy and he would start going to start chemo-radiation therapy immediately.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b03_t005",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 229,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Two months later I got a call from my dad. He said, \"Mom's gone. I can't find her. She left last night and hasn't come home.\" As it turned out, my mom had committed suicide. She had walked into the Ohio River and drowned herself.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Two months later I got a call from my dad. He said, \"Mom's gone. I can't find her. She left last night and hasn't come home.\" As it turned out, my mom had committed suicide. She had walked into the Ohio River and drowned herself.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b03_t006",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 230,
+      "charEnd": 419,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The only good news was that she didn't know I was broke, so it wasn't my situation that made her do it. She did it because my dad was so sick and going to die and she couldn't deal with it.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The only good news was that she didn't know I was broke, so it wasn't my situation that made her do it. She did it because my dad was so sick and going to die and she couldn't deal with it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b03_t007",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 420,
+      "charEnd": 657,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I'd really have been in bad shape if I'd thought that she did it because of my situation. But they had no idea that I'd gone under. Things didn't look any different. We still lived in the house and so on. I just didn't have the same job.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I'd really have been in bad shape if I'd thought that she did it because of my situation. But they had no idea that I'd gone under. Things didn't look any different. We still lived in the house and so on. I just didn't have the same job.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b03_t008",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 658,
+      "charEnd": 715,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "They knew I'd had a job change, but they didn't know why.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>They knew I'd had a job change, but they didn't know why.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b04_t009",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 268,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "By that time my dad was in and out of the nursing home and had a full-time nurse at home. I was driving back and forth almost every weekend visiting him and watching him die. I would go one weekend, and my brother would go the next. Finally, in August of 1984 he died.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>By that time my dad was in and out of the nursing home and had a full-time nurse at home. I was driving back and forth almost every weekend visiting him and watching him die. I would go one weekend, and my brother would go the next. Finally, in August of 1984 he died.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b05_t010",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 299,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So between August 1983 and August 1984, I lost all of my money; went $400,000 in debt; lost my membership, my job, my Board of Governor's seat, my Executive Committee seat, and both of my parents. I lost everything that was important to me except my wife and kids. That was not a good twelve months.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>So between August 1983 and August 1984, I lost all of my money; went $400,000 in debt; lost my membership, my job, my Board of Governor's seat, my Executive Committee seat, and both of my parents. I lost everything that was important to me except my wife and kids. That was not a good twelve months.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b06_t011",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 221,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I am not relating this story for your pity. I am relating it because it helps convey some important observations I made about the nature of loss. My losses in the market weren't the same as the losses in my personal life.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I am not relating this story for your pity. I am relating it because it helps convey some important observations I made about the nature of loss. My losses in the market weren't the same as the losses in my personal life.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b06_t012",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 222,
+      "charEnd": 417,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "My gambling losses in Las Vegas weren't the same as losses in the markets. All those losses were different from the loss of my parents, which was different from losing my Board of Governors seat.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>My gambling losses in Las Vegas weren't the same as losses in the markets. All those losses were different from the loss of my parents, which was different from losing my Board of Governors seat.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b07_t013",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 237,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Most people acknowledge that losses will happen regardless of the type of business venture. A light-bulb manufacturer knows that two out of three hundred bulbs will break. A fruit dealer knows that two out of one hundred apples will rot.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Most people acknowledge that losses will happen regardless of the type of business venture. A light-bulb manufacturer knows that two out of three hundred bulbs will break. A fruit dealer knows that two out of one hundred apples will rot.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b07_t014",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 238,
+      "charEnd": 454,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Losses per se don't bother them; unexpected losses and losing on balance does. Acknowledging that losses are part of business is one thing; taking and accepting those losses in the markets is something else entirely.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Losses per se don't bother them; unexpected losses and losing on balance does. Acknowledging that losses are part of business is one thing; taking and accepting those losses in the markets is something else entirely.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b07_t015",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 455,
+      "charEnd": 709,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In the markets, people tend to have difficulty actively (as opposed to passively, as in the case of the fruit dealer and bulb manufacturer) taking losses (i.e., accepting and controlling losses so that the business venture itself doesn't become a loser).",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>In the markets, people tend to have difficulty actively (as opposed to passively, as in the case of the fruit dealer and bulb manufacturer) taking losses (i.e., accepting and controlling losses so that the business venture itself doesn't become a loser).",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b07_t016",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 710,
+      "charEnd": 957,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This is because all losses are treated as failure; in every other area of our lives, the word loss has negative connotations. People tend to regard the words loss, wrong, bad, and failure as the same, and win, right, good, and success as the same.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>This is because all losses are treated as failure; in every other area of our lives, the word loss has negative connotations. People tend to regard the words loss, wrong, bad, and failure as the same, and win, right, good, and success as the same.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b07_t017",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 958,
+      "charEnd": 1101,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "For instance, we lose points for wrong answers on tests in school. Likewise, when we lose money in the market we think we must have been wrong.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>For instance, we lose points for wrong answers on tests in school. Likewise, when we lose money in the market we think we must have been wrong.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear emphasis for core trading rule."
+    },
+    {
+      "id": "b08_t018",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 203,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The American Heritage Dictionary defines lose as (1) to be deprived of through death and (2) to fail to win (i.e., to lose a game; to be defeated). Most of the time lose or loss is associated with games.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The American Heritage Dictionary defines lose as (1) to be deprived of through death and (2) to fail to win (i.e., to lose a game; to be defeated). Most of the time lose or loss is associated with games.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b08_t019",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 204,
+      "charEnd": 375,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Somehow, the concepts profit and loss get confused with win and lose and right and wrong. But if you lose as a participant of a game, you weren't wrong; you were defeated.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Somehow, the concepts profit and loss get confused with win and lose and right and wrong. But if you lose as a participant of a game, you weren't wrong; you were defeated.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b08_t020",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 376,
+      "charEnd": 551,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If you lose as a spectator of a game, you must have placed a bet (or expressed an opinion) on the game's outcome and you lost money (or were wrong), but you were not defeated.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>If you lose as a spectator of a game, you must have placed a bet (or expressed an opinion) on the game's outcome and you lost money (or were wrong), but you were not defeated.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear emphasis for core trading rule."
+    },
+    {
+      "id": "b09_t021",
+      "blockIndex": 9,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 28,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "External vs. Internal Losses",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>External vs. Internal Losses",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b10_t022",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 325,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "There are many different types of losses. You can lose your keys, a game or contest, money, your mind, esteem, self-control, your parents, a bet, a job, etc. However, all losses can be categorized either as (1) internal, such as self-control, esteem, love, your mind, or (2) external, such as a bet, a game or contest, money.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>There are many different types of losses. You can lose your keys, a game or contest, money, your mind, esteem, self-control, your parents, a bet, a job, etc. However, all losses can be categorized either as (1) internal, such as self-control, esteem, love, your mind, or (2) external, such as a bet, a game or contest, money.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b10_t023",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 326,
+      "charEnd": 604,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "External losses are objective, and internal losses are subjective. That is, an external loss is not open to subjective, individual interpretation; it is an objective fact. On the other hand, an internal loss is defined in terms of the individual (i.e., subject) experiencing it.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>External losses are objective, and internal losses are subjective. That is, an external loss is not open to subjective, individual interpretation; it is an objective fact. On the other hand, an internal loss is defined in terms of the individual (i.e., subject) experiencing it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b10_t024",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 605,
+      "charEnd": 800,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In other words, a loss is objective when it is the same for me, you, and anyone else. The loss is subjective when it differs from one person to another, when it is entirely a personal experience.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>In other words, a loss is objective when it is the same for me, you, and anyone else. The loss is subjective when it differs from one person to another, when it is entirely a personal experience.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b11_t025",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 185,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "For instance, thousands of people die every day, but those deaths aren't \"losses\" to everyone, only to those who are directly and personally (i.e., internally and emotionally) affected.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>For instance, thousands of people die every day, but those deaths aren't \"losses\" to everyone, only to those who are directly and personally (i.e., internally and emotionally) affected.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b11_t026",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 186,
+      "charEnd": 418,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This type of loss is an internal loss and is a function of, and created by, the feelings and reactions of the person experiencing them. This means the loss is subjective and definable only in terms of the individual experiencing it.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>This type of loss is an internal loss and is a function of, and created by, the feelings and reactions of the person experiencing them. This means the loss is subjective and definable only in terms of the individual experiencing it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b11_t027",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 419,
+      "charEnd": 671,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "On the other hand, when Kentucky loses a basketball game, it is no more of a loss for a member of the losing team than for a spectator in terms of it being an external, objective fact. Both people are totally outside the definition of the event itself.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>On the other hand, when Kentucky loses a basketball game, it is no more of a loss for a member of the losing team than for a spectator in terms of it being an external, objective fact. Both people are totally outside the definition of the event itself.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b11_t028",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 672,
+      "charEnd": 940,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Anyone who was watching the game can tell you which team lost, and everyone watching would tell you the same thing. An objective loss is impervious to how you feel about it or react to it. It's not subject to anyone's appraisal; it must be accepted without evaluation.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Anyone who was watching the game can tell you which team lost, and everyone watching would tell you the same thing. An objective loss is impervious to how you feel about it or react to it. It's not subject to anyone's appraisal; it must be accepted without evaluation.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear emphasis for core trading rule."
+    },
+    {
+      "id": "b11_t029",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 941,
+      "charEnd": 1133,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The player and spectator just mentioned could personalize this external loss if they equated their self-esteem with the success or failure of the team. This would internalize an external loss.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The player and spectator just mentioned could personalize this external loss if they equated their self-esteem with the success or failure of the team. This would internalize an external loss.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b12_t030",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 295,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Because people tend to regard loss, wrong, bad, and failure as the same thing, it is little wonder that loss is a dirty word in our vocabulary. However, in the markets losses should be viewed like the light bulbs or rotten fruit mentioned earlier: part of the business and taken with equanimity.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Because people tend to regard loss, wrong, bad, and failure as the same thing, it is little wonder that loss is a dirty word in our vocabulary. However, in the markets losses should be viewed like the light bulbs or rotten fruit mentioned earlier: part of the business and taken with equanimity.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b12_t031",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 296,
+      "charEnd": 502,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Loss is not the same as wrong, and loss is not necessarily bad. For example, consider exiting a losing position with a small loss but before the loss got bigger. That was a loss, but it was a good decision.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Loss is not the same as wrong, and loss is not necessarily bad. For example, consider exiting a losing position with a small loss but before the loss got bigger. That was a loss, but it was a good decision.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b12_t032",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 503,
+      "charEnd": 698,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "By the same token, a profitable trade based on a tip may be bad because of the dangers of following tips (i.e., the tipster may have incorrect information or he doesn't tell you when to get out).",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>By the same token, a profitable trade based on a tip may be bad because of the dangers of following tips (i.e., the tipster may have incorrect information or he doesn't tell you when to get out).",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b13_t033",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 227,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Market losses are external, objective losses. It's only when you internalize the loss that it becomes subjective. This involves your ego and causes you to view it in a negative way, as a failure, something that is wrong or bad.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Market losses are external, objective losses. It's only when you internalize the loss that it becomes subjective. This involves your ego and causes you to view it in a negative way, as a failure, something that is wrong or bad.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b13_t034",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 228,
+      "charEnd": 525,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Since psychology deals with your ego, if you can eliminate ego from the decision-making process, you can begin to control the losses caused by psychological factors. The trick to preventing market losses from becoming internal losses is to understand how it happens and then avoid those processes.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Since psychology deals with your ego, if you can eliminate ego from the decision-making process, you can begin to control the losses caused by psychological factors. The trick to preventing market losses from becoming internal losses is to understand how it happens and then avoid those processes.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b14_t035",
+      "blockIndex": 14,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 40,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "How Market Losses Become Internal Losses",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>How Market Losses Become Internal Losses",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b15_t036",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 280,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The key to understanding how external losses become internalized lies in knowing the subtle differences between facts and opinions. The American Heritage Dictionary defines a fact as something that has been objectively verified. Facts are neither right nor wrong; they simply are.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The key to understanding how external losses become internalized lies in knowing the subtle differences between facts and opinions. The American Heritage Dictionary defines a fact as something that has been objectively verified. Facts are neither right nor wrong; they simply are.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b15_t037",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 281,
+      "charEnd": 599,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Opinions are personal assessments and are right or wrong depending on whether they actually correspond with the facts. Therefore, only opinions can be right or wrong; facts cannot. Right and wrong are inappropriate for the description of business operations and market participation, and so are the terms win and lose.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Opinions are personal assessments and are right or wrong depending on whether they actually correspond with the facts. Therefore, only opinions can be right or wrong; facts cannot. Right and wrong are inappropriate for the description of business operations and market participation, and so are the terms win and lose.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b15_t038",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 600,
+      "charEnd": 712,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Participating in markets is not about being right or wrong, nor is it about defeat; it's about making decisions.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Participating in markets is not about being right or wrong, nor is it about defeat; it's about making decisions.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b16_t039",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 310,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Decision making is a process of reaching a conclusion after careful consideration; it is a judgment, a choice between alternatives when all the facts are not yet, and cannot yet, be known because they depend on events unfolding in the future. Therefore, decision making is not a choice between right and wrong.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Decision making is a process of reaching a conclusion after careful consideration; it is a judgment, a choice between alternatives when all the facts are not yet, and cannot yet, be known because they depend on events unfolding in the future. Therefore, decision making is not a choice between right and wrong.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b16_t040",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 311,
+      "charEnd": 524,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In 20/20 hindsight, decisions might be good or bad but not right or wrong. With regard to the markets, only expressed opinions can be right or wrong. Market positions are either profitable or unprofitable, period.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>In 20/20 hindsight, decisions might be good or bad but not right or wrong. With regard to the markets, only expressed opinions can be right or wrong. Market positions are either profitable or unprofitable, period.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b16_t041",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 525,
+      "charEnd": 766,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But due to the vocabulary quirks outlined above, it is easy to equate losing money in the market with being wrong. In doing so, you take what had been a decision about money (external) and make it a matter of reputation and pride (internal).",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>But due to the vocabulary quirks outlined above, it is easy to equate losing money in the market with being wrong. In doing so, you take what had been a decision about money (external) and make it a matter of reputation and pride (internal).",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b16_t042",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 767,
+      "charEnd": 1041,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This is how your ego gets involved in the position. You begin to take the market personally, which takes the loss from being objective to being subjective. It is no longer a loss of money, but a personal loss to you (i.e., someone you knew was on the airplane that crashed).",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>This is how your ego gets involved in the position. You begin to take the market personally, which takes the loss from being objective to being subjective. It is no longer a loss of money, but a personal loss to you (i.e., someone you knew was on the airplane that crashed).",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b16_t043",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 1042,
+      "charEnd": 1356,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "An example of personalizing market positions is people's tendency to exit profitable positions and keep unprofitable positions. It's as if profits and losses were a reflection of their intelligence or self-worth; if they take the loss it will make them feel stupid or wrong. They confuse net worth with self-worth.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>An example of personalizing market positions is people's tendency to exit profitable positions and keep unprofitable positions. It's as if profits and losses were a reflection of their intelligence or self-worth; if they take the loss it will make them feel stupid or wrong. They confuse net worth with self-worth.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b17_t044",
+      "blockIndex": 17,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 295,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The very use of the terms right and wrong when describing a market position or business dealing means (1) an opinion has been expressed, which only a person can do; (2) the market position or business venture has been personalized; and (3) any losses (or successes) are going to be internalized.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The very use of the terms right and wrong when describing a market position or business dealing means (1) an opinion has been expressed, which only a person can do; (2) the market position or business venture has been personalized; and (3) any losses (or successes) are going to be internalized.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b17_t045",
+      "blockIndex": 17,
+      "blockType": "paragraph",
+      "charStart": 296,
+      "charEnd": 461,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Remember when I described the high from being right about the market on my $248,000 day? \"I\" had just made all that money for me and everyone else. \"I\" was so smart.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Remember when I described the high from being right about the market on my $248,000 day? \"I\" had just made all that money for me and everyone else. \"I\" was so smart.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b17_t046",
+      "blockIndex": 17,
+      "blockType": "paragraph",
+      "charStart": 462,
+      "charEnd": 577,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I didn't know it at the time, but the only thing \"I\" had done was completely personalize my position in the market.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>I didn't know it at the time, but the only thing \"I\" had done was completely personalize my position in the market.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b18_t047",
+      "blockIndex": 18,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 32,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "The Five Stages of Internal Loss",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>The Five Stages of Internal Loss",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b19_t048",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 267,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It may seem a bit strange comparing the loss of life to a loss in the market. Ordinarily, you wouldn't think of a loss in the market as a life-or-death situation (although living through a million-and-a-half-dollar loss can sure make you think about the alternative).",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>It may seem a bit strange comparing the loss of life to a loss in the market. Ordinarily, you wouldn't think of a loss in the market as a life-or-death situation (although living through a million-and-a-half-dollar loss can sure make you think about the alternative).",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b19_t049",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 268,
+      "charEnd": 566,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "However, the stages people go through when experiencing a loss in the market are strikingly similar to the stages people go through when facing death. When my father was dying, a friend of mine gave me a book about people with terminal illnesses titled On Death and Dying, by Elisabeth Kübler-Ross.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>However, the stages people go through when experiencing a loss in the market are strikingly similar to the stages people go through when facing death. When my father was dying, a friend of mine gave me a book about people with terminal illnesses titled On Death and Dying, by Elisabeth Kübler-Ross.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b19_t050",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 567,
+      "charEnd": 843,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "During interviews with 200 terminally ill patients, the author identified five stages terminally ill patients go through once they find out about their illness. One can see the same stages in most people facing personally tragic news, such as the death of a spouse or a child.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>During interviews with 200 terminally ill patients, the author identified five stages terminally ill patients go through once they find out about their illness. One can see the same stages in most people facing personally tragic news, such as the death of a spouse or a child.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b19_t051",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 844,
+      "charEnd": 1014,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I also think people experiencing any type of internal loss go through these stages. For the purposes of this book let's refer to them as the Five Stages of Internal Loss.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I also think people experiencing any type of internal loss go through these stages. For the purposes of this book let's refer to them as the Five Stages of Internal Loss.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b19_t052",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 1015,
+      "charEnd": 1151,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Below is a brief description of each stage and a reference to how I displayed the same characteristics when I was in the bean-oil trade.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Below is a brief description of each stage and a reference to how I displayed the same characteristics when I was in the bean-oil trade.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b20_t053",
+      "blockIndex": 20,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 9,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "1. Denial",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>1. Denial",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b21_t054",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 340,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Upon receiving the news of being terminally ill, patients immediately responded, \"No, not me. It can't be true.\" Some patients were observed \"shopping around\" for many doctors, looking for reassuring second opinions. Patients discounted doctors' opinions that confirmed the original diagnosis and emphasized those that were more optimistic.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Upon receiving the news of being terminally ill, patients immediately responded, \"No, not me. It can't be true.\" Some patients were observed \"shopping around\" for many doctors, looking for reassuring second opinions. Patients discounted doctors' opinions that confirmed the original diagnosis and emphasized those that were more optimistic.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b22_t055",
+      "blockIndex": 22,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 218,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This is the same thing I was doing in September and October of 1983 when the bean-oil position stopped going up and started down. I was losing money but denied that the market had really turned around. I was indignant.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>This is the same thing I was doing in September and October of 1983 when the bean-oil position stopped going up and started down. I was losing money but denied that the market had really turned around. I was indignant.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b22_t056",
+      "blockIndex": 22,
+      "blockType": "paragraph",
+      "charStart": 219,
+      "charEnd": 408,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "That was the trade that was going to make me $10 million, remember? In October I knew that I was under water but didn't even know how far under I was. That is the personification of denial.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>That was the trade that was going to make me $10 million, remember? In October I knew that I was under water but didn't even know how far under I was. That is the personification of denial.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b22_t057",
+      "blockIndex": 22,
+      "blockType": "paragraph",
+      "charStart": 409,
+      "charEnd": 618,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If you can't even, or don't dare, sit down and calculate how much you're losing in a position, but you know to the exact penny how much you're making on your profitable positions, then you're denying the loss.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>If you can't even, or don't dare, sit down and calculate how much you're losing in a position, but you know to the exact penny how much you're making on your profitable positions, then you're denying the loss.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b22_t058",
+      "blockIndex": 22,
+      "blockType": "paragraph",
+      "charStart": 619,
+      "charEnd": 797,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I also sought \"second opinions\" by asking other traders what they thought about the market. And, of course, I listened to the ones who were bullish and ignored those who weren't.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>I also sought \"second opinions\" by asking other traders what they thought about the market. And, of course, I listened to the ones who were bullish and ignored those who weren't.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b23_t059",
+      "blockIndex": 23,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 8,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "2. Anger",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>2. Anger",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b24_t060",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 252,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When the denial stage cannot be maintained any longer, it is replaced with feelings of anger (e.g., rage, envy, resentment). The anger is displaced in all directions (e.g., nurse, family, doctor, treatment) and projected onto the environment at random.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>When the denial stage cannot be maintained any longer, it is replaced with feelings of anger (e.g., rage, envy, resentment). The anger is displaced in all directions (e.g., nurse, family, doctor, treatment) and projected onto the environment at random.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b24_t061",
+      "blockIndex": 24,
+      "blockType": "paragraph",
+      "charStart": 253,
+      "charEnd": 410,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I vented a lot of my frustrations about the loss in the form of anger directed mainly at my family. For a while, Pat and the kids avoided me like the plague.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I vented a lot of my frustrations about the loss in the form of anger directed mainly at my family. For a while, Pat and the kids avoided me like the plague.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b25_t062",
+      "blockIndex": 25,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 13,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "3. Bargaining",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>3. Bargaining",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b26_t063",
+      "blockIndex": 26,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 196,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Unable to face facts in the first stage and angry at people and God in the second stage, patients try to succeed in entering some sort of agreement that may postpone the inevitable from happening:",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Unable to face facts in the first stage and angry at people and God in the second stage, patients try to succeed in entering some sort of agreement that may postpone the inevitable from happening:",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b26_t064",
+      "blockIndex": 26,
+      "blockType": "paragraph",
+      "charStart": 197,
+      "charEnd": 329,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"If God has decided to take me from this earth, and he did not respond to my angry pleas, he may be more favorable if I ask nicely.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"If God has decided to take me from this earth, and he did not respond to my angry pleas, he may be more favorable if I ask nicely.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b26_t065",
+      "blockIndex": 26,
+      "blockType": "paragraph",
+      "charStart": 330,
+      "charEnd": 550,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In September 1983 I made a pact with myself that if the market rallied back to where it had been in late August I'd get out of the position. By November I was begging the market just to get my position back to breakeven.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>In September 1983 I made a pact with myself that if the market rallied back to where it had been in late August I'd get out of the position. By November I was begging the market just to get my position back to breakeven.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b26_t066",
+      "blockIndex": 26,
+      "blockType": "paragraph",
+      "charStart": 551,
+      "charEnd": 637,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "All I wanted to do was get back to where I was before I had put on the bean-oil trade.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>All I wanted to do was get back to where I was before I had put on the bean-oil trade.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b27_t067",
+      "blockIndex": 27,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 13,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "4. Depression",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>4. Depression",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b28_t068",
+      "blockIndex": 28,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 370,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Depression is a complex psychological disorder, and discussing it at length is beyond the scope of this book. Generally speaking, however, some of the symptoms of depression are pervasive feelings of sadness, distancing yourself from loved ones, changes in appetite or sleep habits, loss of energy, inability to concentrate, indecisiveness, and refusal to follow advice.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Depression is a complex psychological disorder, and discussing it at length is beyond the scope of this book. Generally speaking, however, some of the symptoms of depression are pervasive feelings of sadness, distancing yourself from loved ones, changes in appetite or sleep habits, loss of energy, inability to concentrate, indecisiveness, and refusal to follow advice.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b28_t069",
+      "blockIndex": 28,
+      "blockType": "paragraph",
+      "charStart": 371,
+      "charEnd": 490,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "While I never went to a doctor to see if I was clinically depressed, I had a lot of these symptoms in the fall of 1983.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>While I never went to a doctor to see if I was clinically depressed, I had a lot of these symptoms in the fall of 1983.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b28_t070",
+      "blockIndex": 28,
+      "blockType": "paragraph",
+      "charStart": 491,
+      "charEnd": 695,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I was so consumed with the bean-oil position that I couldn't sleep through the night, skipped meals, lost fifteen pounds in four weeks, and lost interest in all the things that I once had found enjoyable.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>I was so consumed with the bean-oil position that I couldn't sleep through the night, skipped meals, lost fifteen pounds in four weeks, and lost interest in all the things that I once had found enjoyable.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b28_t071",
+      "blockIndex": 28,
+      "blockType": "paragraph",
+      "charStart": 696,
+      "charEnd": 816,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I was constantly tired, couldn't focus on my work, and refused the advice of those who told me to get out of the market.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>I was constantly tired, couldn't focus on my work, and refused the advice of those who told me to get out of the market.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b29_t072",
+      "blockIndex": 29,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 13,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "5. Acceptance",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>5. Acceptance",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b30_t073",
+      "blockIndex": 30,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 196,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The patient finally resigns himself to the inevitable. In this stage, communication becomes more nonverbal. Kübler-Ross says acceptance is almost void of any feelings and is marked by resignation.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The patient finally resigns himself to the inevitable. In this stage, communication becomes more nonverbal. Kübler-Ross says acceptance is almost void of any feelings and is marked by resignation.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b30_t074",
+      "blockIndex": 30,
+      "blockType": "paragraph",
+      "charStart": 197,
+      "charEnd": 332,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "There are patients who fight to the end, who struggle and keep a hope that makes it almost impossible to reach the stage of acceptance.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>There are patients who fight to the end, who struggle and keep a hope that makes it almost impossible to reach the stage of acceptance.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b30_t075",
+      "blockIndex": 30,
+      "blockType": "paragraph",
+      "charStart": 333,
+      "charEnd": 524,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The harder the struggle to avoid the inevitable death and the more they try to deny it, the more difficult it will be for them to reach this final stage. But they do finally reach this stage.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The harder the struggle to avoid the inevitable death and the more they try to deny it, the more difficult it will be for them to reach this final stage. But they do finally reach this stage.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b30_t076",
+      "blockIndex": 30,
+      "blockType": "paragraph",
+      "charStart": 525,
+      "charEnd": 804,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Similarly, the trader finally faces up to the inescapable reality and \"accepts\" the loss, either because he \"wakes up\" and does something to get out of the position or, more likely, because someone or something else forces him to exit the position. In my case, it was the latter.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Similarly, the trader finally faces up to the inescapable reality and \"accepts\" the loss, either because he \"wakes up\" and does something to get out of the position or, more likely, because someone or something else forces him to exit the position. In my case, it was the latter.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b30_t077",
+      "blockIndex": 30,
+      "blockType": "paragraph",
+      "charStart": 805,
+      "charEnd": 868,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Without force I never would have accepted, nor taken, the loss.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Without force I never would have accepted, nor taken, the loss.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b31_t078",
+      "blockIndex": 31,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 246,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:enthusiasm|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "For terminally ill patients, the one thing that usually persists through all these stages is hope. Even the most accepting patients left open the possibility for some cure, the discovery of a new drug or last-minute success in a research project.",
+      "taggedText": "<|emotion:enthusiasm|><|prosody:expressive_high|>For terminally ill patients, the one thing that usually persists through all these stages is hope. Even the most accepting patients left open the possibility for some cure, the discovery of a new drug or last-minute success in a research project.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Crisp engagement on key concept."
+    },
+    {
+      "id": "b31_t079",
+      "blockIndex": 31,
+      "blockType": "paragraph",
+      "charStart": 247,
+      "charEnd": 471,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "They showed the greatest confidence in the doctors who allowed for such hope and appreciated it when hope was offered in spite of bad news. This is the same hope I was relying on when the bean-oil position was deteriorating.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>They showed the greatest confidence in the doctors who allowed for such hope and appreciated it when hope was offered in spite of bad news. This is the same hope I was relying on when the bean-oil position was deteriorating.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b31_t080",
+      "blockIndex": 31,
+      "blockType": "paragraph",
+      "charStart": 472,
+      "charEnd": 596,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "When I talked to other traders, I only paid attention to the opinions and the news that confirmed my position in the market.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>When I talked to other traders, I only paid attention to the opinions and the news that confirmed my position in the market.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b32_t081",
+      "blockIndex": 32,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 59,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "The Five Stages of Internal Loss and the Market Participant",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>The Five Stages of Internal Loss and the Market Participant",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b33_t082",
+      "blockIndex": 33,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 260,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Once a person has personalized a market position and it starts to show a loss, he is uncertain when or how it is going to end (just like the person with the terminal illness is uncertain what's coming next) and he goes through the Five Stages of Internal Loss.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Once a person has personalized a market position and it starts to show a loss, he is uncertain when or how it is going to end (just like the person with the terminal illness is uncertain what's coming next) and he goes through the Five Stages of Internal Loss.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b33_t083",
+      "blockIndex": 33,
+      "blockType": "paragraph",
+      "charStart": 261,
+      "charEnd": 480,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He denies it's a loss. (\"No way! Is the market really down there? Are you sure that's not a misprint?\") It's a profitable trade that just hasn't gone his way yet. He gets angry at his broker or his spouse or the market.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>He denies it's a loss. (\"No way! Is the market really down there? Are you sure that's not a misprint?\") It's a profitable trade that just hasn't gone his way yet. He gets angry at his broker or his spouse or the market.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b33_t084",
+      "blockIndex": 33,
+      "blockType": "paragraph",
+      "charStart": 481,
+      "charEnd": 661,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "After that he starts bargaining with God or the market, that if he can only get back to breakeven, he will get out of the position. Then he gets depressed about the losing position.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>After that he starts bargaining with God or the market, that if he can only get back to breakeven, he will get out of the position. Then he gets depressed about the losing position.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b33_t085",
+      "blockIndex": 33,
+      "blockType": "paragraph",
+      "charStart": 662,
+      "charEnd": 820,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Finally, acceptance comes either because he \"wakes up,\" the analyst finally puts out a sell recommendation, or the margin clerk blows him out of the position.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Finally, acceptance comes either because he \"wakes up,\" the analyst finally puts out a sell recommendation, or the margin clerk blows him out of the position.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b34_t086",
+      "blockIndex": 34,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 235,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The market participant doesn't have to move directly to the acceptance stage. He can loop back to denial after each and every temporary reprieve the market gives him. If the market rallies some, he thinks the market has finally turned.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The market participant doesn't have to move directly to the acceptance stage. He can loop back to denial after each and every temporary reprieve the market gives him. If the market rallies some, he thinks the market has finally turned.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b34_t087",
+      "blockIndex": 34,
+      "blockType": "paragraph",
+      "charStart": 236,
+      "charEnd": 441,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But when the market starts back down again, he slips back into denial, then anger, and so on. With each temporary rally he has another opportunity to play out the stages and lose more money in the process.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>But when the market starts back down again, he slips back into denial, then anger, and so on. With each temporary rally he has another opportunity to play out the stages and lose more money in the process.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b35_t088",
+      "blockIndex": 35,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 264,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Even if the position is a net profit, the trader or investor can go through the Five Stages. Consider when a market position is profitable but not as profitable as it once was. When that happens, he becomes married to the price at which it was the most profitable.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Even if the position is a net profit, the trader or investor can go through the Five Stages. Consider when a market position is profitable but not as profitable as it once was. When that happens, he becomes married to the price at which it was the most profitable.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b35_t089",
+      "blockIndex": 35,
+      "blockType": "paragraph",
+      "charStart": 265,
+      "charEnd": 468,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He denies that the move is over, gets angry when the market starts to sell off, makes a bargain that he'll get out if the market moves back to that arbitrary point, gets depressed that he didn't get out,",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>He denies that the move is over, gets angry when the market starts to sell off, makes a bargain that he'll get out if the market moves back to that arbitrary point, gets depressed that he didn't get out,",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b35_t090",
+      "blockIndex": 35,
+      "blockType": "paragraph",
+      "charStart": 469,
+      "charEnd": 635,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "and maybe even lets the profit turn into a loss, thus slipping again into denial, then anger, etc. He creates a chain reaction of loops that result in further losses.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>and maybe even lets the profit turn into a loss, thus slipping again into denial, then anger, etc. He creates a chain reaction of loops that result in further losses.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b36_t091",
+      "blockIndex": 36,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 135,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This is exactly what I did in the bean-oil trade. Every time the market rallied, I felt relieved and assumed that the decline was over.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>This is exactly what I did in the bean-oil trade. Every time the market rallied, I felt relieved and assumed that the decline was over.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b36_t092",
+      "blockIndex": 36,
+      "blockType": "paragraph",
+      "charStart": 136,
+      "charEnd": 325,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Having survived each downdraft, I would start looking at the market as though I had just entered the position, and I would create new levels and parameters with which to monitor the market.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Having survived each downdraft, I would start looking at the market as though I had just entered the position, and I would create new levels and parameters with which to monitor the market.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b37_t093",
+      "blockIndex": 37,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 40,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Discrete Events vs. Continuous Processes",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Discrete Events vs. Continuous Processes",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b38_t094",
+      "blockIndex": 38,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 215,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Earlier in the chapter we saw that someone could actually internalize an external loss; the player or spectator could take the loss of the game as a personal matter and internalize what is properly an external loss.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Earlier in the chapter we saw that someone could actually internalize an external loss; the player or spectator could take the loss of the game as a personal matter and internalize what is properly an external loss.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b38_t095",
+      "blockIndex": 38,
+      "blockType": "paragraph",
+      "charStart": 216,
+      "charEnd": 472,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Although someone could do it, it's a little hard to imagine someone going through the stages of denial, anger, bargaining, depression, and acceptance over a basketball game. Why? Because the game is a discrete event, an activity with a defined ending point.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Although someone could do it, it's a little hard to imagine someone going through the stages of denial, anger, bargaining, depression, and acceptance over a basketball game. Why? Because the game is a discrete event, an activity with a defined ending point.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b38_t096",
+      "blockIndex": 38,
+      "blockType": "paragraph",
+      "charStart": 473,
+      "charEnd": 799,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "However, internalizing an external loss is a lot easier to do with the other type of loss-producing activity: a continuous process, an activity that has no clearly defined end. Losses from continuous processes are much more prone to become internalized because, like all internal losses, there is no predetermined ending point.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>However, internalizing an external loss is a lot easier to do with the other type of loss-producing activity: a continuous process, an activity that has no clearly defined end. Losses from continuous processes are much more prone to become internalized because, like all internal losses, there is no predetermined ending point.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b39_t097",
+      "blockIndex": 39,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 312,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In a continuous process, the participant gets to continuously make and remake decisions that can affect how much money he makes or loses. On the other hand, a discrete event (e.g., a football game, roulette, blackjack, or other casino game) has a defined ending point, which is characteristic of external losses.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>In a continuous process, the participant gets to continuously make and remake decisions that can affect how much money he makes or loses. On the other hand, a discrete event (e.g., a football game, roulette, blackjack, or other casino game) has a defined ending point, which is characteristic of external losses.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b39_t098",
+      "blockIndex": 39,
+      "blockType": "paragraph",
+      "charStart": 313,
+      "charEnd": 534,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "A loss resulting from a discrete event is definitive and not open to interpretation. When I bet on a Kentucky basketball game and Kentucky loses, it is a discrete event and an external loss that I can't really argue with.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>A loss resulting from a discrete event is definitive and not open to interpretation. When I bet on a Kentucky basketball game and Kentucky loses, it is a discrete event and an external loss that I can't really argue with.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b39_t099",
+      "blockIndex": 39,
+      "blockType": "paragraph",
+      "charStart": 535,
+      "charEnd": 616,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Or, if I bet on 21 red in roulette and the ball lands on 17 black, I lost, period.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Or, if I bet on 21 red in roulette and the ball lands on 17 black, I lost, period.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b40_t100",
+      "blockIndex": 40,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 262,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The markets fall into the category of continuous process because market positions have no predetermined ending point. Granted, the market has a defined open and close for the day, but a market position continues beyond the market's close and could go on forever.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The markets fall into the category of continuous process because market positions have no predetermined ending point. Granted, the market has a defined open and close for the day, but a market position continues beyond the market's close and could go on forever.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b40_t101",
+      "blockIndex": 40,
+      "blockType": "paragraph",
+      "charStart": 263,
+      "charEnd": 543,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Even though a loss in the market is an external loss (since money is external, not internal), it is also the result of a continuous process and prone to becoming an internal loss. Why? In a continuous process there is no certainty of how or when the open market position will end.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Even though a loss in the market is an external loss (since money is external, not internal), it is also the result of a continuous process and prone to becoming an internal loss. Why? In a continuous process there is no certainty of how or when the open market position will end.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b40_t102",
+      "blockIndex": 40,
+      "blockType": "paragraph",
+      "charStart": 544,
+      "charEnd": 866,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "That uncertainty about the future triggers the Five Stages of Internal Loss, which means the loss has become internalized, personalized, and subjective. Because a losing market position is a continuous process, nothing forces you to acknowledge it as a loss; there's just you, your money, and the market as a silent thief.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>That uncertainty about the future triggers the Five Stages of Internal Loss, which means the loss has become internalized, personalized, and subjective. Because a losing market position is a continuous process, nothing forces you to acknowledge it as a loss; there's just you, your money, and the market as a silent thief.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b40_t103",
+      "blockIndex": 40,
+      "blockType": "paragraph",
+      "charStart": 867,
+      "charEnd": 1118,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So as long as your money holds out, you can continue to kid yourself that the position is a winner that just hasn't gone your way yet. The position may be losing money, but you tell yourself it's not a loss because you haven't closed the position yet.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>So as long as your money holds out, you can continue to kid yourself that the position is a winner that just hasn't gone your way yet. The position may be losing money, but you tell yourself it's not a loss because you haven't closed the position yet.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b40_t104",
+      "blockIndex": 40,
+      "blockType": "paragraph",
+      "charStart": 1119,
+      "charEnd": 1270,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "This is especially true for stock-market positions because when you own the stock outright, no margin call is going to force you to call a loss a loss.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>This is especially true for stock-market positions because when you own the stock outright, no margin call is going to force you to call a loss a loss.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b41_t105",
+      "blockIndex": 41,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 212,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Think of the differences between discrete events and continuous processes this way: Would you lose more money or less money at the racetrack if they stopped the race in the middle and reopened the betting window?",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Think of the differences between discrete events and continuous processes this way: Would you lose more money or less money at the racetrack if they stopped the race in the middle and reopened the betting window?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b41_t106",
+      "blockIndex": 41,
+      "blockType": "paragraph",
+      "charStart": 213,
+      "charEnd": 327,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "That is to say, if you had the opportunity to either (1) leave your bet or (2) make a second bet on another horse.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>That is to say, if you had the opportunity to either (1) leave your bet or (2) make a second bet on another horse.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b41_t107",
+      "blockIndex": 41,
+      "blockType": "paragraph",
+      "charStart": 328,
+      "charEnd": 533,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "You sat down before the race looked at the racing form and said, \"Okay, number 4 is obviously the class horse, but he's three to two and I'm not going to bet the favorite because there's not enough payoff.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>You sat down before the race looked at the racing form and said, \"Okay, number 4 is obviously the class horse, but he's three to two and I'm not going to bet the favorite because there's not enough payoff.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b41_t108",
+      "blockIndex": 41,
+      "blockType": "paragraph",
+      "charStart": 534,
+      "charEnd": 761,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I kind of like number 7, and he's five to three, but 9 looks okay and he's seven to one. I'll go with 9.\" Half way through the race who's in front? Number 7. If they could stop the race and let you bet again, what would you do?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I kind of like number 7, and he's five to three, but 9 looks okay and he's seven to one. I'll go with 9.\" Half way through the race who's in front? Number 7. If they could stop the race and let you bet again, what would you do?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b41_t109",
+      "blockIndex": 41,
+      "blockType": "paragraph",
+      "charStart": 762,
+      "charEnd": 969,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "You would say, \"I knew it! I liked 7 to begin with. I should have picked 7.\" You would go to the betting window and make a new bet on number 7. Who wins? Number 4. In the markets they never close the window.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>You would say, \"I knew it! I liked 7 to begin with. I should have picked 7.\" You would go to the betting window and make a new bet on number 7. Who wins? Number 4. In the markets they never close the window.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b41_t110",
+      "blockIndex": 41,
+      "blockType": "paragraph",
+      "charStart": 970,
+      "charEnd": 1073,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It's open all the time, so you continuously get to remake that decision and constantly make new \"bets.\"",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>It's open all the time, so you continuously get to remake that decision and constantly make new \"bets.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b42_t111",
+      "blockIndex": 42,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 296,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When I was in Cleveland managing the office for Jack Salmon's regional firm, I had an experience that demonstrates this concept of internalizing external losses. One time a lot of my customers got short the lumber market. They were big cash lumber hedgers and knew that market as well as anybody.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>When I was in Cleveland managing the office for Jack Salmon's regional firm, I had an experience that demonstrates this concept of internalizing external losses. One time a lot of my customers got short the lumber market. They were big cash lumber hedgers and knew that market as well as anybody.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b42_t112",
+      "blockIndex": 42,
+      "blockType": "paragraph",
+      "charStart": 297,
+      "charEnd": 503,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Their analysis, and mine too, was that the market was overpriced and due for a fall. So we got short. Well, the market rallied sharply. The market opened limit up and stayed limit up for four days in a row.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Their analysis, and mine too, was that the market was overpriced and due for a fall. So we got short. Well, the market rallied sharply. The market opened limit up and stayed limit up for four days in a row.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b42_t113",
+      "blockIndex": 42,
+      "blockType": "paragraph",
+      "charStart": 504,
+      "charEnd": 729,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "There was no trading in the futures so we couldn't get out of our shorts. On the fifth day, the market started to trade but we didn't get out. We wanted to watch the market to see if it would start back down. Well, it didn't.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>There was no trading in the futures so we couldn't get out of our shorts. On the fifth day, the market started to trade but we didn't get out. We wanted to watch the market to see if it would start back down. Well, it didn't.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b42_t114",
+      "blockIndex": 42,
+      "blockType": "paragraph",
+      "charStart": 730,
+      "charEnd": 913,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "After a few more days of the market trading during the day but closing limit up, we all got out of our shorts. God, it was awful. It had wiped out 90 percent of the office equity run.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>After a few more days of the market trading during the day but closing limit up, we all got out of our shorts. God, it was awful. It had wiped out 90 percent of the office equity run.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b43_t115",
+      "blockIndex": 43,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 150,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I called Jack Salmon down in St. Louis. \"Look, I just blew up the office. There is no more money; no more business. It's all gone. I've destroyed it.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I called Jack Salmon down in St. Louis. \"Look, I just blew up the office. There is no more money; no more business. It's all gone. I've destroyed it.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b44_t116",
+      "blockIndex": 44,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"What happened?\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"What happened?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b45_t117",
+      "blockIndex": 45,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 57,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "\"We were short lumber, and the market kept going up and, \"",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>\"We were short lumber, and the market kept going up and, \"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b46_t118",
+      "blockIndex": 46,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 33,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Well, whose idea was the trade?\"",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>\"Well, whose idea was the trade?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b47_t119",
+      "blockIndex": 47,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 34,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"It was the customers' idea, but, \"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"It was the customers' idea, but, \"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b48_t120",
+      "blockIndex": 48,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 37,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Okay, how many lawsuits do we have?\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Okay, how many lawsuits do we have?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b49_t121",
+      "blockIndex": 49,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 94,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"We don't have any lawsuits. These guys are good guys; they're not going to sue anybody. But, \"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"We don't have any lawsuits. These guys are good guys; they're not going to sue anybody. But, \"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b50_t122",
+      "blockIndex": 50,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 29,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"How many debits do we have?\"",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>\"How many debits do we have?\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b51_t123",
+      "blockIndex": 51,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 72,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"We don't have any debits! Don't you understand? We lost all the money!\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"We don't have any debits! Don't you understand? We lost all the money!\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b52_t124",
+      "blockIndex": 52,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 109,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Wait a minute. Let me see if I understand this. We have no lawsuits, no debits, and no customer complaints.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>\"Wait a minute. Let me see if I understand this. We have no lawsuits, no debits, and no customer complaints.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b53_t125",
+      "blockIndex": 53,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 8,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Right.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>\"Right.\"",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b54_t126",
+      "blockIndex": 54,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 227,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Well, that just means you've got to go back to work, boy. You've got to pick up the phone again. This is part of the business. This is part of the deal. People get on the wrong side of the market and they lose all their money.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>\"Well, that just means you've got to go back to work, boy. You've got to pick up the phone again. This is part of the business. This is part of the deal. People get on the wrong side of the market and they lose all their money.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b54_t127",
+      "blockIndex": 54,
+      "blockType": "paragraph",
+      "charStart": 228,
+      "charEnd": 428,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Then the broker has to decide, 'Do I want to stay in the business of get out of the business?' Want to get out? Get out. Want to stay in? You don't have any problems, you just have to go back to work.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Then the broker has to decide, 'Do I want to stay in the business of get out of the business?' Want to get out? Get out. Want to stay in? You don't have any problems, you just have to go back to work.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b55_t128",
+      "blockIndex": 55,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 179,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Not only had I failed to see that losses were just part of business, but I had gone so far as to personalize someone else's losses. If only I had known then what I'm writing now ...",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Not only had I failed to see that losses were just part of business, but I had gone so far as to personalize someone else's losses. If only I had known then what I'm writing now ...",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    }
+  ]
+}

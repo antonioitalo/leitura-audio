@@ -1,0 +1,1409 @@
+{
+  "schemaVersion": 2,
+  "bookId": "losing-a-million",
+  "chapterCode": "cap-05",
+  "chapterTitle": "The Quest",
+  "language": "en",
+  "style": "drama",
+  "ambience": "room_tone",
+  "ambienceDb": -32.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "turns": [
+    {
+      "id": "b00_t001",
+      "blockIndex": 0,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 27,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "How Do the Pros Make Money?",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>How Do the Pros Make Money?",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b01_t002",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 153,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:bitterness|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Not only did I lose all of my money because of the stupid way I handled the bean-oil position, but I also discovered that I'd never really been a trader.",
+      "taggedText": "<|emotion:bitterness|><|prosody:expressive_high|>Not only did I lose all of my money because of the stupid way I handled the bean-oil position, but I also discovered that I'd never really been a trader.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Wry edge for frustration or sharp mistake."
+    },
+    {
+      "id": "b01_t003",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 154,
+      "charEnd": 344,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Sure, I had made money in the markets, but it turned out that I really didn't know how or why I had made it. I couldn't duplicate the profits when I had to make a living strictly by trading.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Sure, I had made money in the markets, but it turned out that I really didn't know how or why I had made it. I couldn't duplicate the profits when I had to make a living strictly by trading.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b01_t004",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 345,
+      "charEnd": 600,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The money I'd made over the years \"trading\" wasn't because I was a good trader. I'd made money because of being a good sales man, being at the right place at the right time, and knowing the right people, rather than because of some innate trading ability.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The money I'd made over the years \"trading\" wasn't because I was a good trader. I'd made money because of being a good sales man, being at the right place at the right time, and knowing the right people, rather than because of some innate trading ability.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b02_t005",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 200,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It was a painful realization to discover that I wasn't a trader. I didn't have the patience or mechanical skills to be a successful floor trader nor the consistency to be a successful upstairs trader.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>It was a painful realization to discover that I wasn't a trader. I didn't have the patience or mechanical skills to be a successful floor trader nor the consistency to be a successful upstairs trader.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b02_t006",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 201,
+      "charEnd": 404,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If I was going to learn how to make money trading I was going to have to find out how others had done it. I went and read the books and articles about and interviews with successful market professionals.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>If I was going to learn how to make money trading I was going to have to find out how others had done it. I went and read the books and articles about and interviews with successful market professionals.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b02_t007",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 405,
+      "charEnd": 573,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:sadness|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I studied the best investors and traders from Wall Street and La Salle Street: Peter Lynch, Bernard Baruch, Jim Rogers, Paul Tudor Jones, Richard Dennis, and many more.",
+      "taggedText": "<|emotion:sadness|><|prosody:speed_slow|>I studied the best investors and traders from Wall Street and La Salle Street: Peter Lynch, Bernard Baruch, Jim Rogers, Paul Tudor Jones, Richard Dennis, and many more.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Subdued weight for painful loss or ruin."
+    },
+    {
+      "id": "b02_t008",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 574,
+      "charEnd": 793,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "After all, when you're sick you want to consult the best doctors, and when you're in trouble you want the advice of the best lawyers. So I consulted what the successful pros had to say about making money in the markets.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>After all, when you're sick you want to consult the best doctors, and when you're in trouble you want the advice of the best lawyers. So I consulted what the successful pros had to say about making money in the markets.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b02_t009",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 794,
+      "charEnd": 913,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If I could figure out how they did it, I could still pull off getting rich again. And this time I would keep the money.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>If I could figure out how they did it, I could still pull off getting rich again. And this time I would keep the money.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b03_t010",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 152,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Here is some of the advice the pros offered for making money. Appendix A has brief dossier on these pros for those of you not familiar with their names.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Here is some of the advice the pros offered for making money. Appendix A has brief dossier on these pros for those of you not familiar with their names.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b04_t011",
+      "blockIndex": 4,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 18,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Advice and Dissent",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Advice and Dissent",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b05_t012",
+      "blockIndex": 5,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 32,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I haven't met a rich technician.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>I haven't met a rich technician.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b06_t013",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 12,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Jim Rogers)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(Jim Rogers)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b07_t014",
+      "blockIndex": 7,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 198,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I always laugh at people who say, 'I've never met a rich technician.' I love that! It is such an arrogant, nonsensical response. I used fundamentals for nine years and then got rich as a technician.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>I always laugh at people who say, 'I've never met a rich technician.' I love that! It is such an arrogant, nonsensical response. I used fundamentals for nine years and then got rich as a technician.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b08_t015",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Marty Schwartz)",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>(Marty Schwartz)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b09_t016",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 176,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Not very encouraging! Okay, so maybe the key to success wasn't whether you were a fundamentalist or a technician. I mean, I had made a lot of money using both of these methods.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>Not very encouraging! Okay, so maybe the key to success wasn't whether you were a fundamentalist or a technician. I mean, I had made a lot of money using both of these methods.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b09_t017",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 177,
+      "charEnd": 366,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "While I found technical analysis indispensable, there was nothing like a good fundamental situation to really make a market move. Maybe another topic would begin to reveal the pros' secret.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>While I found technical analysis indispensable, there was nothing like a good fundamental situation to really make a market move. Maybe another topic would begin to reveal the pros' secret.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b10_t018",
+      "blockIndex": 10,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 27,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Diversify your investments.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Diversify your investments.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b11_t019",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(John Templeton)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(John Templeton)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b12_t020",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 282,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "All right! Now I was getting somewhere. This was striking a familiar chord. Maybe I had placed too much emphasis on the soybean-oil spreads. I had too large a percentage of my capital committed to that market and that trade. Even afterwards, I was trading only one market at a time.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>All right! Now I was getting somewhere. This was striking a familiar chord. Maybe I had placed too much emphasis on the soybean-oil spreads. I had too large a percentage of my capital committed to that market and that trade. Even afterwards, I was trading only one market at a time.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Firm clarity for resolve or takeaway."
+    },
+    {
+      "id": "b12_t021",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 283,
+      "charEnd": 394,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This looked like my first lesson from the masters: diversify. Or it looked that way until I read the following:",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>This looked like my first lesson from the masters: diversify. Or it looked that way until I read the following:",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Firm clarity for resolve or takeaway."
+    },
+    {
+      "id": "b13_t022",
+      "blockIndex": 13,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 41,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Diversification is a hedge for ignorance.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Diversification is a hedge for ignorance.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b14_t023",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(William O'Neil)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(William O'Neil)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b15_t024",
+      "blockIndex": 15,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 106,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Concentrate your investments. If you have a harem of 40 women you never get to know any of them very well.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Concentrate your investments. If you have a harem of 40 women you never get to know any of them very well.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b16_t025",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Warren Buffett)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(Warren Buffett)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b17_t026",
+      "blockIndex": 17,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 194,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Buffett has made more than $1 billion in the market. Who was I to disagree with him? But Templeton is also one of the greatest investors alive, and he said something totally opposite of Buffett.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Buffett has made more than $1 billion in the market. Who was I to disagree with him? But Templeton is also one of the greatest investors alive, and he said something totally opposite of Buffett.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b18_t027",
+      "blockIndex": 18,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 242,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Okay, so maybe diversification wasn't the answer either. Maybe you could put all of your eggs in one basket and still get rich by watching the basket very closely. Perhaps the topics I had selected so far were too broad in their implications.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>Okay, so maybe diversification wasn't the answer either. Maybe you could put all of your eggs in one basket and still get rich by watching the basket very closely. Perhaps the topics I had selected so far were too broad in their implications.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b18_t028",
+      "blockIndex": 18,
+      "blockType": "paragraph",
+      "charStart": 243,
+      "charEnd": 359,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Certainly, the pros would agree on the more specific and practical applications of investment and trading mechanics.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Certainly, the pros would agree on the more specific and practical applications of investment and trading mechanics.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b19_t029",
+      "blockIndex": 19,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Averaging a Loss",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Averaging a Loss",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b20_t030",
+      "blockIndex": 20,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 128,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "You have to understand the business of a company you have invested in, or you will not know whether to buy more if it goes down.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>You have to understand the business of a company you have invested in, or you will not know whether to buy more if it goes down.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b21_t031",
+      "blockIndex": 21,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 13,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Peter Lynch)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(Peter Lynch)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b22_t032",
+      "blockIndex": 22,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 70,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Averaging down is an amateur strategy that can produce serious losses.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Averaging down is an amateur strategy that can produce serious losses.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b23_t033",
+      "blockIndex": 23,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(William O'Neil)",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>(William O'Neil)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b24_t034",
+      "blockIndex": 24,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 22,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Top and Bottom Picking",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Top and Bottom Picking",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b25_t035",
+      "blockIndex": 25,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 18,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Don't bottom fish.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Don't bottom fish.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b26_t036",
+      "blockIndex": 26,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 13,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Peter Lynch)",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>(Peter Lynch)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b27_t037",
+      "blockIndex": 27,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 50,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Don't try to buy at the bottom or sell at the top.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Don't try to buy at the bottom or sell at the top.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b28_t038",
+      "blockIndex": 28,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Bernard Baruch)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(Bernard Baruch)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b29_t039",
+      "blockIndex": 29,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 114,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Maybe the trend is your friend for a few minutes in Chicago, but for the most part it is rarely a way to get rich.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Maybe the trend is your friend for a few minutes in Chicago, but for the most part it is rarely a way to get rich.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b30_t040",
+      "blockIndex": 30,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 12,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Jim Rogers)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(Jim Rogers)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b31_t041",
+      "blockIndex": 31,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 184,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I believe the very best money is made at the market turns. Everyone says you get killed trying to pick tops and bottoms and you make all the money by catching the trends in the middle.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>I believe the very best money is made at the market turns. Everyone says you get killed trying to pick tops and bottoms and you make all the money by catching the trends in the middle.",
+      "pauseAfterMs": 360,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b31_t042",
+      "blockIndex": 31,
+      "blockType": "quote",
+      "charStart": 185,
+      "charEnd": 302,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Well, for twelve years I have often been missing the meat in the middle, but I have caught a lot of bottoms and tops.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Well, for twelve years I have often been missing the meat in the middle, but I have caught a lot of bottoms and tops.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b32_t043",
+      "blockIndex": 32,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 18,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Paul Tudor Jones)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(Paul Tudor Jones)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b33_t044",
+      "blockIndex": 33,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 12,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Spreading Up",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Spreading Up",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b34_t045",
+      "blockIndex": 34,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 142,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "When you're not sure what is going to happen in the market it is wise to protect yourself by going short in something you think is overvalued.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>When you're not sure what is going to happen in the market it is wise to protect yourself by going short in something you think is overvalued.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b35_t046",
+      "blockIndex": 35,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 15,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Roy Neuberger)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(Roy Neuberger)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b36_t047",
+      "blockIndex": 36,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 107,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Whether I am bullish or bearish, I always try to have both long and short positions, just in case I'm wrong.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Whether I am bullish or bearish, I always try to have both long and short positions, just in case I'm wrong.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b37_t048",
+      "blockIndex": 37,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 12,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Jim Rogers)",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>(Jim Rogers)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b38_t049",
+      "blockIndex": 38,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 113,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I have tried being long a stock and short a stock in the same industry but generally found it to be unsuccessful.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>I have tried being long a stock and short a stock in the same industry but generally found it to be unsuccessful.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b39_t050",
+      "blockIndex": 39,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 20,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Michael Steinhardt)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(Michael Steinhardt)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b40_t051",
+      "blockIndex": 40,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 245,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Many traders have the idea that when they are in a commodity (or stock), and it starts to decline, they can hedge and protect themselves, that is, short some other commodity (or stock) and make up the loss. There is no greater mistake than this.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Many traders have the idea that when they are in a commodity (or stock), and it starts to decline, they can hedge and protect themselves, that is, short some other commodity (or stock) and make up the loss. There is no greater mistake than this.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b41_t052",
+      "blockIndex": 41,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 12,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(W. D. Gann)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(W. D. Gann)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b42_t053",
+      "blockIndex": 42,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 202,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I had expected there might be some subtle differences among the pros. After all, some were stock-market moguls, while others traded options or futures contracts. But didn't these guys agree on anything?",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I had expected there might be some subtle differences among the pros. After all, some were stock-market moguls, while others traded options or futures contracts. But didn't these guys agree on anything?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b42_t054",
+      "blockIndex": 42,
+      "blockType": "paragraph",
+      "charStart": 203,
+      "charEnd": 323,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Based on the examples above, they sounded more like members of a debate team trying to score points against one another.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Based on the examples above, they sounded more like members of a debate team trying to score points against one another.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b43_t055",
+      "blockIndex": 43,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 203,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I had to find out how the pros made money in the markets. I had to learn the secret that all of them must know. But if the pros couldn't agree on how to make money, how was I going to learn their secret?",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>I had to find out how the pros made money in the markets. I had to learn the secret that all of them must know. But if the pros couldn't agree on how to make money, how was I going to learn their secret?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b43_t056",
+      "blockIndex": 43,
+      "blockType": "paragraph",
+      "charStart": 204,
+      "charEnd": 391,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "And then it began to occur to me: there was no secret. They didn't all do the same thing to make money. What one guy said not to do, another guy said you should do. Why didn't they agree?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>And then it began to occur to me: there was no secret. They didn't all do the same thing to make money. What one guy said not to do, another guy said you should do. Why didn't they agree?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b43_t057",
+      "blockIndex": 43,
+      "blockType": "paragraph",
+      "charStart": 392,
+      "charEnd": 592,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I mean, here was a group of individuals who had collectively taken billions of dollars out of the markets and kept it. Weren't they all doing at least a few things the same when they made their money?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I mean, here was a group of individuals who had collectively taken billions of dollars out of the markets and kept it. Weren't they all doing at least a few things the same when they made their money?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b43_t058",
+      "blockIndex": 43,
+      "blockType": "paragraph",
+      "charStart": 593,
+      "charEnd": 768,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Think about it this way; if one guy did what another said not to do, how come the first guy didn't lose his money? And if the first guy hadn't lost, why didn't the second guy?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Think about it this way; if one guy did what another said not to do, how come the first guy didn't lose his money? And if the first guy hadn't lost, why didn't the second guy?",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Reflective tone for memoir insight."
+    },
+    {
+      "id": "b44_t059",
+      "blockIndex": 44,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 206,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If imitating the pros was supposed to make you rich and not imitating them was supposed to make you poor, then each one of these guys should have lost all his money because none of them imitated the others.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>If imitating the pros was supposed to make you rich and not imitating them was supposed to make you poor, then each one of these guys should have lost all his money because none of them imitated the others.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b44_t060",
+      "blockIndex": 44,
+      "blockType": "paragraph",
+      "charStart": 207,
+      "charEnd": 420,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:sadness|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "They all should be flat broke because they very often did things opposite of one another. It finally occurred to me that maybe studying losses was more important than searching for some Holy Grail to making money.",
+      "taggedText": "<|emotion:sadness|><|prosody:speed_slow|>They all should be flat broke because they very often did things opposite of one another. It finally occurred to me that maybe studying losses was more important than searching for some Holy Grail to making money.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Subdued weight for painful loss or ruin."
+    },
+    {
+      "id": "b44_t061",
+      "blockIndex": 44,
+      "blockType": "paragraph",
+      "charStart": 421,
+      "charEnd": 529,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So I started reading through all the material on the pros again and noted what they had to say about losses.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>So I started reading through all the material on the pros again and noted what they had to say about losses.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b45_t062",
+      "blockIndex": 45,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 6,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Losses",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Losses",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b46_t063",
+      "blockIndex": 46,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 36,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "My basic advice is don't lose money.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>My basic advice is don't lose money.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b47_t064",
+      "blockIndex": 47,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 12,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Jim Rogers)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(Jim Rogers)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b48_t065",
+      "blockIndex": 48,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 161,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I'm more concerned about controlling the downside. Learn to take the losses. The most important thing in making money is not letting your losses get out of hand.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>I'm more concerned about controlling the downside. Learn to take the losses. The most important thing in making money is not letting your losses get out of hand.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b49_t066",
+      "blockIndex": 49,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Marty Schwartz)",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>(Marty Schwartz)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b50_t067",
+      "blockIndex": 50,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 130,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "I'm always thinking about losing money as opposed to making money. Don't focus on making money; focus on protecting what you have.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>I'm always thinking about losing money as opposed to making money. Don't focus on making money; focus on protecting what you have.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b51_t068",
+      "blockIndex": 51,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 18,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Paul Tudor Jones)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(Paul Tudor Jones)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b52_t069",
+      "blockIndex": 52,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 38,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "One investor's two rules of investing:",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>One investor's two rules of investing:",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Firm clarity for resolve or takeaway."
+    },
+    {
+      "id": "b53_t070",
+      "blockIndex": 53,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 17,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Never lose money.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Never lose money.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b54_t071",
+      "blockIndex": 54,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 21,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Never forget rule #1.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Never forget rule #1.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b55_t072",
+      "blockIndex": 55,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Warren Buffett)",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>(Warren Buffett)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b56_t073",
+      "blockIndex": 56,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 267,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "The majority of unskilled investors stubbornly hold onto their losses when the losses are small and reasonable. They could get out cheaply, but being emotionally involved and human, they keep waiting and hoping until their loss gets much bigger and costs them dearly.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>The majority of unskilled investors stubbornly hold onto their losses when the losses are small and reasonable. They could get out cheaply, but being emotionally involved and human, they keep waiting and hoping until their loss gets much bigger and costs them dearly.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b57_t074",
+      "blockIndex": 57,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(William O'Neil)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(William O'Neil)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b58_t075",
+      "blockIndex": 58,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 145,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "Learn how to take losses quickly and cleanly. Don't expect to be right all the time. If you have a mistake, cut your loss as quickly as possible.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>Learn how to take losses quickly and cleanly. Don't expect to be right all the time. If you have a mistake, cut your loss as quickly as possible.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b59_t076",
+      "blockIndex": 59,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "(Bernard Baruch)",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>(Bernard Baruch)",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b60_t077",
+      "blockIndex": 60,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 216,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:pride|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Now I was getting somewhere. Why was I trying to learn the secret to making money when it could be done in so many different ways? I knew something about how to make money; I had made a million dollars in the market.",
+      "taggedText": "<|emotion:pride|><|prosody:expressive_high|>Now I was getting somewhere. Why was I trying to learn the secret to making money when it could be done in so many different ways? I knew something about how to make money; I had made a million dollars in the market.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Confident warmth for ambition or triumph."
+    },
+    {
+      "id": "b60_t078",
+      "blockIndex": 60,
+      "blockType": "paragraph",
+      "charStart": 217,
+      "charEnd": 510,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But I didn't know anything about how not to lose. The pros could all make money in contradictory ways because they all knew how to control their losses. While one person's method was making money, another person with an opposite approach would be losing, if the second person was in the market.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>But I didn't know anything about how not to lose. The pros could all make money in contradictory ways because they all knew how to control their losses. While one person's method was making money, another person with an opposite approach would be losing, if the second person was in the market.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b60_t079",
+      "blockIndex": 60,
+      "blockType": "paragraph",
+      "charStart": 511,
+      "charEnd": 690,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "And that's just it; the second person wouldn't be in the market. He'd be on the sidelines with a nominal loss. The pros consider it their primary responsibility not to lose money.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>And that's just it; the second person wouldn't be in the market. He'd be on the sidelines with a nominal loss. The pros consider it their primary responsibility not to lose money.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b61_t080",
+      "blockIndex": 61,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 275,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The moral, of course, is that just as there is more than one way to deal blackjack, there is more than one way to make money in the markets. Obviously, there is no secret way to make money because the pros have done it using very different and often contradictory approaches.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The moral, of course, is that just as there is more than one way to deal blackjack, there is more than one way to make money in the markets. Obviously, there is no secret way to make money because the pros have done it using very different and often contradictory approaches.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Warm conversational memoir narration."
+    },
+    {
+      "id": "b61_t081",
+      "blockIndex": 61,
+      "blockType": "paragraph",
+      "charStart": 276,
+      "charEnd": 434,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Learning how not to lose money is more important than learning how to make money. Unfortunately, the pros didn't explain how to go about acquiring this skill.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Learning how not to lose money is more important than learning how to make money. Unfortunately, the pros didn't explain how to go about acquiring this skill.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Engaged conversational reflection."
+    },
+    {
+      "id": "b61_t082",
+      "blockIndex": 61,
+      "blockType": "paragraph",
+      "charStart": 435,
+      "charEnd": 703,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:bitterness|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So I decided to study loss in general, and my losses in particular, to see if I could determine the root causes of losing money in the markets. As I said at the beginning of the book, I may not be wise, but I am now very smart. I eventually did learn from my mistakes.",
+      "taggedText": "<|emotion:bitterness|><|prosody:expressive_high|>So I decided to study loss in general, and my losses in particular, to see if I could determine the root causes of losing money in the markets. As I said at the beginning of the book, I may not be wise, but I am now very smart. I eventually did learn from my mistakes.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Wry edge for frustration or sharp mistake."
+    }
+  ]
+}

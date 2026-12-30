@@ -1,0 +1,1154 @@
+{
+  "schemaVersion": 2,
+  "bookId": "losing-a-million",
+  "chapterCode": "conclusion",
+  "chapterTitle": "Conclusion",
+  "language": "en",
+  "style": "drama",
+  "ambience": "room_tone",
+  "ambienceDb": -32.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "turns": [
+    {
+      "id": "b00_t001",
+      "blockIndex": 0,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 70,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "It's not wise to violate the rules until you know how to observe them.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>It's not wise to violate the rules until you know how to observe them.",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b01_t002",
+      "blockIndex": 1,
+      "blockType": "quote",
+      "charStart": 0,
+      "charEnd": 12,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "T. S. Eliot",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>T. S. Eliot",
+      "pauseAfterMs": 820,
+      "foleyCue": null,
+      "direction": "Measured delivery for epigraph or quote."
+    },
+    {
+      "id": "b02_t003",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 220,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In 1965 Steve McQueen starred in The Cincinnati Kid, the classic poker movie of all time. In the climactic scene of the movie, Steve McQueen (The Kid) and Edward G. Robinson (The Man) play a final hand of five-card stud.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>In 1965 Steve McQueen starred in The Cincinnati Kid, the classic poker movie of all time. In the climactic scene of the movie, Steve McQueen (The Kid) and Edward G. Robinson (The Man) play a final hand of five-card stud.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b02_t004",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 221,
+      "charEnd": 375,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The Kid is trying to dethrone The Man in a winner-take-all five-card-stud poker game that has lasted several days and eliminated all of the other players.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The Kid is trying to dethrone The Man in a winner-take-all five-card-stud poker game that has lasted several days and eliminated all of the other players.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b03_t005",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 227,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "With three cards dealt, McQueen's two up cards are a pair of tens, and he bets heavily, $1,000. Robinson is showing the queen and the eight of diamonds. That is a lousy hand for Robinson, but he calls the bet and raises $1,000.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>With three cards dealt, McQueen's two up cards are a pair of tens, and he bets heavily, $1,000. Robinson is showing the queen and the eight of diamonds. That is a lousy hand for Robinson, but he calls the bet and raises $1,000.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b03_t006",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 228,
+      "charEnd": 484,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He is betting as though his hole card is a queen or he somehow thinks he will get a straight flush. Or he is pulling the bluff of the century. Robinson's next card is the ten of diamonds and McQueen's is the ace of clubs. McQueen bets $3,000. A smart move.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>He is betting as though his hole card is a queen or he somehow thinks he will get a straight flush. Or he is pulling the bluff of the century. Robinson's next card is the ten of diamonds and McQueen's is the ace of clubs. McQueen bets $3,000. A smart move.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b03_t007",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 485,
+      "charEnd": 765,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Robinson calls and raises. Robinson is playing for the straight flush, not a pair of queens. Or he is bluffing. Robinson's fifth card is the nine of diamonds, and McQueen gets the ace of spades. McQueen bets all he has in front of him, $3,500. \"That ace must have helped you, Kid.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Robinson calls and raises. Robinson is playing for the straight flush, not a pair of queens. Or he is bluffing. Robinson's fifth card is the nine of diamonds, and McQueen gets the ace of spades. McQueen bets all he has in front of him, $3,500. \"That ace must have helped you, Kid.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear emphasis for core trading rule."
+    },
+    {
+      "id": "b03_t008",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 766,
+      "charEnd": 845,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I'll call your thirty-five-hundred and raise you five-thousand,\" says Robinson.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I'll call your thirty-five-hundred and raise you five-thousand,\" says Robinson.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b04_t009",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 222,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Now, if you can't call a bet, you fold and go home unless the other player is willing to take your marker (an IOU). Well, McQueen is out of money, and the only way he can continue is if Robinson will take McQueen's marker.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Now, if you can't call a bet, you fold and go home unless the other player is willing to take your marker (an IOU). Well, McQueen is out of money, and the only way he can continue is if Robinson will take McQueen's marker.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b04_t010",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 223,
+      "charEnd": 496,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In order to stay in the game, McQueen agrees to give Robinson an IOU for $5,000. The only card that can beat McQueen is the jack of diamonds. McQueen asks to see Robinson's hole card. Robinson turns over the jack of diamonds. McQueen looks as though he's going to throw up.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>In order to stay in the game, McQueen agrees to give Robinson an IOU for $5,000. The only card that can beat McQueen is the jack of diamonds. McQueen asks to see Robinson's hole card. Robinson turns over the jack of diamonds. McQueen looks as though he's going to throw up.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b04_t011",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 497,
+      "charEnd": 593,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He has been wiped out. McQueen's full house, aces over tens, loses to Robinson's straight flush.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>He has been wiped out. McQueen's full house, aces over tens, loses to Robinson's straight flush.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b05_t012",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 251,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The dealer is incredulous. \"You're raising tens on a lousy three flush?\" she says to Robinson. She was right! Robinson never should have made that bet since he had only the slim makings of a straight flush and he was staring at McQueen's pair of tens.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The dealer is incredulous. \"You're raising tens on a lousy three flush?\" she says to Robinson. She was right! Robinson never should have made that bet since he had only the slim makings of a straight flush and he was staring at McQueen's pair of tens.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b05_t013",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 252,
+      "charEnd": 314,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "You don't often beat two pair, and certainly not a full house.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>You don't often beat two pair, and certainly not a full house.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b06_t014",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 136,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "\"Gets down to what it's all about doesn't it? Making the wrong move at the right time. Like life I guess ...\" says Robinson to the dealer.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>\"Gets down to what it's all about doesn't it? Making the wrong move at the right time. Like life I guess ...\" says Robinson to the dealer.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b07_t015",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 108,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "A poker player risks his money not knowing the cards he will draw or what cards the other players will draw.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>A poker player risks his money not knowing the cards he will draw or what cards the other players will draw.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b07_t016",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 109,
+      "charEnd": 412,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When you wager in poker, you either try to tell the other players what you've got in your hand (a lockjaw player) or you try not to tell them what you've got (a loose player) or you try to get them to think you've got something you don't have (also a loose player), all depending on what your agenda is.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>When you wager in poker, you either try to tell the other players what you've got in your hand (a lockjaw player) or you try not to tell them what you've got (a loose player) or you try to get them to think you've got something you don't have (also a loose player), all depending on what your agenda is.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b07_t017",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 413,
+      "charEnd": 683,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The good poker player tries to alternate between being a lockjaw player and a loose player. In other words, measured inconsistency is the key to winning in poker. A lockjaw player is someone who never stays in the game unless he's got a hand. He folds almost every hand.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The good poker player tries to alternate between being a lockjaw player and a loose player. In other words, measured inconsistency is the key to winning in poker. A lockjaw player is someone who never stays in the game unless he's got a hand. He folds almost every hand.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b07_t018",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 684,
+      "charEnd": 861,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "He antes and he's gone, antes and he's gone. The message is that if he's in, everybody else is playing for second place because the only time he's in is when he has a good hand.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>He antes and he's gone, antes and he's gone. The message is that if he's in, everybody else is playing for second place because the only time he's in is when he has a good hand.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b07_t019",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 862,
+      "charEnd": 1003,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If everybody at the table believes the only time he's in the game is when he has a good hand, occasionally he can bluff and get away with it.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>If everybody at the table believes the only time he's in the game is when he has a good hand, occasionally he can bluff and get away with it.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b08_t020",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 178,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "For example: I'm playing five-card stud, and my first up card is a jack, my down card is a three and somebody else has a king showing. He bets $5 and I call his $5 and raise $10.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>For example: I'm playing five-card stud, and my first up card is a jack, my down card is a three and somebody else has a king showing. He bets $5 and I call his $5 and raise $10.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b08_t021",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 179,
+      "charEnd": 402,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If everybody at the table thinks that I stay in the game only when I've got something, that I'm lockjaw, then everybody thinks I have two jacks. Now everybody is playing against the two jacks even if I don't have two jacks.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>If everybody at the table thinks that I stay in the game only when I've got something, that I'm lockjaw, then everybody thinks I have two jacks. Now everybody is playing against the two jacks even if I don't have two jacks.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b08_t022",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 403,
+      "charEnd": 628,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If you get the reputation of lockjaw, you have set up the opportunity to fake, to bluff. You can only get to that point if you have folded a lot of hands and if when you have stayed in, you won or finished a very close second.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>If you get the reputation of lockjaw, you have set up the opportunity to fake, to bluff. You can only get to that point if you have folded a lot of hands and if when you have stayed in, you won or finished a very close second.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b08_t023",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 629,
+      "charEnd": 910,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "To build that reputation you've got to fold much more that you stay, and when you stay you've got to win. Once you get that reputation and live by it, not only do you save a lot of money by folding early when you have a bad hand, but you have the opportunity to bluff occasionally.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>To build that reputation you've got to fold much more that you stay, and when you stay you've got to win. Once you get that reputation and live by it, not only do you save a lot of money by folding early when you have a bad hand, but you have the opportunity to bluff occasionally.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b08_t024",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 911,
+      "charEnd": 1069,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "More frequent bluffers are also loose poker players. They try to mislead the other players by betting heavily on a poor hand or betting lightly on a good one.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>More frequent bluffers are also loose poker players. They try to mislead the other players by betting heavily on a poor hand or betting lightly on a good one.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b08_t025",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 1070,
+      "charEnd": 1202,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The more you are caught bluffing, the more likely you will be able to really take someone to the cleaners when you have a good hand.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The more you are caught bluffing, the more likely you will be able to really take someone to the cleaners when you have a good hand.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b09_t026",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 150,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Like the poker player, the investor risks his money not knowing how the individual company, stocks in general, or the economy as a whole will perform.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Like the poker player, the investor risks his money not knowing how the individual company, stocks in general, or the economy as a whole will perform.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b09_t027",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 151,
+      "charEnd": 412,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "While measured inconsistency may be the key to success in poker, disciplined consistency is the key to success in the markets once you've developed rules and made it a game. Having and following a plan doesn't guarantee success, nor does it make you infallible.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>While measured inconsistency may be the key to success in poker, disciplined consistency is the key to success in the markets once you've developed rules and made it a game. Having and following a plan doesn't guarantee success, nor does it make you infallible.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b09_t028",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 413,
+      "charEnd": 625,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "However, a plan is necessary for consistent loss control. There is nothing to learn from the bluffing aspect of poker, but there is something to learn from part of the lockjaw poker player's strategy. Which part?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>However, a plan is necessary for consistent loss control. There is nothing to learn from the bluffing aspect of poker, but there is something to learn from part of the lockjaw poker player's strategy. Which part?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b09_t029",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 626,
+      "charEnd": 880,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The part he uses to build his reputation: he stays when he has a hand and gets out when he doesn't have a hand. Your plan is structured so that you stay when your position is working and you get out when it's not. Take the loss, and don't worry about it.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The part he uses to build his reputation: he stays when he has a hand and gets out when he doesn't have a hand. Your plan is structured so that you stay when your position is working and you get out when it's not. Take the loss, and don't worry about it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b09_t030",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 881,
+      "charEnd": 1122,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Sticking to the discipline of your plan enables you to stay when you have a good situation and forces you to forfeit the ante when you don't. If you drop your discipline and try bluffing, you're exposing yourself to losing all of your money.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Sticking to the discipline of your plan enables you to stay when you have a good situation and forces you to forfeit the ante when you don't. If you drop your discipline and try bluffing, you're exposing yourself to losing all of your money.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b10_t031",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 246,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "To bluff means to intimidate by showing more confidence than the facts support. If you try to bluff the market by breaking your rules, you will eventually lose your money. Oh sure, you might break the rules a couple of times and get away with it.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>To bluff means to intimidate by showing more confidence than the facts support. If you try to bluff the market by breaking your rules, you will eventually lose your money. Oh sure, you might break the rules a couple of times and get away with it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b10_t032",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 247,
+      "charEnd": 423,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "You might even get away with it several times. But if you try to bluff the market by staying in a losing trade and it comes back and turns into a profit, what have you learned?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>You might even get away with it several times. But if you try to bluff the market by staying in a losing trade and it comes back and turns into a profit, what have you learned?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b10_t033",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 424,
+      "charEnd": 638,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "You have learned that doing the wrong thing pays off, which means you will try to bluff again. The problem is: you won't be able to distinguish between the times when it's safe to break the rules and when it's not.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>You have learned that doing the wrong thing pays off, which means you will try to bluff again. The problem is: you won't be able to distinguish between the times when it's safe to break the rules and when it's not.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b11_t034",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 250,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So, yes, there are times when breaking your rules still results in a profit. You can be rewarded for doing the \"wrong thing,\" and you can be rewarded for doing the \"right thing\" for the wrong reason. I did that a lot during the early part of my life.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>So, yes, there are times when breaking your rules still results in a profit. You can be rewarded for doing the \"wrong thing,\" and you can be rewarded for doing the \"right thing\" for the wrong reason. I did that a lot during the early part of my life.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b11_t035",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 251,
+      "charEnd": 439,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "However, if you continue to do the wrong thing in the market and get rewarded, your profits won't be linked to any particular recurring set of circumstances or rule following on your part.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>However, if you continue to do the wrong thing in the market and get rewarded, your profits won't be linked to any particular recurring set of circumstances or rule following on your part.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear emphasis for core trading rule."
+    },
+    {
+      "id": "b11_t036",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 440,
+      "charEnd": 691,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This will result in what psychologists call a random reward schedule, the strongest form of reinforcement for getting a person to repeat a behavior. For example, consider the psychologist who wants a monkey to repeat the behavior of pressing a button.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>This will result in what psychologists call a random reward schedule, the strongest form of reinforcement for getting a person to repeat a behavior. For example, consider the psychologist who wants a monkey to repeat the behavior of pressing a button.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b11_t037",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 692,
+      "charEnd": 812,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The experiment involves having food released into the cage when the monkey presses the button a certain number of times.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The experiment involves having food released into the cage when the monkey presses the button a certain number of times.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b11_t038",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 813,
+      "charEnd": 1086,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The psychologist might set the mechanism to release the food after it has been hit a fixed number of times, for example, every five times, or he might set it to release the food after a variable number of times, for example, five times, then seven, then three, then twelve.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The psychologist might set the mechanism to release the food after it has been hit a fixed number of times, for example, every five times, or he might set it to release the food after a variable number of times, for example, five times, then seven, then three, then twelve.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b11_t039",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 1087,
+      "charEnd": 1313,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The monkey will hit the button more if the reward interval is varied than if it is fixed. When the reward interval is varied, the monkey will simply keep hitting the button until the reward appears, believing it is inevitable.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The monkey will hit the button more if the reward interval is varied than if it is fixed. When the reward interval is varied, the monkey will simply keep hitting the button until the reward appears, believing it is inevitable.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b12_t040",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 219,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "One of the best trades I ever made was an $8,000 loss on a short gold trade; I got stopped out at $350 per ounce on its way to $875. One day in early August 1979, the gold market shot above $300 for the first time ever.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>One of the best trades I ever made was an $8,000 loss on a short gold trade; I got stopped out at $350 per ounce on its way to $875. One day in early August 1979, the gold market shot above $300 for the first time ever.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b12_t041",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 220,
+      "charEnd": 488,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:amusement|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I thought that was a ridiculous price and sold short two gold contracts at $310. Then I gave an order to a friend of mine to stop me out at $317, left the floor, and went to my accountant's office to finish my 1978 taxes before the August 15 extended deadline ran out.",
+      "taggedText": "<|emotion:amusement|><|prosody:expressive_high|>I thought that was a ridiculous price and sold short two gold contracts at $310. Then I gave an order to a friend of mine to stop me out at $317, left the floor, and went to my accountant's office to finish my 1978 taxes before the August 15 extended deadline ran out.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Wry lightness for illustrative anecdote."
+    },
+    {
+      "id": "b12_t042",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 489,
+      "charEnd": 693,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Later that day, while I was meeting with my accountant, I got a call from my secretary. The Board of Governors of the Chicago Mercantile Exchange (of which I was a member) had called an emergency meeting.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Later that day, while I was meeting with my accountant, I got a call from my secretary. The Board of Governors of the Chicago Mercantile Exchange (of which I was a member) had called an emergency meeting.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b12_t043",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 694,
+      "charEnd": 1003,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The gold market had closed in the United States for the day, but it was trading fifty dollars higher in Hong Kong, and we had to vote on whether to change the daily permissible limit on the gold futures contract at the CME from ten dollars to thirty dollars. (Needless to say, I recused myself from the vote).",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The gold market had closed in the United States for the day, but it was trading fifty dollars higher in Hong Kong, and we had to vote on whether to change the daily permissible limit on the gold futures contract at the CME from ten dollars to thirty dollars. (Needless to say, I recused myself from the vote).",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b13_t044",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 143,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "I did exactly the \"right thing,\" so to speak, of planning the trade, putting in the stop, entering the market, and then leaving the stop alone.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>I did exactly the \"right thing,\" so to speak, of planning the trade, putting in the stop, entering the market, and then leaving the stop alone.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b13_t045",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 144,
+      "charEnd": 346,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But the only reason I left the stop alone is because I had given the order to someone else and I was too embarrassed to go to him to cancel it. In effect, I did \"the right\" thing for \"the wrong\" reason.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>But the only reason I left the stop alone is because I had given the order to someone else and I was too embarrassed to go to him to cancel it. In effect, I did \"the right\" thing for \"the wrong\" reason.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b13_t046",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 347,
+      "charEnd": 634,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "At the time, I didn't learn the proper lesson from that experience. I hated the idea of leaving the stop in, but I knew I had to because I didn't want the embarrassment of going to my friend and saying, in effect, \"I'm so stupid that I want to cancel my stop and stay short this market.\"",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>At the time, I didn't learn the proper lesson from that experience. I hated the idea of leaving the stop in, but I knew I had to because I didn't want the embarrassment of going to my friend and saying, in effect, \"I'm so stupid that I want to cancel my stop and stay short this market.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b13_t047",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 635,
+      "charEnd": 911,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "All I got out of that experience was that it was more important to me not to feel embarrassed than it was to make money. I was like the monkey in the psychologist's cage, repeating behaviors that sometimes produced profits and sometimes losses but not knowing which was which.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>All I got out of that experience was that it was more important to me not to feel embarrassed than it was to make money. I was like the monkey in the psychologist's cage, repeating behaviors that sometimes produced profits and sometimes losses but not knowing which was which.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b14_t048",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 204,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Doing the \"wrong thing\" (i.e., breaking your rules) in the markets and still being rewarded means you will repeat behavior that may or may not have been responsible for the profitable trade or investment.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Doing the \"wrong thing\" (i.e., breaking your rules) in the markets and still being rewarded means you will repeat behavior that may or may not have been responsible for the profitable trade or investment.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b14_t049",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 205,
+      "charEnd": 419,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If you don't know what is making the profitable trades profitable, you won't know what to repeat in order to repeat the profits (or avoid losses). Your profits won't be linked to any specific behavior on your part.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>If you don't know what is making the profitable trades profitable, you won't know what to repeat in order to repeat the profits (or avoid losses). Your profits won't be linked to any specific behavior on your part.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b14_t050",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 420,
+      "charEnd": 628,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This means you're only going to be allowed to make a bad decision once, and you know you will do it at least once. You don't know if it will be this time, next time, or the time after that. But you will do it.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>This means you're only going to be allowed to make a bad decision once, and you know you will do it at least once. You don't know if it will be this time, next time, or the time after that. But you will do it.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b14_t051",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 629,
+      "charEnd": 859,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "And if you bluff, you will lose your money. If you deviate from your plan you are playing with a lighted fuse. Sure, the bomb may not go off in any particular battle, but before the war is over, the bomb will explode in your face.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>And if you bluff, you will lose your money. If you deviate from your plan you are playing with a lighted fuse. Sure, the bomb may not go off in any particular battle, but before the war is over, the bomb will explode in your face.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b15_t052",
+      "blockIndex": 15,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 9,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "What If...?",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>What If...?",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b16_t053",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 277,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Robinson's comment about \"making the wrong move at the right time\" is another way of saying \"deviating from the plan and basing your decision on a hunch, feeling, or intuition.\" It's like taking a multiple-choice test in school, not knowing the answer, and going with your gut.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Robinson's comment about \"making the wrong move at the right time\" is another way of saying \"deviating from the plan and basing your decision on a hunch, feeling, or intuition.\" It's like taking a multiple-choice test in school, not knowing the answer, and going with your gut.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b16_t054",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 278,
+      "charEnd": 399,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "It's like the time Conrad doubled his bet at the baccarat table because he got a feeling that we were going to get a run.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>It's like the time Conrad doubled his bet at the baccarat table because he got a feeling that we were going to get a run.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b17_t055",
+      "blockIndex": 17,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 244,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The market is no place for \"making the wrong move at the right time.\" Any deviation from your plan triggers the potential for losses due to psychological factors. It cannot be emphasized enough how important it is for you to stick to your plan.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The market is no place for \"making the wrong move at the right time.\" Any deviation from your plan triggers the potential for losses due to psychological factors. It cannot be emphasized enough how important it is for you to stick to your plan.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b17_t056",
+      "blockIndex": 17,
+      "blockType": "paragraph",
+      "charStart": 245,
+      "charEnd": 501,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If you get nothing else from this book except the acknowledgment that you need a plan, then at least you'll know when you're deviating. At least you will know that you are deviating from something whereas prior to reading the book you would not have known.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>If you get nothing else from this book except the acknowledgment that you need a plan, then at least you'll know when you're deviating. At least you will know that you are deviating from something whereas prior to reading the book you would not have known.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b17_t057",
+      "blockIndex": 17,
+      "blockType": "paragraph",
+      "charStart": 502,
+      "charEnd": 658,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "However, you also cannot ignore the fact that even after reading this book, at some point in the future you will deviate from your plan and break the rules.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>However, you also cannot ignore the fact that even after reading this book, at some point in the future you will deviate from your plan and break the rules.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b18_t058",
+      "blockIndex": 18,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 245,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Even though the following advice may seem to contradict everything this book has said about the need for a plan, I would be remiss if I didn't give you this final lesson about the markets because I know you're human, and I know you will deviate.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Even though the following advice may seem to contradict everything this book has said about the need for a plan, I would be remiss if I didn't give you this final lesson about the markets because I know you're human, and I know you will deviate.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b18_t059",
+      "blockIndex": 18,
+      "blockType": "paragraph",
+      "charStart": 246,
+      "charEnd": 489,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If you deviate from your plan, break the rules, follow a tip, act on some intuition or gut feel, remember this: Speculating (and this includes investing and trading) is the only human endeavor in which what feels good is the right thing to do.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>If you deviate from your plan, break the rules, follow a tip, act on some intuition or gut feel, remember this: Speculating (and this includes investing and trading) is the only human endeavor in which what feels good is the right thing to do.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b18_t060",
+      "blockIndex": 18,
+      "blockType": "paragraph",
+      "charStart": 490,
+      "charEnd": 658,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We all know we shouldn't smoke; a lot of us still do. We know we shouldn't drink; a lot of us still do. We know we shouldn't drive over the speed limit; a lot of us do.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>We all know we shouldn't smoke; a lot of us still do. We know we shouldn't drink; a lot of us still do. We know we shouldn't drive over the speed limit; a lot of us do.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b18_t061",
+      "blockIndex": 18,
+      "blockType": "paragraph",
+      "charStart": 659,
+      "charEnd": 830,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Why do we do all these things that are not good for us and that we know are not good for us? Well, because they feel good. It feels good to drink and smoke and drive fast.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Why do we do all these things that are not good for us and that we know are not good for us? Well, because they feel good. It feels good to drink and smoke and drive fast.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b18_t062",
+      "blockIndex": 18,
+      "blockType": "paragraph",
+      "charStart": 831,
+      "charEnd": 984,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But ever since we were little kids we have been told not to do things that feel good. When it comes to the markets you're supposed to do what feels good.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>But ever since we were little kids we have been told not to do things that feel good. When it comes to the markets you're supposed to do what feels good.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b19_t063",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 235,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If you deviate from your plan and the market starts going against you, what are you going to say when I knock on your door and ask, \"Well? Are you having fun? Is this an enjoyable experience?\" You're going to say, \"No! This is not fun.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>If you deviate from your plan and the market starts going against you, what are you going to say when I knock on your door and ask, \"Well? Are you having fun? Is this an enjoyable experience?\" You're going to say, \"No! This is not fun.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b19_t064",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 236,
+      "charEnd": 416,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Looking at these prices going down is not fun.\" You know what you should do? Don't go looking for supporting evidence or reasons to stay in the market. Do what feels good. Get out.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Looking at these prices going down is not fun.\" You know what you should do? Don't go looking for supporting evidence or reasons to stay in the market. Do what feels good. Get out.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b19_t065",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 417,
+      "charEnd": 672,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "There is an inverse relationship between your threshold of pain and success in the markets, so as soon as you feel the pain: get out. What if you have on a long position and prices are going up, does that feel good? Do you know what you're supposed to do?",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>There is an inverse relationship between your threshold of pain and success in the markets, so as soon as you feel the pain: get out. What if you have on a long position and prices are going up, does that feel good? Do you know what you're supposed to do?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b19_t066",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 673,
+      "charEnd": 923,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Keep feeling good; leave it alone. It's working fine. Stay with positions that make you feel good; get out of positions that make you feel bad. You'll know when you feel bad; if you can recognize anything, you will recognize \"this doesn't feel good.\"",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Keep feeling good; leave it alone. It's working fine. Stay with positions that make you feel good; get out of positions that make you feel bad. You'll know when you feel bad; if you can recognize anything, you will recognize \"this doesn't feel good.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b19_t067",
+      "blockIndex": 19,
+      "blockType": "paragraph",
+      "charStart": 924,
+      "charEnd": 989,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The minute it doesn't feel good, stop doing it. It's that simple.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The minute it doesn't feel good, stop doing it. It's that simple.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    }
+  ]
+}

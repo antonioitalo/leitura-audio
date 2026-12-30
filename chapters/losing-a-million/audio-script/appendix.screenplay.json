@@ -1,0 +1,270 @@
+{
+  "schemaVersion": 2,
+  "bookId": "losing-a-million",
+  "chapterCode": "appendix",
+  "chapterTitle": "Appendix",
+  "language": "en",
+  "style": "drama",
+  "ambience": "room_tone",
+  "ambienceDb": -32.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "turns": [
+    {
+      "id": "b00_t001",
+      "blockIndex": 0,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 207,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Jim Rogers formed one half (George Soros was the other half) of the phenomenally successful Soros Fund. During his tenure, 1969, 1980, the fund was up 3,365 percent vs. the S&P composite's gain of 47 percent.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Jim Rogers formed one half (George Soros was the other half) of the phenomenally successful Soros Fund. During his tenure, 1969, 1980, the fund was up 3,365 percent vs. the S&P composite's gain of 47 percent.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b01_t002",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 342,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Marty Schwartz is an independent professional trader. He attained a degree of fame from his performance in the U.S. Trading Championships. He entered ten four-month contests and in nine of those contests (in one contest he broke even) he has made more money than all the other contestants combined, averaging 210 percent nonannualized return.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Marty Schwartz is an independent professional trader. He attained a degree of fame from his performance in the U.S. Trading Championships. He entered ten four-month contests and in nine of those contests (in one contest he broke even) he has made more money than all the other contestants combined, averaging 210 percent nonannualized return.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b02_t003",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 279,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "John Templeton is the dean of global investing. His investing record shows that for thirty-one years his performance has averaged an annual increases of 15 percent, versus 7 percent for the Standard & Poor's Index. He managed $6 billion for the Templeton Funds before \"retiring.\"",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>John Templeton is the dean of global investing. His investing record shows that for thirty-one years his performance has averaged an annual increases of 15 percent, versus 7 percent for the Standard & Poor's Index. He managed $6 billion for the Templeton Funds before \"retiring.\"",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b03_t004",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 302,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "William O'Neil started in the securities business in 1958 as a stock broker. During 1962, 63, he pyramided $5,000 into $200,000 in three back-to-back trades. Eventually he launched the Investors Business Daily newspaper. Over the past ten years, his investments have averaged a 40 percent annual return.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>William O'Neil started in the securities business in 1958 as a stock broker. During 1962, 63, he pyramided $5,000 into $200,000 in three back-to-back trades. Eventually he launched the Investors Business Daily newspaper. Over the past ten years, his investments have averaged a 40 percent annual return.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b04_t005",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 277,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Warren Buffett started Buffett Partnership at the age of twenty-five with $100,000. In 1969 when he liquidated the partnership at the speculative market peak, it had grown to $100,000,000. Buffett's take, $25,000,000. His investors earned thirty times their original investment.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Warren Buffett started Buffett Partnership at the age of twenty-five with $100,000. In 1969 when he liquidated the partnership at the speculative market peak, it had grown to $100,000,000. Buffett's take, $25,000,000. His investors earned thirty times their original investment.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b04_t006",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 278,
+      "charEnd": 499,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Today he runs Berkshire Hathaway, and his investors continue to benefit from his stellar performance. His personal investing success is evidenced by his inclusion in the Forbes 400 with a personal net worth of $1 billion.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Today he runs Berkshire Hathaway, and his investors continue to benefit from his stellar performance. His personal investing success is evidenced by his inclusion in the Forbes 400 with a personal net worth of $1 billion.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b05_t007",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 219,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Peter Lynch ran Fidelity Management's Magellan Fund, the largest mutual fund in history, from 1977 to 1990. Before retiring in January 1990, Lynch was one of the highest paid portfolio investment employees in the world.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Peter Lynch ran Fidelity Management's Magellan Fund, the largest mutual fund in history, from 1977 to 1990. Before retiring in January 1990, Lynch was one of the highest paid portfolio investment employees in the world.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b05_t008",
+      "blockIndex": 5,
+      "blockType": "paragraph",
+      "charStart": 220,
+      "charEnd": 333,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Ten thousand dollars placed with Lynch in 1977 when he took over management of the fund grew to $200,000 in 1988.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Ten thousand dollars placed with Lynch in 1977 when he took over management of the fund grew to $200,000 in 1988.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b06_t009",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 229,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Paul Tudor Jones earned over a million dollars in commissions in his second year in the business as a commodity broker. In 1980 he switched to the floor of the New York Cotton Exchange and made millions during the next few years.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Paul Tudor Jones earned over a million dollars in commissions in his second year in the business as a commodity broker. In 1980 he switched to the floor of the New York Cotton Exchange and made millions during the next few years.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b06_t010",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 230,
+      "charEnd": 340,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Each $1,000 invested with him as chairman of Tudor Investments in 1984 had grown to more than $17,000 by 1988.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Each $1,000 invested with him as chairman of Tudor Investments in 1984 had grown to more than $17,000 by 1988.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b07_t011",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 253,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Michael Steinhardt has one of the best twenty-year track records in investment history. Ten thousand dollars put in his hedge fund at its 1967 inception grew to over $1,000,000 twenty years later, achieving a compounded annual growth rate of 30 percent.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Michael Steinhardt has one of the best twenty-year track records in investment history. Ten thousand dollars put in his hedge fund at its 1967 inception grew to over $1,000,000 twenty years later, achieving a compounded annual growth rate of 30 percent.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b07_t012",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 254,
+      "charEnd": 349,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Over the same period, $10,000 invested in the Standard & Poor's 500 Index grew to only $64,000.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Over the same period, $10,000 invested in the Standard & Poor's 500 Index grew to only $64,000.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b08_t013",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 208,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Roy Neuberger is chairman of Neuberger-Berman & Company. He started as a runner on Wall Street in 1929, and when he began investing his own money a few years later, he took $30,000 to several hundred million.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Roy Neuberger is chairman of Neuberger-Berman & Company. He started as a runner on Wall Street in 1929, and when he began investing his own money a few years later, he took $30,000 to several hundred million.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b09_t014",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 251,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Bernard Baruch had made $3,000,000 on Wall Street by the time he was thirty-two years old, and this was in the 1920s and 1930s. He made a million in the stock market, and put it at risk to earn a second million, and so on, until he amassed $25,000,000.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Bernard Baruch had made $3,000,000 on Wall Street by the time he was thirty-two years old, and this was in the 1920s and 1930s. He made a million in the stock market, and put it at risk to earn a second million, and so on, until he amassed $25,000,000.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b10_t015",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 285,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "W. D. Gann was one of the most successful commodity and stock traders in the 1920s and 1930s, if not all time. An analysis of his trading record over twenty-five market days revealed that he made 286 trades, 264 of which were profitable. During that period, he turned $450 into $37,000.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>W. D. Gann was one of the most successful commodity and stock traders in the 1920s and 1930s, if not all time. An analysis of his trading record over twenty-five market days revealed that he made 286 trades, 264 of which were profitable. During that period, he turned $450 into $37,000.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    }
+  ]
+}

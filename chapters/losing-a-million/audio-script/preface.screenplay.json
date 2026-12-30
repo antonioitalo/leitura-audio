@@ -1,0 +1,814 @@
+{
+  "schemaVersion": 2,
+  "bookId": "losing-a-million",
+  "chapterCode": "preface",
+  "chapterTitle": "Preface",
+  "language": "en",
+  "style": "drama",
+  "ambience": "room_tone",
+  "ambienceDb": -32.0,
+  "duckDb": -8.0,
+  "masterPreset": "drama",
+  "credit": "This audio was created with Boson AI's Higgs Audio - https://www.boson.ai/higgs-audio",
+  "turns": [
+    {
+      "id": "b00_t001",
+      "blockIndex": 0,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 301,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Books can generally be categorized into one of three groups: education, entertainment, or reference. Education books teach us; entertainment books amuse us; and reference books inform us. This book combines education with entertainment to make it easier to recall the lessons by remembering the story.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Books can generally be categorized into one of three groups: education, entertainment, or reference. Education books teach us; entertainment books amuse us; and reference books inform us. This book combines education with entertainment to make it easier to recall the lessons by remembering the story.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b00_t002",
+      "blockIndex": 0,
+      "blockType": "paragraph",
+      "charStart": 302,
+      "charEnd": 556,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In that sense, this book is a parable: a simple story illustrating important lessons. From the story of the little boy who cried wolf to the story of the emperor's new clothes, parables have been used to convey lessons that apply to many aspects of life.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>In that sense, this book is a parable: a simple story illustrating important lessons. From the story of the little boy who cried wolf to the story of the emperor's new clothes, parables have been used to convey lessons that apply to many aspects of life.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b00_t003",
+      "blockIndex": 0,
+      "blockType": "paragraph",
+      "charStart": 557,
+      "charEnd": 762,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Similarly, in this book the story is about a commodities trader, but its lessons apply to stock-market and bond-market investors, as well as all types of business people: entrepreneurs, managers, and CEOs.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Similarly, in this book the story is about a commodities trader, but its lessons apply to stock-market and bond-market investors, as well as all types of business people: entrepreneurs, managers, and CEOs.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b01_t004",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 231,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The moral of the story you are about to read is: Success can be built upon repeated failures when the failures aren't taken personally; likewise, failure can be built upon repeated successes when the successes are taken personally.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The moral of the story you are about to read is: Success can be built upon repeated failures when the failures aren't taken personally; likewise, failure can be built upon repeated successes when the successes are taken personally.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b01_t005",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 232,
+      "charEnd": 487,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Thomas Edison failed roughly 10,000 times before finding the right filament to make an electric light bulb. The day his Menlo Park laboratory burned to the ground a reporter asked him what he was going to do. Edison responded, \"Start rebuilding tomorrow.\"",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Thomas Edison failed roughly 10,000 times before finding the right filament to make an electric light bulb. The day his Menlo Park laboratory burned to the ground a reporter asked him what he was going to do. Edison responded, \"Start rebuilding tomorrow.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b01_t006",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 488,
+      "charEnd": 782,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "In part, Edison succeeded because he didn't take failures or losses personally. On the other hand, consider Henry Ford, who worked with and greatly admired Edison. Ford started in 1905 with nothing and in fifteen years had built the largest and most profitable manufacturing firm on the planet.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>In part, Edison succeeded because he didn't take failures or losses personally. On the other hand, consider Henry Ford, who worked with and greatly admired Edison. Ford started in 1905 with nothing and in fifteen years had built the largest and most profitable manufacturing firm on the planet.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b01_t007",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 783,
+      "charEnd": 938,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Yet a few years later, this seemingly impregnable business empire was in shambles and would go on to lose money almost every year for the next two decades.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Yet a few years later, this seemingly impregnable business empire was in shambles and would go on to lose money almost every year for the next two decades.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b01_t008",
+      "blockIndex": 1,
+      "blockType": "paragraph",
+      "charStart": 939,
+      "charEnd": 1123,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Ford was known to stick uncompromisingly to his opinions; is it possible his company lost so much money because he took the successes personally and came to think he could do no wrong?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Ford was known to stick uncompromisingly to his opinions; is it possible his company lost so much money because he took the successes personally and came to think he could do no wrong?",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b02_t009",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 286,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Personalizing successes sets people up for disastrous failure. They begin to treat the successes totally as a personal reflection of their abilities rather than the result of capitalizing on a good opportunity, being at the right place at the right time, or even being just plain lucky.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Personalizing successes sets people up for disastrous failure. They begin to treat the successes totally as a personal reflection of their abilities rather than the result of capitalizing on a good opportunity, being at the right place at the right time, or even being just plain lucky.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b02_t010",
+      "blockIndex": 2,
+      "blockType": "paragraph",
+      "charStart": 287,
+      "charEnd": 358,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "They think their mere involvement in an undertaking guarantees success.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>They think their mere involvement in an undertaking guarantees success.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b03_t011",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 261,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This phenomenon has been called many things: hubris, overconfidence, arrogance. But the way in which successes become personalized and the processes that precipitate the subsequent failure have never been clearly spelled out. That is what we have set out to do.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>This phenomenon has been called many things: hubris, overconfidence, arrogance. But the way in which successes become personalized and the processes that precipitate the subsequent failure have never been clearly spelled out. That is what we have set out to do.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b03_t012",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 262,
+      "charEnd": 452,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "This book is a case study of the classic tale of countless entrepreneurs: the risk taker who sees an opportunity, the idea that clicks, the intoxicating growth, the errors, and the collapse.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>This book is a case study of the classic tale of countless entrepreneurs: the risk taker who sees an opportunity, the idea that clicks, the intoxicating growth, the errors, and the collapse.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b03_t013",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 453,
+      "charEnd": 718,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Our case is that of a trader, but as with all case studies and parables the lessons can be applied to a great many other situations. These lessons will help you whether you are in the markets or in business. The two areas have more in common than one might suppose.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Our case is that of a trader, but as with all case studies and parables the lessons can be applied to a great many other situations. These lessons will help you whether you are in the markets or in business. The two areas have more in common than one might suppose.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b03_t014",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 719,
+      "charEnd": 958,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Warren Buffettt, the richest man in America, is quoted on the cover of Forbes's 1993 edition of the \"400 Richest People in America\": \"I am a better investor because I am a businessman, and I'm a better businessman because I'm an investor.\"",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Warren Buffettt, the richest man in America, is quoted on the cover of Forbes's 1993 edition of the \"400 Richest People in America\": \"I am a better investor because I am a businessman, and I'm a better businessman because I'm an investor.\"",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b03_t015",
+      "blockIndex": 3,
+      "blockType": "paragraph",
+      "charStart": 959,
+      "charEnd": 1071,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "If the elements of success can be transferred between the markets and business, the elements of failure can too.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>If the elements of success can be transferred between the markets and business, the elements of failure can too.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b04_t016",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 271,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "We could study a hypothetical series of successes to demonstrate how success becomes personalized and then how a loss follows, but you are more likely to remember and learn the lessons if they are presented in anecdotes about a real person and a really big loss. How big?",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>We could study a hypothetical series of successes to demonstrate how success becomes personalized and then how a loss follows, but you are more likely to remember and learn the lessons if they are presented in anecdotes about a real person and a really big loss. How big?",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b04_t017",
+      "blockIndex": 4,
+      "blockType": "paragraph",
+      "charStart": 272,
+      "charEnd": 379,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "The collapse of a fifteen-year career and the loss of over one million dollars in a mere seventy-five days.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>The collapse of a fifteen-year career and the loss of over one million dollars in a mere seventy-five days.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b05_t018",
+      "blockIndex": 5,
+      "blockType": "heading",
+      "charStart": 0,
+      "charEnd": 21,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|prosody:speed_slow|>",
+        "<|prosody:pitch_low|>"
+      ],
+      "text": "Why a Book on Losing?",
+      "taggedText": "<|prosody:speed_slow|><|prosody:pitch_low|>Why a Book on Losing?",
+      "pauseAfterMs": 920,
+      "foleyCue": null,
+      "direction": "Section heading with calm drop."
+    },
+    {
+      "id": "b06_t019",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 308,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Almost without exception, anyone who has participated in markets has made some money. Apparently people have at least some knowledge about making money in the markets. However, since most people have lost more money than they have made, it is equally apparent that they lack knowledge about not losing money.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Almost without exception, anyone who has participated in markets has made some money. Apparently people have at least some knowledge about making money in the markets. However, since most people have lost more money than they have made, it is equally apparent that they lack knowledge about not losing money.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b06_t020",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 309,
+      "charEnd": 534,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When they do lose, they buy books and attend seminars in search of a new method of how to make money since that last method was \"obviously defective.\" They are like racing fans making the same losing bet on an instant replay.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>When they do lose, they buy books and attend seminars in search of a new method of how to make money since that last method was \"obviously defective.\" They are like racing fans making the same losing bet on an instant replay.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b06_t021",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 535,
+      "charEnd": 871,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Investors' bookshelves are filled with Horatio Alger stories of rags-to-riches millionaires. Sometimes these books are read solely for entertainment, but more often than not they are read in an attempt to learn the secret of how the millionaires made their fortunes, particularly when those millions were made by trading in the markets.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Investors' bookshelves are filled with Horatio Alger stories of rags-to-riches millionaires. Sometimes these books are read solely for entertainment, but more often than not they are read in an attempt to learn the secret of how the millionaires made their fortunes, particularly when those millions were made by trading in the markets.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b06_t022",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 872,
+      "charEnd": 1057,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Most of these books are of the \"how-to\" genre, from James Brisbin's 1881 classic The Beef Bonanza: How to Get Rich on the Plains to modern-day versions of how to get rich in the market:",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Most of these books are of the \"how-to\" genre, from James Brisbin's 1881 classic The Beef Bonanza: How to Get Rich on the Plains to modern-day versions of how to get rich in the market:",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b06_t023",
+      "blockIndex": 6,
+      "blockType": "paragraph",
+      "charStart": 1058,
+      "charEnd": 1317,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "How to win in the market ..., How to use what you already know to make ..., How to apply the winning strategies ..., How to make a million dollars in the market before breakfast. We've all read them, but if the \"how-to\" books were that beneficial, we'd all be rich.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>How to win in the market ..., How to use what you already know to make ..., How to apply the winning strategies ..., How to make a million dollars in the market before breakfast. We've all read them, but if the \"how-to\" books were that beneficial, we'd all be rich.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b07_t024",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 296,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "A review of the investment and trading literature reveals very little written about losing money. When something has been written on this topic, it's usually a sensationalistic, unauthorized tell-all biography or tabloid-like exposé that panders to people who delight in the misfortune of others.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>A review of the investment and trading literature reveals very little written about losing money. When something has been written on this topic, it's usually a sensationalistic, unauthorized tell-all biography or tabloid-like exposé that panders to people who delight in the misfortune of others.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b07_t025",
+      "blockIndex": 7,
+      "blockType": "paragraph",
+      "charStart": 297,
+      "charEnd": 571,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Personality-journalism books are definitely read for entertainment, not as an attempt to learn from the subject's mistakes. Losing has received only superficial coverage in most books on the markets; they raise the subject, stress its importance, and then leave it dangling.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Personality-journalism books are definitely read for entertainment, not as an attempt to learn from the subject's mistakes. Losing has received only superficial coverage in most books on the markets; they raise the subject, stress its importance, and then leave it dangling.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b08_t026",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 254,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "What I Learned Losing a Million Dollars is a light treatise on the psychology of losing and is intended for investors, speculators, traders, brokers, and money managers who have either lost money or would like to protect against losing what they've made.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>What I Learned Losing a Million Dollars is a light treatise on the psychology of losing and is intended for investors, speculators, traders, brokers, and money managers who have either lost money or would like to protect against losing what they've made.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b08_t027",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 255,
+      "charEnd": 585,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Most discussions of the psychological aspects of the markets focus on behavioral psychology or psychoanalysis (i.e., sublimation, regression, suppression, anger, self-punishment). This isn't to say such books aren't instructive; it's just that most people find it hard to digest and apply the information presented in those books.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Most discussions of the psychological aspects of the markets focus on behavioral psychology or psychoanalysis (i.e., sublimation, regression, suppression, anger, self-punishment). This isn't to say such books aren't instructive; it's just that most people find it hard to digest and apply the information presented in those books.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b08_t028",
+      "blockIndex": 8,
+      "blockType": "paragraph",
+      "charStart": 586,
+      "charEnd": 926,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Other books use hypothetical character sketches to make their points while others simply compile a list of old saws about losses. This book, on the other hand, entertains and educates you on the psychology of market losses in layman's terms, anecdotally, through the story of a trader who actually lost over a million dollars in the market.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Other books use hypothetical character sketches to make their points while others simply compile a list of old saws about losses. This book, on the other hand, entertains and educates you on the psychology of market losses in layman's terms, anecdotally, through the story of a trader who actually lost over a million dollars in the market.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b09_t029",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 299,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The first part of the book is Jim Paul's personal odyssey of an unbroken string of successes that took him from dirt-poor country boy to jet-setting millionaire and member of the Executive Committee at the Chicago Mercantile Exchange before a devastating $1.6 million loss brought him crashing down.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>The first part of the book is Jim Paul's personal odyssey of an unbroken string of successes that took him from dirt-poor country boy to jet-setting millionaire and member of the Executive Committee at the Chicago Mercantile Exchange before a devastating $1.6 million loss brought him crashing down.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b09_t030",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 300,
+      "charEnd": 478,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "One of the premises of this book is that the rise sets up the fall; the winning sets up the losing. You can't really be set up for disaster without having it preceded by success.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>One of the premises of this book is that the rise sets up the fall; the winning sets up the losing. You can't really be set up for disaster without having it preceded by success.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b09_t031",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 479,
+      "charEnd": 675,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "If you go into a situation in a neutral position, having neither successes nor failures beforehand, you acknowledge that your odds are maybe fifty-fifty; you may have a winner, you may have loser.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>If you go into a situation in a neutral position, having neither successes nor failures beforehand, you acknowledge that your odds are maybe fifty-fifty; you may have a winner, you may have loser.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b09_t032",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 676,
+      "charEnd": 950,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But if you start from scratch and have a run of successes, you are setting yourself up for the coming failure because the successes lead to a variety of psychological distortions. This is particularly true if you have unknowingly broken the rules of the game and won anyway.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>But if you start from scratch and have a run of successes, you are setting yourself up for the coming failure because the successes lead to a variety of psychological distortions. This is particularly true if you have unknowingly broken the rules of the game and won anyway.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b09_t033",
+      "blockIndex": 9,
+      "blockType": "paragraph",
+      "charStart": 951,
+      "charEnd": 1052,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Once that happens to you, you think that you are somehow special and exempt from following the rules.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Once that happens to you, you think that you are somehow special and exempt from following the rules.",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b10_t034",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 231,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The seeds of Jim's disaster were sown with his first job at the age of nine. His exposure to the outside world, money, and material things was the foundation for his career's sharp and quick ascent as well as its ultimate collapse.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The seeds of Jim's disaster were sown with his first job at the age of nine. His exposure to the outside world, money, and material things was the foundation for his career's sharp and quick ascent as well as its ultimate collapse.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b10_t035",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 232,
+      "charEnd": 454,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Repeated attempts to make the money back by speculating in the markets ended in failure and left Jim disillusioned. He set out on a quest to find out how the pros made money in the markets so he could follow their example.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>Repeated attempts to make the money back by speculating in the markets ended in failure and left Jim disillusioned. He set out on a quest to find out how the pros made money in the markets so he could follow their example.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b10_t036",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 455,
+      "charEnd": 656,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "When you're sick you want to consult the best doctors; when you're in trouble you want the best lawyers; so Jim read all about the techniques of the professionals to learn their secret of making money.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>When you're sick you want to consult the best doctors; when you're in trouble you want the best lawyers; so Jim read all about the techniques of the professionals to learn their secret of making money.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b10_t037",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 657,
+      "charEnd": 889,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:enthusiasm|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But this search left him even more disillusioned since he discovered that the masters made money not only in widely varying ways but also in ways that contradicted each other. What one market pro advocated, another ardently opposed.",
+      "taggedText": "<|emotion:enthusiasm|><|prosody:expressive_high|>But this search left him even more disillusioned since he discovered that the masters made money not only in widely varying ways but also in ways that contradicted each other. What one market pro advocated, another ardently opposed.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Crisp engagement on key concept."
+    },
+    {
+      "id": "b10_t038",
+      "blockIndex": 10,
+      "blockType": "paragraph",
+      "charStart": 890,
+      "charEnd": 1018,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:speed_slow|>"
+      ],
+      "text": "It finally occurred to him that studying losses, losing, and how not to lose was more important than studying how to make money.",
+      "taggedText": "<|emotion:contemplation|><|prosody:speed_slow|>It finally occurred to him that studying losses, losing, and how not to lose was more important than studying how to make money.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Measured close on core thesis sentence."
+    },
+    {
+      "id": "b11_t039",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 262,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The second part of the book presents the lessons Jim learned from his losing experience. Namely, there are as many ways to make money in the markets as there are people participating in the markets, but there are relatively few ways to lose money in the markets.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>The second part of the book presents the lessons Jim learned from his losing experience. Namely, there are as many ways to make money in the markets as there are people participating in the markets, but there are relatively few ways to lose money in the markets.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b11_t040",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 263,
+      "charEnd": 560,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "People lose money in the markets either because of errors in their analysis or because of psychological factors that prevent the application of the analysis. Most of the losses are due to the latter. All analytical methods have some validity and make allowances for the times when they won't work.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>People lose money in the markets either because of errors in their analysis or because of psychological factors that prevent the application of the analysis. Most of the losses are due to the latter. All analytical methods have some validity and make allowances for the times when they won't work.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b11_t041",
+      "blockIndex": 11,
+      "blockType": "paragraph",
+      "charStart": 561,
+      "charEnd": 720,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "But psychological factors can keep you in a losing position and also cause you to abandon one method for another when the first one produces a losing position.",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>But psychological factors can keep you in a losing position and also cause you to abandon one method for another when the first one produces a losing position.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b12_t042",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 185,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "The third part of the book shows you how to avoid the losses due to psychological factors. Trading and investment mistakes are well known and easily understood but difficult to correct.",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>The third part of the book shows you how to avoid the losses due to psychological factors. Trading and investment mistakes are well known and easily understood but difficult to correct.",
+      "pauseAfterMs": 340,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b12_t043",
+      "blockIndex": 12,
+      "blockType": "paragraph",
+      "charStart": 186,
+      "charEnd": 456,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "What you need is not a long litany of complex psychological theories but a simple framework to help you understand, accept, and thereby avoid catastrophic losses. This book will help you recognize, identify, and avoid the pitfalls of investing, trading, and speculating.",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>What you need is not a long litany of complex psychological theories but a simple framework to help you understand, accept, and thereby avoid catastrophic losses. This book will help you recognize, identify, and avoid the pitfalls of investing, trading, and speculating.",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b13_t044",
+      "blockIndex": 13,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 232,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "So, why a book on losing? Because, there are as many ways to make money in the markets as there are participants but relatively few ways to lose, and despite all the books on how to make money in the markets, most of us aren't rich!",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>So, why a book on losing? Because, there are as many ways to make money in the markets as there are participants but relatively few ways to lose, and despite all the books on how to make money in the markets, most of us aren't rich!",
+      "pauseAfterMs": 760,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    },
+    {
+      "id": "b14_t045",
+      "blockIndex": 14,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 16,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contentment|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Brendan Moynihan",
+      "taggedText": "<|emotion:contentment|><|prosody:expressive_high|>Brendan Moynihan",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Clear, approachable analytical narration."
+    },
+    {
+      "id": "b15_t046",
+      "blockIndex": 15,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 13,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:determination|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "Nashville, TN",
+      "taggedText": "<|emotion:determination|><|prosody:expressive_high|>Nashville, TN",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Steady authoritative pacing."
+    },
+    {
+      "id": "b16_t047",
+      "blockIndex": 16,
+      "blockType": "paragraph",
+      "charStart": 0,
+      "charEnd": 8,
+      "speaker": "narrador",
+      "emotionTags": [
+        "<|emotion:contemplation|>",
+        "<|prosody:expressive_high|>"
+      ],
+      "text": "May 1994",
+      "taggedText": "<|emotion:contemplation|><|prosody:expressive_high|>May 1994",
+      "pauseAfterMs": 860,
+      "foleyCue": null,
+      "direction": "Thoughtful analytical narration."
+    }
+  ]
+}
