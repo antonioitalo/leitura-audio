@@ -31,6 +31,10 @@ let activePlayToken = 0;
 let activeAbortResolve = null;
 let sharedAudioCtx = null;
 
+export function isDictionaryAudioPlaying() {
+  return Boolean((activeAudio && !activeAudio.paused && !activeAudio.ended) || activeBufferSource);
+}
+
 // In-memory LRU caches for instant zero-lag dictionary pronunciation
 const decodedBufferCache = new Map(); // wordKey -> { buffer, url, startOffset, duration }
 const prewarmAudioPool = new Map();   // url -> HTMLAudioElement

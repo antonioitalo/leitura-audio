@@ -238,6 +238,10 @@ export function buildLexicon({ conceptMap = new Map(), userRecords = [], bookId 
       personMeta: con.personMeta || '',
       general: con.general || '',
       visual: con.visual || null,
+      geo: con.geo || null,
+      etymology: con.etymology || '',
+      synonyms: con.synonyms || [],
+      rootConcept: con.rootConcept || null,
       drills: con.drills || [],
       isUserTerm: false,
       userKind: '',
@@ -287,9 +291,13 @@ export function buildLexicon({ conceptMap = new Map(), userRecords = [], bookId 
       id: rec.id,
       title: cleanLabel,
       category: rec.category || (kind === 'vocab' ? 'vocabulario' : 'conceito'),
-      personMeta: '',
+      personMeta: rec.personMeta || '',
       general: rec.definition || rec.general || '',
       visual: rec.visual || null,
+      geo: rec.geo || null,
+      etymology: rec.etymology || '',
+      synonyms: rec.synonyms || [],
+      rootConcept: rec.rootConcept || null,
       drills: rec.drills || [],
       isUserTerm: true,
       userKind: kind,
@@ -337,11 +345,11 @@ export function resolveTermInLexicon(rawText, lexicon) {
   if (directId && lexicon.byId.has(directId)) return lexicon.byId.get(directId);
 
   if (!key.includes(' ')) {
-    for (const sg of singularCandidatesPt(key)) {
+    for (const sg of [...singularCandidatesPt(key), ...singularCandidatesEn(key)]) {
       const id = lexicon.byAlias.get(sg);
       if (id && lexicon.byId.has(id)) return lexicon.byId.get(id);
     }
-    for (const pl of pluralCandidatesPt(key)) {
+    for (const pl of [...pluralCandidatesPt(key), ...pluralCandidatesEn(key)]) {
       const id = lexicon.byAlias.get(pl);
       if (id && lexicon.byId.has(id)) return lexicon.byId.get(id);
     }

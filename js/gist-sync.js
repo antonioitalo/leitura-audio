@@ -310,6 +310,8 @@ export class GistSync extends EventTarget {
           this.dirty = false;
           safeSetItem(DIRTY_KEY, '0');
           clearTimeout(this.pushTimer);
+          this.pushTimer = null;
+          this.pushDueAt = 0;
         }
         if (res.changed) this._emitSyncChange('broadcast', res.changedKeys);
         this._emitStatus();
@@ -784,8 +786,10 @@ export class GistSync extends EventTarget {
   markHighlightAiSeen(hlId) {
     const h = this.state.highlights?.[hlId];
     if (!h || h.deleted || !h.ai || h.aiSeen) return;
+    const now = new Date().toISOString();
     h.aiSeen = true;
-    h.aiSeenAt = new Date().toISOString();
+    h.aiSeenAt = now;
+    this.state.updatedAt = now;
     this._saveState();
     this._markDirty();
     this._broadcast({ type: 'state-mutated', state: this.state, keys: ['highlights'] });
@@ -940,7 +944,16 @@ export class GistSync extends EventTarget {
     if (snapshot) {
       this.state.concepts[conceptId] = { ...snapshot, updatedAt: now };
     } else {
-      delete this.state.concepts[conceptId];
+      this.state.concepts[conceptId] = {
+        id: conceptId,
+        status: 'new',
+        level: 0,
+        isCard: false,
+        source: 'explicit',
+        books: [],
+        seenIn: {},
+        updatedAt: now,
+      };
     }
     this.state.updatedAt = now;
     this._saveState();
@@ -1022,7 +1035,7 @@ export class GistSync extends EventTarget {
     if (target.definition) target.definition = pickStr(target.definition, '', 340);
   }
 
-  saveVocabWord(word, { definition = '', bookId = '', chapterCode = '', chapterNumber = 0, blockIndex = null, status = 'learning', isCard = true, userNote, aliases, category, personMeta, etymology, synonyms, contextSentence, visual, geo, rootConcept } = {}) {
+  saveVocabWord(word, { definition = '', bookId = '', chapterCode = '', chapterNumber = 0, blockIndex = null, status = 'learning', isCard = true, userNote, aliases, category, personMeta, etymology, translation, phonetic, lang, synonyms, contextSentence, visual, geo, rootConcept } = {}) {
     const clean = cleanTermText(word);
     if (!clean) return null;
     const id = GistSync.vocabId(clean);
@@ -1055,7 +1068,7 @@ export class GistSync extends EventTarget {
       createdAt: existing?.createdAt || now,
       updatedAt: now,
     };
-    this._applyRichMeta(next, existing, { category: category || 'vocabulario', personMeta, etymology, synonyms, contextSentence, visual, geo, rootConcept });
+    this._applyRichMeta(next, existing, { category: category || 'vocabulario', personMeta, etymology, translation, phonetic, lang, synonyms, contextSentence, visual, geo, rootConcept });
     if (userNote !== undefined) {
       next.userNote = String(userNote || '').trim();
       next.userNoteUpdatedAt = now;
@@ -1069,7 +1082,7 @@ export class GistSync extends EventTarget {
     return next;
   }
 
-  saveCustomConcept({ id = '', title = '', definition = '', category = 'conceito', aliases = [], status = 'learning', isCard = true, bookId = '', chapterCode = '', chapterNumber = 0, blockIndex = null, userNote, personMeta, etymology, synonyms, contextSentence, visual, geo, rootConcept } = {}) {
+  saveCustomConcept({ id = '', title = '', definition = '', category = 'conceito', aliases = [], status = 'learning', isCard = true, bookId = '', chapterCode = '', chapterNumber = 0, blockIndex = null, userNote, personMeta, etymology, translation, phonetic, lang, synonyms, contextSentence, visual, geo, rootConcept } = {}) {
     const cleanTitle = cleanTermText(title) || String(title || '').trim();
     if (!cleanTitle) return null;
     const isSingle = !cleanTitle.includes(' ');
@@ -1104,7 +1117,7 @@ export class GistSync extends EventTarget {
       createdAt: existing?.createdAt || now,
       updatedAt: now,
     };
-    this._applyRichMeta(next, existing, { category, personMeta, etymology, synonyms, contextSentence, visual, geo, rootConcept });
+    this._applyRichMeta(next, existing, { category, personMeta, etymology, translation, phonetic, lang, synonyms, contextSentence, visual, geo, rootConcept });
     if (userNote !== undefined) {
       next.userNote = String(userNote || '').trim();
       next.userNoteUpdatedAt = now;
@@ -1395,12 +1408,17 @@ export class GistSync extends EventTarget {
       const lAiTs = Date.parse(lHl?.ai?.updatedAt || '') || 0;
       if (rHl?.ai && rAiTs > lAiTs) { base.ai = rHl.ai; changedKeys.add('highlights'); }
       else if (rHl?.ai && rAiTs >= lAiTs) base.ai = rHl.ai;
-      else if (lHl?.ai) base.ai = lHl.ai;
+      else if (lHl?.ai) { base.ai = lHl.ai; if (lAiTs > rAiTs) localAheadOfRemote = true; }
       const latestAiTs = Date.parse(base.ai?.updatedAt || '') || 0;
-      const bestSeenTs = Math.max(Date.parse(lHl.aiSeenAt || '') || 0, Date.parse(rHl.aiSeenAt || '') || 0);
+      const lSeenTs = Date.parse(lHl.aiSeenAt || '') || 0;
+      const rSeenTs = Date.parse(rHl.aiSeenAt || '') || 0;
+      const bestSeenTs = Math.max(lSeenTs, rSeenTs);
       if (bestSeenTs > 0) {
         base.aiSeenAt = new Date(bestSeenTs).toISOString();
+        const prevAiSeen = Boolean(lHl.aiSeen);
         base.aiSeen = bestSeenTs >= latestAiTs;
+        if (rSeenTs > lSeenTs && base.aiSeen !== prevAiSeen) changedKeys.add('highlights');
+        if (lSeenTs > rSeenTs) localAheadOfRemote = true;
       } else {
         base.aiSeen = Boolean(lHl.aiSeen || rHl.aiSeen);
       }
@@ -1413,6 +1431,7 @@ export class GistSync extends EventTarget {
       } else if (lNoteTs > rNoteTs) {
         base.userNote = lHl.userNote || '';
         base.noteUpdatedAt = lHl.noteUpdatedAt;
+        localAheadOfRemote = true;
       } else if (rHl.userNote && !lHl.userNote) {
         base.userNote = rHl.userNote;
       }
@@ -1473,6 +1492,7 @@ export class GistSync extends EventTarget {
       } else if (lNoteTs > rNoteTs) {
         base.userNote = lCon.userNote || '';
         base.userNoteUpdatedAt = lCon.userNoteUpdatedAt;
+        localAheadOfRemote = true;
       }
       // Preserve server-agent enrichment (cards, drills, conceptId) independently
       const rEnrTs = Date.parse(rCon?.enrichmentUpdatedAt || '') || 0;
@@ -1488,6 +1508,7 @@ export class GistSync extends EventTarget {
         if (Array.isArray(lCon.drills) && lCon.drills.length) base.drills = lCon.drills;
         if (lCon.conceptId) base.conceptId = lCon.conceptId;
         base.enrichmentUpdatedAt = lCon.enrichmentUpdatedAt;
+        localAheadOfRemote = true;
       } else {
         if ((!base.cards || !base.cards.length) && (rCon.cards?.length || lCon.cards?.length)) {
           base.cards = rCon.cards?.length ? rCon.cards : lCon.cards;
@@ -1502,7 +1523,7 @@ export class GistSync extends EventTarget {
         }
       }
       // Preserve rich dictionary metadata when either side has it
-      for (const rk of ['category', 'personMeta', 'etymology', 'contextSentence', 'visual', 'geo', 'rootConcept']) {
+      for (const rk of ['category', 'personMeta', 'etymology', 'translation', 'phonetic', 'lang', 'contextSentence', 'visual', 'geo', 'rootConcept']) {
         if (base[rk] == null || base[rk] === '') {
           if (rCon[rk] != null && rCon[rk] !== '') {
             base[rk] = rCon[rk];
@@ -1859,6 +1880,7 @@ export class GistSync extends EventTarget {
   flushKeepalive() {
     if (!this.dirty || !this.isConfigured() || this.fatalError) return;
     if (this.activeSync || !this.lastSyncAt || this.pushCooldownUntil > Date.now()) return;
+    if (Date.now() - this.lastSyncAt > 45000) return;
     clearTimeout(this.pushTimer);
     this.pushTimer = null;
     this.pushDueAt = 0;

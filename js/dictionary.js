@@ -66,6 +66,17 @@ export function peekTranslatedText(rawText, { from = 'auto', to = 'pt' } = {}) {
 
 let speakTextToken = 0;
 
+export function stopSpeakText() {
+  speakTextToken += 1;
+  stopDictionaryAudio();
+  neuralTTS.stopOnce?.();
+  try {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  } catch {}
+}
+
 export function speakText(text, lang = 'en-US', audioUrl = '', opts = {}) {
   const clean = String(text || '').trim();
   if (!clean && !audioUrl) return false;
@@ -205,8 +216,9 @@ export async function translateText(rawText, { from = 'auto', to = 'pt' } = {}) 
 
     if (result) {
       translateMemCache.set(cacheKey, result);
-      cache[cacheKey] = result;
-      saveTranslateCache(cache);
+      const latestCache = loadTranslateCache();
+      latestCache[cacheKey] = result;
+      saveTranslateCache(latestCache);
     }
     return result;
   })().finally(() => {
@@ -638,7 +650,9 @@ export function generateEnglishLemmas(rawWord) {
 }
 
 async function queryFreeDictionaryEn(word) {
-  const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`;
+  const normalized = String(word || '').replace(/[\u2018\u2019]/g, "'").trim();
+  if (!normalized || normalized.includes("'")) return null;
+  const url = `https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(normalized)}`;
   const data = await fetchJson(url, 4500);
   if (!Array.isArray(data) || !data.length) return null;
   const entry = data[0];
@@ -841,6 +855,8 @@ export function parseWiktionaryPtExtract(extract, word = '') {
   const ptMatch = raw.match(/(?:^|\n)=\s*Portugu[êe]s\s*=\s*\n/i);
   if (ptMatch) {
     ptSection = raw.slice(ptMatch.index + ptMatch[0].length);
+  } else if (/(?:^|\n)=\s*[^=\n]+\s*=/.test(raw)) {
+    return null;
   }
   const nextLang = ptSection.match(/\n=\s*[^=\n]+\s*=\s*(?:\n|$)/);
   if (nextLang) ptSection = ptSection.slice(0, nextLang.index);
@@ -1528,6 +1544,9 @@ export async function lookupWord(rawWord, opts = {}) {
       const [tr, lex] = await Promise.all([trPromise, dictPromise]);
       bothDone = true;
       result = composeForeign(tr, lex, false);
+      if (result && (!tr || !lex)) {
+        result._partialCache = true;
+      }
     }
 
     if (!result) {
@@ -1547,8 +1566,12 @@ export async function lookupWord(rawWord, opts = {}) {
     }
 
     if (result) {
-      cache[cacheKey] = result;
-      saveCache(cache);
+      if (result._partialCache) {
+        delete result._partialCache;
+      } else {
+        cache[cacheKey] = result;
+        saveCache(cache);
+      }
     }
     return result;
   }
@@ -1633,8 +1656,8 @@ export async function lookupWord(rawWord, opts = {}) {
         }
       }
 
-      const geo = wp?.geo || null;
-      const kind = geo ? 'lugar' : (wp?.kind === 'pessoa' && !lex.senses?.length ? 'pessoa' : 'vocabulario');
+      const geo = !circularRef ? (wp?.geo || null) : null;
+      const kind = geo ? 'lugar' : (!circularRef && wp?.kind === 'pessoa' && !lex.senses?.length ? 'pessoa' : 'vocabulario');
 
       result = {
         word: lex.word || key,

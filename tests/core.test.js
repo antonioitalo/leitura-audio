@@ -1547,6 +1547,114 @@ test('Zero-wait audio and cache: computeTrimOffsets, trimPcmSilenceBounds, peekW
   }
 });
 
+test('Bugfix regressions: short sync, overlap highlights, Wiktionary guard, cloze $, non-spoiler zoom, tombstones, translation meta, and EN inflection', async () => {
+  const { isSyncUsable, findActiveSyncWord, findActiveSyncSentence } = await import('../js/audio-sync.js');
+  const { parseWiktionaryPtExtract } = await import('../js/dictionary.js');
+
+  // 1. Short chapter sync (preface-columbia 3/3 blocks) must be usable
+  const shortSync = JSON.parse(fs.readFileSync(path.join(ROOT, 'chapters/losing-a-million/sync/preface-columbia.json'), 'utf8'));
+  assert.equal(isSyncUsable(shortSync), true);
+
+  // 2. Optional holdGapSec keeps highlights steady across natural pauses
+  const demoSync = {
+    words: [[0, 0, 4, 0.0, 0.5], [0, 5, 10, 1.3, 1.8]],
+    sentences: [[0, 0, 10, 0.0, 1.8], [1, 0, 8, 3.6, 4.5]],
+  };
+  assert.equal(findActiveSyncWord(demoSync, 1.0, 0.35), null);
+  assert.equal(findActiveSyncWord(demoSync, 1.0, 0.85)?.startOffset, 0);
+  assert.equal(findActiveSyncSentence(demoSync, 3.4, 1.2), null);
+  assert.equal(findActiveSyncSentence(demoSync, 3.4, 2.0)?.blockIndex, 0);
+
+  // 3. Shorter non-card highlight inside longer isCard highlight stays visible
+  const overlapHtml = renderRichText('One two three four five', {
+    highlights: [
+      { id: 'hl-long', startOffset: 0, endOffset: 23, quote: 'One two three four five', isCard: true },
+      { id: 'hl-short', startOffset: 4, endOffset: 7, quote: 'two', isCard: false },
+    ],
+  });
+  assert.match(overlapHtml, /data-hl-id="hl-short"[^>]*>two<\/mark>/);
+  assert.match(overlapHtml, /data-hl-id="hl-long"/);
+
+  // 4. Foreign-only Wiktionary extract returns null for PT
+  assert.equal(parseWiktionaryPtExtract('= Inglês =\n== Substantivo ==\n# A bird\n', 'swan'), null);
+
+  // 5. Cloze handles $ amounts without corruption, image zoom hides title pre-reveal, invalid due is due
+  assert.equal(isCardDue({ due: 'not-a-date' }), true);
+  const c1 = {
+    id: 'c1',
+    type: 'drill',
+    conceptTitle: 'Secret Answer',
+    bookId: 'losing-a-million',
+    chapterCode: 'cap-01',
+    blockIndex: -1,
+    drill: { format: 'image-identify', prompt: 'Who?', image: './assets/icon.svg', options: ['A', 'B'], answer: 0 },
+  };
+  const deckHidden = renderReviewDeck({
+    cards: [c1],
+    dueCards: [c1],
+    fsrsMap: {},
+    mode: 'due',
+    index: 0,
+    revealed: false,
+    picked: null,
+    icon: () => '',
+  });
+  assert.match(deckHidden, /data-act="zoom-img"/);
+  assert.doesNotMatch(deckHidden, /data-title="Secret Answer"/);
+  assert.doesNotMatch(deckHidden, /data-act="open-reader-block"/);
+
+  const c2 = {
+    id: 'c2',
+    type: 'drill',
+    conceptTitle: 'Cash',
+    bookId: 'losing-a-million',
+    chapterCode: 'cap-01',
+    blockIndex: 0,
+    drill: { format: 'cloze', prompt: 'He lost ______.', options: ['$100 & $&', '$50'], answer: 0 },
+  };
+  const clozeRevealed = renderReviewDeck({
+    cards: [c2],
+    dueCards: [c2],
+    fsrsMap: {},
+    mode: 'due',
+    index: 0,
+    revealed: true,
+    picked: 0,
+    icon: () => '',
+  });
+  assert.match(clozeRevealed, /class="cloze-filled">\$100 &amp; \$&amp;<\/span>/);
+
+  // 6. GistSync preserves translation/phonetic/lang and writes reset tombstone on null undo
+  store.clear();
+  const gs = new GistSync();
+  const savedVocab = gs.saveVocabWord('leverage', {
+    definition: 'Alavanca financeira',
+    translation: 'alavancagem',
+    phonetic: '/ˈliːvərɪdʒ/',
+    lang: 'en',
+    bookId: 'losing-a-million',
+  });
+  assert.equal(savedVocab.translation, 'alavancagem');
+  assert.equal(savedVocab.phonetic, '/ˈliːvərɪdʒ/');
+  assert.equal(savedVocab.lang, 'en');
+  gs.restoreConceptSnapshot('c-undo', null);
+  gs._mergeRemote({
+    concepts: {
+      'c-undo': { id: 'c-undo', status: 'known', source: 'explicit', updatedAt: '2020-01-01T00:00:00Z' },
+    },
+  });
+  assert.equal(gs.getConceptState('c-undo'), 'new');
+
+  // 7. buildLexicon preserves geo and resolveTermInLexicon resolves English plural -> singular
+  const lex = buildLexicon({
+    conceptMap: new Map([['place-x', { id: 'place-x', title: 'Saratov', category: 'lugar', geo: { lat: 51.5, lon: 46.0, zoom: 6 } }]]),
+    userRecords: [{ id: 'vocab:city', kind: 'vocab', word: 'city', title: 'city', status: 'learning' }],
+    bookId: 'losing-a-million',
+  });
+  assert.deepEqual(lex.byId.get('place-x').geo, { lat: 51.5, lon: 46.0, zoom: 6 });
+  assert.equal(resolveTermInLexicon('cities', lex)?.id, 'vocab:city');
+});
+
 
 
 

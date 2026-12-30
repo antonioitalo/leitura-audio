@@ -1,5 +1,5 @@
 importScripts('js/background-downloads-sw.js');
-const SHELL_CACHE = 'leitura-shell-v36';
+const SHELL_CACHE = 'leitura-shell-v37';
 const MEDIA_CACHE = 'folio-media-v1';
 const DATA_CACHE = 'leitura-data-v3';
 const OFFLINE_CACHE = 'leitura-offline-v1';
@@ -74,7 +74,10 @@ async function offlineMedia(request) {
   const headers = new Headers(response.headers);
   headers.set('Accept-Ranges', 'bytes');
   const range = request.headers.get('Range');
-  if (!range) return request.method === 'HEAD' ? new Response(null, { status: 200, headers }) : response;
+  if (!range) {
+    if (request.method === 'HEAD') return new Response(null, { status: 200, headers });
+    return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+  }
 
   let blob = activeBlobUrl === request.url && activeBlob ? activeBlob : null;
   if (!blob) {
@@ -120,11 +123,12 @@ async function networkFirstWithTimeout(request, timeoutMs = 4000) {
     const res = await fetch(request, { signal: controller.signal });
     clearTimeout(timer);
     if (res.status === 304) return res;
-    if (res.ok) {
+    if (res.status === 200) {
       const cache = await caches.open(DATA_CACHE);
       await cache.put(request, res.clone());
       return res;
     }
+    if (res.ok) return res;
     if (cached) return cached;
     return res;
   } catch {
@@ -137,7 +141,7 @@ async function networkFirstWithTimeout(request, timeoutMs = 4000) {
 async function staleWhileRevalidate(event, request) {
   const cached = await matchDataCaches(request);
   const netPromise = fetch(request).then(async res => {
-    if (res.ok) {
+    if (res.status === 200) {
       const cache = await caches.open(DATA_CACHE);
       await cache.put(request, res.clone());
     }
@@ -175,21 +179,18 @@ self.addEventListener('fetch', event => {
 
   if (request.mode === 'navigate') {
     event.respondWith((async () => {
-      const ctrl = new AbortController();
-      const timer = setTimeout(() => ctrl.abort(), 2500);
+      const cache = await caches.open(SHELL_CACHE);
+      const indexUrl = new URL('index.html', ROOT);
+      const cached = await cache.match(indexUrl);
+      if (cached) return cached;
       try {
-        const res = await fetch(request, { signal: ctrl.signal });
-        clearTimeout(timer);
-        if (res.ok) {
-          const cache = await caches.open(SHELL_CACHE);
-          await cache.put(new URL('index.html', ROOT), res.clone());
+        const res = await fetch(request);
+        if (res.status === 200) {
+          await cache.put(indexUrl, res.clone());
           return res;
         }
-      } catch {
-        clearTimeout(timer);
-      }
-      const cache = await caches.open(SHELL_CACHE);
-      return (await cache.match(new URL('index.html', ROOT))) || new Response('Abra online uma vez para preparar o modo offline.', { status: 503 });
+      } catch {}
+      return new Response('Abra online uma vez para preparar o modo offline.', { status: 503 });
     })());
     return;
   }
@@ -203,7 +204,7 @@ self.addEventListener('fetch', event => {
       const cached = await cache.match(cleanURL);
       if (cached) return cached;
       const res = await fetch(request);
-      if (res.ok) await cache.put(cleanURL, res.clone());
+      if (res.status === 200) await cache.put(cleanURL, res.clone());
       return res;
     })());
   }

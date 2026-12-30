@@ -93,13 +93,18 @@ export class PredictivePreloader {
         try {
           const img = new Image();
           img.decoding = 'async';
-          if ('fetchPriority' in img) img.fetchPriority = priority === 'high' ? 'high' : 'low';
+          if ('fetchPriority' in img) img.fetchPriority = (priority === 'high' || priority === 'immediate') ? 'high' : 'low';
           img.src = url;
-          if (typeof img.decode === 'function') await img.decode().catch(() => {});
-          this.decodedImages.set(url, img);
-          if (this.decodedImages.size > this.maxDecodedImages) {
-            const oldestKey = this.decodedImages.keys().next().value;
-            this.decodedImages.delete(oldestKey);
+          let decoded = true;
+          if (typeof img.decode === 'function') {
+            decoded = await img.decode().then(() => true).catch(() => false);
+          }
+          if (decoded && img.naturalWidth > 0) {
+            this.decodedImages.set(url, img);
+            if (this.decodedImages.size > this.maxDecodedImages) {
+              const oldestKey = this.decodedImages.keys().next().value;
+              this.decodedImages.delete(oldestKey);
+            }
           }
         } catch {} finally {
           this.inflightImages.delete(url);
@@ -115,7 +120,11 @@ export class PredictivePreloader {
   warmGlossary(book, { priority = 'low' } = {}) {
     if (!book?.glossaryUrl || this.warmedGlossaries.has(book.id)) return;
     this.warmedGlossaries.add(book.id);
-    this._enqueue(() => fetchBookGlossary(book.glossaryUrl).catch(() => null), priority);
+    this._enqueue(async () => {
+      const gl = await fetchBookGlossary(book.glossaryUrl).catch(() => null);
+      if (!gl) this.warmedGlossaries.delete(book.id);
+      return gl;
+    }, priority);
   }
 
   warmChapter(book, chapter, { includeVisuals = true, includeConceptVisuals = false, priority = 'high' } = {}) {
@@ -129,6 +138,10 @@ export class PredictivePreloader {
     if (chapter.textUrl) {
       this._enqueue(async () => {
         const textData = await fetchChapterText(chapter.textUrl).catch(() => null);
+        if (!textData) {
+          this.warmedChapters.delete(key);
+          return null;
+        }
         if (includeConceptVisuals && !this.isDataSaver() && Array.isArray(textData?.blocks)) {
           let count = 0;
           for (const b of textData.blocks) {
@@ -158,15 +171,22 @@ export class PredictivePreloader {
       }, priority);
     }
     if (chapter.cardsUrl && !this.warmedCards.has(`${book.id}:${chapter.code}`)) {
-      this.warmedCards.add(`${book.id}:${chapter.code}`);
+      const cardKey = `${book.id}:${chapter.code}`;
+      this.warmedCards.add(cardKey);
       this._enqueue(async () => {
         const data = await fetchChapterCards(chapter.cardsUrl).catch(() => null);
         if (data) this.onCardsLoaded?.(book.id, chapter.code, data);
+        else this.warmedCards.delete(cardKey);
       }, priority);
     }
     if (chapter.syncUrl && !this.warmedSyncs.has(`${book.id}:${chapter.code}`)) {
-      this.warmedSyncs.add(`${book.id}:${chapter.code}`);
-      this._enqueue(() => fetchChapterSync(chapter.syncUrl).catch(() => null), priority);
+      const syncKey = `${book.id}:${chapter.code}`;
+      this.warmedSyncs.add(syncKey);
+      this._enqueue(async () => {
+        const sd = await fetchChapterSync(chapter.syncUrl).catch(() => null);
+        if (!sd) this.warmedSyncs.delete(syncKey);
+        return sd;
+      }, priority);
     }
     if (includeVisuals && !this.isDataSaver() && chapter.visualSummary?.length) {
       chapter.visualSummary.forEach((slide, i) => {

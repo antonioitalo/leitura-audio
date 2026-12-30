@@ -9,8 +9,8 @@ import { CATALOG_SERVER, fetchLibraryCatalog, fetchConceptsCatalog, catalogToFol
 import { GistSync, SYNCED_PREF_KEYS } from './gist-sync.js';
 import { renderReviewDeck, gradeCard, isCardDue, pickConceptDrill } from './review.js';
 import { BookReader } from './reader.js';
-import { lookupWord, cleanWord, extractContextSentence, translateText, speakText, isForeignLang, normalizeLang, peekWordCache, peekTranslatedText } from './dictionary.js';
-import { prewarmPronunciation } from './pronunciation.js';
+import { lookupWord, cleanWord, extractContextSentence, translateText, speakText, stopSpeakText, isForeignLang, normalizeLang, peekWordCache, peekTranslatedText } from './dictionary.js';
+import { prewarmPronunciation, isDictionaryAudioPlaying } from './pronunciation.js';
 import { neuralTTS, DEFAULT_VOICES, TTS_SPEEDS, buildChapterSpeechQueue } from './neural-tts.js';
 import { renderLiveMapHTML } from './live-map.js';
 import { cleanTermText } from './concept-engine.js';
@@ -20,6 +20,8 @@ import { soundscape } from './soundscape.js';
 import { PredictivePreloader } from './preloader.js';
 import Panzoom from './vendor/panzoom.mjs';
 import { tinykeys } from './vendor/tinykeys.mjs';
+
+const PLAYBACK_SPEEDS = [0.75, 1, 1.1, 1.25, 1.5, 1.75, 2, 2.5];
 
 function foldSearch(text) {
   return String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -154,7 +156,31 @@ let reviewState = { mode: 'due', index: 0, revealed: false, picked: null, review
 
 const workerReady = prepareWorker();
 const player = new Player({ plex: mediaAPI, downloads, getServer, artworkURL: cover, settings });
-soundscape.setAudioPlayingCheck(() => Boolean(player.playing || (player.audio && !player.audio.paused && !player.audio.ended)));
+soundscape.setAudioPlayingCheck(() => Boolean(
+  player.playing
+  || (player.audio && !player.audio.paused && !player.audio.ended)
+  || neuralTTS.isSpeaking()
+  || isDictionaryAudioPlaying()
+));
+
+function pauseAudioForReadingInteraction() {
+  if (player.playing) {
+    player.pause();
+    syncReaderAudioUI();
+  }
+  if (neuralTTS.active && (neuralTTS.playing || neuralTTS.loading)) {
+    neuralTTS.pause();
+  }
+}
+
+function stopAuxiliaryAudio() {
+  stopSpeakText();
+  if (neuralTTS.active) neuralTTS.stop();
+  if (player.book) {
+    player.setupMediaSession();
+    player.updateMediaSession();
+  }
+}
 
 let summaryModalState = null;
 let summaryPanzoom = null;
@@ -190,7 +216,7 @@ function ensureReaderWordSyncLoop() {
     const sameBook = Boolean(player.book && reader.book && player.book.id === reader.book.id);
     const chapterCode = sameBook ? (player.track?.chapterCode || '') : '';
     if (!sameBook || !chapterCode || chapterCode !== reader.chapter?.code) return;
-    const rawPos = Number(player.audio?.currentTime);
+    const rawPos = player.pendingSeek != null ? Number(player.pendingSeek) : Number(player.audio?.currentTime);
     const position = Number.isFinite(rawPos) && rawPos >= 0 ? rawPos : (Number(player.position) || 0);
     reader.updateAudioSync({ playing: true, sameBook: true, chapterCode, position });
     readerWordSyncRaf = requestAnimationFrame(tick);
@@ -239,11 +265,18 @@ function stepReaderFontSize(delta) {
 
 async function switchReaderChapter(code) {
   if (!code || !reader.book) return;
+  stopSpeakText();
   neuralTTS.stop();
+  conceptPopoverState = null;
   reader.closeOverlays();
   reader.flushBeforeSwitch();
   telemetry.onReaderClose();
-  await openReaderView(reader.book.id, code, { pushHistory: false });
+  try {
+    await openReaderView(reader.book.id, code, { pushHistory: false });
+  } catch (err) {
+    if (reader.isOpen) telemetry.onReaderOpen();
+    throw err;
+  }
 }
 
 function isReaderBlockBookmarked(bookId, chapterCode, blockIndex) {
@@ -327,12 +360,31 @@ const reader = new BookReader({
       neuralTTS.prewarmChunk(topBlockText, book?.language || 'pt-BR');
     }
   },
+  onSyncLoaded: () => {
+    syncReaderAudioUI();
+  },
+  onSelectionBarShow: () => {
+    pauseAudioForReadingInteraction();
+  },
+  onPopoverClose: () => {
+    conceptPopoverState = null;
+    stopSpeakText();
+  },
+});
+
+neuralTTS.onStateChange(st => {
+  if (st?.playing) soundscape.suspend();
+  if (reader.isOpen) reader.updateNeuralTTSUI(st);
+  if (!st?.active && player.book) {
+    player.setupMediaSession();
+    player.updateMediaSession();
+  }
 });
 
 const telemetry = new ReadingTelemetry({
   gistSync,
   isReading: () => reader.isOpen,
-  isListening: () => player.playing,
+  isListening: () => Boolean(player.playing || neuralTTS.playing),
   isModalOpen: () => Boolean(modal.open),
   getReaderWords: () => reader.getReadWordsSoFar(),
   externalListening: true,
@@ -862,7 +914,8 @@ function assembleReviewCards() {
     if (reviewState.filterChapterCode) {
       const targetBook = reviewState.filterBookId || (rec.books || [])[0] || '';
       const inSeen = Boolean(targetBook && rec.seenIn?.[targetBook]?.chapters?.includes(reviewState.filterChapterCode));
-      const inCh = rec.chapterCode === reviewState.filterChapterCode;
+      const hasAnySeenIn = rec.seenIn && Object.keys(rec.seenIn).length > 0;
+      const inCh = (!hasAnySeenIn || (!rec.seenIn[targetBook] && (rec.books?.length || 0) <= 1)) && rec.chapterCode === reviewState.filterChapterCode;
       if (!inSeen && !inCh) continue;
     }
 
@@ -1099,12 +1152,17 @@ function renderReviewPage() {
 }
 
 function closeReaderView({ popHistory = false, clearHash = true } = {}) {
-  if (!reader.isOpen) return;
-  conceptPopoverState = null;
+  stopReaderWordSyncLoop();
+  stopSpeakText();
   neuralTTS.stop();
+  conceptPopoverState = null;
+  if (!reader.isOpen) {
+    reader.close();
+    return;
+  }
   telemetry.onReaderClose();
   reader.close();
-  if (popHistory && history.state?.layer === 'reader') {
+  if (popHistory && history.state?.layer === 'reader' && history.state?.pushed) {
     ignoreNextPop = true;
     history.back();
   } else if (clearHash && /^#read\//.test(location.hash || '')) {
@@ -1113,7 +1171,12 @@ function closeReaderView({ popHistory = false, clearHash = true } = {}) {
 }
 
 function openReviewFor(bookId = null, chapterCode = null) {
-  const hadOverlay = reader.isOpen || modal.open || ['modal', 'reader'].includes(history.state?.layer);
+  const fromReader = reader.isOpen;
+  const hadModal = modal.open || history.state?.layer === 'modal';
+  stopReaderWordSyncLoop();
+  stopSpeakText();
+  if (player.playing) player.pause();
+  neuralTTS.stop();
   closeReaderView({ clearHash: false });
   if (modal.open) { modalReturn = null; modal.close(); }
   reviewState.filterBookId = bookId;
@@ -1123,7 +1186,8 @@ function openReviewFor(bookId = null, chapterCode = null) {
   reviewState.revealed = false;
   reviewState.picked = null;
   view = 'review';
-  if (hadOverlay) history.replaceState(null, '', '#review');
+  if (fromReader) history.pushState({ layer: 'review', pushed: true }, '', '#review');
+  else if (hadModal) history.replaceState(null, '', '#review');
   else if (location.hash !== '#review') location.hash = 'review';
   render();
   window.scrollTo(0, 0);
@@ -1157,6 +1221,7 @@ function renderConceptVisual(visual, fallbackAlt) {
 function showFootnoteSheet(fnId) {
   const fn = reader.getFootnoteById(fnId);
   if (!fn) return;
+  pauseAudioForReadingInteraction();
   const label = fn.kind === 'translator' ? `Nota ${fn.marker} · Tradutor` : `Nota ${fn.marker} · Autor`;
   const body = (fn.paragraphs || []).map((p, i) => `<p class="ann-body">${reader.renderFootnotePara(fn.id, i, p)}</p>`).join('');
   showModal(label, body, '', { pushHistory: true });
@@ -1543,9 +1608,12 @@ function renderActiveConceptPopover({ show = false, anchorEl = null, rect = null
 function openReaderConceptPopover({ conceptId, occId = '', hlId = '', anchorEl = null, rect = null } = {}) {
   const cid = getConceptCanonicalId(conceptId);
   if (!cid) return;
+  pauseAudioForReadingInteraction();
+  stopSpeakText();
   const occs = reader.conceptIndex?.byConcept.get(cid) || [];
   let occIdx = occId ? occs.findIndex(o => o.occId === occId) : 0;
   if (occIdx < 0) occIdx = 0;
+  const rawBlk = occs[occIdx]?.blockIndex;
   const conEntry = reader.conceptIndex?.lexicon?.byId.get(cid);
   const rec = gistSync.getConceptRecord(cid);
   const geo = conEntry?.geo || rec?.geo || null;
@@ -1555,7 +1623,7 @@ function openReaderConceptPopover({ conceptId, occId = '', hlId = '', anchorEl =
     term: occs[occIdx]?.surface || cid,
     occIdx,
     hlId,
-    blockIndex: occs[occIdx]?.blockIndex ?? 0,
+    blockIndex: rawBlk != null && rawBlk >= 0 ? rawBlk : 0,
     isNewCustom: false,
     loadingDict: false,
     dictResult: null,
@@ -1571,6 +1639,8 @@ function openReaderConceptPopover({ conceptId, occId = '', hlId = '', anchorEl =
 }
 
 function openReaderWordLookup(hitOrTerm, opts = {}) {
+  pauseAudioForReadingInteraction();
+  stopSpeakText();
   const isObj = hitOrTerm && typeof hitOrTerm === 'object';
   const rawTerm = isObj ? hitOrTerm.word : hitOrTerm;
   const blockIndex = isObj ? (hitOrTerm.blockIndex ?? 0) : (opts.blockIndex ?? 0);
@@ -1759,7 +1829,7 @@ function renderConcepts() {
 
   content.innerHTML =
     heading('Conceitos', `${counts.known + counts.learning}/${counts.all}`) +
-    `<div class="shelf-toolbar" style="flex-direction:column;align-items:flex-start;gap:8px">
+    `<div class="shelf-toolbar" style="flex-direction:column;gap:8px">
       ${bookFiltersHtml}
       <div class="filters" role="group" aria-label="Filtro">
         ${[
@@ -1956,6 +2026,7 @@ function updateSummaryModalInPlace(newIdx) {
 
 function showVisualSummaryModal(slides, startIdx = 0, title = 'Mapas mentais', { pushHistory = true } = {}) {
   if (!slides?.length) { toast('Nenhum mapa mental disponível ainda.'); return; }
+  pauseAudioForReadingInteraction();
   const idx = Math.max(0, Math.min(slides.length - 1, Number(startIdx) || 0));
   if (modal.open && modal.classList.contains('summary-modal') && summaryModalState && summaryModalState.slides === slides) {
     updateSummaryModalInPlace(idx);
@@ -2006,6 +2077,7 @@ function showVisualSummaryModal(slides, startIdx = 0, title = 'Mapas mentais', {
 function showHighlightSheet(hlId) {
   const h = gistSync.state.highlights?.[hlId];
   if (!h || h.deleted) return;
+  pauseAudioForReadingInteraction();
   if (h.ai && !h.aiSeen) {
     gistSync.markHighlightAiSeen(hlId);
     if (reader.isOpen) reader.refreshBlock(h.blockIndex);
@@ -2419,7 +2491,12 @@ function navigate(target) {
   soundscape.tap();
   const prevView = view;
   const hadOverlay = reader.isOpen || modal.open || ['modal', 'reader'].includes(history.state?.layer);
-  if (reader.isOpen) { neuralTTS.stop(); telemetry.onReaderClose(); reader.close(); }
+  stopReaderWordSyncLoop();
+  stopSpeakText();
+  neuralTTS.stop();
+  conceptPopoverState = null;
+  if (reader.isOpen) { telemetry.onReaderClose(); }
+  reader.close();
   if (modal.open) { modalReturn = null; modal.close(); }
   view = labels[target] ? target : 'library';
   if (view !== prevView) {
@@ -2428,6 +2505,7 @@ function navigate(target) {
     content.classList.add('is-entering');
   }
   if (view === 'review') {
+    if (player.playing) player.pause();
     reviewState.filterBookId = null;
     reviewState.filterChapterCode = null;
     reviewState.index = 0;
@@ -2460,8 +2538,8 @@ function showModal(title, html, className = '', { pushHistory = true, returnTo =
   if (!modal.open) {
     modal.showModal();
     if (pushHistory) {
-      if (history.state?.layer === 'modal') history.replaceState({ layer: 'modal' }, '');
-      else history.pushState({ layer: 'modal' }, '');
+      if (history.state?.layer === 'modal') history.replaceState({ layer: 'modal', pushed: Boolean(history.state?.pushed) }, '');
+      else history.pushState({ layer: 'modal', pushed: true }, '');
     }
   }
 }
@@ -2471,12 +2549,12 @@ function closeModalClean({ fromPopState = false } = {}) {
   const ret = modalReturn;
   modalReturn = null;
   if (ret === 'now-playing') {
-    if (fromPopState) history.pushState({ layer: 'modal' }, '');
+    if (fromPopState) history.pushState({ layer: 'modal', pushed: true }, '');
     showNowPlaying({ pushHistory: false });
     return;
   }
   modal.close();
-  if (!fromPopState && history.state?.layer === 'modal') {
+  if (!fromPopState && history.state?.layer === 'modal' && history.state?.pushed) {
     ignoreNextPop = true;
     history.back();
   }
@@ -2485,10 +2563,25 @@ function closeModalClean({ fromPopState = false } = {}) {
 async function openReaderView(bookId, chapterCode, { pushHistory = true, blockIndex = null } = {}) {
   const book = books.find(b => b.id === bookId);
   if (!book) throw new Error('Livro não encontrado.');
+  stopSpeakText();
+  neuralTTS.stop();
+  conceptPopoverState = null;
+  const hadPushedOverlay = Boolean((modal.open || ['modal', 'reader'].includes(history.state?.layer)) && history.state?.pushed);
   const replacingOverlay = modal.open || ['modal', 'reader'].includes(history.state?.layer);
   if (modal.open) { modalReturn = null; modal.close(); }
-  const opened = await reader.open(book, chapterCode, { blockIndex });
+  let opened = false;
+  try {
+    opened = await reader.open(book, chapterCode, { blockIndex });
+  } catch (err) {
+    if (!reader.isOpen && history.state?.layer === 'modal') {
+      history.replaceState(null, '', `#${view}`);
+    }
+    throw err;
+  }
   if (!opened) return;
+  if (blockIndex != null && player.playing) {
+    reader.manualScrollPaused = true;
+  }
   soundscape.pageTurn();
   telemetry.onReaderOpen();
   syncReaderAudioUI();
@@ -2507,10 +2600,10 @@ async function openReaderView(bookId, chapterCode, { pushHistory = true, blockIn
   }, 450);
   const nextHash = `#read/${encodeURIComponent(book.id)}/${encodeURIComponent(reader.chapter?.code || chapterCode)}`;
   if (pushHistory) {
-    if (replacingOverlay) history.replaceState({ layer: 'reader', bookId: book.id, chapterCode: reader.chapter?.code || chapterCode }, '', nextHash);
-    else history.pushState({ layer: 'reader', bookId: book.id, chapterCode: reader.chapter?.code || chapterCode }, '', nextHash);
+    if (replacingOverlay) history.replaceState({ layer: 'reader', pushed: hadPushedOverlay, bookId: book.id, chapterCode: reader.chapter?.code || chapterCode }, '', nextHash);
+    else history.pushState({ layer: 'reader', pushed: true, bookId: book.id, chapterCode: reader.chapter?.code || chapterCode }, '', nextHash);
   } else {
-    history.replaceState({ layer: 'reader', bookId: book.id, chapterCode: reader.chapter?.code || chapterCode }, '', nextHash);
+    history.replaceState({ layer: 'reader', pushed: hadPushedOverlay, bookId: book.id, chapterCode: reader.chapter?.code || chapterCode }, '', nextHash);
   }
 }
 
@@ -2520,8 +2613,11 @@ function chapterHasSavedCards(bookId, chapterCode) {
     if (!rec.isCard) continue;
     const inBook = !(rec.books?.length) || rec.books.includes(bookId);
     if (!inBook) continue;
-    if (rec.chapterCode === chapterCode) return true;
     if (rec.seenIn?.[bookId]?.chapters?.includes(chapterCode)) return true;
+    const hasAnySeenIn = rec.seenIn && Object.keys(rec.seenIn).length > 0;
+    if ((!hasAnySeenIn || (!rec.seenIn[bookId] && (rec.books?.length || 0) <= 1)) && rec.chapterCode === chapterCode) {
+      return true;
+    }
   }
   return false;
 }
@@ -2534,6 +2630,7 @@ async function playBook(id, options) {
   const targetIndex = options?.index ?? (saved?.trackIndex || 0);
   const track = book.tracks[Math.min(targetIndex, book.tracks.length - 1)];
   if (track && await downloads.hasTrack(book.id, track.id)) await workerReady;
+  stopSpeakText();
   neuralTTS.stop();
   player.applySoundFromSettings();
   await player.open(book, options);
@@ -2734,11 +2831,17 @@ function updatePlayer() {
     $('#now-chapter').textContent = chapter.title || player.track?.title || b.title;
     $('#now-speed').textContent = `${player.speed}×`;
     $('#now-offline').textContent = player.local ? 'Offline' : '';
+    const openReaderBtn = modal.querySelector('[data-act="open-current-reader"]');
+    if (openReaderBtn) {
+      const hasText = Boolean(b.chapters?.some(c => c.code === player.track?.chapterCode && c.textUrl));
+      openReaderBtn.disabled = !hasText;
+    }
   }
 }
 
 async function seekChapter(el, seconds) {
   if (!player.book || el.dataset.bookId !== player.book.id) return;
+  reader.manualScrollPaused = false;
   const offset = Math.max(0, Math.min(Number(seconds) || 0, Math.max(0, Number(el.max) - 0.05)));
   await player.seek(Number(el.dataset.chapterStart) + offset);
 }
@@ -3024,7 +3127,7 @@ async function handleSyncChange({ changedKeys = [] } = {}) {
   if (reader.isOpen) {
     const selecting = Boolean(reader.pendingSelection || !window.getSelection?.()?.isCollapsed);
     if (keys.has('concepts')) {
-      if (selecting) reader.pendingSyncRefresh = true;
+      if (selecting) { reader.pendingSyncRefresh = true; reader.pendingConceptRebuild = true; }
       else reader.rebuildConceptIndex({ rerender: true });
     } else if (keys.has('highlights')) {
       if (selecting) reader.pendingSyncRefresh = true;
@@ -3183,18 +3286,32 @@ $('#reader').addEventListener('click', async event => {
       const ch = reader.chapter;
       const idx = b?.tracks?.findIndex(t => t.chapterCode === ch?.code);
       if (idx >= 0) {
+        stopSpeakText();
+        neuralTTS.stop();
         player.applySoundFromSettings();
-        if (player.book?.id === b.id && player.index === idx) await player.toggle();
-        else await playBook(b.id, { index: idx, position: 0 });
+        if (player.book?.id === b.id && player.index === idx) {
+          await player.toggle();
+        } else {
+          const saved = progress.get(b.id);
+          const pos = saved?.trackIndex === idx && !saved?.completed && Number(saved.position) > 0 ? Number(saved.position) : 0;
+          await playBook(b.id, { index: idx, position: pos });
+        }
         syncReaderAudioUI();
       }
     } else if (act === 'audio-toggle') {
       const b = reader.book;
       const ch = reader.chapter;
       const idx = b?.tracks?.findIndex(t => t.chapterCode === ch?.code);
+      stopSpeakText();
+      neuralTTS.stop();
       player.applySoundFromSettings();
-      if (player.book?.id === b?.id && idx >= 0 && player.index === idx) await player.toggle();
-      else if (idx >= 0) await playBook(b.id, { index: idx, position: 0 });
+      if (player.book?.id === b?.id && idx >= 0 && player.index === idx) {
+        await player.toggle();
+      } else if (idx >= 0) {
+        const saved = progress.get(b.id);
+        const pos = saved?.trackIndex === idx && !saved?.completed && Number(saved.position) > 0 ? Number(saved.position) : 0;
+        await playBook(b.id, { index: idx, position: pos });
+      }
       syncReaderAudioUI();
     } else if (act === 'audio-follow') {
       haptics.tap();
@@ -3209,17 +3326,30 @@ $('#reader').addEventListener('click', async event => {
       soundscape.tap();
       reader.jumpToActiveAudioBlock();
     } else if (act === 'audio-back') {
+      const b = reader.book;
+      const idx = b?.tracks?.findIndex(t => t.chapterCode === reader.chapter?.code) ?? -1;
+      if (player.book?.id !== b?.id || player.index !== idx) {
+        toast('Inicie o áudio deste capítulo.');
+        return;
+      }
       haptics.tap();
+      reader.manualScrollPaused = false;
       await player.skip(-15);
     } else if (act === 'audio-forward') {
+      const b = reader.book;
+      const idx = b?.tracks?.findIndex(t => t.chapterCode === reader.chapter?.code) ?? -1;
+      if (player.book?.id !== b?.id || player.index !== idx) {
+        toast('Inicie o áudio deste capítulo.');
+        return;
+      }
       haptics.tap();
+      reader.manualScrollPaused = false;
       await player.skip(30);
     } else if (act === 'audio-speed') {
       haptics.tap();
-      const speeds = [1, 1.25, 1.5, 1.75, 2, 2.5, 0.75];
       const cur = Number(player.book ? player.speed : (settings.speed || 1));
-      const idx = speeds.findIndex(s => Math.abs(s - cur) < 0.05);
-      const next = speeds[(idx + 1) % speeds.length];
+      const idx = PLAYBACK_SPEEDS.findIndex(s => Math.abs(s - cur) < 0.05);
+      const next = PLAYBACK_SPEEDS[(idx + 1) % PLAYBACK_SPEEDS.length];
       settings.speed = next;
       if (player.audio) player.setSpeed(next);
       await saveSettings();
@@ -3357,6 +3487,8 @@ $('#reader').addEventListener('click', async event => {
     } else if (act === 'hl-translate') {
       haptics.tap();
       soundscape.conceptOpen();
+      pauseAudioForReadingInteraction();
+      stopSpeakText();
       const sel = reader.pendingSelection;
       if (!sel?.quote) return;
       const selCopy = { ...sel };
@@ -3387,14 +3519,17 @@ $('#reader').addEventListener('click', async event => {
       }
     } else if (act === 'pop-speak') {
       haptics.tap();
+      pauseAudioForReadingInteraction();
       const word = btn.dataset.word || conceptPopoverState?.term || '';
       const lang = btn.dataset.lang || reader.book?.language || 'en-US';
       const audioUrl = btn.dataset.audio || '';
+      const speakVer = conceptPopoverVersion;
       document.querySelectorAll('.pop-speak-btn.is-speaking, .pop-speak-icon.is-speaking').forEach(el => {
         el.classList.remove('is-speaking');
       });
       speakText(word, lang, audioUrl, {
         onStatus: st => {
+          if (speakVer !== conceptPopoverVersion) return;
           const liveBtn = btn.isConnected ? btn : reader.root.querySelector('#reader-concept-popover [data-reader-act="pop-speak"]');
           if (!liveBtn) return;
           if (st.state === 'playing') liveBtn.classList.add('is-speaking');
@@ -3407,7 +3542,8 @@ $('#reader').addEventListener('click', async event => {
         neuralTTS.stop();
         return;
       }
-      if (player.playing) player.pause?.();
+      stopSpeakText();
+      if (player.playing) { player.pause(); syncReaderAudioUI(); }
       const blocks = reader.textData?.blocks || [];
       const startBlock = Math.max(0, reader._currentBlockIndex());
       const ok = await neuralTTS.startChapter({
@@ -3527,9 +3663,17 @@ $('#reader').addEventListener('click', async event => {
       reader._hideSelectionBar();
       if (hit && trackIdx >= 0) {
         haptics.tap();
+        stopSpeakText();
+        neuralTTS.stop();
         player.applySoundFromSettings();
         reader.manualScrollPaused = false;
-        await playBook(b.id, { index: trackIdx, position: hit.time });
+        if (player.book?.id === b.id && player.index === trackIdx) {
+          const absPos = b.tracks.slice(0, trackIdx).reduce((sum, tr) => sum + (Number(tr.duration) || 0), 0) + hit.time;
+          await player.seek(absPos);
+          if (!player.playing) await player.play({ skipSmartRewind: true });
+        } else {
+          await playBook(b.id, { index: trackIdx, position: hit.time });
+        }
         syncReaderAudioUI();
         toast(hit.exact ? 'Reproduzindo trecho.' : 'Trecho aproximado.');
       } else {
@@ -3544,6 +3688,9 @@ $('#reader').addEventListener('click', async event => {
       conceptPopoverState.occIdx = nextIdx;
       const targetOcc = occs[nextIdx];
       reader.jumpToOccurrence(targetOcc.occId);
+      const esc = CSS.escape ? CSS.escape(targetOcc.occId) : targetOcc.occId.replace(/"/g, '\\"');
+      const nextEl = reader.scrollEl?.querySelector(`[data-occ-id="${esc}"]`) || null;
+      if (nextEl) reader.popoverAnchorEl = nextEl;
       renderActiveConceptPopover();
     } else if (act === 'pop-status') {
       if (!conceptPopoverState) return;
@@ -3648,9 +3795,9 @@ document.addEventListener('click', async event => {
       case 'reader-width': haptics.tap(); soundscape.tap(); settings.readerWidth = value; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); break;
       case 'reader-guides': haptics.tap(); soundscape.tap(); settings.readerGuides = value === '1'; await saveSettings(); reader.applyAppearance(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
       case 'reader-auto-translate': haptics.tap(); soundscape.tap(); settings.autoTranslate = value === '1'; await saveSettings(); if (reader.aaOpen) reader.refreshAppearancePopover(); else showModal('Aparência', reader.renderAppearanceHTML({ includeWidth: false }), '', { pushHistory: false }); break;
-      case 'toggle': haptics.tap(); await player.toggle(); break;
-      case 'back': haptics.tap(); await player.skip(-15); break;
-      case 'forward': haptics.tap(); await player.skip(30); break;
+      case 'toggle': haptics.tap(); stopAuxiliaryAudio(); await player.toggle(); break;
+      case 'back': haptics.tap(); reader.manualScrollPaused = false; await player.skip(-15); break;
+      case 'forward': haptics.tap(); reader.manualScrollPaused = false; await player.skip(30); break;
       case 'prev-chapter': await player.chapter(-1); break;
       case 'next-chapter': await player.chapter(1); break;
       case 'now-playing': showNowPlaying(); break;
@@ -3769,7 +3916,12 @@ document.addEventListener('click', async event => {
       case 'persist': toast((await downloads.requestPersistence()) ? 'Cache protegido.' : 'Gerenciado pelo navegador.'); downloadStorageAt = 0; render(); break;
       case 'export': await exportBackup(); toast('Backup exportado.'); break;
       case 'import': $('#backup-file').click(); break;
-      case 'check-update': await workerRegistration?.update(); if (workerRegistration?.waiting) offerUpdate(); else toast('Aplicativo atualizado.'); break;
+      case 'check-update':
+        await workerRegistration?.update();
+        if (workerRegistration?.waiting) offerUpdate();
+        else if (workerRegistration?.installing) toast('Baixando atualização...');
+        else toast('Aplicativo atualizado.');
+        break;
       case 'refresh-catalog': await syncFromCatalog(); break;
       case 'sync-now': {
         const ok = await gistSync.sync({ forcePush: true });
@@ -3864,6 +4016,12 @@ document.addEventListener('click', async event => {
         }
         reviewState.revealed = false;
         reviewState.picked = null;
+        {
+          const remCards = assembleReviewCards();
+          const fsrsNow = gistSync.getFsrsMap();
+          const remPool = reviewState.mode === 'due' ? remCards.filter(c => isCardDue(fsrsNow[c.id])) : remCards;
+          reviewState.index = Math.min(reviewState.index, Math.max(0, remPool.length - 1));
+        }
         updateReviewBadge();
         drawReviewView();
         toast('Cartão excluído.', false, (conceptSnaps.length || hlSnaps.length) ? {
@@ -4170,8 +4328,12 @@ document.addEventListener('submit', async event => {
 });
 
 // Scrubber & live inputs
+const committedSeeks = new WeakSet();
 document.addEventListener('pointerdown', event => {
-  if (isPlaybackSeek(event.target)) activeSeeks.add(event.target);
+  if (isPlaybackSeek(event.target)) {
+    activeSeeks.add(event.target);
+    committedSeeks.delete(event.target);
+  }
 });
 document.addEventListener('input', event => {
   const el = event.target;
@@ -4189,6 +4351,7 @@ document.addEventListener('pointerup', async () => {
     pendingSeeks.delete(el);
     activeSeeks.delete(el);
     if (val != null) {
+      committedSeeks.add(el);
       try { await seekChapter(el, val); } catch {} finally { updatePlayer(); }
     }
   }
@@ -4197,6 +4360,7 @@ document.addEventListener('pointercancel', event => {
   if (isPlaybackSeek(event.target)) {
     activeSeeks.delete(event.target);
     pendingSeeks.delete(event.target);
+    committedSeeks.delete(event.target);
     updatePlayer();
   }
 });
@@ -4205,6 +4369,10 @@ document.addEventListener('change', async event => {
   const el = event.target;
   try {
     if (isPlaybackSeek(el)) {
+      if (committedSeeks.has(el)) {
+        committedSeeks.delete(el);
+        return;
+      }
       const target = pendingSeeks.has(el) ? pendingSeeks.get(el) : Number(el.value);
       pendingSeeks.delete(el);
       activeSeeks.delete(el);
@@ -4242,6 +4410,7 @@ document.addEventListener('change', async event => {
 $('#search').addEventListener('input', event => { query = event.target.value; render(); });
 modal.addEventListener('close', () => {
   modalVersion++;
+  activeSeeks.clear();
   destroySummaryPanzoom();
   summaryModalState = null;
 });
@@ -4255,6 +4424,19 @@ modal.addEventListener('pointerdown', event => {
   }
 });
 modal.addEventListener('click', event => {
+  const term = event.target.closest?.('span.reader-term');
+  if (term && !event.target.closest('button, a')) {
+    const cid = term.dataset.conceptId || '';
+    const occId = term.dataset.occId || '';
+    if (cid && reader.isOpen) {
+      event.stopPropagation();
+      haptics.select();
+      soundscape.conceptOpen();
+      closeModalClean();
+      openReaderConceptPopover({ conceptId: cid, occId });
+      return;
+    }
+  }
   if (modalBackdropDown && event.target === modal) {
     const rect = modal.getBoundingClientRect();
     if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
@@ -4391,6 +4573,7 @@ tinykeys(window, {
     if (isUserTyping() || !player.book) return;
     if (reader.isOpen || (modal.open && !modal.classList.contains('player-modal'))) return;
     event.preventDefault();
+    stopAuxiliaryAudio();
     void player.toggle();
   },
   'Shift+ArrowLeft': event => {
@@ -4437,6 +4620,7 @@ tinykeys(window, {
     if (isUserTyping() || isInteractiveFocused()) return;
     if (modal.open && modal.classList.contains('player-modal') && player.book) {
       event.preventDefault();
+      stopAuxiliaryAudio();
       void player.toggle();
     } else if (!modal.open && !reader.isOpen && view === 'review') {
       const rev = content.querySelector('[data-act="review-reveal"]');
@@ -4460,24 +4644,70 @@ function triggerReviewChoice(idx) {
 }
 
 // Android hardware Back button handling
+let suppressHashChangeUntil = 0;
+function restoreReaderHashAfterOverlayDismiss() {
+  if (!reader.isOpen || !reader.book || !reader.chapter) return;
+  const curHash = `#read/${encodeURIComponent(reader.book.id)}/${encodeURIComponent(reader.chapter.code)}`;
+  if (location.hash !== curHash) {
+    suppressHashChangeUntil = Date.now() + 250;
+    history.pushState({ layer: 'reader', pushed: true, bookId: reader.book.id, chapterCode: reader.chapter.code }, '', curHash);
+  }
+}
+
 window.addEventListener('popstate', () => {
   if (ignoreNextPop) { ignoreNextPop = false; return; }
+  suppressHashChangeUntil = Date.now() + 200;
   if (modal.open) { closeModalClean({ fromPopState: true }); return; }
-  if (reader.popoverOpen) { reader.closeConceptPopover(); return; }
+  if (reader.popoverOpen) {
+    reader.closeConceptPopover();
+    restoreReaderHashAfterOverlayDismiss();
+    return;
+  }
+  if (reader.drawerOpen) {
+    reader.closeChaptersDrawer();
+    restoreReaderHashAfterOverlayDismiss();
+    return;
+  }
+  if (reader.aaOpen) {
+    reader.closeAppearancePopover();
+    restoreReaderHashAfterOverlayDismiss();
+    return;
+  }
   if (reader.isOpen) {
     const readRoute = parseReadHash();
-    if (readRoute) { void openReaderView(readRoute.bookId, readRoute.chapterCode, { pushHistory: false }); return; }
+    if (readRoute) {
+      if (reader.book?.id !== readRoute.bookId || reader.chapter?.code !== readRoute.chapterCode) {
+        void openReaderView(readRoute.bookId, readRoute.chapterCode, { pushHistory: false });
+      }
+      return;
+    }
     closeReaderView({ clearHash: false });
+    const next = parseViewFromHash();
+    if (next !== view) view = next;
     render();
     return;
   }
-  if (searchOpen) { searchOpen = false; query = ''; const s = $('#search'); if (s) s.value = ''; syncSearchBar(); render(); return; }
+  if (searchOpen) {
+    searchOpen = false;
+    query = '';
+    const s = $('#search');
+    if (s) s.value = '';
+    syncSearchBar();
+    const curViewHash = `#${view}`;
+    if (location.hash !== curViewHash) {
+      suppressHashChangeUntil = Date.now() + 250;
+      history.pushState(null, '', curViewHash);
+    }
+    render();
+    return;
+  }
   const readRoute = parseReadHash();
   if (readRoute && books.length) { void openReaderView(readRoute.bookId, readRoute.chapterCode, { pushHistory: false }); return; }
   const next = parseViewFromHash();
   if (next !== view) { view = next; render(); }
 });
 window.addEventListener('hashchange', () => {
+  if (Date.now() < suppressHashChangeUntil) return;
   if (gistSync.checkPairingHash()) {
     toast('Sincronização pareada.');
     void gistSync.sync().then(async ok => { if (ok) { await applyRemotePositions(); render(); } });
@@ -4588,7 +4818,6 @@ async function reloadState() {
   };
   if (needsTtsMigration) void saveSettings();
   neuralTTS.setPrefsGetter(() => settings);
-  neuralTTS.onStateChange(st => { if (reader.isOpen) reader.updateNeuralTTSUI(st); });
   Object.assign(player.settings, settings);
   haptics.setEnabled(settings.haptics !== false);
   soundscape.setEnabled(settings.uiSounds !== false);

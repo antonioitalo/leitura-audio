@@ -46,7 +46,9 @@ export class Player extends EventTarget {
       this.requireUserResume();
       return true;
     };
-    this.audio.addEventListener('play', blockResume);
+    this.audio.addEventListener('play', () => {
+      if (!blockResume()) this.emit();
+    });
     this.audio.addEventListener('playing', () => {
       if (blockResume()) return;
       this.accountListening();
@@ -106,6 +108,10 @@ export class Player extends EventTarget {
   get elapsed() { return this.book ? absolutePosition(this.book, this.index, this.position) : 0; }
   get playing() { return !this.resumeRequired && !this.audio.paused && !this.audio.ended; }
   get speed() { return this.audio.playbackRate; }
+  pause() {
+    if (!this.audio.paused) this.audio.pause();
+    this.emit();
+  }
   pauseForSourceChange() {
     if (!this.audio.paused) this.internalPauses++;
     this.audio.pause();
@@ -124,6 +130,7 @@ export class Player extends EventTarget {
       if (!this.audio.ended && !this.internalPauses && (this.listening || this.playbackStarted)) this.resumeRequired = true;
       if (this.listening || this.playbackStarted) this.progressChanged = true;
       this.listening = this.playbackStarted = false;
+      this._syncAmbiencePlayback(false);
       // A missing pause event has no reliable wall-clock time. Keep the media
       // position without counting the time spent away as listening.
       this.lastTick = Date.now();
@@ -251,7 +258,7 @@ export class Player extends EventTarget {
     if (this.activeObjectURL) URL.revokeObjectURL(this.activeObjectURL);
     this.activeObjectURL = null;
     this.activeSource = this.audio.src;
-    this.audio.playbackRate = saved?.speed || this.settings.speed || 1;
+    this.audio.playbackRate = this.settings.speed || saved?.speed || 1;
     this.audio.volume = this.settings.volume ?? 1;
     this.switching = false;
     this.local = local;
@@ -261,7 +268,15 @@ export class Player extends EventTarget {
     this.pausedAt = 0;
     if (!respectSleep) this.sleepStopped = false;
     if (!sameBook || !this.session) this.session = {id: crypto.randomUUID(), bookId: book.id, title: book.title, author: book.author, startedAt: Date.now(), listened: 0};
-    if (previousBookId !== book.id) this.configureSound(saved || this.settings, false);
+    if (previousBookId !== book.id) {
+      const mergedSound = {
+        ...this.settings,
+        ...(saved || {}),
+        preset: this.settings.soundPreset || saved?.preset,
+        ambience: this.settings.soundAmbience ?? saved?.ambience,
+      };
+      this.configureSound(mergedSound, false);
+    }
     this.updateMetadata();
     this.emit();
     this.opening = null;
@@ -382,7 +397,7 @@ export class Player extends EventTarget {
     }
     return playing;
   }
-  async play({system = false} = {}) {
+  async play({system = false, skipSmartRewind = false} = {}) {
     if (!this.book) return;
     if (this.nativeAudioOnly && this.resumeRequired && (system || document.hidden)) { this.requireUserResume(); return; }
     this.resumeRequired = false;
@@ -393,7 +408,7 @@ export class Player extends EventTarget {
       await this.open(this.book, {index, position: 0});
       return;
     }
-    if (this.pausedAt && Date.now() - this.pausedAt > 30000 && this.settings.smartRewind !== false) {
+    if (!skipSmartRewind && this.pausedAt && Date.now() - this.pausedAt > 30000 && this.settings.smartRewind !== false) {
       this.pendingSeek = Math.max(0, this.position - Number(this.settings.rewindSeconds || 10));
     }
     if (this.pendingSeek != null) {
@@ -406,6 +421,7 @@ export class Player extends EventTarget {
     try {
       await this.startAudio();
     } catch (error) {
+      if (error?.name === 'AbortError') return;
       const msg = String(error?.message || '');
       if (/supported source|NotSupportedError/i.test(msg)) {
         throw new Error('Áudio indisponível no momento.');

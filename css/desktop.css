@@ -717,9 +717,6 @@
     opacity: 0;
     pointer-events: none;
   }
-  .reader-bottom-audio {
-    display: none;
-  }
 
   /* Pure Book Column with Live Column Width */
   .reader-scroll:focus {

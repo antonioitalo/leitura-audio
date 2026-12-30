@@ -2,18 +2,21 @@
 
 export function isSyncUsable(syncData) {
   if (!syncData || !Array.isArray(syncData.segments)) return false;
-  if (syncData.segments.length < 4) return false;
   const stats = syncData.stats || {};
   const conf = Number(stats.confidence ?? 0);
   if (conf < 0.30) return false;
   const anchored = Object.keys(syncData.blockStart || {});
-  if (anchored.length >= 4) return true;
   const distinct = new Set(
     syncData.segments
       .filter(s => s && s.kind === 'text' && Number.isFinite(Number(s.blockIndex)))
       .map(s => Number(s.blockIndex))
   );
-  return distinct.size >= 4;
+  if (hasWordSync(syncData) && (anchored.length >= 1 || distinct.size >= 1)) return true;
+  const totalBlocks = Number(stats.totalBlocks || 0);
+  const minRequired = totalBlocks > 0 ? Math.min(4, totalBlocks) : 4;
+  if (syncData.segments.length < minRequired) return false;
+  if (anchored.length >= minRequired) return true;
+  return distinct.size >= minRequired;
 }
 
 export function findActiveSyncSegment(syncData, timeSec) {
@@ -135,12 +138,12 @@ function _findActiveTuple(tuples, timeSec, holdGapSec = 0.35) {
   return null;
 }
 
-export function findActiveSyncSentence(syncData, timeSec) {
-  return _findActiveTuple(syncData?.sentences, timeSec, 1.2);
+export function findActiveSyncSentence(syncData, timeSec, holdGapSec = 1.2) {
+  return _findActiveTuple(syncData?.sentences, timeSec, holdGapSec);
 }
 
-export function findActiveSyncWord(syncData, timeSec) {
-  return _findActiveTuple(syncData?.words, timeSec, 0.35);
+export function findActiveSyncWord(syncData, timeSec, holdGapSec = 0.35) {
+  return _findActiveTuple(syncData?.words, timeSec, holdGapSec);
 }
 
 export function findOffsetTimestamp(syncData, blockIndex, charOffset, { maxDistance = 2 } = {}) {

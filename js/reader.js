@@ -271,8 +271,8 @@ export function renderRichText(rawText, { spans = [], fnRefs = [], highlights = 
     const coveringHls = hlRanges.filter(r => r.start <= a && r.end >= b);
     if (coveringHls.length) {
       coveringHls.sort((x, y) =>
-        (Number(Boolean(y.item.isCard)) - Number(Boolean(x.item.isCard)))
-        || ((x.end - x.start) - (y.end - y.start))
+        ((x.end - x.start) - (y.end - y.start))
+        || (Number(Boolean(y.item.isCard)) - Number(Boolean(x.item.isCard)))
         || ((Date.parse(y.item.createdAt || '') || 0) - (Date.parse(x.item.createdAt || '') || 0))
       );
       const hl = coveringHls[0];
@@ -320,6 +320,9 @@ export class BookReader {
     onDrawerConceptAction,
     getAudioState,
     onViewportWarm,
+    onSyncLoaded,
+    onSelectionBarShow,
+    onPopoverClose,
   }) {
     this.root = rootEl;
     this.icon = icon;
@@ -341,6 +344,9 @@ export class BookReader {
     this.onDrawerConceptAction = onDrawerConceptAction;
     this.getAudioState = getAudioState || (() => ({ playing: false, speed: 1, sameBook: false }));
     this.onViewportWarm = onViewportWarm || null;
+    this.onSyncLoaded = onSyncLoaded || null;
+    this.onSelectionBarShow = onSelectionBarShow || null;
+    this.onPopoverClose = onPopoverClose || null;
 
     this.book = null;
     this.chapter = null;
@@ -382,6 +388,7 @@ export class BookReader {
     this.popoverVirtualRect = null;
     this.isScrubbing = false;
     this.pendingSyncRefresh = false;
+    this.pendingConceptRebuild = false;
     this._fsOwned = false;
     this._tauriFullscreen = false;
     this.scrollEl = null;
@@ -393,6 +400,7 @@ export class BookReader {
     this._activeSentenceKey = '';
     this._activeWordKey = '';
     this._lastWordScrollAt = 0;
+    this._lastScrollCheckAt = 0;
 
     this._onSelectionChange = () => {
       if (!this.isOpen || !this.loaded || this.pointerInHlBar) return;
@@ -418,7 +426,14 @@ export class BookReader {
         if (pop && btn && !pop.hidden) this._positionAppearancePopover(btn, pop);
       }
       if (this.popoverOpen) {
-        this._repositionConceptPopover();
+        this._syncConceptPopoverMode();
+      }
+      const hlBar = this.root.querySelector('#reader-hl-bar');
+      if (hlBar && !hlBar.hidden) {
+        const sel = window.getSelection?.();
+        if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
+          this._positionSelectionBar(hlBar, sel.getRangeAt(0));
+        }
       }
     };
     this._onOutsidePointerDown = ev => {
@@ -434,7 +449,7 @@ export class BookReader {
         const pop = this.root.querySelector('#reader-concept-popover');
         const inModal = Boolean(ev.target.closest?.('#modal'));
         const inToast = Boolean(ev.target.closest?.('#toasts'));
-        const onTerm = Boolean(ev.target.closest?.('.reader-term'));
+        const onTerm = this.prefs.guides && Boolean(ev.target.closest?.('.reader-term'));
         if (pop && !pop.contains(ev.target) && !inModal && !inToast && !onTerm) {
           this.closeConceptPopover({ restoreFocus: false });
         }
@@ -911,6 +926,25 @@ export class BookReader {
     if (this._isDesktopMode()) this._repositionConceptPopover();
   }
 
+  _syncConceptPopoverMode() {
+    if (!this.popoverOpen) return;
+    const pop = this.root.querySelector('#reader-concept-popover');
+    const backdrop = this.root.querySelector('#reader-concept-backdrop');
+    if (!pop || pop.hidden) return;
+    if (this._isDesktopMode()) {
+      pop.classList.add('is-floating');
+      pop.classList.remove('is-sheet');
+      if (backdrop) backdrop.hidden = true;
+      this._repositionConceptPopover();
+    } else {
+      pop.classList.add('is-sheet');
+      pop.classList.remove('is-floating');
+      pop.style.left = '';
+      pop.style.top = '';
+      if (backdrop) backdrop.hidden = false;
+    }
+  }
+
   _repositionConceptPopover() {
     if (!this.popoverOpen || !this._isDesktopMode()) return;
     const pop = this.root.querySelector('#reader-concept-popover');
@@ -918,6 +952,10 @@ export class BookReader {
     let ref = null;
     if (this.popoverAnchorEl && this.popoverAnchorEl.isConnected) {
       ref = this.popoverAnchorEl;
+      const r = this.popoverAnchorEl.getBoundingClientRect();
+      if (r && (r.width || r.height)) {
+        this.popoverVirtualRect = { top: r.top, left: r.left, right: r.right, bottom: r.bottom, width: r.width, height: r.height };
+      }
     } else if (this.popoverVirtualRect) {
       const r = this.popoverVirtualRect;
       ref = { getBoundingClientRect: () => r };
@@ -933,7 +971,7 @@ export class BookReader {
       middleware: [
         offset(10),
         flip({ fallbackPlacements: ['top-start', 'bottom-end', 'top-end', 'right-start'] }),
-        shift({ padding: 16 }),
+        shift({ padding: 16, crossAxis: true }),
       ],
     }).then(({ x, y }) => {
       if (this.popoverOpen && !pop.hidden && this._isDesktopMode()) {
@@ -958,6 +996,7 @@ export class BookReader {
       pop.style.top = '';
     }
     if (backdrop) backdrop.hidden = true;
+    this.onPopoverClose?.();
     this._scheduleAutoHide(2000);
     if (restoreFocus) this._restoreScrollFocus();
   }
@@ -999,7 +1038,8 @@ export class BookReader {
 
     if (needText || needAnn) {
       let finished = false;
-      const spinnerTimer = needText && !hadPrevious ? setTimeout(() => {
+      clearTimeout(this._spinnerTimer);
+      this._spinnerTimer = needText && !hadPrevious ? setTimeout(() => {
         if (!finished && version === this.openVersion) {
           this.isOpen = true;
           document.body.classList.add('is-reading');
@@ -1016,13 +1056,17 @@ export class BookReader {
           needAnn ? fetchChapterAnnotations(chapter.annotationsUrl).catch(() => null) : Promise.resolve(this.annCache.get(cacheKey) || null),
         ]);
         finished = true;
-        clearTimeout(spinnerTimer);
+        clearTimeout(this._spinnerTimer);
+        this._spinnerTimer = null;
         if (version !== this.openVersion) return false;
         this.cache.set(cacheKey, textData);
-        this.annCache.set(cacheKey, annData?.annotations || []);
+        if (needAnn && annData) {
+          this.annCache.set(cacheKey, annData.annotations || []);
+        }
       } catch (err) {
         finished = true;
-        clearTimeout(spinnerTimer);
+        clearTimeout(this._spinnerTimer);
+        this._spinnerTimer = null;
         if (version === this.openVersion) {
           if (prev) {
             this.book = prev.book;
@@ -1086,6 +1130,7 @@ export class BookReader {
     this._blockTextMapCache.clear();
     this._clearWordHighlights();
     this._lastWordScrollAt = 0;
+    this._lastScrollCheckAt = 0;
     this.manualScrollPaused = false;
     this.audioFollow = this.getSettings()?.readerAudioFollow !== false;
     if (chapter.syncUrl) {
@@ -1099,15 +1144,18 @@ export class BookReader {
         } else {
           const targetKey = cacheKey;
           const targetVersion = version;
-          void fetchChapterSync(chapter.syncUrl).then(sd => {
-            if (sd) {
-              this.syncCache.set(targetKey, sd);
-              if (this.openVersion === targetVersion && this.isOpen && this.loaded) {
-                this.syncData = sd;
-                if (this._lastAudioSyncState) this.updateAudioSync(this._lastAudioSyncState);
+          const applySyncData = sd => {
+            if (!sd) return;
+            this.syncCache.set(targetKey, sd);
+            if (this.openVersion === targetVersion && this.isOpen) {
+              this.syncData = sd;
+              if (this.loaded) {
+                if (this.onSyncLoaded) this.onSyncLoaded();
+                else if (this._lastAudioSyncState) this.updateAudioSync(this._lastAudioSyncState);
               }
             }
-          }).catch(() => {});
+          };
+          void fetchChapterSync(chapter.syncUrl, { onFresh: applySyncData }).then(applySyncData).catch(() => {});
         }
       }
     }
@@ -1255,6 +1303,17 @@ export class BookReader {
         return true;
       }
     }
+    if (occ?.subKey && occ.subKey.startsWith('fn:')) {
+      const fnId = occ.subKey.split(':')[1] || '';
+      const fnBtn = fnId ? this.scrollEl.querySelector(`button.reader-fn[data-fn-id="${CSS.escape ? CSS.escape(fnId) : fnId.replace(/"/g, '\\"')}"]`) : null;
+      if (fnBtn) {
+        const top = fnBtn.getBoundingClientRect().top - this.scrollEl.getBoundingClientRect().top + this.scrollEl.scrollTop;
+        this.scrollEl.scrollTo({ top: Math.max(0, Math.round(top - this.scrollEl.clientHeight * 0.32)), behavior: 'smooth' });
+        fnBtn.classList.add('reader-term-flash');
+        setTimeout(() => fnBtn.classList.remove('reader-term-flash'), 1800);
+        return true;
+      }
+    }
     return false;
   }
 
@@ -1371,6 +1430,9 @@ export class BookReader {
   }
 
   close() {
+    this.openVersion++;
+    clearTimeout(this._spinnerTimer);
+    this._spinnerTimer = null;
     if (!this.isOpen) return;
     clearTimeout(this.selTimer);
     clearTimeout(this.hlBarTimer);
@@ -1379,6 +1441,7 @@ export class BookReader {
     this.hoverZoneActive = null;
     this.isScrubbing = false;
     this.pendingSyncRefresh = false;
+    this.pendingConceptRebuild = false;
     this.closeOverlays();
     void this.exitFullscreenIfOwned();
 
@@ -1399,6 +1462,7 @@ export class BookReader {
     this._blockTextMapCache.clear();
     this._clearWordHighlights();
     this._lastWordScrollAt = 0;
+    this._lastScrollCheckAt = 0;
     this.manualScrollPaused = false;
     this._lastAudioSyncState = null;
     this.pendingJumpBlock = null;
@@ -1452,7 +1516,8 @@ export class BookReader {
   refreshAudioIndicator(isPlaying, { speed = null, sameBook = null } = {}) {
     const state = this.getAudioState();
     const activeSame = sameBook != null ? sameBook : state.sameBook;
-    const playing = Boolean(isPlaying && activeSame);
+    const sameChapter = Boolean(activeSame && state.chapterCode && state.chapterCode === this.chapter?.code);
+    const playing = Boolean(isPlaying && sameChapter);
     for (const btn of this.root.querySelectorAll('[data-reader-act="audio"]')) {
       btn.classList.toggle('is-playing', playing);
     }
@@ -1466,7 +1531,7 @@ export class BookReader {
       const spd = speed ?? state.speed ?? 1;
       spdBtn.textContent = `${spd}×`;
     }
-    this._refreshFollowButton(playing && state.chapterCode === this.chapter?.code);
+    this._refreshFollowButton(playing);
   }
 
   _refreshFollowButton(sameChapter = false) {
@@ -1487,15 +1552,47 @@ export class BookReader {
     this._activeWordKey = '';
   }
 
+  _supportsCustomHighlights() {
+    return typeof CSS !== 'undefined' && Boolean(CSS.highlights) && typeof Highlight !== 'undefined';
+  }
+
   hasActiveWordSync() {
-    return Boolean(this.isOpen && this.loaded && hasWordSync(this.syncData));
+    return Boolean(this.isOpen && this.loaded && isSyncUsable(this.syncData) && hasWordSync(this.syncData) && this._supportsCustomHighlights());
+  }
+
+  _hasActiveTextSelection() {
+    if (this.pendingSelection) return true;
+    const hlBar = this.root?.querySelector('#reader-hl-bar');
+    if (hlBar && !hlBar.hidden) return true;
+    const sel = window.getSelection?.();
+    if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
+      const art = this.root?.querySelector('#reader-article');
+      if (art) {
+        const node = sel.getRangeAt(0).startContainer;
+        const el = node?.nodeType === 1 ? node : node?.parentElement;
+        if (el && art.contains(el)) return true;
+      }
+    }
+    return false;
+  }
+
+  _isAudioAutoScrollBlocked() {
+    if (this.manualScrollPaused || this.isScrubbing || this.popoverOpen) return true;
+    if (document.querySelector('#modal')?.open) return true;
+    if (this._hasActiveTextSelection()) return true;
+    return false;
   }
 
   _getBlockTextMap(blockIndex) {
-    if (this._blockTextMapCache.has(blockIndex)) {
-      return this._blockTextMapCache.get(blockIndex);
+    const key = Number(blockIndex);
+    const cached = this._blockTextMapCache.get(key);
+    if (cached) {
+      const alive = cached.blockEl?.isConnected
+        && (cached.runs.length === 0 || (cached.runs[0].node.isConnected && cached.blockEl.contains(cached.runs[0].node)));
+      if (alive) return cached.runs;
+      this._blockTextMapCache.delete(key);
     }
-    const blockEl = this.root.querySelector(`[data-block="${blockIndex}"]`);
+    const blockEl = this.root.querySelector(`[data-block="${key}"]`);
     if (!blockEl) return null;
     const walker = document.createTreeWalker(
       blockEl,
@@ -1513,48 +1610,62 @@ export class BookReader {
     while ((node = walker.nextNode())) {
       const len = node.nodeValue?.length || 0;
       if (len > 0) {
-        runs.push({ node, start: cursor, end: cursor + len });
+        runs.push({ node, start: cursor, end: cursor + len, gapBefore: false });
         cursor += len;
       }
     }
-    this._blockTextMapCache.set(blockIndex, runs);
+    // Mark runs separated by a .reader-fn button so highlight ranges skip footnote badges
+    for (let i = 1; i < runs.length; i++) {
+      try {
+        const bridge = document.createRange();
+        bridge.setStart(runs[i - 1].node, runs[i - 1].node.nodeValue.length);
+        bridge.setEnd(runs[i].node, 0);
+        const frag = bridge.cloneContents();
+        if (frag.querySelector?.('.reader-fn')) {
+          runs[i].gapBefore = true;
+        }
+      } catch {}
+    }
+    this._blockTextMapCache.set(key, { blockEl, runs });
     return runs;
   }
 
-  _rangeForBlockOffsets(blockIndex, startOffset, endOffset) {
+  _rangesForBlockOffsets(blockIndex, startOffset, endOffset) {
     const runs = this._getBlockTextMap(blockIndex);
-    if (!runs || !runs.length) return null;
+    if (!runs || !runs.length) return [];
     const s = Math.max(0, Number(startOffset) || 0);
     const e = Math.max(s, Number(endOffset) || s);
-    let startNode = null;
-    let startPos = 0;
-    let endNode = null;
-    let endPos = 0;
+    const nonEmpty = e > s;
+    const segments = [];
+    let cur = null;
     for (const run of runs) {
-      if (!startNode && s <= run.end) {
-        startNode = run.node;
-        startPos = Math.max(0, Math.min(run.node.nodeValue.length, s - run.start));
+      if (nonEmpty ? run.end <= s : run.end < s) continue;
+      if (nonEmpty ? run.start >= e : run.start > e) break;
+      const segStart = Math.max(0, Math.min(run.node.nodeValue.length, s - run.start));
+      const segEnd = Math.max(segStart, Math.min(run.node.nodeValue.length, e - run.start));
+      if (nonEmpty && segEnd <= segStart) continue;
+      if (!cur || run.gapBefore) {
+        cur = { startNode: run.node, startPos: segStart, endNode: run.node, endPos: segEnd };
+        segments.push(cur);
+      } else {
+        cur.endNode = run.node;
+        cur.endPos = segEnd;
       }
-      if (e <= run.end) {
-        endNode = run.node;
-        endPos = Math.max(0, Math.min(run.node.nodeValue.length, e - run.start));
-        break;
-      }
     }
-    if (!startNode) return null;
-    if (!endNode) {
-      const last = runs[runs.length - 1];
-      endNode = last.node;
-      endPos = last.node.nodeValue.length;
+    const ranges = [];
+    for (const seg of segments) {
+      try {
+        const range = document.createRange();
+        range.setStart(seg.startNode, seg.startPos);
+        range.setEnd(seg.endNode, seg.endPos);
+        ranges.push(range);
+      } catch {}
     }
-    try {
-      const range = document.createRange();
-      range.setStart(startNode, startPos);
-      range.setEnd(endNode, endPos);
-      return range;
-    } catch {
-      return null;
-    }
+    return ranges;
+  }
+
+  _rangeForBlockOffsets(blockIndex, startOffset, endOffset) {
+    return this._rangesForBlockOffsets(blockIndex, startOffset, endOffset)[0] || null;
   }
 
   _clearAudioHighlight() {
@@ -1564,6 +1675,7 @@ export class BookReader {
     }
     this.activeAudioBlock = null;
     this.activeAudioKind = null;
+    this.manualScrollPaused = false;
     this._clearWordHighlights();
     const ret = this.root.querySelector('#reader-sync-return');
     if (ret) ret.hidden = true;
@@ -1579,8 +1691,8 @@ export class BookReader {
     const nextEl = this.root.querySelector(`[data-block="${blockIndex}"]`);
     if (nextEl) {
       nextEl.classList.add('is-audio-active');
-      if (!this.manualScrollPaused && !this.isScrubbing && !this.popoverOpen && this.scrollEl) {
-        this._programmaticScrollUntil = performance.now() + 750;
+      if (!this._isAudioAutoScrollBlocked() && this.scrollEl) {
+        this._programmaticScrollUntil = performance.now() + 1400;
         const topTarget = Math.max(0, nextEl.offsetTop - Math.round(this.scrollEl.clientHeight * 0.30));
         this.scrollEl.scrollTo({ top: topTarget, behavior: 'smooth' });
       }
@@ -1599,7 +1711,7 @@ export class BookReader {
     if (!bar) return;
     if (!st.active) {
       bar.hidden = true;
-      this._clearAudioHighlight();
+      if (!this._lastAudioSyncState?.playing) this._clearAudioHighlight();
       return;
     }
     bar.hidden = false;
@@ -1655,7 +1767,7 @@ export class BookReader {
     this.manualScrollPaused = false;
     const ret = this.root.querySelector('#reader-sync-return');
     if (ret) ret.hidden = true;
-    this._programmaticScrollUntil = performance.now() + 750;
+    this._programmaticScrollUntil = performance.now() + 1400;
     const topTarget = Math.max(0, el.offsetTop - Math.round(this.scrollEl.clientHeight * 0.30));
     this.scrollEl.scrollTo({ top: topTarget, behavior: 'smooth' });
   }
@@ -1676,14 +1788,16 @@ export class BookReader {
       return;
     }
 
-    const wordSync = hasWordSync(this.syncData);
+    const supportsHighlight = this._supportsCustomHighlights();
+    const wordSync = hasWordSync(this.syncData) && supportsHighlight;
     const changed = seg.blockIndex !== this.activeAudioBlock || seg.kind !== this.activeAudioKind;
+    let nextEl = null;
     if (changed) {
       if (this.activeAudioBlock != null) {
         const prevEl = this.root.querySelector(`[data-block="${this.activeAudioBlock}"]`);
         prevEl?.classList.remove('is-audio-active', 'is-audio-commentary', 'is-audio-word-sync');
       }
-      const nextEl = this.root.querySelector(`[data-block="${seg.blockIndex}"]`);
+      nextEl = this.root.querySelector(`[data-block="${seg.blockIndex}"]`);
       if (nextEl) {
         nextEl.classList.add('is-audio-active');
         nextEl.classList.toggle('is-audio-commentary', seg.kind === 'commentary');
@@ -1692,15 +1806,21 @@ export class BookReader {
       this.activeAudioBlock = seg.blockIndex;
       this.activeAudioKind = seg.kind;
 
-      if (!wordSync && this.audioFollow && !this.manualScrollPaused && !this.isScrubbing && !this.popoverOpen && nextEl && this.scrollEl) {
-        this._programmaticScrollUntil = performance.now() + 750;
-        const topTarget = Math.max(0, nextEl.offsetTop - Math.round(this.scrollEl.clientHeight * 0.30));
-        this.scrollEl.scrollTo({ top: topTarget, behavior: 'smooth' });
+      if (!wordSync && this.audioFollow && !this._isAudioAutoScrollBlocked() && nextEl && this.scrollEl) {
+        const targetTop = Math.max(0, nextEl.offsetTop - Math.round(this.scrollEl.clientHeight * 0.30));
+        const dist = Math.abs(targetTop - this.scrollEl.scrollTop);
+        const instant = dist > this.scrollEl.clientHeight * 1.8;
+        this._programmaticScrollUntil = performance.now() + (instant ? 400 : 1400);
+        this._lastWordScrollAt = performance.now();
+        if (instant) nextEl.scrollIntoView({ block: 'center', behavior: 'auto' });
+        else this.scrollEl.scrollTo({ top: targetTop, behavior: 'smooth' });
       }
     } else if (wordSync && this.activeAudioBlock != null) {
       const curEl = this.root.querySelector(`[data-block="${this.activeAudioBlock}"]`);
-      if (curEl && !curEl.classList.contains('is-audio-word-sync')) {
-        curEl.classList.add('is-audio-word-sync');
+      if (curEl) {
+        if (!curEl.classList.contains('is-audio-active')) curEl.classList.add('is-audio-active');
+        if (!curEl.classList.contains('is-audio-word-sync')) curEl.classList.add('is-audio-word-sync');
+        nextEl = curEl;
       }
     }
 
@@ -1709,45 +1829,74 @@ export class BookReader {
       return;
     }
 
-    const supportsHighlight = typeof CSS !== 'undefined' && CSS.highlights && typeof Highlight !== 'undefined';
-    const sentHit = findActiveSyncSentence(this.syncData, position);
-    const wordHit = findActiveSyncWord(this.syncData, position);
+    const sentHit = findActiveSyncSentence(this.syncData, position, 2.0);
+    const wordHit = findActiveSyncWord(this.syncData, position, 0.85);
     const sentKey = sentHit ? `${sentHit.blockIndex}:${sentHit.startOffset}:${sentHit.endOffset}` : '';
     const wordKey = wordHit ? `${wordHit.blockIndex}:${wordHit.startOffset}:${wordHit.endOffset}` : '';
 
-    if (sentKey !== this._activeSentenceKey) {
+    let sentRange = null;
+    const sentChanged = sentKey !== this._activeSentenceKey;
+    if (sentChanged) {
       this._activeSentenceKey = sentKey;
-      const sentRange = sentHit ? this._rangeForBlockOffsets(sentHit.blockIndex, sentHit.startOffset, sentHit.endOffset) : null;
-      if (supportsHighlight) {
-        if (sentRange) CSS.highlights.set('leitura-audio-sentence', new Highlight(sentRange));
-        else CSS.highlights.delete('leitura-audio-sentence');
+      const sentRanges = sentHit ? this._rangesForBlockOffsets(sentHit.blockIndex, sentHit.startOffset, sentHit.endOffset) : [];
+      sentRange = sentRanges[0] || null;
+      if (sentRanges.length) {
+        const sentHl = new Highlight(...sentRanges);
+        sentHl.priority = 1;
+        CSS.highlights.set('leitura-audio-sentence', sentHl);
+      } else {
+        CSS.highlights.delete('leitura-audio-sentence');
       }
-      if (
-        sentRange
-        && this.audioFollow
-        && !this.manualScrollPaused
-        && !this.isScrubbing
-        && !this.popoverOpen
-        && this.scrollEl
-        && (changed || performance.now() - this._lastWordScrollAt > 650)
-      ) {
-        const rect = sentRange.getBoundingClientRect();
-        const cRect = this.scrollEl.getBoundingClientRect();
-        if (rect.height > 0 && (rect.bottom > cRect.bottom - cRect.height * 0.24 || rect.top < cRect.top + cRect.height * 0.16)) {
+    }
+
+    const now = performance.now();
+    const canRecheckScroll = this.audioFollow
+      && !this._isAudioAutoScrollBlocked()
+      && this.scrollEl
+      && (changed || sentChanged || (now > (this._programmaticScrollUntil || 0) && now - (this._lastScrollCheckAt || 0) > 350));
+    if (canRecheckScroll) {
+      this._lastScrollCheckAt = now;
+      if (!sentRange && sentHit) {
+        sentRange = this._rangesForBlockOffsets(sentHit.blockIndex, sentHit.startOffset, sentHit.endOffset)[0] || null;
+      }
+      const rect = sentRange ? sentRange.getBoundingClientRect() : null;
+      const cRect = this.scrollEl.getBoundingClientRect();
+      if (rect && rect.height > 0) {
+        if (rect.bottom > cRect.bottom - cRect.height * 0.24 || rect.top < cRect.top + cRect.height * 0.16) {
           const targetTop = Math.max(0, this.scrollEl.scrollTop + (rect.top - cRect.top) - Math.round(cRect.height * 0.34));
-          this._programmaticScrollUntil = performance.now() + 750;
-          this._lastWordScrollAt = performance.now();
-          this.scrollEl.scrollTo({ top: targetTop, behavior: 'smooth' });
+          const dist = Math.abs(targetTop - this.scrollEl.scrollTop);
+          const instant = dist > cRect.height * 1.8;
+          this._programmaticScrollUntil = now + (instant ? 400 : 1400);
+          this._lastWordScrollAt = now;
+          if (instant && nextEl) nextEl.scrollIntoView({ block: 'center', behavior: 'auto' });
+          else this.scrollEl.scrollTo({ top: targetTop, behavior: instant ? 'auto' : 'smooth' });
+        }
+      } else if (nextEl) {
+        const elTop = nextEl.offsetTop;
+        const elBot = elTop + nextEl.offsetHeight;
+        const vTop = this.scrollEl.scrollTop;
+        const vBot = vTop + this.scrollEl.clientHeight;
+        if (elBot < vTop + 40 || elTop > vBot - 40) {
+          const targetTop = Math.max(0, elTop - Math.round(this.scrollEl.clientHeight * 0.30));
+          const dist = Math.abs(targetTop - this.scrollEl.scrollTop);
+          const instant = dist > this.scrollEl.clientHeight * 1.8;
+          this._programmaticScrollUntil = now + (instant ? 400 : 1400);
+          this._lastWordScrollAt = now;
+          if (instant) nextEl.scrollIntoView({ block: 'center', behavior: 'auto' });
+          else this.scrollEl.scrollTo({ top: targetTop, behavior: 'smooth' });
         }
       }
     }
 
     if (wordKey !== this._activeWordKey) {
       this._activeWordKey = wordKey;
-      if (supportsHighlight) {
-        const wordRange = wordHit ? this._rangeForBlockOffsets(wordHit.blockIndex, wordHit.startOffset, wordHit.endOffset) : null;
-        if (wordRange) CSS.highlights.set('leitura-audio-word', new Highlight(wordRange));
-        else CSS.highlights.delete('leitura-audio-word');
+      const wordRanges = wordHit ? this._rangesForBlockOffsets(wordHit.blockIndex, wordHit.startOffset, wordHit.endOffset) : [];
+      if (wordRanges.length) {
+        const wordHl = new Highlight(...wordRanges);
+        wordHl.priority = 2;
+        CSS.highlights.set('leitura-audio-word', wordHl);
+      } else {
+        CSS.highlights.delete('leitura-audio-word');
       }
     }
   }
@@ -1780,12 +1929,18 @@ export class BookReader {
   refreshAllBlocks() {
     if (!this.isOpen || !this.loaded || !this.textData?.blocks) return;
     this.pendingSyncRefresh = false;
+    this._blockTextMapCache.clear();
+    this._activeSentenceKey = '';
+    this._activeWordKey = '';
     for (let i = 0; i < this.textData.blocks.length; i++) {
-      this.refreshBlock(i);
+      this.refreshBlock(i, { skipSyncReapply: true });
     }
     this._refreshConceptBadges();
     this.refreshReviewButton();
     if (this.drawerOpen) this.refreshDrawer();
+    if (this._lastAudioSyncState?.playing) {
+      this.updateAudioSync(this._lastAudioSyncState);
+    }
   }
 
   _highlightsByBlock() {
@@ -1828,25 +1983,27 @@ export class BookReader {
     return `<summary>Roteiro do capítulo</summary><ul>${items}</ul>`;
   }
 
-  refreshBlock(blockIndex) {
+  refreshBlock(blockIndex, { skipSyncReapply = false } = {}) {
     if (!this.isOpen || !this.textData) return;
-    const block = this.textData.blocks?.[blockIndex];
-    const el = this.root.querySelector(`[data-block="${blockIndex}"]`);
+    const idx = Number(blockIndex);
+    const block = this.textData.blocks?.[idx];
+    const el = this.root.querySelector(`[data-block="${idx}"]`);
     if (!block || !el) return;
+    this._blockTextMapCache.delete(idx);
     if (block.type === 'synopsis') {
       const wasOpen = el.open;
-      el.innerHTML = this._renderSynopsisInner(block, blockIndex);
+      el.innerHTML = this._renderSynopsisInner(block, idx);
       el.open = wasOpen;
       return;
     }
     if (block.type === 'table') {
-      el.innerHTML = this._renderTableInner(block, blockIndex);
+      el.innerHTML = this._renderTableInner(block, idx);
       return;
     }
     if (block.type === 'figure') return;
     const hls = this.gistSync.listHighlights(this.book.id, this.chapter.code)
-      .filter(h => Number(h.blockIndex) === Number(blockIndex));
-    const occs = this.conceptIndex?.byBlock.get(Number(blockIndex)) || [];
+      .filter(h => Number(h.blockIndex) === idx);
+    const occs = this.conceptIndex?.byBlock.get(idx) || [];
     el.innerHTML = renderRichText(block.text, {
       spans: block.spans,
       fnRefs: block.fnRefs,
@@ -1854,6 +2011,16 @@ export class BookReader {
       occurrences: occs,
       getConceptState: cid => this.gistSync.getConceptState(cid),
     });
+    const affectsAudio = this.activeAudioBlock === idx
+      || this._activeSentenceKey.startsWith(`${idx}:`)
+      || this._activeWordKey.startsWith(`${idx}:`);
+    if (!skipSyncReapply && affectsAudio) {
+      this._activeSentenceKey = '';
+      this._activeWordKey = '';
+      if (this._lastAudioSyncState?.playing) {
+        this.updateAudioSync(this._lastAudioSyncState);
+      }
+    }
   }
 
   savePendingHighlight({ isCard = false } = {}) {
@@ -1900,8 +2067,14 @@ export class BookReader {
     }
     this._previewSeq = (this._previewSeq || 0) + 1;
     if (this.pendingSyncRefresh && this.isOpen && this.loaded) {
-      this.refreshAllBlocks();
+      if (this.pendingConceptRebuild) {
+        this.pendingConceptRebuild = false;
+        this.rebuildConceptIndex({ rerender: true });
+      } else {
+        this.refreshAllBlocks();
+      }
     }
+    this.pendingSelection = null;
   }
 
   _positionSelectionBar(bar, range) {
@@ -1921,12 +2094,16 @@ export class BookReader {
         middleware: [
           offset(10),
           flip({ fallbackPlacements: ['bottom'] }),
-          shift({ padding: 14 }),
+          shift({ padding: 14, crossAxis: true }),
         ],
       }).then(({ x, y }) => {
         if (!bar.hidden) {
-          bar.style.left = `${Math.round(x)}px`;
-          bar.style.top = `${Math.round(y)}px`;
+          const maxX = Math.max(12, window.innerWidth - bar.offsetWidth - 12);
+          const maxY = Math.max(12, window.innerHeight - bar.offsetHeight - 12);
+          const cx = Math.max(12, Math.min(Math.round(x), maxX));
+          const cy = Math.max(12, Math.min(Math.round(y), maxY));
+          bar.style.left = `${cx}px`;
+          bar.style.top = `${cy}px`;
         }
       }).catch(() => {});
     } else {
@@ -2042,8 +2219,10 @@ export class BookReader {
         previewEl.textContent = '';
       }
     }
+    const wasHidden = bar.hidden;
     bar.hidden = false;
     this._positionSelectionBar(bar, range);
+    if (wasHidden) this.onSelectionBarShow?.();
   }
 
   _extractWordHitAtPoint(clientX, clientY) {
@@ -2062,7 +2241,7 @@ export class BookReader {
     if (!parentEl || parentEl.closest('.reader-fn, button, a, summary, .reader-end, .reader-chapter-meta, .reader-chapter-title')) return null;
 
     const text = range.startContainer.textContent || '';
-    const isWordPart = ch => /[\p{L}\p{N}-]/u.test(ch);
+    const isWordPart = ch => /[\p{L}\p{N}'\u2019-]/u.test(ch);
     let start = Math.max(0, Math.min(text.length, range.startOffset));
     let end = start;
     if (start > 0 && (start >= text.length || !isWordPart(text[start])) && isWordPart(text[start - 1])) {
@@ -2072,8 +2251,8 @@ export class BookReader {
     if (!isWordPart(text[start])) return null;
     while (start > 0 && isWordPart(text[start - 1])) start--;
     while (end < text.length && isWordPart(text[end])) end++;
-    while (start < end && text[start] === '-') start++;
-    while (end > start && text[end - 1] === '-') end--;
+    while (start < end && (text[start] === '-' || text[start] === "'" || text[start] === '\u2019')) start++;
+    while (end > start && (text[end - 1] === '-' || text[end - 1] === "'" || text[end - 1] === '\u2019')) end--;
     if (end <= start) return null;
 
     const rawWord = text.slice(start, end);
@@ -2116,14 +2295,18 @@ export class BookReader {
     const endsSentence = tok => /[.!?\u2026:\n]["'\u201d\u00bb)]*$/.test(tok);
 
     const isCapitalized = isCap(rawWord);
-    // Find approximate offset inside blockText for sentence-start detection and sentence extraction
-    const textOffset = blockText.indexOf(rawWord) >= 0 ? (() => {
+    // Compute exact offset via block text node map so repeated words after inline spans resolve accurately
+    let textOffset = -1;
+    const runs = this._getBlockTextMap(blockIndex);
+    if (runs) {
+      const hitRun = runs.find(r => r.node === range.startContainer);
+      if (hitRun) textOffset = hitRun.start + start;
+    }
+    if (textOffset < 0 && blockText.indexOf(rawWord) >= 0) {
       const prefix = text.slice(Math.max(0, start - 20), start);
-      const needle = prefix + rawWord;
-      const found = blockText.indexOf(needle);
-      if (found >= 0) return found + prefix.length;
-      return blockText.indexOf(rawWord);
-    })() : -1;
+      const found = prefix ? blockText.indexOf(prefix + rawWord) : -1;
+      textOffset = found >= 0 ? found + prefix.length : blockText.indexOf(rawWord);
+    }
 
     let isSentenceStart = false;
     if (textOffset === 0) {
@@ -2232,8 +2415,11 @@ export class BookReader {
       if (!rec.isCard) continue;
       const inBook = !(rec.books?.length) || rec.books.includes(bookId);
       if (!inBook) continue;
-      if (rec.chapterCode === code) return true;
       if (rec.seenIn?.[bookId]?.chapters?.includes(code)) return true;
+      const hasAnySeenIn = rec.seenIn && Object.keys(rec.seenIn).length > 0;
+      if ((!hasAnySeenIn || (!rec.seenIn[bookId] && (rec.books?.length || 0) <= 1)) && rec.chapterCode === code) {
+        return true;
+      }
     }
     return false;
   }
@@ -2245,6 +2431,7 @@ export class BookReader {
     const hasSummary = Boolean(ch?.visualSummary?.length);
     const stats = this.getConceptStats();
     const audioState = this.getAudioState();
+    const initialPlaying = Boolean(audioState.playing && audioState.sameBook && audioState.chapterCode === ch?.code);
 
     this.root.innerHTML = `
       <div class="reader-progress-track"><div class="reader-progress-bar" id="reader-progress-bar"></div></div>
@@ -2309,7 +2496,7 @@ export class BookReader {
           ${hasAudio ? `
             <div class="reader-inline-audio" aria-label="Áudio">
               <button type="button" class="icon-button" data-reader-act="audio-back" aria-label="Voltar 15 segundos">${this.icon('back')}</button>
-              <button type="button" class="icon-button" data-reader-act="audio-toggle" aria-label="${audioState.playing && audioState.sameBook ? 'Pausar áudio' : 'Reproduzir áudio'}">${this.icon(audioState.playing && audioState.sameBook ? 'pause' : 'play')}</button>
+              <button type="button" class="icon-button" data-reader-act="audio-toggle" aria-label="${initialPlaying ? 'Pausar áudio' : 'Reproduzir áudio'}">${this.icon(initialPlaying ? 'pause' : 'play')}</button>
               <button type="button" class="icon-button" data-reader-act="audio-forward" aria-label="Avançar 30 segundos">${this.icon('forward')}</button>
               <button type="button" class="reader-speed-pill" data-reader-act="audio-speed" aria-label="Velocidade">${audioState.speed || 1}×</button>
               <button type="button" class="reader-follow-pill" data-reader-act="audio-follow" aria-pressed="${String(this.audioFollow)}" hidden>Seguir</button>
@@ -2323,6 +2510,10 @@ export class BookReader {
     this.scrollEl = this.root.querySelector('#reader-scroll');
     this.lastScrollTop = 0;
     this.scrollEl?.addEventListener('scroll', () => this._onScroll(), { passive: true });
+    this.scrollEl?.addEventListener('scrollend', () => {
+      const floor = performance.now() + 180;
+      if (this._programmaticScrollUntil > floor) this._programmaticScrollUntil = floor;
+    }, { passive: true });
 
     const scrubber = this.root.querySelector('#reader-scrubber');
     if (scrubber) {
@@ -2357,7 +2548,8 @@ export class BookReader {
     const guardBarDown = ev => {
       ev.preventDefault();
       this.pointerInHlBar = true;
-      if (!this.pendingSelection) this._syncSelectionBar();
+      const sel = window.getSelection?.();
+      if (!this.pendingSelection || (sel && !sel.isCollapsed)) this._syncSelectionBar();
       clearTimeout(this.hlBarTimer);
       this.hlBarTimer = setTimeout(() => { this.pointerInHlBar = false; }, 350);
     };
@@ -2365,7 +2557,8 @@ export class BookReader {
     hlBar?.addEventListener('mousedown', guardBarDown);
     hlBar?.addEventListener('touchstart', () => {
       this.pointerInHlBar = true;
-      if (!this.pendingSelection) this._syncSelectionBar();
+      const sel = window.getSelection?.();
+      if (!this.pendingSelection || (sel && !sel.isCollapsed)) this._syncSelectionBar();
       clearTimeout(this.hlBarTimer);
       this.hlBarTimer = setTimeout(() => { this.pointerInHlBar = false; }, 450);
     }, { passive: true });
@@ -2433,6 +2626,8 @@ export class BookReader {
 
   renderArticle() {
     this._blockTextMapCache.clear();
+    this.activeAudioBlock = null;
+    this.activeAudioKind = null;
     this._clearWordHighlights();
     const d = this.textData;
     const ch = this.chapter;
@@ -2493,13 +2688,6 @@ export class BookReader {
       </div>
     `;
     this.renderShell(html);
-    if (this._lastAudioSyncState?.playing) {
-      requestAnimationFrame(() => {
-        if (this.isOpen && this.loaded && this._lastAudioSyncState?.playing) {
-          this.updateAudioSync(this._lastAudioSyncState);
-        }
-      });
-    }
   }
 
   _restoreScroll(version) {
@@ -2626,6 +2814,14 @@ export class BookReader {
       this.root.classList.add('chrome-hidden');
     }
     this.lastScrollTop = st;
+
+    const hlBar = this.root.querySelector('#reader-hl-bar');
+    if (hlBar && !hlBar.hidden && this._isDesktopPointer()) {
+      const sel = window.getSelection?.();
+      if (sel && !sel.isCollapsed && sel.rangeCount > 0) {
+        this._positionSelectionBar(hlBar, sel.getRangeAt(0));
+      }
+    }
 
     if (
       this.audioFollow &&

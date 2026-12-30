@@ -216,7 +216,7 @@ export function buildChapterSpeechQueue(blocks = [], startBlockIndex = 0) {
   return queue;
 }
 
-export function speakWithSystemFallback(text, lang = 'en-US', speed = 1) {
+export function speakWithSystemFallback(text, lang = 'en-US', speed = 1, onStatus = null) {
   const clean = String(text || '').trim();
   if (typeof window === 'undefined' || !('speechSynthesis' in window) || !clean) return false;
   try {
@@ -240,6 +240,18 @@ export function speakWithSystemFallback(text, lang = 'en-US', speed = 1) {
       .filter(v => String(v?.lang || '').toLowerCase().startsWith(norm))
       .sort((a, b) => rank(b) - rank(a));
     if (matching[0]) utt.voice = matching[0];
+    utt.onend = () => {
+      onStatus?.({ state: 'idle', fallback: true });
+      try {
+        document.querySelectorAll('.pop-speak-btn.is-speaking, .pop-speak-icon.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+      } catch {}
+    };
+    utt.onerror = () => {
+      onStatus?.({ state: 'error', fallback: true });
+      try {
+        document.querySelectorAll('.pop-speak-btn.is-speaking, .pop-speak-icon.is-speaking').forEach(el => el.classList.remove('is-speaking'));
+      } catch {}
+    };
     window.speechSynthesis.speak(utt);
     return true;
   } catch {
@@ -594,6 +606,7 @@ export class NeuralTTS {
         await audio.play();
         return true;
       } catch {
+        if (myToken !== this._onceToken) return false;
         this._stopOnceAudio();
       }
     }
@@ -873,14 +886,13 @@ export class NeuralTTS {
   }
 
   _bindMediaSession() {
-    if (this._mediaBound || typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
-    this._mediaBound = true;
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
     try {
       navigator.mediaSession.setActionHandler('play', () => {
-        if (this.active && this.paused) this.togglePause();
+        if (this.active && this.paused) this.resume();
       });
       navigator.mediaSession.setActionHandler('pause', () => {
-        if (this.active && this.playing) this.togglePause();
+        if (this.active && (this.playing || this.loading)) this.pause();
       });
       navigator.mediaSession.setActionHandler('nexttrack', () => {
         if (this.active) this.nextBlock();
@@ -1229,6 +1241,7 @@ export class NeuralTTS {
         if (ctx.state === 'suspended') {
           try { await ctx.resume(); } catch {}
         }
+        if (token !== this._sessionToken || !this.active || this.paused) return;
         const rate = this.engine === 'piper' ? Math.max(0.6, Math.min(1.6, this.speed)) : 1;
         const src = ctx.createBufferSource();
         src.buffer = decoded.buffer;
@@ -1284,55 +1297,70 @@ export class NeuralTTS {
         this._playAt(idx + 1, token, { seamless: true });
       };
       audio.onerror = () => {
-        if (token !== this._sessionToken || !this.active) return;
+        if (token !== this._sessionToken || !this.active || this.paused) return;
         this._playAt(idx + 1, token, { seamless: false });
       };
       await audio.play();
     } catch (err) {
-      if (token !== this._sessionToken || !this.active || err?.cancelled) return;
+      if (token !== this._sessionToken || !this.active || this.paused || err?.cancelled || err?.name === 'AbortError') return;
       this.stop();
       speakWithSystemFallback(item.text, this.langRaw, this.speed);
     }
   }
 
+  isSpeaking() {
+    return Boolean(this.playing || this.onceAudio);
+  }
+
+  pause() {
+    if (!this.active) return false;
+    if (!this.playing && !this.loading && this.paused) return false;
+    this.paused = true;
+    this.playing = false;
+    this.loading = false;
+    if (this._gaplessMode && this._audioCtx) {
+      void this._audioCtx.suspend().catch(() => {});
+    }
+    if (this.chapterAudio) {
+      try { this.chapterAudio.pause(); } catch {}
+    }
+    this._emit();
+    return true;
+  }
+
+  resume() {
+    if (!this.active || !this.paused) return false;
+    this.paused = false;
+    this._bindMediaSession();
+    if (this._gaplessMode && this._audioCtx && this._activeBufferSource) {
+      this.playing = true;
+      this.loading = false;
+      void this._audioCtx.resume().catch(() => {});
+      this._emit();
+      return true;
+    }
+    if (this.chapterAudio) {
+      this.playing = true;
+      this.loading = false;
+      this._emit();
+      this.chapterAudio.play().catch(err => {
+        if (this.paused || !this.active || err?.name === 'AbortError') return;
+        this._playAt(this.queueIndex, this._sessionToken);
+      });
+      return true;
+    }
+    this._playAt(this.queueIndex, this._sessionToken);
+    return true;
+  }
+
   togglePause() {
     if (!this.active) return false;
-    if (this.playing) {
-      if (this._gaplessMode && this._audioCtx) {
-        this.paused = true;
-        this.playing = false;
-        void this._audioCtx.suspend().catch(() => {});
-        this._emit();
-        return false;
-      }
-      if (this.chapterAudio) {
-        this.paused = true;
-        this.playing = false;
-        try { this.chapterAudio.pause(); } catch {}
-        this._emit();
-        return false;
-      }
+    if (this.playing || this.loading) {
+      this.pause();
+      return false;
     }
     if (this.paused) {
-      this.paused = false;
-      if (this._gaplessMode && this._audioCtx && this._activeBufferSource) {
-        this.playing = true;
-        this.loading = false;
-        void this._audioCtx.resume().catch(() => {});
-        this._emit();
-        return true;
-      }
-      if (this.chapterAudio) {
-        this.playing = true;
-        this.loading = false;
-        this._emit();
-        this.chapterAudio.play().catch(() => {
-          this._playAt(this.queueIndex, this._sessionToken);
-        });
-        return true;
-      }
-      this._playAt(this.queueIndex, this._sessionToken);
-      return true;
+      return this.resume();
     }
     return false;
   }

@@ -58,7 +58,9 @@ export function serializeFsrsCard(card) {
 
 export function isCardDue(saved, now = new Date()) {
   if (!saved?.due) return true;
-  return new Date(saved.due).getTime() <= now.getTime();
+  const dueTs = new Date(saved.due).getTime();
+  if (!Number.isFinite(dueTs)) return true;
+  return dueTs <= now.getTime();
 }
 
 export function formatInterval(targetDate, now = new Date()) {
@@ -306,7 +308,7 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
       cardBody = `
         <p class="rc-type">${e(fmtLabel)}${e(drillIndexTag)}</p>
         <p class="rc-prompt">${e(d.prompt)}</p>
-        <div class="drill-media ${cls}"><img src="${e(imgSrc)}" alt="Imagem do cartão" data-act="zoom-img" data-src="${e(imgSrc)}" data-title="${e(card.conceptTitle || fmtLabel)}"></div>
+        ${imgSrc ? `<div class="drill-media ${cls}"><img src="${e(imgSrc)}" alt="Imagem do cartão" data-act="zoom-img" data-src="${e(imgSrc)}" data-title="${e(revealed ? (card.conceptTitle || fmtLabel) : fmtLabel)}"></div>` : ''}
         ${renderOptionsGrid(d.options || [], d.answer, seedStr, picked, revealed)}
         ${revealed && d.explain ? `<p class="rc-explain ${answeredRight === false ? 'is-miss' : ''}">${e(d.explain)}</p>` : ''}
       `;
@@ -314,9 +316,9 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
     } else if (d.format === 'cloze') {
       if (revealed && picked !== null) answeredRight = Number(picked) === Number(d.answer);
       const fillText = Array.isArray(d.options) && d.options[d.answer] ? d.options[d.answer] : (d.answerText || '...');
-      const promptHtml = e(d.prompt || '').replace(/_{2,}|\{\{[^}]*\}\}/g, revealed
+      const promptHtml = e(d.prompt || '').replace(/_{2,}|\{\{[^}]*\}\}/g, () => (revealed
         ? `<span class="cloze-filled">${e(fillText)}</span>`
-        : `<span class="cloze-blank" aria-label="lacuna">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>`);
+        : `<span class="cloze-blank" aria-label="lacuna">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>`));
       const extraMeta = revealed ? `
         ${d.geo?.lat != null ? renderLiveMapHTML({ lat: d.geo.lat, lon: d.geo.lon, zoom: Math.max(3, (Number(d.geo.zoom) || 6) - 1), mode: 'labeled', label: fillText, revealed: true }) : ''}
         ${!d.geo && d.visual?.src ? `<div class="drill-media ${d.visual.kind === 'portrait' ? 'is-portrait' : 'is-photo'}"><img src="${e(d.visual.src)}" alt="${e(fillText)}" loading="lazy"></div>` : ''}
@@ -384,7 +386,7 @@ export function renderReviewDeck({ cards, dueCards, mode = 'due', index = 0, rev
       <div class="rc-meta">
         <span>${e(meta)}</span>
         <div class="rc-meta-actions">
-          ${card.blockIndex != null ? `<button class="rc-jump" data-act="open-reader-block" data-book-id="${e(card.bookId)}" data-chapter="${e(card.chapterCode)}" data-block="${card.blockIndex}">${icon('book-open')} Texto</button>` : ''}
+          ${card.bookId && card.chapterCode && card.blockIndex != null && Number.isFinite(Number(card.blockIndex)) && Number(card.blockIndex) >= 0 ? `<button class="rc-jump" data-act="open-reader-block" data-book-id="${e(card.bookId)}" data-chapter="${e(card.chapterCode)}" data-block="${card.blockIndex}">${icon('book-open')} Texto</button>` : ''}
           <button class="rc-delete" data-act="review-delete" data-card-id="${e(card.id)}" data-concept-id="${e(card.conceptId || '')}" aria-label="Excluir cartão" title="Excluir cartão">${icon('trash')}</button>
         </div>
       </div>
